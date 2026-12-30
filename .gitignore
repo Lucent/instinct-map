@@ -1,0 +1,11 @@
+results/*.npz
+!results/anchors25_*.npz
+results/*.npy
+results/*.pkl
+corpora/
+__pycache__/
+*.pyc
+tex/*.aux
+tex/*.log
+tex/*.out
+HANDOFF.md

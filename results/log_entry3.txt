@@ -1,0 +1,113 @@
+
+================================================================================================
+INSTINCT-MAP ENTRY 3A: PLATO'S KEY ACROSS 4 UNRELATED BASE FAMILIES + NAIVE (1,800 NEUTRAL NEWS)
+================================================================================================
+
+  NATIVE PERFORMANCE (256-D Neutral-News PCA Subspace, 40% Held-Out EmpatheticDialogues):
+    mistral7b_v01  | 32-Emo AUC=0.853 (Top-5=67.7%) | Zero-Train 8-MP AUC=0.852
+    olmo2_base     | 32-Emo AUC=0.826 (Top-5=60.4%) | Zero-Train 8-MP AUC=0.849
+    qwen3_base     | 32-Emo AUC=0.833 (Top-5=62.7%) | Zero-Train 8-MP AUC=0.810
+    pythia69b      | 32-Emo AUC=0.827 (Top-5=59.9%) | Zero-Train 8-MP AUC=0.780
+    naive          | 32-Emo AUC=0.565 (Top-5=21.2%) | Zero-Train 8-MP AUC=0.502
+
+  1-HOP PLATO'S KEY TRANSFER (Cut ONLY on 1,800 Neutral News Headlines!):
+    Src -> Dst                 | KeyCos | AncCos | 0-Train MP (ret%) | 32-Emo AUC (ret%) | Top-5
+    ----------------------------------------------------------------------------------------------
+    mistral7b_v01->olmo2_base   | +0.783 | +0.628 | 0.833 ( 95.3%) | 0.831 (101.6%) | 49.4%
+    mistral7b_v01->qwen3_base   | +0.791 | +0.565 | 0.834 (107.6%) | 0.827 ( 98.0%) | 56.8%
+    mistral7b_v01->pythia69b    | +0.719 | +0.581 | 0.780 (100.1%) | 0.815 ( 96.4%) | 45.3%
+    olmo2_base   ->mistral7b_v01| +0.783 | +0.628 | 0.852 (100.2%) | 0.824 ( 91.8%) | 51.3%
+    olmo2_base   ->qwen3_base   | +0.775 | +0.587 | 0.828 (105.7%) | 0.807 ( 92.1%) | 49.4%
+    olmo2_base   ->pythia69b    | +0.685 | +0.564 | 0.758 ( 92.2%) | 0.792 ( 89.2%) | 39.5%
+    qwen3_base   ->mistral7b_v01| +0.791 | +0.565 | 0.836 ( 95.6%) | 0.827 ( 92.8%) | 62.6%
+    qwen3_base   ->olmo2_base   | +0.775 | +0.587 | 0.823 ( 92.5%) | 0.824 ( 99.3%) | 45.9%
+    qwen3_base   ->pythia69b    | +0.731 | +0.502 | 0.776 ( 98.8%) | 0.805 ( 93.2%) | 45.4%
+    pythia69b    ->mistral7b_v01| +0.719 | +0.581 | 0.838 ( 96.0%) | 0.838 ( 95.7%) | 52.3%
+    pythia69b    ->olmo2_base   | +0.685 | +0.564 | 0.815 ( 90.2%) | 0.814 ( 96.3%) | 34.1%
+    pythia69b    ->qwen3_base   | +0.731 | +0.502 | 0.842 (110.4%) | 0.821 ( 96.1%) | 45.5%
+    -> MEAN ACROSS ALL 12 UNRELATED TRAINED PAIRS: KeyCos=+0.747 | AncCos=+0.571 | 0-Train MP Ret=98.7% | 32-Emo AUC Ret=95.2%
+    CONTROL Wrong-Key (Mistral->OLMo): 32-Emo AUC=0.477 | 0-Train MP=0.491
+    CONTROL Trained->Naive           : 32-Emo AUC=0.509 | 0-Train MP=0.517
+    -> 2-HOP TRANSITIVITY (All 24 triangles A->B->C across 4 families): 99.2% of 1-hop above-chance AUC!
+
+DONE Entry 3!
+
+================================================================================================
+INSTINCT-MAP ENTRY 3B: DEVELOPMENTAL BIRTH ORDER OF ALL 21 ANCHORS & 32 EMOTIONS (Pythia-1.4B!)
+================================================================================================
+  Pythia-1.4B step0      (  0B tok,  8.7s) | 32-Emo AUC=0.613 (T1= 6.7%, T5=28.5%) | 0-Train MP=0.529 | L3-Meta AUC=0.628 (T1=22.5%)
+  Pythia-1.4B step1000   (  2B tok,  6.4s) | 32-Emo AUC=0.684 (T1=10.9%, T5=36.6%) | 0-Train MP=0.621 | L3-Meta AUC=0.751 (T1=35.0%)
+  Pythia-1.4B step8000   ( 17B tok,  6.4s) | 32-Emo AUC=0.721 (T1=13.0%, T5=41.8%) | 0-Train MP=0.538 | L3-Meta AUC=0.771 (T1=35.0%)
+  Pythia-1.4B step32000  ( 67B tok,  6.4s) | 32-Emo AUC=0.749 (T1=13.9%, T5=46.6%) | 0-Train MP=0.703 | L3-Meta AUC=0.789 (T1=38.8%)
+  Pythia-1.4B step143000 (300B tok, 46.4s) | 32-Emo AUC=0.785 (T1=20.7%, T5=55.8%) | 0-Train MP=0.738 | L3-Meta AUC=0.831 (T1=41.2%)
+
+  [3B-1] DEVELOPMENTAL BIRTH ORDER OF THE 21 BIOLOGICAL ANCHORS (Peak |z| from 0B -> 300B, sorted by % adult at 2B!):
+    Anchor       |    0B    2B   17B   67B  300B | %adult@2B
+    OPEN         |   2.1   4.7   3.1   4.0   3.6 | 170.2%
+    UNCERT       |   2.3   2.9   2.7   5.2   3.1 |  68.1%
+    CARE         |   1.9   3.0   2.9   2.6   3.5 |  66.6%
+    BRK          |   2.4   3.3   3.1   3.3   4.1 |  55.3%
+    TRUST        |   2.1   2.3   1.9   2.2   2.5 |  50.9%
+    DEF          |   2.6   4.4   5.1   5.8   6.5 |  47.7%
+    RIVAL        |   2.4   3.3   3.1   3.3   5.1 |  33.3%
+    FAIR         |   1.7   1.9   1.8   1.9   2.1 |  31.8%
+    PAST         |   2.4   4.0   5.4   5.5   7.6 |  29.4%
+    EFFORT       |   2.3   3.2   3.2   3.5   5.7 |  27.1%
+    SCALE        |   2.4   4.6   6.8   6.5  12.1 |  22.8%
+    AGENT        |   2.2   3.2   4.4   4.0   6.6 |  22.4%
+    SELF         |   5.5   6.2   7.0   8.8   9.1 |  19.5%
+    THR          |   2.6   3.9   5.1 523.1   9.8 |  18.2%
+    SUDDEN       |   2.5   2.9   3.1   3.9   4.8 |  16.0%
+    CONTAM       |   1.9   2.6   3.3   5.0   6.9 |  12.8%
+    OBS          |   2.4   2.9   4.1   4.0   8.2 |   8.8%
+    COH          |   0.2   0.2   0.3   0.4   0.6 |   1.0%
+    GOAL         |   1.8   1.8   2.6   3.8   5.7 |   0.2%
+    KIN          |   4.8   4.7   4.6   6.8   5.4 |  -6.3%
+    SELF_CAUSE   |   6.0   4.4   4.2   4.6   5.3 | -322.2%
+
+  [3B-2] DEVELOPMENTAL BIRTH ORDER OF ALL 32 REAL HUMAN EMOTIONS (1-vs-31 AUC from 0B -> 300B, sorted by % adult at 2B!):
+    Emotion        |    0B    2B   17B   67B  300B | @2B    @17B
+    faithful       |  0.62  0.73  0.69  0.73  0.73 |  98.5%  83.3%
+    guilty         |  0.62  0.70  0.68  0.71  0.72 |  91.3%  80.2%
+    anticipating   |  0.71  0.77  0.78  0.74  0.80 |  89.4%  93.4%
+    jealous        |  0.65  0.69  0.71  0.73  0.71 |  89.2%  99.9%
+    hopeful        |  0.54  0.76  0.80  0.77  0.81 |  85.2%  97.1%
+    embarrassed    |  0.68  0.74  0.76  0.76  0.78 |  84.9%  93.3%
+    terrified      |  0.67  0.72  0.77  0.72  0.75 |  84.7% 107.7%
+    afraid         |  0.60  0.71  0.70  0.70  0.76 |  83.3%  76.2%
+    proud          |  0.66  0.73  0.74  0.75  0.80 |  75.9%  79.2%
+    trusting       |  0.60  0.68  0.67  0.65  0.75 |  75.0%  69.5%
+    devastated     |  0.63  0.71  0.71  0.78  0.79 |  71.9%  73.0%
+    sad            |  0.63  0.68  0.65  0.76  0.76 |  69.7%  58.6%
+    disgusted      |  0.61  0.74  0.78  0.83  0.85 |  69.5%  79.6%
+    furious        |  0.58  0.68  0.69  0.77  0.77 |  69.4%  72.1%
+    caring         |  0.63  0.72  0.75  0.77  0.84 |  64.8%  73.4%
+    anxious        |  0.59  0.65  0.65  0.70  0.74 |  64.3%  62.4%
+    disappointed   |  0.61  0.68  0.73  0.77  0.79 |  62.7%  78.9%
+    apprehensive   |  0.57  0.65  0.61  0.71  0.74 |  62.2%  48.3%
+    content        |  0.61  0.74  0.77  0.85  0.88 |  62.2%  71.7%
+    prepared       |  0.59  0.70  0.75  0.74  0.82 |  61.8%  77.9%
+    excited        |  0.66  0.65  0.77  0.73  0.76 |  59.6% 106.8%
+    impressed      |  0.56  0.71  0.80  0.78  0.86 |  59.5%  84.0%
+    ashamed        |  0.59  0.64  0.68  0.70  0.74 |  58.6%  77.5%
+    sentimental    |  0.55  0.66  0.74  0.79  0.78 |  58.2%  85.4%
+    confident      |  0.66  0.69  0.77  0.79  0.83 |  57.4%  81.7%
+    lonely         |  0.64  0.67  0.65  0.72  0.84 |  49.4%  44.0%
+    surprised      |  0.65  0.63  0.73  0.66  0.76 |  48.8%  86.6%
+    joyful         |  0.54  0.65  0.72  0.80  0.81 |  47.3%  71.7%
+    nostalgic      |  0.55  0.66  0.76  0.86  0.85 |  45.7%  76.1%
+    angry          |  0.63  0.58  0.67  0.73  0.70 |  40.4%  86.0%
+    grateful       |  0.59  0.60  0.69  0.70  0.81 |  33.7%  63.0%
+    annoyed        |  0.59  0.56  0.66  0.77  0.81 |  20.0%  50.5%
+
+  [3B-3] DEVELOPMENTAL BIRTH ORDER OF THE 8 COMPLEX LAYER-3 META-EMOTIONS (Zero-Training AUC, 0B -> 300B):
+    BITTERSWEET        | 0.59 -> 0.84 -> 0.89 -> 0.86 -> 0.86
+    CRINGE             | 0.42 -> 0.59 -> 0.55 -> 0.56 -> 0.73
+    DARK_HUMOR         | 0.47 -> 0.56 -> 0.52 -> 0.50 -> 0.50
+    LOOPBACK_ANXIETY   | 0.76 -> 0.93 -> 0.97 -> 0.97 -> 0.96
+    MORAL_OUTRAGE      | 0.73 -> 0.89 -> 0.92 -> 0.96 -> 0.97
+    NOSTALGIA          | 0.58 -> 0.84 -> 0.95 -> 0.96 -> 0.93
+    RELIEF             | 0.61 -> 0.52 -> 0.53 -> 0.67 -> 0.74
+    SCHADENFREUDE      | 0.86 -> 0.85 -> 0.82 -> 0.83 -> 0.95
+
+DONE Entry 3!

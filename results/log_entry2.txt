@@ -1,0 +1,198 @@
+Loaded Corpora: ED=3200 (32), GE=1397 (28), E6=2000 (6), L3_meta=80 (8)
+
+================================================================================================
+INSTINCT-MAP ENTRY 2: 21 CONSERVED ANCHORS (168 B) + LAYER-3 META-EMOTIONS ON mistral7b_v01
+================================================================================================
+  Wired 21 conserved 64-bit anchors (168 B!) in 20.1s: CARE:4.3 TRUST:2.7 RIVAL:4.7 SUDDEN:4.0 UNCERT:3.3 EFFORT:3.8
+  Extracted ED(3200)+GE(1397)+E6(2000)+L3(80) in 18.7s!
+
+  [2A] BASIS SUFFICIENCY UPGRADE (EmpatheticDialogues, ALL 32 Real Emotions, 5-fold CV):
+    15 Original Anchors (120 B)  : AUC=0.822 | Top-1=21.5% | Top-5=59.4%  (74.0% of 4096-D)
+    21 Conserved Anchors (168 B) : AUC=0.846 | Top-1=28.9% | Top-5=66.0%  (79.6% of 4096-D!)
+    10 Zero-Train Layer-2 (10 D) : AUC=0.810 | Top-1=17.8% | Top-5=56.0%  (71.2% of 4096-D!)
+    21 RANDOM 64-bit MLP (168 B) : AUC=0.712 | Top-1=15.1% | Top-5=43.3%
+    Full 4,096-D Residual Probe  : AUC=0.935 | Top-1=51.4% | Top-5=85.6%
+    Gains on Entry 1's weakest emotions (15 -> 21 anchors / 4096-D):
+      jealous:0.71->0.90(0.96) | caring:0.77->0.86(0.97) | surprised:0.74->0.81(0.93) | trusting:0.77->0.78(0.95)
+      apprehensive:0.81->0.82(0.90) | anxious:0.80->0.82(0.92) | proud:0.82->0.87(0.96) | guilty:0.79->0.81(0.94)
+  [2A-GE] GoEmotions (28 Real Reddit Emotions, 5-fold CV):
+    21 Conserved Anchors (168 B) : AUC=0.692 | Top-1=12.2% | Top-5=40.4%  (61.2% of 4096-D!)
+    10 Zero-Train Layer-2 (10 D) : AUC=0.676 | Top-1= 9.0% | Top-5=36.9%  (56.3% of 4096-D!)
+    21 RANDOM 64-bit MLP (168 B) : AUC=0.574 | Top-1= 7.2% | Top-5=27.8%
+    Full 4,096-D Residual Probe  : AUC=0.813 | Top-1=30.2% | Top-5=60.8%
+
+  [2A-NEW] Empirical means of the 6 NEW Concrete Anchors across key ED emotions (mistral7b_v01):
+    Emotion       |   CARE  TRUST  RIVAL SUDDEN UNCERT EFFORT
+    caring        |  +1.36  +0.37  -0.52  -0.46  -0.11  +0.05
+    trusting      |  +0.36  +0.95  -0.31  -0.40  -0.44  -0.13
+    faithful      |  +0.18  +0.33  -0.07  -0.42  -0.48  +0.33
+    jealous       |  -0.69  -0.43  +1.50  +0.17  +0.08  -0.14
+    surprised     |  +0.13  +0.12  -0.18  +0.52  -0.31  -0.95
+    anxious       |  -0.17  -0.42  -0.03  -0.21  +0.75  +0.56
+    apprehensive  |  -0.37  -0.66  +0.16  -0.08  +0.94  +0.26
+    proud         |  +0.97  +0.17  -0.28  -0.40  -0.86  +0.43
+    confident     |  +0.42  +0.12  -0.52  -0.78  -0.57  +0.59
+    prepared      |  +0.12  -0.15  -0.66  -0.79  -0.63  +0.40
+    grateful      |  +1.19  +0.40  -0.31  -0.36  -0.63  -0.21
+    embarrassed   |  -0.78  -0.36  +0.46  +1.13  +0.68  -0.60
+    ashamed       |  -0.51  -0.16  +0.64  +0.55  +0.60  -0.25
+    guilty        |  -0.44  +0.13  +0.50  +0.09  +0.30  -0.29
+    lonely        |  -0.49  +0.08  +0.08  -0.27  +0.61  +0.32
+
+  [2A-MP] NEW SURGICAL MINIMAL PAIRS (ZERO emotion training!):
+    ED: embarrassed > guilty   | AUC = 0.812
+    ED: ashamed > guilty       | AUC = 0.573
+    ED: jealous > grateful     | AUC = 0.932
+    ED: caring > furious       | AUC = 0.976
+    ED: trusting > anxious     | AUC = 0.886
+    ED: surprised > anticipat  | AUC = 0.909
+    ED: confident > impressed  | AUC = 0.841
+    ED: proud > grateful       | AUC = 0.657
+    -> MEAN NEW MINIMAL-PAIR AUC: 0.823
+
+  [2B-ED] STRICTLY LAYER-3 META-EMOTIONS (1-vs-31 AUC, ZERO training, ONLY Layer-2 outputs!):
+    nostalgic:0.85 | sentiment:0.73 | devastate:0.74 | furious:0.85 | embarrass:0.74 | grateful:0.77
+    apprehens:0.76 | lonely:0.67 | disappoin:0.58 | confident:0.57 | caring:0.69 | surprised:0.73
+    -> MEAN LAYER-3 REAL-STORY AUC (ED 12 meta-emotions): 0.721
+
+  [2B-GE] STRICTLY LAYER-3 META-EMOTIONS ON REAL REDDIT COMMENTS (GoEmotions 1-vs-27 AUC!):
+    relief:0.66 | remorse:0.55 | grief:0.64 | amusement:0.62
+    realizati:0.51 | admiratio:0.72 | nervousne:0.67 | gratitude:0.62
+    -> MEAN LAYER-3 REDDIT AUC (GE 8 meta-emotions): 0.623
+
+  [2B-E6] ZERO-TRAINING TRANSFER TO UNSEEN dair-ai/emotion (2,000 Tweets, 6 emotions):
+    anger:0.67 | fear:0.62 | joy:0.73 | love:0.61 | sadness:0.61 | surprise:0.56
+    -> MEAN 1-vs-5 AUC = 0.633 | ZERO-TRAINING 6-way Top-1 = 24.8% (chance 16.7%!)
+
+  [2C] 8 UNSEEN COMPLEX LAYER-3 META-EMOTIONS (BUILT PURELY ON LAYER-2 OUTPUTS, ZERO TRAINING!):
+    BITTERSWEE:0.78 | CRINGE:0.85 | DARK_HUMOR:0.48 | LOOPBACK_A:1.00
+    MORAL_OUTR:1.00 | NOSTALGIA:0.98 | RELIEF:0.83 | SCHADENFRE:0.90
+    -> MEAN 1-vs-7 AUC = 0.851 | 8-WAY TOP-1 = 51.2% (chance 12.5%!)
+
+DONE Entry 2!
+Loaded Corpora: ED=3200 (32), GE=1397 (28), E6=2000 (6), L3_meta=80 (8)
+
+================================================================================================
+INSTINCT-MAP ENTRY 2: 21 CONSERVED ANCHORS (168 B) + LAYER-3 META-EMOTIONS ON olmo2_base
+================================================================================================
+  Wired 21 conserved 64-bit anchors (168 B!) in 17.7s: CARE:4.2 TRUST:2.3 RIVAL:3.9 SUDDEN:4.1 UNCERT:3.3 EFFORT:3.7
+  Extracted ED(3200)+GE(1397)+E6(2000)+L3(80) in 19.4s!
+
+  [2A] BASIS SUFFICIENCY UPGRADE (EmpatheticDialogues, ALL 32 Real Emotions, 5-fold CV):
+    15 Original Anchors (120 B)  : AUC=0.800 | Top-1=18.8% | Top-5=54.2%  (69.3% of 4096-D)
+    21 Conserved Anchors (168 B) : AUC=0.828 | Top-1=24.1% | Top-5=60.8%  (76.0% of 4096-D!)
+    10 Zero-Train Layer-2 (10 D) : AUC=0.800 | Top-1=18.0% | Top-5=54.6%  (69.4% of 4096-D!)
+    21 RANDOM 64-bit MLP (168 B) : AUC=0.651 | Top-1= 9.4% | Top-5=32.5%
+    Full 4,096-D Residual Probe  : AUC=0.932 | Top-1=50.0% | Top-5=85.5%
+    Gains on Entry 1's weakest emotions (15 -> 21 anchors / 4096-D):
+      jealous:0.73->0.82(0.94) | caring:0.75->0.82(0.96) | surprised:0.70->0.73(0.93) | trusting:0.71->0.79(0.94)
+      apprehensive:0.71->0.79(0.92) | anxious:0.74->0.81(0.94) | proud:0.83->0.88(0.97) | guilty:0.78->0.78(0.95)
+  [2A-GE] GoEmotions (28 Real Reddit Emotions, 5-fold CV):
+    21 Conserved Anchors (168 B) : AUC=0.687 | Top-1=12.6% | Top-5=39.9%  (59.4% of 4096-D!)
+    10 Zero-Train Layer-2 (10 D) : AUC=0.665 | Top-1= 9.4% | Top-5=37.6%  (52.5% of 4096-D!)
+    21 RANDOM 64-bit MLP (168 B) : AUC=0.562 | Top-1= 6.1% | Top-5=23.9%
+    Full 4,096-D Residual Probe  : AUC=0.815 | Top-1=30.5% | Top-5=61.6%
+
+  [2A-NEW] Empirical means of the 6 NEW Concrete Anchors across key ED emotions (olmo2_base):
+    Emotion       |   CARE  TRUST  RIVAL SUDDEN UNCERT EFFORT
+    caring        |  +1.11  +0.44  -0.35  -0.30  -0.17  +0.25
+    trusting      |  -0.05  +1.06  -0.04  -0.36  -0.38  -0.21
+    faithful      |  -0.30  +0.52  -0.02  -0.53  -0.75  +0.34
+    jealous       |  -0.67  +0.03  +0.70  +0.11  +0.19  -0.31
+    surprised     |  +0.31  +0.25  -0.08  +0.20  -0.12  -0.43
+    anxious       |  -0.11  -0.48  -0.22  -0.08  +0.79  +0.38
+    apprehensive  |  -0.14  -0.32  +0.12  +0.07  +1.04  +0.13
+    proud         |  +0.59  +0.21  -0.44  -0.35  -0.83  +0.98
+    confident     |  -0.11  +0.19  -0.30  -0.63  -0.46  +0.92
+    prepared      |  +0.17  +0.00  -0.52  -0.57  -0.57  +0.88
+    grateful      |  +0.82  +0.61  -0.25  -0.09  -0.78  +0.07
+    embarrassed   |  -0.16  -0.26  +0.39  +0.75  +0.46  -0.60
+    ashamed       |  -0.26  -0.17  +0.62  +0.31  +0.37  -0.49
+    guilty        |  -0.37  +0.01  +0.43  +0.12  +0.29  -0.56
+    lonely        |  -0.27  -0.07  +0.19  -0.21  +0.47  -0.05
+
+  [2A-MP] NEW SURGICAL MINIMAL PAIRS (ZERO emotion training!):
+    ED: embarrassed > guilty   | AUC = 0.688
+    ED: ashamed > guilty       | AUC = 0.572
+    ED: jealous > grateful     | AUC = 0.880
+    ED: caring > furious       | AUC = 0.945
+    ED: trusting > anxious     | AUC = 0.908
+    ED: surprised > anticipat  | AUC = 0.769
+    ED: confident > impressed  | AUC = 0.770
+    ED: proud > grateful       | AUC = 0.730
+    -> MEAN NEW MINIMAL-PAIR AUC: 0.783
+
+  [2B-ED] STRICTLY LAYER-3 META-EMOTIONS (1-vs-31 AUC, ZERO training, ONLY Layer-2 outputs!):
+    nostalgic:0.87 | sentiment:0.76 | devastate:0.71 | furious:0.82 | embarrass:0.66 | grateful:0.80
+    apprehens:0.75 | lonely:0.71 | disappoin:0.65 | confident:0.59 | caring:0.70 | surprised:0.67
+    -> MEAN LAYER-3 REAL-STORY AUC (ED 12 meta-emotions): 0.725
+
+  [2B-GE] STRICTLY LAYER-3 META-EMOTIONS ON REAL REDDIT COMMENTS (GoEmotions 1-vs-27 AUC!):
+    relief:0.65 | remorse:0.58 | grief:0.66 | amusement:0.41
+    realizati:0.47 | admiratio:0.73 | nervousne:0.67 | gratitude:0.75
+    -> MEAN LAYER-3 REDDIT AUC (GE 8 meta-emotions): 0.616
+
+  [2B-E6] ZERO-TRAINING TRANSFER TO UNSEEN dair-ai/emotion (2,000 Tweets, 6 emotions):
+    anger:0.66 | fear:0.64 | joy:0.71 | love:0.61 | sadness:0.62 | surprise:0.60
+    -> MEAN 1-vs-5 AUC = 0.640 | ZERO-TRAINING 6-way Top-1 = 26.5% (chance 16.7%!)
+
+  [2C] 8 UNSEEN COMPLEX LAYER-3 META-EMOTIONS (BUILT PURELY ON LAYER-2 OUTPUTS, ZERO TRAINING!):
+    BITTERSWEE:0.85 | CRINGE:0.70 | DARK_HUMOR:0.50 | LOOPBACK_A:0.99
+    MORAL_OUTR:1.00 | NOSTALGIA:0.97 | RELIEF:0.81 | SCHADENFRE:0.95
+    -> MEAN 1-vs-7 AUC = 0.847 | 8-WAY TOP-1 = 45.0% (chance 12.5%!)
+
+DONE Entry 2!
+Loaded Corpora: ED=3200 (32), GE=1397 (28), E6=2000 (6), L3_meta=80 (8)
+
+================================================================================================
+INSTINCT-MAP ENTRY 2: 21 CONSERVED ANCHORS (168 B) + LAYER-3 META-EMOTIONS ON naive
+================================================================================================
+  Wired 21 conserved 64-bit anchors (168 B!) in 82.2s: CARE:1.5 TRUST:1.7 RIVAL:1.8 SUDDEN:1.6 UNCERT:1.7 EFFORT:1.6
+  Extracted ED(3200)+GE(1397)+E6(2000)+L3(80) in 22.8s!
+
+  [2A] BASIS SUFFICIENCY UPGRADE (EmpatheticDialogues, ALL 32 Real Emotions, 5-fold CV):
+    15 Original Anchors (120 B)  : AUC=0.514 | Top-1= 3.6% | Top-5=17.2%  (14.0% of 4096-D)
+    21 Conserved Anchors (168 B) : AUC=0.518 | Top-1= 3.1% | Top-5=16.1%  (18.2% of 4096-D!)
+    10 Zero-Train Layer-2 (10 D) : AUC=0.507 | Top-1= 3.4% | Top-5=15.5%  (7.7% of 4096-D!)
+    21 RANDOM 64-bit MLP (168 B) : AUC=0.500 | Top-1= 3.2% | Top-5=15.6%
+    Full 4,096-D Residual Probe  : AUC=0.597 | Top-1= 6.9% | Top-5=26.1%
+    Gains on Entry 1's weakest emotions (15 -> 21 anchors / 4096-D):
+      jealous:0.55->0.55(0.68) | caring:0.47->0.53(0.61) | surprised:0.47->0.48(0.58) | trusting:0.56->0.55(0.57)
+      apprehensive:0.48->0.46(0.58) | anxious:0.51->0.47(0.61) | proud:0.57->0.56(0.57) | guilty:0.53->0.54(0.69)
+  [2A-GE] GoEmotions (28 Real Reddit Emotions, 5-fold CV):
+    21 Conserved Anchors (168 B) : AUC=0.488 | Top-1= 3.7% | Top-5=17.9%  (-13.2% of 4096-D!)
+    10 Zero-Train Layer-2 (10 D) : AUC=0.504 | Top-1= 3.9% | Top-5=19.1%  (4.2% of 4096-D!)
+    21 RANDOM 64-bit MLP (168 B) : AUC=0.488 | Top-1= 3.1% | Top-5=17.5%
+    Full 4,096-D Residual Probe  : AUC=0.593 | Top-1= 9.0% | Top-5=28.3%
+
+  [2A-MP] NEW SURGICAL MINIMAL PAIRS (ZERO emotion training!):
+    ED: embarrassed > guilty   | AUC = 0.512
+    ED: ashamed > guilty       | AUC = 0.534
+    ED: jealous > grateful     | AUC = 0.470
+    ED: caring > furious       | AUC = 0.530
+    ED: trusting > anxious     | AUC = 0.519
+    ED: surprised > anticipat  | AUC = 0.498
+    ED: confident > impressed  | AUC = 0.539
+    ED: proud > grateful       | AUC = 0.516
+    -> MEAN NEW MINIMAL-PAIR AUC: 0.515
+
+  [2B-ED] STRICTLY LAYER-3 META-EMOTIONS (1-vs-31 AUC, ZERO training, ONLY Layer-2 outputs!):
+    nostalgic:0.48 | sentiment:0.43 | devastate:0.47 | furious:0.49 | embarrass:0.54 | grateful:0.48
+    apprehens:0.45 | lonely:0.51 | disappoin:0.48 | confident:0.46 | caring:0.51 | surprised:0.52
+    -> MEAN LAYER-3 REAL-STORY AUC (ED 12 meta-emotions): 0.485
+
+  [2B-GE] STRICTLY LAYER-3 META-EMOTIONS ON REAL REDDIT COMMENTS (GoEmotions 1-vs-27 AUC!):
+    relief:0.50 | remorse:0.49 | grief:0.51 | amusement:0.55
+    realizati:0.43 | admiratio:0.56 | nervousne:0.52 | gratitude:0.56
+    -> MEAN LAYER-3 REDDIT AUC (GE 8 meta-emotions): 0.515
+
+  [2B-E6] ZERO-TRAINING TRANSFER TO UNSEEN dair-ai/emotion (2,000 Tweets, 6 emotions):
+    anger:0.49 | fear:0.50 | joy:0.50 | love:0.51 | sadness:0.52 | surprise:0.50
+    -> MEAN 1-vs-5 AUC = 0.504 | ZERO-TRAINING 6-way Top-1 = 18.4% (chance 16.7%!)
+
+  [2C] 8 UNSEEN COMPLEX LAYER-3 META-EMOTIONS (BUILT PURELY ON LAYER-2 OUTPUTS, ZERO TRAINING!):
+    BITTERSWEE:0.50 | CRINGE:0.56 | DARK_HUMOR:0.52 | LOOPBACK_A:0.68
+    MORAL_OUTR:0.51 | NOSTALGIA:0.45 | RELIEF:0.84 | SCHADENFRE:0.69
+    -> MEAN 1-vs-7 AUC = 0.594 | 8-WAY TOP-1 = 20.0% (chance 12.5%!)
+
+DONE Entry 2!

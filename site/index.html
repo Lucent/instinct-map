@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instincts Over One Map</title>
+<meta name="description" content="How a thin, 200-byte stack of zero-label instincts watching a converged predictive world map reproduces human emotion, humor, and musical taste across unrelated base models.">
+<link rel="canonical" href="https://instinct.lucent.tools/">
+<meta property="og:title" content="Instincts Over One Map">
+<meta property="og:description" content="A 200-byte stack of zero-label circuits watching one converged world map reproduces human emotion, humor, and musical taste across unrelated base models.">
+<meta property="og:url" content="https://instinct.lucent.tools/">
+<meta property="og:image" content="https://instinct.lucent.tools/figs/fig1_architecture.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f5f6; --panel: #ffffff; --ink: #1b2026; --muted: #55606b; --line: #d7dce1;
+    --accent: #a8432a; --blue: #1f6f8b; --gold: #9a6e19; --green: #1f7a4c;
+    --code-bg: #eaecef; --fig-bg: #ffffff;
+    --display: "Source Serif 4", Georgia, serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a; --panel: #1c2024; --ink: #e9ecee; --muted: #9aa4ae; --line: #2f353b;
+      --accent: #e0795c; --blue: #58b3d1; --gold: #d9ad55; --green: #54b883;
+      --code-bg: #252b31; --fig-bg: #f8f9fa; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.62 var(--body); }
+  main { max-width: 68rem; margin: 0 auto; padding: 1.75rem 1.25rem 4.5rem; display: flex; flex-direction: column; gap: 3.25rem; }
+  header { display: flex; flex-direction: column; gap: 1rem; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.18; }
+  h1 { font-size: clamp(2.05rem, 5vw, 3.15rem); }
+  h2 { font-size: 1.6rem; padding-top: 0.25rem; }
+  h3 { font-size: 1.18rem; margin-top: 0.4rem; }
+  p { margin: 0; max-width: 68ch; }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { text-decoration-thickness: 2px; }
+  code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 0.12em 0.34em; border-radius: 4px; }
+  section { display: flex; flex-direction: column; gap: 1.1rem; }
+  .eyebrow { font-size: 0.85rem; color: var(--muted); letter-spacing: 0.02em; }
+  .dek { font-size: 1.14rem; color: var(--muted); max-width: 66ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+  .btn { display: inline-flex; align-items: center; gap: 0.4rem; font: 500 0.92rem var(--body); text-decoration: none;
+         padding: 0.48rem 0.95rem; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { filter: brightness(1.06); color: #fff; }
+  .toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.88rem; color: var(--muted); padding: 0.55rem 0; border-top: 1px solid var(--line); }
+  .toc a { color: var(--muted); text-decoration: none; }
+  .toc a:hover { color: var(--accent); text-decoration: underline; }
+
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0; padding: 0; }
+  .facts div { padding: 0.85rem 1.1rem 0.85rem 0; }
+  .facts dt { font-size: 0.8rem; color: var(--muted); }
+  .facts dd { margin: 0.12rem 0 0; font: 600 1.45rem/1.18 var(--display); font-variant-numeric: tabular-nums; }
+  .facts small { display: block; font: 400 0.78rem/1.35 var(--body); color: var(--muted); margin-top: 0.2rem; }
+
+  figure { margin: 0.25rem 0; display: flex; flex-direction: column; gap: 0.55rem; }
+  figure img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--fig-bg); border: 1px solid var(--line); padding: 0.4rem; }
+  figcaption { font-size: 0.9rem; color: var(--muted); max-width: 78ch; line-height: 1.5; }
+  figcaption strong { color: var(--ink); font-weight: 600; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.15rem; list-style: none; margin: 0; padding: 0; }
+  .cards li { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 0.95rem 1rem; font-size: 0.95rem; }
+  .cards li.blue { border-top-color: var(--blue); }
+  .cards li.gold { border-top-color: var(--gold); }
+  .cards li.green { border-top-color: var(--green); }
+  .cards b { display: block; font: 600 1.05rem var(--display); margin-bottom: 0.2rem; }
+  .cards span { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.45rem; font-variant-numeric: tabular-nums; }
+
+  .rules { counter-reset: r; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
+  .rules li { counter-increment: r; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.95rem 1rem; font-size: 0.93rem; }
+  .rules li::before { content: counter(r); display: block; font: 600 1.3rem var(--display); color: var(--accent); margin-bottom: 0.15rem; }
+  .rules b { display: block; margin-bottom: 0.25rem; }
+
+  .bullets { margin: 0; padding-left: 1.2rem; max-width: 72ch; display: flex; flex-direction: column; gap: 0.6rem; }
+  .bullets li strong { font-weight: 600; }
+
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 0.5rem 0.85rem 0.5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
+  td.n, th.n { text-align: right; white-space: nowrap; }
+  .tag { display: inline-block; font: 600 0.72rem var(--mono); padding: 0.15rem 0.45rem; border-radius: 4px; letter-spacing: 0.02em; }
+  .tag.pass { background: rgba(31, 122, 76, 0.14); color: var(--green); }
+  .tag.part { background: rgba(185, 138, 47, 0.18); color: var(--gold); }
+  .tag.miss { background: rgba(168, 67, 42, 0.15); color: var(--accent); }
+
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.85rem 1.05rem; }
+  summary { cursor: pointer; font-weight: 600; font-family: var(--display); font-size: 1.08rem; }
+  details[open] summary { margin-bottom: 0.85rem; }
+
+  footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.15rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <span class="eyebrow">Michael Dayah · Working Explainer (Pre-Paper Synthesis)</span>
+  <h1>Instincts Over One Map</h1>
+  <p class="dek">How a 200-byte stack of zero-label, coordinate-free circuits watching one converged predictive world map reproduces human emotion, humor, and musical taste across unrelated base models.</p>
+  <div class="actions">
+    <a class="btn primary" href="explainer.pdf">Download PDF (8 pp.)</a>
+    <a class="btn" href="https://github.com/Lucent/instinct-map">Code &amp; Logs on GitHub</a>
+    <a class="btn" href="#ledger">Claims Ledger (19 rows)</a>
+  </div>
+  <dl class="facts">
+    <div>
+      <dt>Layer-1 genome</dt>
+      <dd>200 bytes</dd>
+      <small>25 concrete 64-bit MLP anchors, zero emotion labels</small>
+    </div>
+    <div>
+      <dt>32-emotion recovery</dt>
+      <dd>81.0%</dd>
+      <small>of 4,096-D ceiling (AUC 0.853 Mistral / 0.832 OLMo-2)</small>
+    </div>
+    <div>
+      <dt>Cross-family transfer</dt>
+      <dd>95.2%</dd>
+      <small>neutral-news Plato’s Key across 4 base families (99.2% 2-hop)</small>
+    </div>
+    <div>
+      <dt>Anti-consensus sweep</dt>
+      <dd>8 / 8</dd>
+      <small>zero-training wins in both Mistral &amp; OLMo-2 (naive 3/8)</small>
+    </div>
+  </dl>
+  <nav class="toc" aria-label="Sections">
+    <a href="#problem">1. The problem</a>
+    <a href="#controls">2. Controls</a>
+    <a href="#layer0">3. Layer 0: One map</a>
+    <a href="#layer1">4. Layer 1: 200-byte basis</a>
+    <a href="#layer2">5. Layer 2: Showdown</a>
+    <a href="#layer3">6. Layer 3: Meta &amp; Δ(t)</a>
+    <a href="#birth">7. Birth order</a>
+    <a href="#limits">8. Limits &amp; misses</a>
+    <a href="#ledger">Claims ledger</a>
+  </nav>
+</header>
+
+<section id="problem">
+  <h2>1. The problem, stated plainly</h2>
+  <p>Play a listener a melody they have never heard, tell them a joke they have never seen, or describe an ordinary human situation in two sentences. Within seconds they know whether the melody works, whether the joke lands, or whether the person in the story feels relieved, betrayed, embarrassed, nostalgic, or angry. They cannot state the rules they used, and strangers from unrelated languages agree far more often than not. Even people who strongly dislike a musical genre or comedy style still rank unseen pieces <em>inside</em> that disliked style in nearly the same order as its fans (<code>r = 0.77–0.99</code> across Jester jokes, opera/rock/pop voices, chords, and 28-language field songs).</p>
+  <p>This creates an evolutionary puzzle—the <strong>genomic bottleneck</strong>. A genome carries far too few bits to wire millions of cortical synapses by neuron index, and cortical representations rotate arbitrarily from one brain to the next. Evolution cannot write <em>“connect auditory neuron #4,812 to reward”</em> or <em>“connect prefrontal neuron #91,004 to disgust.”</em> The hypothesis tested across three sibling repositories—<code>melody-hash</code> (123 entries on hearing), <code>humor-hash</code> (9 entries on humor), and <code>instinct-map</code> (6 entries on emotion and narrative)—is that <strong>two separate things do the work</strong>:</p>
+  <ul class="cards">
+    <li><b>Layer 0 · One converged map</b><span>Next-step prediction only</span>Any capable learner predicting raw sensory or linguistic streams converges on nearly the same internal geometry up to orthogonal rotation (<em>One Map</em> / <em>Plato’s Key</em>). The map itself has no opinion on beauty, humor, or morality.</li>
+    <li class="blue"><b>Layer 1 · 200-byte anchors</b><span>25 × 64-bit ±1 MLP directions</span>Biology specifies a tiny set of coordinate-free concrete contrasts (threat, contamination, status drop, open loop, kinship) that self-locate onto any converged map—containing zero music, humor, or emotion labels.</li>
+    <li class="gold"><b>Layer 2 · Primary instincts</b><span>Zero-training ±1 unions</span>Primary emotions, humor, and musical belonging emerge as unweighted boolean conjunctions over the same conserved landmarks—reusing shared anchors across domains.</li>
+    <li class="green"><b>Layer 3 · Meta &amp; Δ(t)</b><span>Layer-2 outputs + map change</span>Complex social feelings (schadenfreude, cringe, moral outrage, relief), narrative epiphanies, and human desires sit one layer higher, reading only Layer-2 outputs and how the map moves over time.</li>
+  </ul>
+  <figure>
+    <img src="figs/fig1_architecture.png" alt="Four-layer architecture of Instincts Over One Map across hearing, humor, and emotion, showing Layer 0 frozen predictive base maps, Layer 1 200-byte concrete MLP anchors, Layer 2 unweighted primary instincts, and Layer 3 hierarchical meta-emotions and temporal transitions.">
+    <figcaption><strong>Figure 1.</strong> The four-layer architecture tested across hearing, humor, and emotion. Every experiment enforces three strict controls: frozen zero-RLHF base models, zero cultural or emotion labels in Layer 1, and comparison against byte-matched random neuron circuits and an untrained random-weight twin (<code>naive</code>).</figcaption>
+  </figure>
+</section>
+
+<section id="controls">
+  <h2>2. How to read the evidence and controls</h2>
+  <ol class="rules">
+    <li><b>No self-rating</b>All headline evaluations use independent human datasets: 28-language field songs &amp; 1,007-song Expanded NHS2, 4,845 FMA songs, 447-listener Speech-to-Song (<code>OSF 7dgb2</code>), 19,636 joke raters (<code>Jester</code>), <code>Humicroedit</code>, New Yorker Caption Contest (<code>NYCC</code>), <code>EmpatheticDialogues</code> (32 emotions), <code>GoEmotions</code> (28 Reddit emotions), and <code>dair-ai/emotion</code>.</li>
+    <li><b>Zero cultural labels in Layer 1</b>An anchor for <em>Threat</em> contrasts an earthquake with puppies playing; <em>Status-Drop</em> contrasts slipping on shoelaces with receiving an award; <em>Open Loop</em> contrasts an overdue tax deadline with a filed receipt. No emotion word, joke, or <code>"music"</code> label ever enters Layer 1.</li>
+    <li><b>Three null baselines</b>Every trained model is tested against (a) an identical untrained random-weight twin (<code>naive</code>), (b) byte-matched random ±1 neuron sets in the same trained brain, and (c) scrambled labels or mismatched rotations (<code>Wrong-Key</code>).</li>
+    <li><b>Pre-registered marks &amp; honest misses</b>Thresholds are fixed before running. Where a test misses—live causal ablation in redundant generative maps, 1-line Reddit <code>realization</code>, or linear cancellation on <code>Dark Humor</code>—it is kept in the ledger and used to refine the mechanism.</li>
+  </ol>
+</section>
+
+<section id="layer0">
+  <h2>3. Layer 0: One converged map across unrelated minds</h2>
+  <p>If evolution relies on a small instinct watching a learned world map, different learners raised on different data must place the same concepts in the same relative positions—so a circuit fitted in Brain A transfers to Brain B using nothing more than an orthogonal rotation <code>R</code> cut on <em>neutral, unlabeled data</em> (<em>Plato’s Key</em>, Cheng et al. 2026).</p>
+  <ul class="bullets">
+    <li><strong>Hearing (<code>melody-hash</code> E115):</strong> Across <code>MusicGen-medium</code> (causal music decoder), <code>BabyHuBERT</code> (masked encoder raised on children’s home audio), and <code>Everyday HuBERT</code> (AudioSet environmental sounds), an orthogonal rotation cut purely on 400 unlabeled songs transfers the rating-free Belonging instinct at <strong><code>92.2%</code></strong> of native above-chance AUC (<code>Wrong-Key 0.597</code>, <code>Untrained 0.38–0.54</code>), with <strong><code>111.2%</code></strong> 2-hop transitivity (<code>A → B → C</code>). Across 19 models with different upbringings, unsupervised global linear alignment (<code>KeyCos</code>) predicts 28-language human liking at <strong><code>r = +0.688</code> (<code>p = 0.0008</code>)</strong>—explaining why prepared-speech encoders fail while lived-audio encoders succeed.</li>
+    <li><strong>Humor (<code>humor-hash</code> E2–E4):</strong> Cutting Plato’s Key on 2,000 unedited non-joke news headlines transfers held-out humor probes across <code>OLMo-2-7B</code>, <code>Qwen3-8B-Base</code>, <code>Mistral-7B-v0.1</code>, <code>Phi-4-mini</code>, and <code>Pythia-6.9B</code> at <strong><code>76.1%</code></strong> mean retention (<code>OLMo-2 → Qwen3 99.2%</code>) and <strong><code>101.9%</code></strong> 2-hop transitivity across all 60 triangles. Pure base models beat RLHF <code>Qwen3-8B-Instruct</code> on 4 of 4 human humor benchmarks.</li>
+    <li><strong>Emotion (<code>instinct-map</code> E3A):</strong> Cutting a rotation strictly on <strong>1,800 neutral news headlines</strong> (zero emotion stories) across four unrelated zero-RLHF base families—2023 <code>Pythia-6.9B</code>, 2023 <code>Mistral-7B-v0.1</code>, 2024 <code>OLMo-2-7B</code>, and 2025 <code>Qwen3-8B-Base</code>—gives unsupervised <code>KeyCos = +0.747</code> on personal life stories, <strong><code>98.7%</code></strong> retention for zero-train 21-anchor transfer, <strong><code>95.2%</code></strong> retention for the full 32-emotion Periodic Table across all 12 ordered family pairs (<code>Wrong-Key 0.477</code>, <code>Trained → naive 0.509</code>), and <strong><code>99.2%</code></strong> 2-hop transitivity across all 24 three-family triangles.</li>
+  </ul>
+  <figure>
+    <img src="figs/fig3_basis_and_plato.png" alt="Left panel showing 25 zero-emotion-label 64-bit MLP anchors recovering 81.0% of the 4096-D supervised probe ceiling on 32 human emotions; right panel showing 95.2% cross-family Plato's Key transfer across Mistral, OLMo-2, Qwen3, and Pythia-6.9B cut strictly on neutral news.">
+    <figcaption><strong>Figure 3.</strong> <em>Left (A):</em> On 3,200 real human stories across 32 emotions (<code>EmpatheticDialogues</code>, 5-fold CV), 25 zero-emotion-label 64-bit MLP anchors (<code>200 bytes</code>) recover <code>81.0%</code> (Mistral, AUC <code>0.853</code>) and <code>76.7%</code> (OLMo-2, AUC <code>0.832</code>) of a full 4,096-D supervised probe—far above 25 random 64-bit MLP directions and <code>naive</code> (<code>0.521</code>). <em>Right (B):</em> Neutral-news Plato’s Key transfers the 32-emotion geometry across four unrelated base families at <code>95.2%</code> mean retention (<code>99.2%</code> 2-hop transitivity).</figcaption>
+  </figure>
+</section>
+
+<section id="layer1">
+  <h2>4. Layer 1: Privileged MLP axes and the 200-byte biological basis</h2>
+  <p>Transformer residual streams are rotationally invariant, whereas elementwise nonlinearities in MLP layers (GELU in HuBERT/MusicGen/Pythia; SwiGLU in Mistral/OLMo-2/Qwen3) break rotational symmetry and create <strong>privileged representational axes</strong> (Khosla et al. 2026). Stepping from the residual stream into post-activation MLP neurons produced the exact same structural jump across hearing, humor, and emotion:</p>
+  <ul class="bullets">
+    <li><strong>Hearing (<code>melody-hash</code> E121–122):</strong> Khosla’s privileged-axis test—which failed in <code>BabyHuBERT</code>’s residual stream—flipped decisively to PASS in post-GELU MLP neurons for <code>BabyHuBERT</code>, <code>Everyday HuBERT</code>, and <code>MusicGen-medium</code> (<code>L34</code>: <code>NHS_like +0.406</code>, kurtosis <code>+1.83</code> collapsing to <code>+0.130</code>, kurtosis <code>−0.21</code> under within-layer rotation). A <strong>single zero-rating MLP neuron (<code>K = 1</code>)</strong> in <code>MusicGen-medium</code> separates songs from speech (<code>97.2%</code>), songs from chaos (<code>96.5%</code>), songs from everyday sound (<code>89.9%</code>), real from broken timing (<code>80.1%</code>), and 28-language liking (<code>r = +0.370</code>).</li>
+    <li><strong>Humor (<code>humor-hash</code> E5–E7):</strong> A single zero-rating SwiGLU neuron (<code>Mistral L31:n#11442</code>) is positive on all 5 real human humor benchmarks simultaneously. In <code>OLMo-2-7B</code>, ablating 64 zero-rating humor MLP neurons drops live punchline-resolution margin by <strong><code>−0.115 nats</code></strong> (<code>−0.164</code> without high-RMS outliers) versus <code>+0.016 nats</code> for exact layer-and-RMS-norm-matched random neurons. Wiring just <strong>three 100% joke-free 64-bit anchors</strong> (Plain-News Coherence, Safe vs. Threat, Clumsy vs. Solemn Dignity) self-wires a single <strong>8-byte (64-bit) circuit</strong> that never saw a joke yet scores <code>FULL_JOKE (+4.53) >> PURE_DEGRAD (+0.43) > LITERAL (0.00) > DRY_GP (−1.93) >> TRAGEDY (−5.31)</code> and predicts all 5 real human humor corpora zero-shot.</li>
+    <li><strong>Emotion (<code>instinct-map</code> E1, E2, E5):</strong> Twenty-five strictly concrete, zero-emotion-label 64-bit ±1 MLP anchors (<code>200 bytes</code>) produce an empirical <code>32 × 25</code> fingerprint across 3,200 real human stories that replicates between unrelated <code>Mistral-7B-v0.1</code> and <code>OLMo-2-7B</code> at <strong><code>r = +0.903</code></strong> on the 21-anchor core (<code>r = +0.88</code> across all 25; every single emotion <code>r = +0.80</code> to <code>+0.97</code>).</li>
+  </ul>
+  <figure>
+    <img src="figs/fig2_periodic_table.png" alt="Empirical 32 by 25 biological periodic table heatmap showing consensus z-score activation of 25 zero-emotion-label 64-bit MLP anchors across 32 real human emotions averaged across Mistral-7B-v0.1 and OLMo-2-7B.">
+    <figcaption><strong>Figure 2.</strong> Consensus mean activation (z-score averaged across <code>Mistral-7B-v0.1</code> and <code>OLMo-2-7B</code>) of 25 strictly concrete, zero-emotion-label 64-bit MLP anchors across all 32 real human emotions (<code>EmpatheticDialogues</code>). Annotated cells mark strong consensus firings (<code>|z| ≥ 0.65</code> with matching sign in both brains). No emotion word appeared in any anchor contrast.</figcaption>
+  </figure>
+</section>
+
+<section id="layer2">
+  <h2>5. Layer 2: Primary instincts and where consensus psychology breaks down</h2>
+  <p>Once Layer-1 anchors self-locate, Layer 2 needs no learned weights at all: primary instincts are unweighted ±1 boolean conjunctions over the same conserved landmarks.</p>
+  <ul class="bullets">
+    <li><strong>Hearing (<code>melody-hash</code> E118–123):</strong> Label-free <strong>Belonging</strong> + <strong>Movement</strong> (<code>−sim_short_mean</code>) + <strong>Pulse</strong> clears <strong><code>56.9%</code></strong> of 1,007 untouched Expanded NHS2 field songs above the 10%-not-music line, beating the <code>"music"</code>-label Entry 93 benchmark (<code>46.3%</code>) by <code>+10.6</code> points (<code>Untrained 7.2%</code>). On the <strong>Speech-to-Song Illusion</strong> (<code>OSF 7dgb2</code>, 447 humans × 14 Tierney spoken phrases), simply looping identical speech drives trained maps sharply up toward music (<code>Everyday +1.67σ</code>, 14/14 UP; <code>BabyHuBERT +0.35σ</code>, 13/14 UP) while <code>Untrained</code> crashes (<code>−0.88</code> to <code>−2.41σ</code>), and <code>ΔBel</code> correlates positively with human musicality and liking shifts (<code>+0.25</code> to <code>+0.35</code>).</li>
+    <li><strong>Humor (<code>humor-hash</code> E4b, E6–E8):</strong> Replicated identically in Mistral and OLMo-2: <strong>Reframe (<code>+COH ∧ +BRK</code>) × Degradation (<code>+DEF</code>) × Benignity (<code>−THR</code>)</strong>. New Yorker captions isolate dry reframe without degradation (<code>NYCC → Jester</code> is negative in 7/7 trained models); toilet/slapstick isolates degradation without reframe; genuine comedy needs both while gating out threat.</li>
+    <li><strong>Emotion (<code>instinct-map</code> E4–E5):</strong> Reverse-engineering all 32 <code>EmpatheticDialogues</code> and 28 <code>GoEmotions</code> classes surfaced <strong>eight sharp contradictions</strong> against textbook psychology. Pitting textbook consensus formulas head-to-head against the revised anti-consensus formulas (strictly zero-training ±1) produced an <strong><code>8/8</code> clean sweep in Mistral (<code>0.603 → 0.755</code>, <code>+0.151</code>) AND <code>8/8</code> in OLMo-2 (<code>0.569 → 0.736</code>, <code>+0.167</code>)</strong>, while <code>naive</code> sat at chance (<code>3/8</code>, <code>0.507 vs 0.487</code>).</li>
+  </ul>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>Round</th>
+          <th>Textbook consensus</th>
+          <th>Revised anti-consensus formula</th>
+          <th class="n">Mistral</th>
+          <th class="n">OLMo-2</th>
+          <th class="n">Naive</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1. Nostalgia (ED)</td><td>Bittersweet loss (<code>+PAST − GOAL</code>)</td><td><strong>Smaller-world sanctuary</strong> (<code>+PAST + SMALL_WORLD + KIN − RIVAL − THR</code>)</td><td class="n">0.56 → <strong>0.87</strong></td><td class="n">0.56 → <strong>0.85</strong></td><td class="n">0.46 / 0.56</td></tr>
+        <tr><td>2. Fear vs. Anxiety</td><td>High- vs. low-threat continuum</td><td><strong>Sudden recoil</strong> (<code>+SUDDEN + CONTAM</code>) vs. <strong>Open loop</strong> (<code>+OPEN + UNCERT</code>)</td><td class="n">0.51 → <strong>0.75</strong></td><td class="n">0.44 → <strong>0.78</strong></td><td class="n">0.51 / 0.51</td></tr>
+        <tr><td>3. Embarrassed (ED)</td><td>Shame + guilt cluster</td><td><strong>Public sudden comedy-on-self</strong> (<code>+OBS + SUDDEN + DEF − HARM</code>)</td><td class="n">0.55 → <strong>0.74</strong></td><td class="n">0.58 → <strong>0.70</strong></td><td class="n">0.54 / 0.46</td></tr>
+        <tr><td>4. Guilty vs. Ashamed</td><td>Interchangeable self-blame</td><td><strong>Harm-other + deliberate</strong> (<code>+HARM + AGENT − OBS</code>) vs. self-status</td><td class="n">0.51 → <strong>0.59</strong></td><td class="n">0.51 → <strong>0.58</strong></td><td class="n">0.49 / 0.50</td></tr>
+        <tr><td>5. Disappointed (ED)</td><td>Mild sadness (<code>−GOAL + PAST</code>)</td><td><strong>Thwarted entitlement</strong> (<code>−GOAL + RIVAL − FAIR + DEF</code>)</td><td class="n">0.67 → <strong>0.77</strong></td><td class="n">0.63 → <strong>0.73</strong></td><td class="n">0.47 / 0.47</td></tr>
+        <tr><td>6. Faithful (ED)</td><td>Warm attachment (<code>+KIN + CARE</code>)</td><td><strong>Steadfast agency</strong> (<code>+AGENT − UNCERT − SUDDEN + FAIR</code>)</td><td class="n">0.68 → <strong>0.73</strong></td><td class="n">0.67 → <strong>0.75</strong></td><td class="n">0.56 / 0.52</td></tr>
+        <tr><td>7. Anger vs. Disgust</td><td>Unrelated basic emotions</td><td><strong>Shared boundary repulsion</strong> (<code>+CONTAM − FAIR</code>) split by <code>AGENT</code></td><td class="n">0.68 → <strong>0.72</strong></td><td class="n">0.62 → <strong>0.72</strong></td><td class="n">0.49 / 0.45</td></tr>
+        <tr><td>8. Curiosity / Conf. (GE)</td><td>Valence / arousal emotion</td><td><strong>Epistemic information gap</strong> (<code>+INFO_GAP − COH + UNCERT</code>)</td><td class="n">0.66 → <strong>0.87</strong></td><td class="n">0.55 → <strong>0.78</strong></td><td class="n">0.54 / 0.44</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>Most striking is the direct test of <em>“You’re Coming Back With Me”</em>: deleting the <code>PAST</code> anchor entirely leaves a <strong>strictly past-free Smaller-World Sanctuary circuit</strong> (<code>+SMALL_WORLD + KIN − RIVAL − THR − CONTAM</code>) that separates timeless present-day small-world scenes from both global-scoreboard scenes (<code>1.000 / 1.000</code>) and harsh 1980s/90s scenes (<code>1.000 / 1.000</code>), and still predicts real human <code>EmpatheticDialogues</code> <code>nostalgic</code> stories (1-vs-31) at <strong><code>0.778 / 0.751</code></strong> without using time at all (<code>naive 0.530</code>).</p>
+
+  <figure>
+    <img src="figs/fig4_consensus_showdown.png" alt="Left panel showing 8-round zero-training showdown where revised anti-consensus emotion circuits beat textbook consensus 8/8 in both Mistral and OLMo-2; right panel showing the strictly past-free Smaller-World Sanctuary circuit scoring 1.00 on timeless contrasts and 0.78/0.75 on real human nostalgic stories.">
+    <figcaption><strong>Figure 4.</strong> <em>Left (A):</em> Eight-round zero-training showdown between textbook consensus formulas and revised anti-consensus formulas on held-out real human data (<code>8/8</code> in both trained brains; <code>naive</code> at chance). <em>Right (B):</em> Strictly past-free Smaller-World Sanctuary circuit (no <code>PAST</code> anchor) testing <em>“You’re Coming Back With Me.”</em></figcaption>
+  </figure>
+</section>
+
+<section id="layer3">
+  <h2>6. Layer 3: Hierarchical meta-emotions, temporal transitions Δ(t), and desires</h2>
+  <p>Once Layer-2 circuits exist, a third layer can operate strictly on <strong>Layer-2 outputs</strong> and their <strong>temporal changes <code>Δ(t) = F(t_end) − F(t_setup)</code></strong>—requiring zero new cortical anchors and zero fitted weights (Entries 2 &amp; 6):</p>
+  <ul class="bullets">
+    <li><strong>Static Layer-3 unions over Layer-2 outputs (zero raw anchors, zero training):</strong> Watching only 10 Layer-2 outputs (including <code>humor-hash</code>’s <code>L2_HUMOR</code> and <code>L2_ANXIETY</code>) classifies 12 real ED meta-emotions at <code>0.721 / 0.725</code>, transfers zero-shot to 2,000 unseen <code>dair-ai/emotion</code> tweets (<code>0.633 / 0.640</code> vs <code>naive 0.504</code>), and separates 8 unseen complex meta-emotions at <strong><code>0.851 / 0.847</code></strong> (<code>Moral Outrage 1.00/1.00</code>, <code>Loopback Anxiety 1.00/0.99</code>, <code>Nostalgia 0.98/0.97</code>, <strong><code>Schadenfreude [+L2_HUMOR + Anger − Warmth] 0.90/0.95</code></strong>, <code>Cringe 0.85/0.70</code>, <code>Relief 0.83/0.81</code>, <code>Bittersweet 0.78/0.85</code>).</li>
+    <li><strong>Nonlinear AND-gates solve algebraic cancellation:</strong> Linearly summing <code>+L2_HUMOR + L2_FEAR</code> for <code>Dark Humor</code> scored <code>0.46 / 0.49</code> because <code>−THR</code> and <code>+THR</code> canceled. Replacing addition with <code>min(HumorStruct, THR)</code> lifted <code>Dark Humor</code> to <strong><code>0.653 / 0.573</code></strong> while dropping <code>naive</code> to <code>0.407</code>.</li>
+    <li><strong>Dynamic temporal transitions <code>Δ(t)</code> (<em>The Epiphany Box</em>, <em>Avengers for Toddlers</em>, <em>Reroll the Universe</em>):</strong> Across 70 two-part narratives, static end-only scoring falls completely for TED-talk cosplay (<code>EPIPHANY > FAKE_PROFUNDITY = 0.010 / 0.400</code>), whereas pure <code>Δ(t)</code> rescues real insight (<code>0.690 / 0.670</code>) because genuine epiphany collapses <code>INFO_GAP</code> by <code>−2.26 / −2.28σ</code>. Full <code>STATE + Δ(t)</code> reaches <strong><code>0.877 / 0.911</code> mean AUC (<code>71.4% / 80.0%</code> 7-way Top-1</strong>, vs <code>naive 0.537 / 12.9%</code>). Even the zero-parameter unsupervised norm <strong><code>||Δ(t)||</code></strong> separates narrative collisions from <code>FLAT_HARMONY</code> (<code>0.812 / 0.874</code>) and from <code>FAKE_PROFUNDITY</code> (<code>0.906 / 0.804</code>).</li>
+    <li><strong>Composite drives (<em>Decompose Your Desires</em>):</strong> Four complex human desires—<code>Wiki Goodness</code> (<code>0.923 / 0.927</code>), <code>Conspiracy</code> (<code>0.837 / 0.773</code>), <code>Drama Addiction</code> (<code>0.693 / 0.783</code>), and <code>Fame / Legacy</code> (<code>0.727 / 0.767</code>)—classify at <strong><code>0.795 / 0.812</code></strong> (<code>naive 0.507</code>) as unweighted ±1 unions of the same 25 anchors.</li>
+  </ul>
+  <figure>
+    <img src="figs/fig5_hierarchy_and_temporal.png" alt="Left panel showing Layer-3 meta-emotions built purely on Layer-2 outputs including Schadenfreude and Dark Humor nonlinear gating; right panel showing temporal transitions Delta(t) rescuing Epiphany from Fake Profundity, unsupervised norm Delta separating collisions from flat harmony, and four decomposed desires.">
+    <figcaption><strong>Figure 5.</strong> <em>Left (A):</em> Eight unseen Layer-3 meta-emotions built strictly on 10 Layer-2 outputs (zero raw anchors, zero training). <em>Right (B):</em> Temporal transitions <code>Δ(t)</code> across 7 narrative classes, unsupervised map movement <code>||Δ(t)||</code>, and four decomposed human desires.</figcaption>
+  </figure>
+</section>
+
+<section id="birth">
+  <h2>7. Developmental birth order and cross-domain unity</h2>
+  <p>If instincts are fixed low-bit circuits watching a learned predictive map, then as a single world model grows from infancy to adulthood (<code>EleutherAI/pythia-1.4b</code> across <code>0B → 2B → 17B → 67B → 300B</code> tokens), different instincts should wake up in a staggered developmental birth order dictated by how rich a world model their underlying anchors require (<code>humor-hash</code> E9; <code>instinct-map</code> E3B):</p>
+  <ul class="cards">
+    <li><b>2B tokens · Toddler map</b><span>Early survival &amp; slapstick</span>Crude/degradation humor (<code>86%</code> of adult), <code>terrified</code> (<code>85%</code>), <code>afraid</code> (<code>83%</code>), <code>embarrassed</code> (<code>85%</code>), <code>Loopback Anxiety</code> (<code>0.93</code>), and <code>Moral Outrage</code> (<code>0.89</code>) wake up immediately—while punchline resolution, <code>Relief</code>, and <code>Cringe</code> are still flat.</li>
+    <li class="blue"><b>17B tokens · Mid-childhood</b><span>Context &amp; memory</span>One-word contextual twist (<code>H_del +0.190</code>), <code>surprised</code> (<code>87%</code>), <code>sentimental</code> (<code>85%</code>), and <code>Nostalgia</code> (<code>0.95</code>) snap on as the map learns narrative expectation.</li>
+    <li class="green"><b>67B–300B · Adult map</b><span>Counterfactual &amp; social mirrors</span>Full punchline resolution climbs to <code>77.5%</code>; counterfactual <code>Relief</code> wakes up (<code>0.53 → 0.67 → 0.74</code>); secondhand social shame (<code>Cringe</code>) finally wakes at <code>300B</code> (<code>0.56 → 0.73</code>); <code>Schadenfreude</code> completes its climb (<code>0.83 → 0.95</code>).</li>
+  </ul>
+  <figure>
+    <img src="figs/fig6_development_and_crossdomain.png" alt="Left panel showing staggered developmental birthdays in Pythia-1.4B from 0B to 300B tokens; right panel showing unified cross-domain Plato's Key 1-hop and 2-hop transfer across hearing, humor, and emotion.">
+    <figcaption><strong>Figure 6.</strong> <em>Left (A):</em> Staggered developmental birthdays inside one growing network (<code>Pythia-1.4B</code>, <code>0B → 300B</code> tokens). <em>Right (B):</em> Identical architectural signatures—low-bit MLP circuits, privileged axes, and <code>76–95%</code> 1-hop / <code>99–111%</code> 2-hop neutral-data Plato’s Key transfer—across hearing, humor, and emotion.</figcaption>
+  </figure>
+</section>
+
+<section id="limits">
+  <h2>8. What did not work, limits, and open fronts</h2>
+  <p>The misses and boundary conditions are as informative as the passes:</p>
+  <ul class="bullets">
+    <li><strong>Generative redundancy vs. causal ablation:</strong> Norm-matched ablation of 64 zero-rating humor MLP neurons degraded live punchline resolution strongly in <code>OLMo-2-7B</code> (<code>−0.115</code> to <code>−0.164 nats</code> vs <code>+0.016</code> control), <strong>but failed in <code>Mistral-7B-v0.1</code> (<code>&lt; 0.01 nats</code>) and <code>MusicGen-medium</code> (<code>+0.0002 nats</code>)</strong>. Clean 1–64 neuron readouts can coexist with massive distributed redundancy in 300k–450k neuron generative networks.</li>
+    <li><strong>The remaining ~19% gap to 4,096-D:</strong> Twenty-five zero-label anchors (<code>200 B</code>) recover <code>81.0%</code> of the 4,096-D ceiling on 32 <code>EmpatheticDialogues</code> emotions and <code>63.2%</code> on 28 noisy Reddit <code>GoEmotions</code> classes. Part of the gap is lexical/topic shortcuts available to a 4,096-D probe; part is finer nuance (e.g., <code>Guilty vs. Ashamed</code> improved from <code>0.51 → 0.59</code>, still modest beside <code>Embarrassed vs. Guilty</code> at <code>0.81</code>).</li>
+    <li><strong>Single-line limits of <code>Δ(t)</code>:</strong> Midpoint-split <code>Δ(t)</code> worked cleanly on two-sentence narratives (<code>0.877–0.911</code> AUC) and boosted ED (<code>0.832 → 0.839</code>) and Reddit <code>surprise</code> (<code>0.55 → 0.65</code>), but failed to move 1-line Reddit <code>realization</code> (<code>0.48 → 0.49</code>), where the prior premise lives outside the single comment.</li>
+    <li><strong>Raw field singing below 70% (<code>melody-hash</code> E123):</strong> Label-free <code>Belonging + Movement + Pulse</code> beat the <code>"music"</code>-label Entry 93 benchmark by <code>+10.6</code> points on 1,007 untouched Expanded NHS2 songs (<code>56.9%</code> vs <code>46.3%</code>, <code>Untrained 7.2%</code>), but missed <code>70%</code> because unaccompanied chant-like dance and vocal traditions sit close to speech on modern-audio models.</li>
+    <li><strong>Next fronts:</strong> (i) <em>Vision</em> (testing whether <code>COH</code>, <code>CONTAM</code>, and durability anchors self-locate on frozen <code>DINOv2</code> vision maps); (ii) <em>Intuition</em> (<em>Instinctive Wiseman Luck</em>—whether Layer-1/2 readouts over a converged map detect coherence, opportunity, or deception before explicit chain-of-thought can articulate why).</li>
+  </ul>
+</section>
+
+<section id="ledger">
+  <h2>Claims ledger</h2>
+  <p>Every empirical statement above mapped to its exact repository, script, recorded log, null control, and status (<code>PASS</code>, <code>PARTIAL</code>, or <code>MISS</code>). Full logs live in <a href="https://github.com/Lucent/instinct-map/blob/master/CLAIMS.md"><code>CLAIMS.md</code></a>.</p>
+  <details open>
+    <summary>All 19 audited claims (M1–M6 hearing · H1–H6 humor · E1–E7 emotion &amp; narrative)</summary>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Claim</th><th>Repo / Script</th><th>Trained Result</th><th>Null Control</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>M1</strong></td><td>Genre-haters share within-genre ranking with fans</td><td><code>melody-hash</code> E116 · <code>taste116.py</code></td><td>Voices <code>r=+.98</code> (76.7% vs 74.5%); Chords <code>+1.03</code>; NHS <code>+.99</code>; Feast 17/17</td><td>Split-half disjoint items</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>M2</strong></td><td>Audio Plato’s Key (<code>MusicGen ↔ BabyHuBERT ↔ Everyday</code>)</td><td><code>melody-hash</code> E115 · <code>plato115.py</code></td><td>Belonging <strong>92.2%</strong> 1-hop, <strong>111.2%</strong> 2-hop; 19-map <code>KeyCos</code> vs liking <code>r=+.688</code></td><td>Wrong-Key 0.597; Untrained 0.38–0.54</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>M3</strong></td><td>Khosla privileged axes &amp; 1–16 bit MLP Belonging circuits</td><td><code>melody-hash</code> E121–122 · <code>entry121_mlp_audio.py</code></td><td><code>MusicGen K=1</code>: s&gt;sp 97.2%, s&gt;ch 96.5%, NHS +.370; <code>BabyHuBERT K=16</code>: NHS +.465</td><td>64-rand s&gt;sp 40.8%, NHS −.190</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>M4</strong></td><td>Live causal ablation of Belonging MLP neurons in <code>MusicGen</code></td><td><code>melody-hash</code> E122 · <code>entry122_musicgen_ablation.py</code></td><td>NLL shift +0.0002 nats (64–256 of 294,912 neurons)</td><td>Norm-matched rand +0.0002</td><td><span class="tag miss">MISS</span></td></tr>
+          <tr><td><strong>M5</strong></td><td>Label-free Belonging + Movement + Pulse on 1,007 NHS2 songs</td><td><code>melody-hash</code> E120, E123 · <code>entry123_nhs2_and_speech2song.py</code></td><td>50.7% → <strong>56.9%</strong> w/ Pulse, beating <code>"music"</code>-label E93 (46.3%) by +10.6 pts</td><td>Untrained 7.2% (missed 70% mark)</td><td><span class="tag miss">MISS*</span></td></tr>
+          <tr><td><strong>M6</strong></td><td>Speech-to-Song Illusion (<code>OSF 7dgb2</code>, 447 humans × 14 phrases)</td><td><code>melody-hash</code> E123 · <code>entry123_nhs2_and_speech2song.py</code></td><td>Looping shifts Everyday +1.67σ (14/14 UP), BabyHuBERT +0.35σ (13/14 UP); ΔBel +.25–.35</td><td>Untrained −0.88 to −2.41σ</td><td><span class="tag part">PARTIAL</span></td></tr>
+          <tr><td><strong>H1</strong></td><td>Humor taste universality &amp; style-hater agreement (19,636 humans)</td><td><code>humor-hash</code> E0 · <code>entry0_jester_taste.py</code></td><td>Universal 12.2% (3× #1 divisive 4.2%); haters vs lovers <code>r=+.770 / +.806</code></td><td>Disjoint people + disjoint jokes</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>H2</strong></td><td>Pure base LLMs beat RLHF Instruct across 4 human humor corpora</td><td><code>humor-hash</code> E3b–4b · <code>entry4_four_corpora.py</code></td><td>OLMo-2 / Mistral beat Qwen3-Inst on 4/4 (<code>NYCC 66.9%</code>, <code>R→J +.564</code>)</td><td><code>naive</code>: NYCC 51.1%, R→J +.003</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>H3</strong></td><td>Two-component + benignity X-ray (<code>Reframe × Degrad × Benign</code>)</td><td><code>humor-hash</code> E4b, E6 · <code>entry6_theory_and_scale.py</code></td><td>NYCC→Jester neg 7/7; Universal <code>FULL_JOKE >></code> all half-formulas (99–100%)</td><td>Replicated in Mistral &amp; OLMo-2</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>H4</strong></td><td>Norm-matched causal ablation of 64 zero-rating humor MLP neurons</td><td><code>humor-hash</code> E5–6 · <code>entry6_theory_and_scale.py</code></td><td><code>OLMo-2</code>: QA margin −0.115 nats (−0.164 w/o outliers)</td><td>Norm-matched rand +0.016 (<code>Mistral</code> redundant)</td><td><span class="tag part">PASS/MISS</span></td></tr>
+          <tr><td><strong>H5</strong></td><td>100% joke-free 3-anchor wiring (8 bytes) predicts all 5 humor sets</td><td><code>humor-hash</code> E7 · <code>entry7_genetic_wiring.py</code></td><td><code>OLMo-2</code> 8B: <code>FULL +4.53 >> TRAG −5.31</code>; NYCC 56.8%, Jester +.381, QA 80.5%</td><td>64-rand: NYCC 50.0%, Reddit −.107</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>H6</strong></td><td>Humor Plato’s Key (2,000 non-joke headlines) + Pythia birth order</td><td><code>humor-hash</code> E3, E9 · <code>entry3_deep.py</code>, <code>entry9_pythia_checkpoints.py</code></td><td>Plato 76.1% (101.9% 2-hop); Crude born 2B, Twist 17B, QA climbs to 300B</td><td>Wrong-Key −.036; step0 chance</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>E1</strong></td><td>25 zero-emotion-label 64-bit MLP anchors (200 B) across 32 emotions</td><td><code>instinct-map</code> E1, E2, E5 · <code>entry5_anti_consensus_showdown.py</code></td><td>Mistral <strong>0.853</strong> (81.0% of 4,096-D); OLMo-2 <strong>0.832</strong> (76.7%); cross-family <code>r=+.903</code></td><td>25-rand 0.723 / 0.668; <code>naive</code> 0.521</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>E2</strong></td><td>Neutral-news Plato’s Key across 4 base families (12 pairs, 24 triangles)</td><td><code>instinct-map</code> E3A · <code>entry3_plato_and_birth_order.py</code></td><td><code>KeyCos +.747</code>, 0-train MP <strong>98.7%</strong>, 32-Emo <strong>95.2%</strong>, 2-hop <strong>99.2%</strong></td><td>Wrong-Key 0.477; Trained→<code>naive</code> 0.509</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>E3</strong></td><td>Hierarchical Layer-3 meta-emotions strictly on 10 Layer-2 outputs</td><td><code>instinct-map</code> E2 · <code>entry2_refined_and_layer3.py</code></td><td>8 unseen L3 <strong>0.851 / 0.847</strong> (<code>Schadenfreude 0.90/0.95</code>); <code>min()</code> fixes Dark Humor</td><td><code>naive</code> 0.594 (Dark Humor 0.407)</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>E4</strong></td><td>Staggered developmental birth order of 32 emotions &amp; L3 (<code>Pythia-1.4B</code>)</td><td><code>instinct-map</code> E3B · <code>entry3_plato_and_birth_order.py</code></td><td>32-Emo 0.613→0.785; early 2B: terrified/Loopback; late 300B: Cringe/Relief</td><td><code>step0</code> 0-train MP 0.529</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>E5</strong></td><td>Consensus vs. Anti-Consensus 8-round zero-training showdown</td><td><code>instinct-map</code> E4–5 · <code>entry5_anti_consensus_showdown.py</code></td><td><strong>8/8</strong> in Mistral (0.603→0.755) &amp; <strong>8/8</strong> in OLMo-2 (0.569→0.736)</td><td><code>naive</code> 3/8 (0.507 vs 0.487)</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>E6</strong></td><td>Strictly past-free Smaller-World Nostalgia (<em>You’re Coming Back With Me</em>)</td><td><code>instinct-map</code> E5 · <code>entry5_anti_consensus_showdown.py</code></td><td>Timeless contrasts <strong>1.000 / 1.000</strong>; real ED <code>nostalgic</code> w/o PAST <strong>0.778 / 0.751</strong></td><td><code>naive</code> on ED <code>nostalgic</code> 0.530</td><td><span class="tag pass">PASS</span></td></tr>
+          <tr><td><strong>E7</strong></td><td>Temporal <code>Δ(t)</code> (70 narratives) + unsupervised <code>||Δ||</code> + 4 Desires</td><td><code>instinct-map</code> E6 · <code>entry6_temporal_and_desires.py</code></td><td><code>STATE+Δ(t)</code> <strong>0.877 / 0.911</strong> (71–80% Top-1); <code>||Δ||</code> 0.81–0.91; Desires <strong>0.80 / 0.81</strong></td><td><code>naive</code> 0.537 / 0.507; 1-line GE flat</td><td><span class="tag part">PASS/PART</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </details>
+</section>
+
+<footer>
+  <span>Instincts Over One Map · Michael Dayah · <a href="https://lucent.substack.com/">lucent.substack.com</a></span>
+  <span><a href="explainer.pdf">PDF (8 pp.)</a> · <a href="https://github.com/Lucent/instinct-map">github.com/Lucent/instinct-map</a></span>
+</footer>
+
+</main>
+</body>
+</html>

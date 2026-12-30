@@ -1,0 +1,127 @@
+
+====================================================================================================
+INSTINCT-MAP ENTRY 5: 25 ANCHORS (200 B) + CONSENSUS vs LUCENT SHOWDOWN + 'YOU'RE COMING BACK' (mistral7b_v01)
+====================================================================================================
+  Wired 25 conserved 64-bit anchors (200 B!) in 19.7s | 4 NEW: SMALL_WORLD:4.1 INFO_GAP:4.3 HARM_OTHER:4.9 AROUSAL:5.0
+
+  [5A] BASIS SUFFICIENCY UPGRADE (21 -> 25 Conserved Anchors = 200 Bytes, ZERO Emotion Words!):
+    ED (32 Emo) | 21 Anc=0.846 (79.6%) -> 25 Anc=0.853 (T1=31.3%, T5=66.7%, 81.0% ceil!) | Rnd=0.723 | 4096D=0.935
+    GE (28 Emo) | 21 Anc=0.692 (61.2%) -> 25 Anc=0.698 (T1=13.5%, T5=43.4%, 63.2% ceil!) | 4096D=0.813
+    Target gains -> ED guilty: 0.81->0.81 | ashamed: 0.80->0.81 | nostalgic: 0.93->0.94 | excited: 0.80->0.82 | content: 0.90->0.90
+    Target gains -> GE curiosity: 0.71->0.79 | confusion: 0.63->0.68 | realization: 0.55->0.57 | remorse: 0.63->0.62
+    4 NEW Anchor empirical z-means (mistral7b_v01):
+      ED nostalgic    | SMALL_W=+0.40  INFO_GAP=-0.25  HARM_OTH=-0.28  AROUSAL=-0.63
+      ED sentimental  | SMALL_W=+0.40  INFO_GAP=+0.07  HARM_OTH=-0.16  AROUSAL=-0.64
+      ED content      | SMALL_W=+0.40  INFO_GAP=-0.74  HARM_OTH=-0.82  AROUSAL=-0.86
+      ED guilty       | SMALL_W=+0.00  INFO_GAP=+0.29  HARM_OTH=+0.62  AROUSAL=-0.06
+      ED ashamed      | SMALL_W=-0.02  INFO_GAP=+0.39  HARM_OTH=+0.40  AROUSAL=-0.08
+      ED embarrassed  | SMALL_W=+0.34  INFO_GAP=+0.56  HARM_OTH=-0.41  AROUSAL=+0.36
+      ED excited      | SMALL_W=+0.02  INFO_GAP=-0.59  HARM_OTH=-0.46  AROUSAL=+0.56
+      ED terrified    | SMALL_W=-0.25  INFO_GAP=+0.60  HARM_OTH=-0.36  AROUSAL=+0.16
+      ED jealous      | SMALL_W=-0.31  INFO_GAP=+0.41  HARM_OTH=+0.72  AROUSAL=-0.09
+      ED surprised    | SMALL_W=+0.32  INFO_GAP=-0.00  HARM_OTH=+0.10  AROUSAL=+0.38
+      GE curiosity    | SMALL_W=-0.40  INFO_GAP=+0.83  HARM_OTH=-0.05  AROUSAL=-0.06
+      GE confusion    | SMALL_W=-0.44  INFO_GAP=+0.68  HARM_OTH=+0.20  AROUSAL=+0.12
+      GE realization  | SMALL_W=+0.06  INFO_GAP=-0.14  HARM_OTH=+0.01  AROUSAL=-0.10
+      GE remorse      | SMALL_W=+0.07  INFO_GAP=-0.26  HARM_OTH=+0.04  AROUSAL=+0.02
+      GE excitement   | SMALL_W=-0.01  INFO_GAP=-0.28  HARM_OTH=-0.36  AROUSAL=+0.48
+      GE relief       | SMALL_W=+0.14  INFO_GAP=-0.12  HARM_OTH=-0.52  AROUSAL=+0.18
+
+  [5B] HEAD-TO-HEAD SHOWDOWN: TEXTBOOK CONSENSUS vs LUCENT / ANTI-CONSENSUS (ZERO TRAINING!):
+    1. Nostalgia (1-vs-31 ED)          | Consensus=0.774  vs  Lucent=0.825  (delta=+0.051)  [LUCENT WIN]
+    2. Anxious > Terrified (ED)        | Consensus=0.546  vs  Lucent=0.810  (delta=+0.264)  [LUCENT WIN]
+    3. Guilty > Ashamed (ED)           | Consensus=0.513  vs  Lucent=0.591  (delta=+0.078)  [LUCENT WIN]
+    4. Disgusted vs Angry (ED)         | Consensus=0.705  vs  Lucent=0.717  (delta=+0.012)  [LUCENT WIN]
+    5. Disappointed (1-vs-31 ED)       | Consensus=0.705  vs  Lucent=0.811  (delta=+0.107)  [LUCENT WIN]
+    6. Faithful (1-vs-31 ED)           | Consensus=0.572  vs  Lucent=0.735  (delta=+0.163)  [LUCENT WIN]
+    7. Epistemic Curiosity+Conf (GE)   | Consensus=0.509  vs  Lucent=0.664  (delta=+0.155)  [LUCENT WIN]
+    8. Excited > Content (ED)          | Consensus=0.503  vs  Lucent=0.884  (delta=+0.381)  [LUCENT WIN]
+    -> SCOREBOARD (mistral7b_v01): Lucent wins 8/8 | Mean AUC: Consensus=0.603 vs Lucent=0.755 (gain=+0.151)
+
+  [5C] 'YOU'RE COMING BACK WITH ME' TEST (Timeless Smaller-World vs Global-Scoreboard vs Harsh-80s/90s):
+    PAST-only anchor (textbook era):  SmallWorld=-0.50 | GlobalBoard=-0.74 | Harsh80s90s=+1.24
+    PAST-FREE Smaller-World circuit:  SmallWorld=+4.57 | GlobalBoard=-2.69 | Harsh80s90s=-1.88
+    -> AUC (Timeless SmallWorld > GlobalScoreboard, ZERO PAST!): 1.000
+    -> AUC (Timeless SmallWorld > Harsh 80s/90s,   ZERO PAST!): 1.000
+    -> ZERO-PAST Smaller-World circuit predicting REAL ED 'nostalgic' (1-vs-31, NO PAST anchor!): AUC = 0.778!
+
+DONE Entry 5!
+
+====================================================================================================
+INSTINCT-MAP ENTRY 5: 25 ANCHORS (200 B) + CONSENSUS vs LUCENT SHOWDOWN + 'YOU'RE COMING BACK' (olmo2_base)
+====================================================================================================
+  Wired 25 conserved 64-bit anchors (200 B!) in 18.5s | 4 NEW: SMALL_WORLD:3.9 INFO_GAP:3.2 HARM_OTHER:4.9 AROUSAL:5.0
+
+  [5A] BASIS SUFFICIENCY UPGRADE (21 -> 25 Conserved Anchors = 200 Bytes, ZERO Emotion Words!):
+    ED (32 Emo) | 21 Anc=0.828 (76.0%) -> 25 Anc=0.832 (T1=24.8%, T5=62.5%, 76.7% ceil!) | Rnd=0.668 | 4096D=0.932
+    GE (28 Emo) | 21 Anc=0.687 (59.4%) -> 25 Anc=0.696 (T1=12.7%, T5=41.4%, 62.4% ceil!) | 4096D=0.815
+    Target gains -> ED guilty: 0.78->0.81 | ashamed: 0.75->0.81 | nostalgic: 0.95->0.95 | excited: 0.79->0.80 | content: 0.88->0.88
+    Target gains -> GE curiosity: 0.66->0.71 | confusion: 0.55->0.65 | realization: 0.50->0.48 | remorse: 0.74->0.76
+    4 NEW Anchor empirical z-means (olmo2_base):
+      ED nostalgic    | SMALL_W=+0.30  INFO_GAP=+0.13  HARM_OTH=+0.03  AROUSAL=+0.31
+      ED sentimental  | SMALL_W=+0.30  INFO_GAP=-0.04  HARM_OTH=+0.17  AROUSAL=+0.08
+      ED content      | SMALL_W=-0.08  INFO_GAP=+0.07  HARM_OTH=-0.46  AROUSAL=-0.15
+      ED guilty       | SMALL_W=-0.00  INFO_GAP=+0.01  HARM_OTH=+1.30  AROUSAL=-0.34
+      ED ashamed      | SMALL_W=+0.04  INFO_GAP=+0.01  HARM_OTH=+1.01  AROUSAL=-0.10
+      ED embarrassed  | SMALL_W=+0.24  INFO_GAP=+0.08  HARM_OTH=-0.25  AROUSAL=-0.05
+      ED excited      | SMALL_W=+0.27  INFO_GAP=-0.46  HARM_OTH=-0.36  AROUSAL=+0.38
+      ED terrified    | SMALL_W=-0.18  INFO_GAP=+0.39  HARM_OTH=-0.42  AROUSAL=+0.15
+      ED jealous      | SMALL_W=-0.19  INFO_GAP=+0.30  HARM_OTH=+0.70  AROUSAL=-0.01
+      ED surprised    | SMALL_W=+0.40  INFO_GAP=-0.04  HARM_OTH=-0.26  AROUSAL=+0.18
+      GE curiosity    | SMALL_W=+0.08  INFO_GAP=+0.60  HARM_OTH=+0.22  AROUSAL=-0.16
+      GE confusion    | SMALL_W=-0.36  INFO_GAP=+0.48  HARM_OTH=+0.34  AROUSAL=-0.22
+      GE realization  | SMALL_W=-0.09  INFO_GAP=-0.19  HARM_OTH=-0.05  AROUSAL=-0.00
+      GE remorse      | SMALL_W=+0.01  INFO_GAP=-0.29  HARM_OTH=+0.10  AROUSAL=-0.29
+      GE excitement   | SMALL_W=+0.21  INFO_GAP=-0.43  HARM_OTH=-0.23  AROUSAL=+0.40
+      GE relief       | SMALL_W=+0.13  INFO_GAP=+0.02  HARM_OTH=-0.29  AROUSAL=+0.16
+
+  [5B] HEAD-TO-HEAD SHOWDOWN: TEXTBOOK CONSENSUS vs LUCENT / ANTI-CONSENSUS (ZERO TRAINING!):
+    1. Nostalgia (1-vs-31 ED)          | Consensus=0.804  vs  Lucent=0.873  (delta=+0.069)  [LUCENT WIN]
+    2. Anxious > Terrified (ED)        | Consensus=0.644  vs  Lucent=0.788  (delta=+0.143)  [LUCENT WIN]
+    3. Guilty > Ashamed (ED)           | Consensus=0.541  vs  Lucent=0.562  (delta=+0.021)  [LUCENT WIN]
+    4. Disgusted vs Angry (ED)         | Consensus=0.511  vs  Lucent=0.684  (delta=+0.173)  [LUCENT WIN]
+    5. Disappointed (1-vs-31 ED)       | Consensus=0.717  vs  Lucent=0.796  (delta=+0.079)  [LUCENT WIN]
+    6. Faithful (1-vs-31 ED)           | Consensus=0.521  vs  Lucent=0.764  (delta=+0.243)  [LUCENT WIN]
+    7. Epistemic Curiosity+Conf (GE)   | Consensus=0.473  vs  Lucent=0.663  (delta=+0.190)  [LUCENT WIN]
+    8. Excited > Content (ED)          | Consensus=0.339  vs  Lucent=0.756  (delta=+0.418)  [LUCENT WIN]
+    -> SCOREBOARD (olmo2_base): Lucent wins 8/8 | Mean AUC: Consensus=0.569 vs Lucent=0.736 (gain=+0.167)
+
+  [5C] 'YOU'RE COMING BACK WITH ME' TEST (Timeless Smaller-World vs Global-Scoreboard vs Harsh-80s/90s):
+    PAST-only anchor (textbook era):  SmallWorld=-0.45 | GlobalBoard=-0.58 | Harsh80s90s=+1.02
+    PAST-FREE Smaller-World circuit:  SmallWorld=+4.08 | GlobalBoard=-2.79 | Harsh80s90s=-1.29
+    -> AUC (Timeless SmallWorld > GlobalScoreboard, ZERO PAST!): 1.000
+    -> AUC (Timeless SmallWorld > Harsh 80s/90s,   ZERO PAST!): 1.000
+    -> ZERO-PAST Smaller-World circuit predicting REAL ED 'nostalgic' (1-vs-31, NO PAST anchor!): AUC = 0.751!
+
+DONE Entry 5!
+
+====================================================================================================
+INSTINCT-MAP ENTRY 5: 25 ANCHORS (200 B) + CONSENSUS vs LUCENT SHOWDOWN + 'YOU'RE COMING BACK' (naive)
+====================================================================================================
+  Wired 25 conserved 64-bit anchors (200 B!) in 85.3s | 4 NEW: SMALL_WORLD:1.7 INFO_GAP:1.7 HARM_OTHER:1.8 AROUSAL:1.8
+
+  [5A] BASIS SUFFICIENCY UPGRADE (21 -> 25 Conserved Anchors = 200 Bytes, ZERO Emotion Words!):
+    ED (32 Emo) | 21 Anc=0.518 (18.2%) -> 25 Anc=0.521 (T1= 3.6%, T5=17.2%, 21.6% ceil!) | Rnd=0.501 | 4096D=0.597
+    GE (28 Emo) | 21 Anc=0.488 (-13.2%) -> 25 Anc=0.488 (T1= 3.1%, T5=17.0%, -13.0% ceil!) | 4096D=0.593
+    Target gains -> ED guilty: 0.54->0.52 | ashamed: 0.58->0.57 | nostalgic: 0.48->0.47 | excited: 0.50->0.50 | content: 0.48->0.50
+    Target gains -> GE curiosity: 0.50->0.48 | confusion: 0.47->0.45 | realization: 0.54->0.49 | remorse: 0.50->0.49
+
+  [5B] HEAD-TO-HEAD SHOWDOWN: TEXTBOOK CONSENSUS vs LUCENT / ANTI-CONSENSUS (ZERO TRAINING!):
+    1. Nostalgia (1-vs-31 ED)          | Consensus=0.479  vs  Lucent=0.503  (delta=+0.024)  [LUCENT WIN]
+    2. Anxious > Terrified (ED)        | Consensus=0.443  vs  Lucent=0.447  (delta=+0.004)  [TIE]
+    3. Guilty > Ashamed (ED)           | Consensus=0.538  vs  Lucent=0.456  (delta=-0.083)  [CONSENSUS]
+    4. Disgusted vs Angry (ED)         | Consensus=0.585  vs  Lucent=0.563  (delta=-0.022)  [CONSENSUS]
+    5. Disappointed (1-vs-31 ED)       | Consensus=0.510  vs  Lucent=0.496  (delta=-0.013)  [CONSENSUS]
+    6. Faithful (1-vs-31 ED)           | Consensus=0.524  vs  Lucent=0.510  (delta=-0.014)  [CONSENSUS]
+    7. Epistemic Curiosity+Conf (GE)   | Consensus=0.472  vs  Lucent=0.492  (delta=+0.020)  [LUCENT WIN]
+    8. Excited > Content (ED)          | Consensus=0.507  vs  Lucent=0.429  (delta=-0.078)  [CONSENSUS]
+    -> SCOREBOARD (naive): Lucent wins 3/8 | Mean AUC: Consensus=0.507 vs Lucent=0.487 (gain=-0.020)
+
+  [5C] 'YOU'RE COMING BACK WITH ME' TEST (Timeless Smaller-World vs Global-Scoreboard vs Harsh-80s/90s):
+    PAST-only anchor (textbook era):  SmallWorld=-0.10 | GlobalBoard=-0.08 | Harsh80s90s=+0.18
+    PAST-FREE Smaller-World circuit:  SmallWorld=+0.67 | GlobalBoard=-0.05 | Harsh80s90s=-0.62
+    -> AUC (Timeless SmallWorld > GlobalScoreboard, ZERO PAST!): 0.722
+    -> AUC (Timeless SmallWorld > Harsh 80s/90s,   ZERO PAST!): 0.667
+    -> ZERO-PAST Smaller-World circuit predicting REAL ED 'nostalgic' (1-vs-31, NO PAST anchor!): AUC = 0.530!
+
+DONE Entry 5!

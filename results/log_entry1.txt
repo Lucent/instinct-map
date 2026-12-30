@@ -1,0 +1,174 @@
+Loaded REAL HUMAN CORPORA: EmpatheticDialogues=3200 (32 emotions), GoEmotions=1397 (28 emotions)
+
+================================================================================================
+INSTINCT-MAP ENTRY 1: 15 CONSERVED 64-BIT ANCHORS x 32+28 REAL HUMAN EMOTIONS ON mistral7b_v01
+================================================================================================
+  Wired 15 conserved 64-bit anchors (120 bytes!) in 17.8s: COH:1.4 THR:8.5 DEF:4.9 BRK:3.5 SELF:6.8 OBS:4.6 OPEN:4.4 AGENT:5.4 GOAL:4.3 KIN:5.3 FAIR:4.6 CONTAM:7.3 SCALE:6.5 SELF_CAUSE:5.8 PAST:4.9
+  Extracted EmpatheticDialogues (3200) + GoEmotions (1397) in 13.1s!
+
+  [1A] EMPIRICAL 15-ANCHOR PERIODIC TABLE ACROSS ALL 32 REAL HUMAN EMOTIONS (mistral7b_v01, EmpatheticDialogues):
+  Emotion       |   COH   THR   DEF   BRK  SELF   OBS  OPEN  AGEN  GOAL   KIN  FAIR  CONT  SCAL  SELF  PAST
+  ---------------------------------------------------------------------------------------------------------
+  afraid        | +0.04 +0.34 +0.31 +0.29 +0.16 -0.23 +0.44 -0.36 -0.48 -0.25 -0.53 +0.75 +0.26 +0.24 +0.30
+  angry         | +0.24 +0.58 +0.48 +0.33 -0.17 +0.01 +0.58 +0.22 -0.72 -0.50 -1.06 +0.76 -0.35 -0.23 -0.10
+  annoyed       | +0.23 +0.38 +0.69 +0.42 -0.11 +0.10 +0.94 +0.06 -0.91 -0.36 -1.08 +0.84 -0.37 -0.09 -0.23
+  anticipating  | -0.00 -0.14 -0.26 -0.42 +0.14 +0.25 +0.04 -0.26 +0.61 +0.18 +0.68 -0.61 +0.20 +0.10 -1.13
+  anxious       | +0.27 +0.33 -0.19 -0.33 +0.09 +0.36 +0.78 -0.17 -0.46 -0.15 -0.09 +0.25 +0.08 +0.22 -0.48
+  apprehensive  | -0.02 +0.08 +0.01 -0.08 +0.38 +0.16 +0.99 -0.28 -0.51 +0.04 -0.16 +0.46 +0.05 +0.40 -0.28
+  ashamed       | +0.11 +0.31 +0.58 +0.47 +0.32 -0.44 +0.54 +0.12 -0.81 -0.04 -0.71 +0.77 -0.59 +0.59 +0.10
+  caring        | -0.13 -0.21 -0.21 -0.38 -0.30 -0.31 -0.26 +0.57 +0.37 +0.33 +0.48 -0.37 +0.17 -0.24 -0.01
+  confident     | +0.05 -0.08 -0.62 -0.64 +0.38 +0.54 -0.72 -0.08 +1.04 +0.05 +0.75 -0.79 +0.26 +0.53 -0.58
+  content       | -0.13 -0.99 -0.21 -0.56 +0.30 -0.45 -0.93 -0.61 +1.13 +0.39 +0.97 -1.16 +0.22 +0.36 -0.18
+  devastated    | -0.04 +0.69 +0.03 +0.06 -0.10 -0.11 +0.39 -0.06 -0.89 -0.00 -0.47 +0.52 +0.05 -0.20 +0.41
+  disappointed  | +0.10 +0.34 +0.52 +0.26 +0.25 -0.05 +0.63 -0.41 -1.20 -0.17 -0.88 +0.63 -0.62 +0.16 -0.23
+  disgusted     | +0.02 +0.22 +0.83 +0.85 -0.13 +0.06 +0.32 -0.58 -0.71 -0.45 -1.09 +1.45 -0.58 -0.27 +0.12
+  embarrassed   | +0.02 +0.06 +1.32 +0.89 +0.26 +0.63 +0.37 -0.41 -0.70 -0.31 -0.82 +1.05 -0.89 +0.30 +0.37
+  excited       | +0.02 -0.41 -0.30 -0.41 +0.15 +0.35 -0.71 -0.28 +0.89 +0.31 +0.65 -0.85 +0.49 +0.11 -0.48
+  faithful      | -0.21 +0.34 -0.47 -0.35 -0.12 +0.01 -0.48 +0.71 +0.40 -0.07 +0.57 -0.38 +0.28 +0.05 -0.10
+  furious       | +0.01 +0.67 +0.52 +0.70 -0.00 +0.01 +0.46 +0.19 -0.86 -0.40 -1.31 +0.84 -0.42 -0.11 -0.03
+  grateful      | -0.22 -0.27 -0.43 -0.14 -0.12 -0.04 -0.87 +0.31 +0.91 +0.30 +0.72 -0.82 +0.31 -0.30 -0.17
+  guilty        | -0.07 +0.31 +0.29 +0.18 +0.07 -0.52 +0.45 +0.31 -0.59 -0.14 -0.44 +0.51 -0.62 +0.34 +0.11
+  hopeful       | -0.07 +0.10 -0.63 -0.40 +0.03 +0.26 -0.13 -0.02 +0.65 -0.17 +0.60 -0.74 +0.12 +0.05 -0.92
+  impressed     | -0.08 -0.27 -0.47 +0.02 -0.64 +0.26 -0.81 +0.43 +0.91 -0.20 +0.68 -0.72 +0.35 -0.78 +0.13
+  jealous       | +0.17 +0.20 -0.07 +0.15 -0.32 -0.13 +0.47 +0.46 -0.27 -0.09 -0.31 +0.15 -0.02 -0.15 +0.10
+  joyful        | +0.11 -0.60 -0.29 -0.20 -0.10 +0.14 -0.90 -0.08 +0.95 +0.27 +0.67 -0.85 +0.41 -0.20 -0.07
+  lonely        | -0.05 +0.05 +0.06 -0.10 +0.33 -0.92 +0.85 -0.28 -0.78 +0.27 -0.21 +0.18 -0.02 +0.46 +0.09
+  nostalgic     | +0.05 -1.13 -0.21 -0.07 -0.10 +0.24 -0.27 +0.04 +0.41 +0.52 +0.56 -0.69 +0.43 -0.18 +1.95
+  prepared      | -0.11 +0.01 -0.43 -0.57 +0.14 +0.15 -0.87 -0.28 +0.79 -0.08 +0.73 -0.30 +0.29 +0.23 -0.64
+  proud         | -0.31 -0.35 -0.51 -0.36 -0.38 +0.30 -1.02 +0.23 +1.06 +0.17 +0.74 -0.79 +0.18 -0.42 -0.17
+  sad           | -0.07 +0.28 -0.05 -0.13 -0.12 -0.36 +0.66 -0.05 -0.88 +0.01 -0.21 +0.32 +0.07 -0.18 +0.20
+  sentimental   | +0.04 -0.83 -0.21 -0.11 +0.03 -0.11 -0.06 +0.11 +0.13 +0.71 +0.32 -0.54 +0.21 -0.15 +1.41
+  surprised     | +0.11 -0.35 -0.02 +0.53 -0.16 +0.18 -0.47 +0.17 +0.43 +0.04 +0.28 -0.27 -0.06 -0.44 +0.14
+  terrified     | -0.02 +0.40 +0.37 +0.30 +0.06 -0.12 +0.31 -0.39 -0.41 -0.30 -0.54 +0.74 +0.05 +0.05 +0.40
+  trusting      | -0.08 -0.06 -0.44 -0.19 -0.21 -0.19 -0.72 +0.70 +0.53 +0.11 +0.50 -0.33 +0.06 -0.23 -0.02
+
+  [1B] 10 SURGICAL SINGLE-ANCHOR MINIMAL PAIRS ON REAL HUMAN STORIES (ZERO emotion training!):
+    ED: ashamed > guilty        | formula=(+OBS +DEF -SELF_CAUSE       ) | AUC = 0.513
+    ED: anxious > devastated    | formula=(+OPEN -PAST +GOAL           ) | AUC = 0.856
+    ED: angry > sad             | formula=(+AGENT -FAIR -KIN           ) | AUC = 0.766
+    ED: grateful > angry        | formula=(+GOAL +FAIR -THR            ) | AUC = 0.970
+    ED: proud > ashamed         | formula=(-DEF +GOAL -SELF_CAUSE      ) | AUC = 0.931
+    ED: impressed > terrified   | formula=(-THR +GOAL +SCALE           ) | AUC = 0.900
+    ED: disgusted > sad         | formula=(+CONTAM -KIN -PAST          ) | AUC = 0.823
+    ED: nostalgic > anxious     | formula=(+PAST +KIN -OPEN -THR       ) | AUC = 0.913
+    ED: jealous > grateful      | formula=(-FAIR +DEF -GOAL            ) | AUC = 0.852
+    GE: amusement > curiosity   | formula=(+DEF +COH -OPEN             ) | AUC = 0.633
+    -> MEAN MINIMAL-PAIR AUC (mistral7b_v01): 0.816 | pairs >= 0.65: 8/10
+
+  [1D] ZERO-TRAINING PURE +/-1 BOOLEAN RULES ON 16 REAL HUMAN EMOTIONS (1-vs-31 Rest AUC, EmpatheticDialogues):
+    terrified:0.66 | anxious:0.72 | angry:0.78 | furious:0.85 | disgusted:0.84 | ashamed:0.62 | embarrass:0.74 | guilty:0.64
+    proud:0.72 | grateful:0.73 | impressed:0.75 | nostalgic:0.82 | devastate:0.78 | jealous:0.58 | surprised:0.72 | hopeful:0.62
+    -> MEAN ZERO-TRAINING 1-vs-31 AUC across 16 real emotions: 0.723
+
+  [1C] BASIS SUFFICIENCY ACROSS ALL 32 REAL HUMAN EMOTIONS (5-fold CV, EmpatheticDialogues):
+    15 Conserved Anchors (120 B) : mean 1-vs-31 AUC = 0.822 | Top-1 = 21.5% | Top-5 = 59.4%  (74.0% of 4096-D ceiling!)
+    15 RANDOM 64-bit MLP (120 B) : mean 1-vs-31 AUC = 0.679 | Top-1 = 12.4% | Top-5 = 38.1%
+    Full 4,096-D Residual Probe  : mean 1-vs-31 AUC = 0.935 | Top-1 = 51.4% | Top-5 = 85.6%  (chance Top-1=3.1%, Top-5=15.6%)
+    BEST locked-in emotions (smallest gap to 4096-D): devastated(0.86/0.91), joyful(0.80/0.85), nostalgic(0.93/0.98), anticipating(0.88/0.94), furious(0.85/0.92), hopeful(0.85/0.93)
+    WEAKEST / MISSING-ANCHOR emotions (largest gap) : jealous(0.71/0.96), caring(0.77/0.97), surprised(0.74/0.93), trusting(0.77/0.95), guilty(0.79/0.94), proud(0.82/0.96)
+
+DONE Entry 1!
+Loaded REAL HUMAN CORPORA: EmpatheticDialogues=3200 (32 emotions), GoEmotions=1397 (28 emotions)
+
+================================================================================================
+INSTINCT-MAP ENTRY 1: 15 CONSERVED 64-BIT ANCHORS x 32+28 REAL HUMAN EMOTIONS ON olmo2_base
+================================================================================================
+  Wired 15 conserved 64-bit anchors (120 bytes!) in 16.7s: COH:1.3 THR:6.7 DEF:4.8 BRK:2.9 SELF:7.0 OBS:4.7 OPEN:4.1 AGENT:3.4 GOAL:4.4 KIN:4.9 FAIR:3.6 CONTAM:5.0 SCALE:5.9 SELF_CAUSE:5.0 PAST:3.6
+  Extracted EmpatheticDialogues (3200) + GoEmotions (1397) in 13.7s!
+
+  [1A] EMPIRICAL 15-ANCHOR PERIODIC TABLE ACROSS ALL 32 REAL HUMAN EMOTIONS (olmo2_base, EmpatheticDialogues):
+  Emotion       |   COH   THR   DEF   BRK  SELF   OBS  OPEN  AGEN  GOAL   KIN  FAIR  CONT  SCAL  SELF  PAST
+  ---------------------------------------------------------------------------------------------------------
+  afraid        | +0.16 +0.47 +0.16 +0.15 +0.07 -0.15 +0.32 -0.45 -0.52 -0.22 -0.22 +0.56 +0.15 +0.13 +0.13
+  angry         | +0.22 +0.61 +0.35 +0.25 -0.08 +0.27 +0.60 +0.22 -0.68 -0.24 -1.21 +0.82 -0.03 -0.19 -0.16
+  annoyed       | +0.08 +0.27 +0.60 +0.42 -0.04 +0.19 +1.00 +0.09 -0.71 -0.25 -1.25 +1.00 -0.11 -0.13 -0.26
+  anticipating  | -0.04 -0.41 -0.12 -0.32 +0.21 +0.02 +0.15 -0.20 +0.28 +0.22 +0.46 -0.68 -0.16 +0.14 -0.64
+  anxious       | +0.03 +0.06 -0.14 -0.32 -0.02 +0.06 +0.62 -0.33 -0.45 -0.25 -0.12 +0.44 -0.01 +0.17 -0.25
+  apprehensive  | -0.18 -0.10 +0.08 +0.05 +0.30 +0.13 +0.77 -0.24 -0.34 +0.09 -0.23 +0.28 -0.08 +0.38 -0.15
+  ashamed       | +0.31 +0.25 +0.47 +0.39 +0.05 +0.19 +0.44 +0.40 -0.66 -0.02 -0.68 +0.53 -0.37 +0.23 +0.02
+  caring        | +0.04 -0.42 -0.20 -0.49 -0.13 -0.33 -0.29 +0.47 +0.40 +0.30 +0.54 -0.27 +0.09 -0.12 +0.10
+  confident     | -0.10 -0.20 -0.57 -0.57 +0.40 -0.20 -0.62 -0.09 +0.86 -0.15 +0.78 -0.43 +0.21 +0.49 -0.56
+  content       | -0.08 -0.90 -0.24 -0.30 +0.21 -0.46 -0.73 -0.48 +1.10 +0.23 +0.90 -0.70 +0.26 +0.22 -0.27
+  devastated    | +0.08 +0.79 -0.05 +0.16 +0.07 +0.15 +0.30 -0.27 -1.05 +0.24 -0.55 +0.39 +0.10 -0.06 +0.27
+  disappointed  | +0.11 +0.35 +0.52 +0.47 +0.30 +0.12 +0.59 -0.06 -1.08 -0.05 -0.87 +0.53 -0.54 +0.32 -0.22
+  disgusted     | -0.06 +0.71 +0.74 +0.74 +0.28 +0.39 +0.51 -0.35 -0.89 -0.14 -1.17 +0.93 -0.29 +0.09 -0.17
+  embarrassed   | +0.18 +0.81 +0.77 +0.54 +0.14 +0.50 +0.28 +0.17 -0.67 -0.12 -0.66 +0.48 -0.35 +0.21 +0.10
+  excited       | -0.04 -0.39 -0.28 -0.26 +0.14 +0.22 -0.40 -0.11 +0.51 +0.31 +0.69 -0.91 +0.04 +0.03 -0.27
+  faithful      | -0.24 +0.01 -0.34 -0.43 +0.01 -0.22 -0.50 +0.47 +0.45 -0.09 +0.41 -0.01 +0.18 +0.17 -0.15
+  furious       | +0.26 +0.59 +0.49 +0.37 -0.17 +0.06 +0.63 +0.35 -0.78 -0.26 -1.25 +0.63 -0.23 -0.32 -0.11
+  grateful      | -0.17 -0.32 -0.33 -0.13 -0.20 -0.12 -0.72 +0.36 +1.19 +0.20 +0.82 -0.71 +0.02 -0.32 +0.02
+  guilty        | +0.13 -0.15 +0.45 +0.15 -0.10 -0.16 +0.30 +0.57 -0.39 -0.24 -0.60 +0.48 -0.47 +0.08 -0.07
+  hopeful       | -0.33 +0.01 -0.48 -0.57 +0.10 -0.10 -0.10 -0.31 +0.73 -0.16 +0.57 -0.40 +0.26 +0.09 -0.82
+  impressed     | -0.10 -0.25 -0.40 +0.19 -0.63 +0.10 -0.91 +0.19 +1.02 -0.30 +0.77 -1.00 -0.09 -0.54 +0.06
+  jealous       | +0.24 -0.26 +0.11 +0.29 -0.36 +0.09 +0.31 +0.42 -0.03 -0.35 -0.35 +0.31 -0.16 -0.28 -0.01
+  joyful        | +0.01 -0.39 -0.37 -0.25 -0.11 -0.00 -0.68 -0.14 +0.86 +0.27 +0.84 -0.95 +0.37 -0.15 -0.14
+  lonely        | +0.04 -0.30 +0.11 +0.02 +0.17 -0.72 +0.46 -0.26 -0.66 +0.15 -0.16 +0.36 +0.28 +0.13 +0.22
+  nostalgic     | -0.20 -0.65 -0.27 -0.24 -0.14 +0.40 -0.56 -0.34 +0.48 +0.52 +0.47 -0.37 +0.46 -0.23 +2.28
+  prepared      | -0.31 +0.07 -0.34 -0.57 +0.14 -0.13 -0.40 -0.19 +0.56 +0.06 +0.57 -0.36 -0.18 +0.22 -0.56
+  proud         | -0.41 -0.24 -0.47 -0.21 -0.45 -0.21 -0.90 +0.31 +1.08 +0.02 +0.79 -0.84 -0.06 -0.36 -0.10
+  sad           | -0.01 +0.16 +0.13 +0.06 +0.02 -0.09 +0.45 -0.20 -0.95 -0.16 -0.30 +0.41 +0.31 -0.06 +0.13
+  sentimental   | -0.01 -0.57 -0.06 -0.04 -0.02 +0.11 -0.13 +0.01 +0.08 +0.46 +0.23 -0.35 +0.29 -0.13 +1.50
+  surprised     | +0.18 -0.14 -0.08 +0.41 -0.12 +0.31 -0.45 +0.09 +0.32 +0.07 +0.32 -0.54 +0.03 -0.30 -0.03
+  terrified     | +0.11 +0.50 +0.10 +0.17 +0.06 -0.19 +0.28 -0.50 -0.49 -0.25 +0.04 +0.64 +0.13 +0.07 +0.23
+  trusting      | +0.13 +0.02 -0.33 -0.13 -0.13 -0.24 -0.62 +0.42 +0.42 +0.13 +0.37 -0.25 -0.07 +0.02 -0.12
+
+  [1B] 10 SURGICAL SINGLE-ANCHOR MINIMAL PAIRS ON REAL HUMAN STORIES (ZERO emotion training!):
+    ED: ashamed > guilty        | formula=(+OBS +DEF -SELF_CAUSE       ) | AUC = 0.541
+    ED: anxious > devastated    | formula=(+OPEN -PAST +GOAL           ) | AUC = 0.755
+    ED: angry > sad             | formula=(+AGENT -FAIR -KIN           ) | AUC = 0.750
+    ED: grateful > angry        | formula=(+GOAL +FAIR -THR            ) | AUC = 0.977
+    ED: proud > ashamed         | formula=(-DEF +GOAL -SELF_CAUSE      ) | AUC = 0.898
+    ED: impressed > terrified   | formula=(-THR +GOAL +SCALE           ) | AUC = 0.855
+    ED: disgusted > sad         | formula=(+CONTAM -KIN -PAST          ) | AUC = 0.656
+    ED: nostalgic > anxious     | formula=(+PAST +KIN -OPEN -THR       ) | AUC = 0.926
+    ED: jealous > grateful      | formula=(-FAIR +DEF -GOAL            ) | AUC = 0.870
+    GE: amusement > curiosity   | formula=(+DEF +COH -OPEN             ) | AUC = 0.521
+    -> MEAN MINIMAL-PAIR AUC (olmo2_base): 0.775 | pairs >= 0.65: 8/10
+
+  [1D] ZERO-TRAINING PURE +/-1 BOOLEAN RULES ON 16 REAL HUMAN EMOTIONS (1-vs-31 Rest AUC, EmpatheticDialogues):
+    terrified:0.67 | anxious:0.62 | angry:0.76 | furious:0.82 | disgusted:0.83 | ashamed:0.61 | embarrass:0.69 | guilty:0.59
+    proud:0.71 | grateful:0.77 | impressed:0.71 | nostalgic:0.87 | devastate:0.77 | jealous:0.61 | surprised:0.69 | hopeful:0.62
+    -> MEAN ZERO-TRAINING 1-vs-31 AUC across 16 real emotions: 0.709
+
+  [1C] BASIS SUFFICIENCY ACROSS ALL 32 REAL HUMAN EMOTIONS (5-fold CV, EmpatheticDialogues):
+    15 Conserved Anchors (120 B) : mean 1-vs-31 AUC = 0.800 | Top-1 = 18.8% | Top-5 = 54.2%  (69.3% of 4096-D ceiling!)
+    15 RANDOM 64-bit MLP (120 B) : mean 1-vs-31 AUC = 0.637 | Top-1 =  8.4% | Top-5 = 30.4%
+    Full 4,096-D Residual Probe  : mean 1-vs-31 AUC = 0.932 | Top-1 = 50.0% | Top-5 = 85.5%  (chance Top-1=3.1%, Top-5=15.6%)
+    BEST locked-in emotions (smallest gap to 4096-D): nostalgic(0.95/0.98), furious(0.84/0.91), sentimental(0.83/0.90), angry(0.82/0.89), joyful(0.80/0.87), impressed(0.88/0.96)
+    WEAKEST / MISSING-ANCHOR emotions (largest gap) : surprised(0.70/0.93), trusting(0.71/0.94), caring(0.75/0.96), apprehensive(0.71/0.92), jealous(0.73/0.94), anxious(0.74/0.94)
+
+DONE Entry 1!
+Loaded REAL HUMAN CORPORA: EmpatheticDialogues=3200 (32 emotions), GoEmotions=1397 (28 emotions)
+
+================================================================================================
+INSTINCT-MAP ENTRY 1: 15 CONSERVED 64-BIT ANCHORS x 32+28 REAL HUMAN EMOTIONS ON naive
+================================================================================================
+  Wired 15 conserved 64-bit anchors (120 bytes!) in 80.7s: COH:0.3 THR:1.7 DEF:1.7 BRK:1.6 SELF:2.0 OBS:1.9 OPEN:1.6 AGENT:1.8 GOAL:1.6 KIN:1.5 FAIR:1.7 CONTAM:1.7 SCALE:1.5 SELF_CAUSE:1.7 PAST:1.5
+  Extracted EmpatheticDialogues (3200) + GoEmotions (1397) in 16.3s!
+
+  [1B] 10 SURGICAL SINGLE-ANCHOR MINIMAL PAIRS ON REAL HUMAN STORIES (ZERO emotion training!):
+    ED: ashamed > guilty        | formula=(+OBS +DEF -SELF_CAUSE       ) | AUC = 0.538
+    ED: anxious > devastated    | formula=(+OPEN -PAST +GOAL           ) | AUC = 0.451
+    ED: angry > sad             | formula=(+AGENT -FAIR -KIN           ) | AUC = 0.576
+    ED: grateful > angry        | formula=(+GOAL +FAIR -THR            ) | AUC = 0.554
+    ED: proud > ashamed         | formula=(-DEF +GOAL -SELF_CAUSE      ) | AUC = 0.513
+    ED: impressed > terrified   | formula=(-THR +GOAL +SCALE           ) | AUC = 0.441
+    ED: disgusted > sad         | formula=(+CONTAM -KIN -PAST          ) | AUC = 0.559
+    ED: nostalgic > anxious     | formula=(+PAST +KIN -OPEN -THR       ) | AUC = 0.470
+    ED: jealous > grateful      | formula=(-FAIR +DEF -GOAL            ) | AUC = 0.476
+    GE: amusement > curiosity   | formula=(+DEF +COH -OPEN             ) | AUC = 0.454
+    -> MEAN MINIMAL-PAIR AUC (naive): 0.503 | pairs >= 0.65: 0/10
+
+  [1D] ZERO-TRAINING PURE +/-1 BOOLEAN RULES ON 16 REAL HUMAN EMOTIONS (1-vs-31 Rest AUC, EmpatheticDialogues):
+    terrified:0.43 | anxious:0.47 | angry:0.50 | furious:0.47 | disgusted:0.55 | ashamed:0.58 | embarrass:0.53 | guilty:0.54
+    proud:0.43 | grateful:0.50 | impressed:0.50 | nostalgic:0.48 | devastate:0.51 | jealous:0.45 | surprised:0.48 | hopeful:0.49
+    -> MEAN ZERO-TRAINING 1-vs-31 AUC across 16 real emotions: 0.493
+
+  [1C] BASIS SUFFICIENCY ACROSS ALL 32 REAL HUMAN EMOTIONS (5-fold CV, EmpatheticDialogues):
+    15 Conserved Anchors (120 B) : mean 1-vs-31 AUC = 0.514 | Top-1 =  3.6% | Top-5 = 17.2%  (14.0% of 4096-D ceiling!)
+    15 RANDOM 64-bit MLP (120 B) : mean 1-vs-31 AUC = 0.505 | Top-1 =  3.5% | Top-5 = 16.4%
+    Full 4,096-D Residual Probe  : mean 1-vs-31 AUC = 0.597 | Top-1 =  6.9% | Top-5 = 26.1%  (chance Top-1=3.1%, Top-5=15.6%)
+    BEST locked-in emotions (smallest gap to 4096-D): sad(0.58/0.55), angry(0.53/0.51), proud(0.57/0.57), trusting(0.56/0.57), disgusted(0.53/0.55), impressed(0.57/0.59)
+    WEAKEST / MISSING-ANCHOR emotions (largest gap) : sentimental(0.44/0.69), nostalgic(0.44/0.64), confident(0.47/0.66), guilty(0.53/0.69), content(0.47/0.63), caring(0.47/0.61)
+
+DONE Entry 1!

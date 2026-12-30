@@ -1,0 +1,219 @@
+======================================================================================================
+4A. CROSS-FAMILY CONVERGENCE AUDIT (Mistral-7B-v0.1 vs OLMo-2-7B — Two Unrelated Pretrained Brains!)
+======================================================================================================
+  Global 32x21 EmpatheticDialogues matrix correlation (Mistral vs OLMo-2): r = +0.903
+  Global 28x21 GoEmotions          matrix correlation (Mistral vs OLMo-2): r = +0.734
+  Per-anchor cross-family r across 32 emotions:
+    HIGH: GOAL:+0.98 | FAIR:+0.97 | OPEN:+0.97 | DEF:+0.96 | PAST:+0.95 | SUDDEN:+0.95 | CONTAM:+0.94 | UNCERT:+0.93 | BRK:+0.93 | RIVAL:+0.91 | CARE:+0.89
+    LOW : KIN:+0.87 | SELF_CAUSE:+0.87 | SELF:+0.85 | TRUST:+0.84 | THR:+0.82 | AGENT:+0.82 | EFFORT:+0.74 | SCALE:+0.74 | COH:+0.61 | OBS:+0.57
+  Per-emotion cross-family profile r (across 21 anchors):
+    TOP : disappointed:+0.97 | content:+0.96 | caring:+0.96 | joyful:+0.96 | angry:+0.95 | annoyed:+0.95 | furious:+0.95 | grateful:+0.94 | sentimental:+0.94 | apprehensive:+0.94
+    BOT : embarrassed:+0.86 | sad:+0.86 | disgusted:+0.86 | faithful:+0.86 | guilty:+0.85 | afraid:+0.82 | terrified:+0.81 | jealous:+0.80
+
+======================================================================================================
+4B. REVERSE-ENGINEERING ALL 32 ED EMOTIONS BY WATCHING 12 KNOWN BASE EMOTIONS FIRE ON REAL STORIES!
+    (Showing consensus Mistral & OLMo-2 mean base-emotion z-scores + best 2-base AND/UNION/DIFF!)
+======================================================================================================
+  Emotion      |  FEAR ANGER DISGU SADNE   JOY SHAME WARMT SURPR HUMOR ANXIE PRIDE  ENVY | Best 2-Base Gate (M/O AUC)
+  -------------------------------------------------------------------------------------------------------------------
+  afraid       | +0.81 +0.34 +0.56 +0.25 -0.61 +0.08 -0.49 +0.53   ~   +0.36 -0.37 +0.17 | FEAR-WARMTH        (0.74/0.74)
+  angry        | +0.75 +1.04 +1.06   ~   -1.03 +0.22 -0.68 +0.44 +0.15 +0.35 -0.68 +1.08 | ANGER-WARMTH       (0.81/0.81)
+  annoyed      | +0.65 +0.93 +1.15 -0.29 -1.02 +0.37 -0.64 +0.35 +0.40 +0.62 -0.74 +1.07 | ENVY-JOY           (0.81/0.82)
+  anticipating | -0.38 -0.60 -0.67 -1.05 +0.62 +0.06 +0.13 -0.49 -0.14 +0.50 +0.30 -0.43 | ANXIETY&~ANGER     (0.82/0.81)
+  anxious      | +0.46 +0.20 +0.25 -0.46 -0.35   ~   -0.37 -0.27 -0.24 +0.72 +0.08 +0.05 | FEAR-SURPRISE      (0.77/0.74)
+  apprehensive | +0.51 +0.14 +0.31 -0.49 -0.31 +0.27 -0.32   ~     ~   +0.94 -0.12 +0.25 | FEAR+ANXIETY       (0.73/0.73)
+  ashamed      | +0.70 +0.77 +0.74 +0.22 -0.75 +0.30 -0.27 +0.50 +0.40 +0.42 -0.73 +0.73 | ENVY&~JOY          (0.76/0.75)
+  caring       | -0.44 -0.27 -0.46 -0.05 +0.49 -0.39 +0.93 -0.47 -0.17 -0.26 +0.33 -0.93 | WARMTH-ENVY        (0.80/0.77)
+  confident    | -0.84 -0.76 -0.76 -0.62 +0.78   ~     ~   -0.76 -0.49 -0.09 +1.03 -0.56 | PRIDE-SADNESS      (0.82/0.82)
+  content      | -1.30 -1.38 -1.03 -0.36 +1.25 -0.22 +0.58 -0.55 +0.08 -0.51 +0.73 -0.90 | JOY-ANGER          (0.87/0.87)
+  devastated   | +0.83 +0.80 +0.53 +0.69 -0.85   ~   +0.10 +0.23 -0.28 +0.10 -0.36 +0.28 | SADNESS&~JOY       (0.80/0.80)
+  disappointed | +0.82 +0.83 +0.81 +0.23 -0.94 +0.43 -0.51 +0.36 +0.30 +0.63 -0.94 +1.15 | ENVY&~JOY          (0.81/0.81)
+  disgusted    | +0.82 +0.76 +1.28 +0.27 -1.14 +0.56 -0.48 +0.97 +0.49 +0.24 -1.04 +0.78 | DISGUST-JOY        (0.86/0.85)
+  embarrassed  | +0.96 +0.68 +0.83 +0.43 -0.84 +0.94 -0.47 +0.96 +0.64 +0.33 -1.05 +0.69 | FEAR-PRIDE         (0.80/0.78)
+  excited      | -0.71 -0.77 -0.86 -0.39 +0.84 +0.08 +0.35 -0.48 -0.10 -0.15 +0.45 -0.61 | JOY-DISGUST        (0.77/0.77)
+  faithful     | -0.49   ~   -0.38 -0.04 +0.30 -0.29 +0.13 -0.50 -0.54 -0.40 +0.52 -0.19 | PRIDE&~SURPRISE    (0.69/0.68)
+  furious      | +0.84 +1.18 +1.11 +0.16 -1.10 +0.24 -0.68 +0.63 +0.25 +0.32 -0.82 +1.19 | ANGER+DISGUST      (0.86/0.83)
+  grateful     | -0.83 -0.70 -0.85 -0.23 +0.92 -0.32 +0.83 -0.21 -0.19 -0.62 +0.61 -0.88 | JOY-ENVY           (0.79/0.80)
+  guilty       | +0.35 +0.60 +0.56 +0.10 -0.50   ~   -0.25 +0.16 +0.22 +0.25 -0.58 +0.59 | ANGER&~PRIDE       (0.71/0.72)
+  hopeful      | -0.49 -0.54 -0.64 -1.05 +0.57 -0.21   ~   -0.66 -0.59 +0.29 +0.73 -0.48 | PRIDE-SADNESS      (0.87/0.81)
+  impressed    | -0.74 -0.65 -0.88   ~   +0.90 -0.46 +0.21   ~   -0.07 -0.90 +0.76 -0.65 | JOY&~ANXIETY       (0.82/0.83)
+  jealous      | +0.14 +0.35 +0.31 -0.14 -0.22 -0.18 -0.52 +0.21 +0.22 +0.06 -0.18 +0.89 | ENVY-WARMTH        (0.76/0.73)
+  joyful       | -0.85 -0.89 -0.92 -0.16 +0.97 -0.19 +0.54 -0.28   ~   -0.57 +0.63 -0.85 | JOY&~ENVY          (0.79/0.80)
+  lonely       | +0.32 +0.20 +0.26 +0.16 -0.34 -0.25 -0.08 -0.17   ~   +0.49 -0.30 +0.30 | FEAR&~SURPRISE     (0.75/0.69)
+  nostalgic    | -0.71 -0.78 -0.58 +1.50 +0.75 -0.02 +0.40 -0.17   ~   -1.22 +0.36 -0.53 | SADNESS+JOY        (0.90/0.90)
+  prepared     | -0.69 -0.60 -0.54 -0.46 +0.51 -0.12   ~   -0.72 -0.55 -0.19 +0.76 -0.59 | PRIDE-SURPRISE     (0.78/0.75)
+  proud        | -0.94 -0.73 -0.88 -0.17 +0.94 -0.44 +0.51 -0.38 -0.38 -0.80 +1.01 -0.82 | PRIDE-FEAR         (0.82/0.84)
+  sad          | +0.60 +0.49 +0.34 +0.38 -0.56   ~     ~   +0.02   ~   +0.30 -0.36 +0.12 | FEAR-SURPRISE      (0.72/0.70)
+  sentimental  | -0.43 -0.40 -0.40 +1.04 +0.48   ~   +0.56   ~   +0.23 -0.71 +0.10 -0.42 | SADNESS&JOY        (0.81/0.80)
+  surprised    | -0.17 -0.31 -0.39 +0.10 +0.42 +0.03 +0.22 +0.48 +0.37 -0.33 -0.12 -0.28 | SURPRISE-DISGUST   (0.75/0.68)
+  terrified    | +0.91 +0.27 +0.51 +0.34 -0.58   ~   -0.48 +0.68   ~   +0.28 -0.36   ~   | FEAR-WARMTH        (0.74/0.77)
+  trusting     | -0.47 -0.15 -0.40 +0.09 +0.39 -0.40 +0.60 -0.31 -0.23 -0.45 +0.31 -0.32 | WARMTH-SHAME       (0.74/0.70)
+
+======================================================================================================
+4C. SAME REVERSE-ENGINEERING ON REAL REDDIT COMMENTS (GoEmotions 28 Emotions — Cross-Corpus Check!)
+======================================================================================================
+  admiration      | Base: +JOY(+0.91), -DISGUST(-0.84), -FEAR(-0.79), -ANXIETY(-0.77) | Anchors: -CONTAM(-0.77), +GOAL(+0.77), -OPEN(-0.75), +FAIR(+0.70)
+  amusement       | Base: -PRIDE(-0.33)                                    | Anchors: -EFFORT(-0.43)
+  anger           | Base: +DISGUST(+0.77), -JOY(-0.71), +ENVY(+0.63), +ANGER(+0.58) | Anchors: -FAIR(-0.79), +CONTAM(+0.57), -GOAL(-0.54), -CARE(-0.50)
+  annoyance       | Base: +DISGUST(+0.56), -JOY(-0.54), +ANGER(+0.54), +ENVY(+0.40) | Anchors: +CONTAM(+0.52), -GOAL(-0.50), -FAIR(-0.45), +OPEN(+0.41)
+  approval        | Base: -FEAR(-0.31), -SADNESS(-0.21), -ANGER(-0.17)     | Anchors: -SELF_CAUSE(-0.38), -COH(-0.35), -SELF(-0.32), -UNCERT(-0.27)
+  caring          | Base: -SHAME(-0.44), +PRIDE(+0.38), -SURPRISE(-0.34), -FEAR(-0.30) | Anchors: -SELF(-0.44), -SELF_CAUSE(-0.35), -BRK(-0.32), -RIVAL(-0.29)
+  confusion       | Base: +ENVY(+0.26), -HUMOR(-0.24), +DISGUST(+0.23), -JOY(-0.19) | Anchors: -COH(-0.24), -FAIR(-0.22)
+  curiosity       | Base: -SURPRISE(-0.22)                                 | Anchors: -COH(-0.32), -KIN(-0.31)
+  desire          | Base: +JOY(+0.28), -FEAR(-0.28), -DISGUST(-0.25), -SURPRISE(-0.22) | Anchors: +SELF_CAUSE(+0.35), +SELF(+0.33), -SUDDEN(-0.28), -CONTAM(-0.26)
+  disappointment  | Base: -JOY(-0.65), +ENVY(+0.59), +ANGER(+0.57), +FEAR(+0.55) | Anchors: -GOAL(-0.65), -FAIR(-0.51), +OPEN(+0.50), +CONTAM(+0.44)
+  disapproval     | Base: +ENVY(+0.61), +DISGUST(+0.55), -JOY(-0.54), +ANGER(+0.53) | Anchors: -CARE(-0.58), -FAIR(-0.54), +CONTAM(+0.42), -GOAL(-0.33)
+  disgust         | Base: +DISGUST(+0.95), -JOY(-0.89), +ANGER(+0.57), +ENVY(+0.55) | Anchors: +CONTAM(+0.89), -FAIR(-0.77), -GOAL(-0.62), -CARE(-0.37)
+  embarrassment   | Base: +ENVY(+0.65), -PRIDE(-0.64), -JOY(-0.60), +DISGUST(+0.57) | Anchors: -GOAL(-0.70), +CONTAM(+0.55), -CARE(-0.46), +RIVAL(+0.45)
+  excitement      | Base: +JOY(+0.76), -DISGUST(-0.69), -ANGER(-0.67), -FEAR(-0.53) | Anchors: -CONTAM(-0.71), +GOAL(+0.58), +FAIR(+0.51), -THR(-0.38)
+  fear            | Base: +FEAR(+0.98), +ANXIETY(+0.89), -JOY(-0.67), +DISGUST(+0.52) | Anchors: +UNCERT(+1.01), +CONTAM(+0.68), +OPEN(+0.67), -GOAL(-0.64)
+  gratitude       | Base: -ENVY(-0.66), +JOY(+0.58), -FEAR(-0.54), -DISGUST(-0.50) | Anchors: +CARE(+0.73), -CONTAM(-0.52), -UNCERT(-0.47), -BRK(-0.47)
+  grief           | Base: +SADNESS(+0.50), +ANGER(+0.41), +FEAR(+0.41), -JOY(-0.33) | Anchors: -GOAL(-0.43), +THR(+0.40), -SELF_CAUSE(-0.38), -SELF(-0.34)
+  joy             | Base: +JOY(+0.97), -DISGUST(-0.82), -FEAR(-0.79), -ANGER(-0.78) | Anchors: +GOAL(+0.90), -CONTAM(-0.85), +FAIR(+0.59), -OPEN(-0.55)
+  love            | Base: +JOY(+0.78), -FEAR(-0.70), -DISGUST(-0.67), -ANGER(-0.60) | Anchors: +GOAL(+0.66), -CONTAM(-0.63), +FAIR(+0.54), -OPEN(-0.53)
+  nervousness     | Base: +ANXIETY(+0.65), +FEAR(+0.43), -JOY(-0.34), +SHAME(+0.29) | Anchors: +SELF_CAUSE(+0.65), +UNCERT(+0.60), +SELF(+0.55), +OPEN(+0.50)
+  neutral         | Base: -HUMOR(-0.41), -WARMTH(-0.33), +ANGER(+0.31), -JOY(-0.28) | Anchors: -SELF(-0.37), -SELF_CAUSE(-0.34), -CARE(-0.28), -FAIR(-0.25)
+  optimism        | Base: -SADNESS(-0.55), -ENVY(-0.44), -DISGUST(-0.44), +JOY(+0.43) | Anchors: -PAST(-0.51), +GOAL(+0.43), +CARE(+0.41), -CONTAM(-0.39)
+  pride           | Base: +JOY(+0.79), -FEAR(-0.70), +PRIDE(+0.68), -DISGUST(-0.64) | Anchors: +GOAL(+0.87), -CONTAM(-0.60), -OPEN(-0.55), -UNCERT(-0.52)
+  realization     | Base:                                                  | Anchors: 
+  relief          | Base: -ANGER(-0.59), +JOY(+0.48), -FEAR(-0.45), +WARMTH(+0.37) | Anchors: -OPEN(-0.80), +GOAL(+0.64), +FAIR(+0.38), +SELF(+0.28)
+  remorse         | Base: +ANXIETY(+0.25), -HUMOR(-0.23), -SURPRISE(-0.23) | Anchors: +SELF_CAUSE(+0.37), -GOAL(-0.30), +SELF(+0.28)
+  sadness         | Base: +FEAR(+0.61), +ANXIETY(+0.44), +ANGER(+0.39), -JOY(-0.37) | Anchors: -GOAL(-0.62), +UNCERT(+0.56), +OPEN(+0.42), +KIN(+0.26)
+  surprise        | Base:                                                  | Anchors: -EFFORT(-0.35), +PAST(+0.26), +OBS(+0.19)
+
+======================================================================================================
+4D. CONTRADICTION DOSSIER: CONSENSUS 21-ANCHOR SIGNATURES + REAL STORIES FOR EVERY SURPRISING EMOTION!
+======================================================================================================
+  afraid         -> +SUDDEN(+0.76/+0.62)  +CONTAM(+0.75/+0.56)  +UNCERT(+0.40/+0.88)  -GOAL(-0.48/-0.52)  -TRUST(-0.52/-0.41)
+  angry          -> -FAIR(-1.06/-1.21)  +CONTAM(+0.76/+0.82)  -CARE(-0.89/-0.65)  -GOAL(-0.72/-0.68)  +RIVAL(+0.66/+0.61)
+  annoyed        -> -FAIR(-1.08/-1.25)  +OPEN(+0.94/+1.00)  +CONTAM(+0.84/+1.00)  -GOAL(-0.91/-0.71)  -CARE(-0.92/-0.49)
+  anticipating   -> -PAST(-1.13/-0.64)  -CONTAM(-0.61/-0.68)  +FAIR(+0.68/+0.46)  -SUDDEN(-0.67/-0.27)  +GOAL(+0.61/+0.28)
+  anxious        -> +UNCERT(+0.75/+0.79)  +OPEN(+0.78/+0.62)  +EFFORT(+0.56/+0.38)  -TRUST(-0.42/-0.48)  -GOAL(-0.46/-0.45)
+  apprehensive   -> +UNCERT(+0.94/+1.04)  +OPEN(+0.99/+0.77)  -TRUST(-0.66/-0.32)  -GOAL(-0.51/-0.34)  +SELF_CAUSE(+0.40/+0.38)
+  ashamed        -> -GOAL(-0.81/-0.66)  -FAIR(-0.71/-0.68)  +CONTAM(+0.77/+0.53)  +RIVAL(+0.64/+0.62)  +DEF(+0.58/+0.47)
+  caring         -> +CARE(+1.36/+1.11)  +AGENT(+0.57/+0.47)  +FAIR(+0.48/+0.54)  -RIVAL(-0.52/-0.35)  -BRK(-0.38/-0.49)
+  confident      -> +GOAL(+1.04/+0.86)  +FAIR(+0.75/+0.78)  +EFFORT(+0.59/+0.92)  -SUDDEN(-0.78/-0.63)  -OPEN(-0.72/-0.62)
+  content        -> +GOAL(+1.13/+1.10)  -UNCERT(-1.02/-0.94)  -THR(-0.99/-0.90)  +FAIR(+0.97/+0.90)  -CONTAM(-1.16/-0.70)
+  devastated     -> -GOAL(-0.89/-1.05)  +THR(+0.69/+0.79)  -FAIR(-0.47/-0.55)  +CONTAM(+0.52/+0.39)  +OPEN(+0.39/+0.30)
+  disappointed   -> -GOAL(-1.20/-1.08)  +RIVAL(+1.16/+0.90)  -FAIR(-0.88/-0.87)  -CARE(-0.94/-0.64)  +OPEN(+0.63/+0.59)
+  disgusted      -> +CONTAM(+1.45/+0.93)  -FAIR(-1.09/-1.17)  +SUDDEN(+0.99/+0.77)  -GOAL(-0.71/-0.89)  +BRK(+0.85/+0.74)
+  embarrassed    -> +DEF(+1.32/+0.77)  +SUDDEN(+1.13/+0.75)  +CONTAM(+1.05/+0.48)  -FAIR(-0.82/-0.66)  +BRK(+0.89/+0.54)
+  excited        -> -CONTAM(-0.85/-0.91)  +GOAL(+0.89/+0.51)  +FAIR(+0.65/+0.69)  -OPEN(-0.71/-0.40)  -SUDDEN(-0.52/-0.47)
+  faithful       -> -UNCERT(-0.48/-0.75)  +AGENT(+0.71/+0.47)  -OPEN(-0.48/-0.50)  +FAIR(+0.57/+0.41)  -SUDDEN(-0.42/-0.53)
+  furious        -> -FAIR(-1.31/-1.25)  -GOAL(-0.86/-0.78)  -CARE(-0.98/-0.58)  +RIVAL(+0.84/+0.64)  +CONTAM(+0.84/+0.63)
+  grateful       -> +GOAL(+0.91/+1.19)  +CARE(+1.19/+0.82)  -OPEN(-0.87/-0.72)  +FAIR(+0.72/+0.82)  -CONTAM(-0.82/-0.71)
+  guilty         -> -SCALE(-0.62/-0.47)  -FAIR(-0.44/-0.60)  +CONTAM(+0.51/+0.48)  -GOAL(-0.59/-0.39)  +RIVAL(+0.50/+0.43)
+  hopeful        -> -PAST(-0.92/-0.82)  +GOAL(+0.65/+0.73)  -SUDDEN(-0.70/-0.61)  +FAIR(+0.60/+0.57)  -CONTAM(-0.74/-0.40)
+  impressed      -> +GOAL(+0.91/+1.02)  -CONTAM(-0.72/-1.00)  -OPEN(-0.81/-0.91)  -UNCERT(-0.78/-0.68)  +FAIR(+0.68/+0.77)
+  jealous        -> +RIVAL(+1.50/+0.70)  -CARE(-0.69/-0.67)  +AGENT(+0.46/+0.42)  +OPEN(+0.47/+0.31)  -SELF(-0.32/-0.36)
+  joyful         -> +GOAL(+0.95/+0.86)  -CONTAM(-0.85/-0.95)  -OPEN(-0.90/-0.68)  +FAIR(+0.67/+0.84)  -UNCERT(-0.70/-0.65)
+  lonely         -> -OBS(-0.92/-0.72)  -GOAL(-0.78/-0.66)  +OPEN(+0.85/+0.46)  +UNCERT(+0.61/+0.47)  -CARE(-0.49/-0.27)
+  nostalgic      -> +PAST(+1.95/+2.28)  -THR(-1.13/-0.65)  -CONTAM(-0.69/-0.37)  -RIVAL(-0.55/-0.51)  +KIN(+0.52/+0.52)
+  prepared       -> -SUDDEN(-0.79/-0.57)  +GOAL(+0.79/+0.56)  +FAIR(+0.73/+0.57)  +EFFORT(+0.40/+0.88)  -OPEN(-0.87/-0.40)
+  proud          -> +GOAL(+1.06/+1.08)  -OPEN(-1.02/-0.90)  -UNCERT(-0.86/-0.83)  -CONTAM(-0.79/-0.84)  +CARE(+0.97/+0.59)
+  sad            -> -GOAL(-0.88/-0.95)  +OPEN(+0.66/+0.45)  +UNCERT(+0.43/+0.46)  +CONTAM(+0.32/+0.41)  -FAIR(-0.21/-0.30)
+  sentimental    -> +PAST(+1.41/+1.50)  -THR(-0.83/-0.57)  +KIN(+0.71/+0.46)  +CARE(+0.58/+0.40)  -CONTAM(-0.54/-0.35)
+  surprised      -> -EFFORT(-0.95/-0.43)  +BRK(+0.53/+0.41)  -OPEN(-0.47/-0.45)  -CONTAM(-0.27/-0.54)  +GOAL(+0.43/+0.32)
+  terrified      -> +SUDDEN(+1.05/+0.83)  +CONTAM(+0.74/+0.64)  +UNCERT(+0.42/+0.90)  -TRUST(-0.48/-0.44)  +THR(+0.40/+0.50)
+  trusting       -> +TRUST(+0.95/+1.06)  -OPEN(-0.72/-0.62)  +AGENT(+0.70/+0.42)  +GOAL(+0.53/+0.42)  +FAIR(+0.50/+0.37)
+
+======================================================================================================
+4E. SURGICAL CONTRADICTION TABLES (Mistral / OLMo-2 Side-by-Side) + REAL HUMAN STORIES!
+======================================================================================================
+
+  --- SHAME vs GUILT vs EMBARRASSED ---
+    Emotion       |        OBS        DEF     SELF_C      AGENT      RIVAL       FAIR     SUDDEN
+    ashamed       | -0.44/+0.19 +0.58/+0.47 +0.59/+0.23 +0.12/+0.40 +0.64/+0.62 -0.71/-0.68 +0.55/+0.31
+    guilty        | -0.52/-0.16 +0.29/+0.45 +0.34/+0.08 +0.31/+0.57 +0.50/+0.43 -0.44/-0.60 +0.09/+0.12
+    embarrassed   | +0.63/+0.50 +1.32/+0.77 +0.30/+0.21 -0.41/+0.17 +0.46/+0.39 -0.82/-0.66 +1.13/+0.75
+
+  --- FEAR/TERRIFIED vs ANXIOUS/APPREHENSIVE ---
+    Emotion       |        THR     UNCERT       OPEN     CONTAM      AGENT       PAST     SUDDEN     EFFORT
+    terrified     | +0.40/+0.50 +0.42/+0.90 +0.31/+0.28 +0.74/+0.64 -0.39/-0.50 +0.40/+0.23 +1.05/+0.83 +0.20/-0.42
+    afraid        | +0.34/+0.47 +0.40/+0.88 +0.44/+0.32 +0.75/+0.56 -0.36/-0.45 +0.30/+0.13 +0.76/+0.62 +0.18/-0.35
+    anxious       | +0.33/+0.06 +0.75/+0.79 +0.78/+0.62 +0.25/+0.44 -0.17/-0.33 -0.48/-0.25 -0.21/-0.08 +0.56/+0.38
+    apprehensive  | +0.08/-0.10 +0.94/+1.04 +0.99/+0.77 +0.46/+0.28 -0.28/-0.24 -0.28/-0.15 -0.08/+0.07 +0.26/+0.13
+
+  --- ANGER/ANNOYED/FURIOUS vs DISGUSTED ---
+    Emotion       |     CONTAM       FAIR      AGENT        THR        DEF       OPEN        BRK
+    angry         | +0.76/+0.82 -1.06/-1.21 +0.22/+0.22 +0.58/+0.61 +0.48/+0.35 +0.58/+0.60 +0.33/+0.25
+    annoyed       | +0.84/+1.00 -1.08/-1.25 +0.06/+0.09 +0.38/+0.27 +0.69/+0.60 +0.94/+1.00 +0.42/+0.42
+    furious       | +0.84/+0.63 -1.31/-1.25 +0.19/+0.35 +0.67/+0.59 +0.52/+0.49 +0.46/+0.63 +0.70/+0.37
+    disgusted     | +1.45/+0.93 -1.09/-1.17 -0.58/-0.35 +0.22/+0.71 +0.83/+0.74 +0.32/+0.51 +0.85/+0.74
+
+  --- SAD vs DEVASTATED vs LONELY vs DISAPPOINTED ---
+    Emotion       |       GOAL        THR        OBS       OPEN        DEF       FAIR       PAST        KIN     SELF_C
+    sad           | -0.88/-0.95 +0.28/+0.16 -0.36/-0.09 +0.66/+0.45 -0.05/+0.13 -0.21/-0.30 +0.20/+0.13 +0.01/-0.16 -0.18/-0.06
+    devastated    | -0.89/-1.05 +0.69/+0.79 -0.11/+0.15 +0.39/+0.30 +0.03/-0.05 -0.47/-0.55 +0.41/+0.27 -0.00/+0.24 -0.20/-0.06
+    lonely        | -0.78/-0.66 +0.05/-0.30 -0.92/-0.72 +0.85/+0.46 +0.06/+0.11 -0.21/-0.16 +0.09/+0.22 +0.27/+0.15 +0.46/+0.13
+    disappointed  | -1.20/-1.08 +0.34/+0.35 -0.05/+0.12 +0.63/+0.59 +0.52/+0.52 -0.88/-0.87 -0.23/-0.22 -0.17/-0.05 +0.16/+0.32
+
+  --- SURPRISED vs ANTICIPATING vs HOPEFUL ---
+    Emotion       |     SUDDEN        BRK     EFFORT       GOAL       PAST     UNCERT       OPEN
+    surprised     | +0.52/+0.20 +0.53/+0.41 -0.95/-0.43 +0.43/+0.32 +0.14/-0.03 -0.31/-0.12 -0.47/-0.45
+    anticipating  | -0.67/-0.27 -0.42/-0.32 +0.06/+0.01 +0.61/+0.28 -1.13/-0.64 +0.06/+0.22 +0.04/+0.15
+    hopeful       | -0.70/-0.61 -0.40/-0.57 +0.48/+0.27 +0.65/+0.73 -0.92/-0.82 -0.05/-0.09 -0.13/-0.10
+
+  --- JEALOUS vs ENVIOUS/RIVALRY ---
+    Emotion       |      RIVAL        THR        KIN       CARE      AGENT       SELF       FAIR       GOAL
+    jealous       | +1.50/+0.70 +0.20/-0.26 -0.09/-0.35 -0.69/-0.67 +0.46/+0.42 -0.32/-0.36 -0.31/-0.35 -0.27/-0.03
+    furious       | +0.84/+0.64 +0.67/+0.59 -0.40/-0.26 -0.98/-0.58 +0.19/+0.35 -0.00/-0.17 -1.31/-1.25 -0.86/-0.78
+    disappointed  | +1.16/+0.90 +0.34/+0.35 -0.17/-0.05 -0.94/-0.64 -0.41/-0.06 +0.25/+0.30 -0.88/-0.87 -1.20/-1.08
+
+  --- NOSTALGIC vs SENTIMENTAL vs GRATEFUL vs CONTENT ---
+    Emotion       |       PAST        KIN       GOAL        THR      SCALE       CARE        OBS     EFFORT
+    nostalgic     | +1.95/+2.28 +0.52/+0.52 +0.41/+0.48 -1.13/-0.65 +0.43/+0.46 +0.24/+0.15 +0.24/+0.40 +0.05/+0.20
+    sentimental   | +1.41/+1.50 +0.71/+0.46 +0.13/+0.08 -0.83/-0.57 +0.21/+0.29 +0.58/+0.40 -0.11/+0.11 -0.11/+0.10
+    grateful      | -0.17/+0.02 +0.30/+0.20 +0.91/+1.19 -0.27/-0.32 +0.31/+0.02 +1.19/+0.82 -0.04/-0.12 -0.21/+0.07
+    content       | -0.18/-0.27 +0.39/+0.23 +1.13/+1.10 -0.99/-0.90 +0.22/+0.26 +0.58/+0.28 -0.45/-0.46 +0.15/+0.42
+
+  --- PROUD vs CONFIDENT vs IMPRESSED vs PREPARED ---
+    Emotion       |     EFFORT       SELF     SELF_C       CARE        OBS       GOAL     UNCERT     SUDDEN
+    proud         | +0.43/+0.98 -0.38/-0.45 -0.42/-0.36 +0.97/+0.59 +0.30/-0.21 +1.06/+1.08 -0.86/-0.83 -0.40/-0.35
+    confident     | +0.59/+0.92 +0.38/+0.40 +0.53/+0.49 +0.42/-0.11 +0.54/-0.20 +1.04/+0.86 -0.57/-0.46 -0.78/-0.63
+    impressed     | +0.19/+0.39 -0.64/-0.63 -0.78/-0.54 +0.52/+0.34 +0.26/+0.10 +0.91/+1.02 -0.78/-0.68 -0.06/-0.09
+    prepared      | +0.40/+0.88 +0.14/+0.14 +0.23/+0.22 +0.12/+0.17 +0.15/-0.13 +0.79/+0.56 -0.63/-0.57 -0.79/-0.57
+
+======================================================================================================
+4F. ACTUAL REAL HUMAN STORIES BEHIND THE 8 WILDEST CONTRADICTIONS (Consensus Mistral+OLMo-2 Top Firing!)
+======================================================================================================
+
+  * guilty (why high AGENT & low OBS, low SELF_CAUSE?):
+    [AGENT=+1.62] We were over at our friend's house for a dinner and I was in the kitchen helping her cook. I had melted butter in a baking dish to make dessert, and I
+    [AGENT=+1.57] I told something to someone that I had promised to keep a secret.
+    [AGENT=+1.51] I stole a shirt I liked from my friend.
+
+  * ashamed (why high SELF_CAUSE & RIVAL, low OBS?):
+    [SELF_CAUSE=+2.14] I was shopping at the grocery store when I noticed my fly was undone.
+    [SELF_CAUSE=+2.06] I had sex with somebody that I hate. I feel terrible about myself and my values.
+    [SELF_CAUSE=+1.93] Recently, I began working at a job location that I am uninterested in. I accepted the job in order to please my father, as well as for the money. I am
+
+  * terrified (why high CONTAM & low AGENT?):
+    [CONTAM=+1.90] I am so scared to live in my neighborhood. There is people that come around shooting their guns.
+    [CONTAM=+1.82] Young children need to stay far away from me!
+    [CONTAM=+1.68] I really do not like being around spiders.
+
+  * surprised (why huge -EFFORT & +GOAL?):
+    [EFFORT=-3.25] I never buy scratch off tickets but decided to stop by the store and grab a couple the other day. I waited til I got home to scratch it and ended up w
+    [EFFORT=-2.62] I recently won a $100 on a scratch off! I never win so I was really taken back.
+    [EFFORT=-2.33] Recently I was at my mother-in-laws and she surprised me by buying me some organizational stuff for my house. She knows how much I love to organize an
+
+  * jealous (why -KIN, -SELF, +RIVAL, zero THR?):
+    [RIVAL=+3.90] I've been trying really hard to get a promotion at my company but they just hired someone to fill that spot from outside of the company.
+    [RIVAL=+3.50] My co-worker discovered the cure for type two diabetes before me, and I just can't believe it. It was supposed to be my Nobel Prize, not his. Now my d
+    [RIVAL=+3.48] I really wanted to get the part in the school rendition of a play. But my friend got it.
+
+  * annoyed (why huge +CONTAM, +OPEN, -FAIR?):
+    [CONTAM=+2.33] my cat still has his claws. He has begun scratching the chair I sit in to get my attention. He is so bad.
+    [CONTAM=+2.28] It really bothers me when people let their toddler run around the mall. None the less smelling like a litter box that hasn't been cleaned in a month.
+    [CONTAM=+1.98] I love my cat, but she is driving me crazy constantly rubbing up against my face. I have so much cat hair in my nose.
+
+  * nostalgic (why +GOAL & huge -THR instead of sadness?):
+    [GOAL=+1.55] I used to watch the original Sailor Moon when I was younger, and when the reboot started, I got to share it with my daughters.
+    [GOAL=+1.24] Every year around Christmas time, I think back to the good old days. All of our neighbors would get together and someone would dress up as Santa. It w
+    [GOAL=+1.19] I heard a lot of cool songs on a radio station I usually don't listen to. It really took me back to the 90s.
+
+  * proud (why negative SELF & SELF_CAUSE?):
+    [SELF_CAUSE=-1.52] My brother graduated college from a prestigious school.
+    [SELF_CAUSE=-1.49] My sister graduated from college after a long road of persistence and determination.
+    [SELF_CAUSE=-1.48] My sister opened up her own retail store.
