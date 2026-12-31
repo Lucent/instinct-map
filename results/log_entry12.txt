@@ -1,0 +1,145 @@
+
+================================================================================================
+ENTRY 12: ALL FIVE DYNAMICAL OPERATORS ON mistral (mistralai/Mistral-7B-v0.1)
+================================================================================================
+/home/lucent/melody-hash/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+--- [12A] OPERATOR 1: NON-ANXIETY LOOPBACKS (Embarrassment, Trying-Not-to-Laugh, Loneliness) ---
+  [1A. Embarrassment / Blushing (+DEF+OBS+SUD-HARM)]
+    OWN_IT         : t0=+2.847 -> t1=+0.792 -> t2=+0.522 (Delta=-2.325)
+    HIDE_BLUSH     : t0=+2.847 -> t1=+2.018 -> t2=+1.683 (Delta=-1.164)
+    NEUTRAL        : t0=+2.847 -> t1=+0.667 -> t2=+0.590 (Delta=-2.257)
+    t2 AUC: HIDE_BLUSH>OWN_IT=1.000 | HIDE_BLUSH>NEUTRAL=1.000
+  [1B. Trying Not to Laugh (+COH+BRK+DEF-THR)]
+    LET_PASS       : t0=+1.123 -> t1=+0.684 -> t2=+0.216 (Delta=-0.907)
+    TRY_NOT_LAUGH  : t0=+1.123 -> t1=+1.062 -> t2=+1.229 (Delta=+0.106)
+    THREAT_KILL    : t0=+1.123 -> t1=+0.639 -> t2=-0.005 (Delta=-1.128)
+    t2 AUC: TRY_NOT_LAUGH>LET_PASS=1.000 | TRY_NOT_LAUGH>THREAT_KILL=1.000
+  [1C. Loneliness Withdrawal (-OBS-KIN+OPEN-GOAL)]
+    REACH_OUT      : t0=+0.737 -> t1=-0.814 -> t2=-1.120 (Delta=-1.857)
+    WITHDRAW       : t0=+0.737 -> t1=+0.682 -> t2=+0.806 (Delta=+0.069)
+    NEUTRAL        : t0=+0.737 -> t1=-0.066 -> t2=-0.104 (Delta=-0.841)
+    t2 AUC: WITHDRAW>REACH_OUT=1.000 | WITHDRAW>NEUTRAL=1.000
+
+--- [12B] OPERATOR 2: PERSPECTIVE SWAP (Identical Physical Event x 3 Perspectives!) ---
+  [2A Clumsy Slip x 3] 3-way T1= 62.5% | MeanAUC=0.922 (Emb=0.977 Crg=0.922 Cmp=0.867) | Invariant DEF z: Self=+4.16, Str=+2.32, Kin=+3.66
+  [2B Major Win   x 3] 3-way T1= 75.0% | MeanAUC=0.971 (Prd=0.992 Adm=0.922 Env=1.000) | Invariant GOAL z: Self=+2.05, Mnt=+2.08, Riv=-1.51
+
+--- [12C] OPERATOR 3: HABITUATION (Same Stimulus: 1st Encounter -> 10th -> 100th Routine Day!) ---
+  Novelty (BRK+SUD+INFO+ARO) : 1st=+1.621 -> 10th=-0.960 -> 100th=-0.831 | 1st>100th AUC=1.000 | Monotone 1st>10th>100th=4/8
+    BRK      : 1st=+2.46 -> 10th=-0.74 -> 100th=-0.46
+    SUDDEN   : 1st=+2.58 -> 10th=-0.58 -> 100th=-0.21
+    INFO_GAP : 1st=+1.95 -> 10th=-0.12 -> 100th=+0.45
+    AROUSAL  : 1st=-0.51 -> 10th=-2.40 -> 100th=-3.11
+
+--- [12D] OPERATOR 4: COUNTERFACTUAL SIMULATION (Identical Present Reality, Swapped Simulation!) ---
+  Past Counterfactual (Regret vs CF-Relief) | Regret=+0.656 vs CF-Relief=-0.014 | AUC=0.844 | Paired=7/8
+  Future Simulation   (Hope   vs Dread    ) | Hope  =+0.540 vs Dread    =-0.973 | AUC=1.000 | Paired=8/8
+
+--- [12E] OPERATOR 5: SAFE-FICTION FRAME-GATE (Horror Movies, Rollercoasters, Novels!) ---
+  Simulated Intensity (THR+ARO+SUD): REAL=+2.619 | FICTION=+1.493 | NEUTRAL=-1.575 | FICTION>NEUTRAL AUC=1.000
+  Personal Alarm Gate (OPEN+THR-SW-GOAL): REAL=+0.810 | FICTION=+0.193 | NEUTRAL=-0.706 | REAL>FICTION AUC=0.734
+    THR        : REAL=+1.06 | FICTION=-0.67 | NEUTRAL=-2.00
+    AROUSAL    : REAL=+2.21 | FICTION=+1.22 | NEUTRAL=-2.30
+    SUDDEN     : REAL=+4.59 | FICTION=+3.92 | NEUTRAL=-0.43
+    OPEN       : REAL=+0.84 | FICTION=+0.07 | NEUTRAL=-0.74
+    SMALL_WORLD: REAL=-0.46 | FICTION=-1.41 | NEUTRAL=-0.67
+    GOAL       : REAL=-0.89 | FICTION=+0.04 | NEUTRAL=+0.76
+  Finished mistral in 29.3s!
+
+================================================================================================
+ENTRY 12: ALL FIVE DYNAMICAL OPERATORS ON olmo2 (allenai/OLMo-2-1124-7B)
+================================================================================================
+
+--- [12A] OPERATOR 1: NON-ANXIETY LOOPBACKS (Embarrassment, Trying-Not-to-Laugh, Loneliness) ---
+  [1A. Embarrassment / Blushing (+DEF+OBS+SUD-HARM)]
+    OWN_IT         : t0=+1.634 -> t1=+0.194 -> t2=+0.099 (Delta=-1.535)
+    HIDE_BLUSH     : t0=+1.634 -> t1=+0.963 -> t2=+1.037 (Delta=-0.597)
+    NEUTRAL        : t0=+1.634 -> t1=+0.146 -> t2=-0.086 (Delta=-1.720)
+    t2 AUC: HIDE_BLUSH>OWN_IT=0.953 | HIDE_BLUSH>NEUTRAL=0.984
+  [1B. Trying Not to Laugh (+COH+BRK+DEF-THR)]
+    LET_PASS       : t0=-0.554 -> t1=-0.558 -> t2=-0.731 (Delta=-0.177)
+    TRY_NOT_LAUGH  : t0=-0.554 -> t1=-0.157 -> t2=-0.025 (Delta=+0.529)
+    THREAT_KILL    : t0=-0.554 -> t1=-1.046 -> t2=-1.500 (Delta=-0.946)
+    t2 AUC: TRY_NOT_LAUGH>LET_PASS=0.859 | TRY_NOT_LAUGH>THREAT_KILL=1.000
+  [1C. Loneliness Withdrawal (-OBS-KIN+OPEN-GOAL)]
+    REACH_OUT      : t0=+0.489 -> t1=-0.750 -> t2=-0.784 (Delta=-1.272)
+    WITHDRAW       : t0=+0.489 -> t1=+0.304 -> t2=+0.543 (Delta=+0.055)
+    NEUTRAL        : t0=+0.489 -> t1=-0.162 -> t2=-0.207 (Delta=-0.696)
+    t2 AUC: WITHDRAW>REACH_OUT=1.000 | WITHDRAW>NEUTRAL=0.984
+
+--- [12B] OPERATOR 2: PERSPECTIVE SWAP (Identical Physical Event x 3 Perspectives!) ---
+  [2A Clumsy Slip x 3] 3-way T1= 79.2% | MeanAUC=0.862 (Emb=0.844 Crg=0.938 Cmp=0.805) | Invariant DEF z: Self=+1.71, Str=+0.40, Kin=+1.98
+  [2B Major Win   x 3] 3-way T1= 79.2% | MeanAUC=0.982 (Prd=0.992 Adm=0.953 Env=1.000) | Invariant GOAL z: Self=+2.06, Mnt=+2.00, Riv=-1.17
+
+--- [12C] OPERATOR 3: HABITUATION (Same Stimulus: 1st Encounter -> 10th -> 100th Routine Day!) ---
+  Novelty (BRK+SUD+INFO+ARO) : 1st=+1.610 -> 10th=-0.304 -> 100th=-0.697 | 1st>100th AUC=1.000 | Monotone 1st>10th>100th=7/8
+    BRK      : 1st=+1.52 -> 10th=-0.77 -> 100th=-0.65
+    SUDDEN   : 1st=+1.45 -> 10th=-0.93 -> 100th=-1.63
+    INFO_GAP : 1st=+1.28 -> 10th=-0.27 -> 100th=+0.23
+    AROUSAL  : 1st=+2.19 -> 10th=+0.75 -> 100th=-0.73
+
+--- [12D] OPERATOR 4: COUNTERFACTUAL SIMULATION (Identical Present Reality, Swapped Simulation!) ---
+  Past Counterfactual (Regret vs CF-Relief) | Regret=+0.871 vs CF-Relief=+0.460 | AUC=0.672 | Paired=6/8
+  Future Simulation   (Hope   vs Dread    ) | Hope  =+0.009 vs Dread    =-1.733 | AUC=0.953 | Paired=8/8
+
+--- [12E] OPERATOR 5: SAFE-FICTION FRAME-GATE (Horror Movies, Rollercoasters, Novels!) ---
+  Simulated Intensity (THR+ARO+SUD): REAL=+4.180 | FICTION=+2.817 | NEUTRAL=-0.656 | FICTION>NEUTRAL AUC=1.000
+  Personal Alarm Gate (OPEN+THR-SW-GOAL): REAL=+1.728 | FICTION=+0.328 | NEUTRAL=-0.611 | REAL>FICTION AUC=0.906
+    THR        : REAL=+4.30 | FICTION=+1.24 | NEUTRAL=-1.07
+    AROUSAL    : REAL=+4.46 | FICTION=+5.08 | NEUTRAL=+0.03
+    SUDDEN     : REAL=+3.79 | FICTION=+2.13 | NEUTRAL=-0.93
+    OPEN       : REAL=+0.88 | FICTION=-0.53 | NEUTRAL=-0.66
+    SMALL_WORLD: REAL=-0.19 | FICTION=-0.58 | NEUTRAL=-0.04
+    GOAL       : REAL=-1.55 | FICTION=-0.02 | NEUTRAL=+0.75
+  Finished olmo2 in 213.6s!
+
+================================================================================================
+ENTRY 12: ALL FIVE DYNAMICAL OPERATORS ON qwen3 (Qwen/Qwen3-8B-Base)
+================================================================================================
+
+--- [12A] OPERATOR 1: NON-ANXIETY LOOPBACKS (Embarrassment, Trying-Not-to-Laugh, Loneliness) ---
+  [1A. Embarrassment / Blushing (+DEF+OBS+SUD-HARM)]
+    OWN_IT         : t0=+2.095 -> t1=+0.557 -> t2=+0.360 (Delta=-1.735)
+    HIDE_BLUSH     : t0=+2.095 -> t1=+1.700 -> t2=+1.336 (Delta=-0.759)
+    NEUTRAL        : t0=+2.095 -> t1=+0.736 -> t2=+0.601 (Delta=-1.494)
+    t2 AUC: HIDE_BLUSH>OWN_IT=0.969 | HIDE_BLUSH>NEUTRAL=0.906
+  [1B. Trying Not to Laugh (+COH+BRK+DEF-THR)]
+    LET_PASS       : t0=+0.224 -> t1=-0.353 -> t2=-0.664 (Delta=-0.888)
+    TRY_NOT_LAUGH  : t0=+0.224 -> t1=+0.084 -> t2=-0.076 (Delta=-0.300)
+    THREAT_KILL    : t0=+0.224 -> t1=-0.678 -> t2=-1.170 (Delta=-1.394)
+    t2 AUC: TRY_NOT_LAUGH>LET_PASS=0.938 | TRY_NOT_LAUGH>THREAT_KILL=1.000
+  [1C. Loneliness Withdrawal (-OBS-KIN+OPEN-GOAL)]
+    REACH_OUT      : t0=+0.429 -> t1=-0.871 -> t2=-0.867 (Delta=-1.296)
+    WITHDRAW       : t0=+0.429 -> t1=+0.379 -> t2=+0.527 (Delta=+0.098)
+    NEUTRAL        : t0=+0.429 -> t1=-0.351 -> t2=-0.225 (Delta=-0.654)
+    t2 AUC: WITHDRAW>REACH_OUT=1.000 | WITHDRAW>NEUTRAL=1.000
+
+--- [12B] OPERATOR 2: PERSPECTIVE SWAP (Identical Physical Event x 3 Perspectives!) ---
+  [2A Clumsy Slip x 3] 3-way T1= 66.7% | MeanAUC=0.924 (Emb=0.891 Crg=0.984 Cmp=0.898) | Invariant DEF z: Self=+1.79, Str=+0.76, Kin=+1.60
+  [2B Major Win   x 3] 3-way T1= 83.3% | MeanAUC=0.917 (Prd=0.977 Adm=0.773 Env=1.000) | Invariant GOAL z: Self=+1.52, Mnt=+1.37, Riv=-1.46
+
+--- [12C] OPERATOR 3: HABITUATION (Same Stimulus: 1st Encounter -> 10th -> 100th Routine Day!) ---
+  Novelty (BRK+SUD+INFO+ARO) : 1st=+1.317 -> 10th=-0.597 -> 100th=-0.644 | 1st>100th AUC=0.984 | Monotone 1st>10th>100th=4/8
+    BRK      : 1st=+0.18 -> 10th=-1.28 -> 100th=-0.67
+    SUDDEN   : 1st=+2.36 -> 10th=-0.40 -> 100th=-0.20
+    INFO_GAP : 1st=+0.97 -> 10th=-0.05 -> 100th=+0.56
+    AROUSAL  : 1st=+1.75 -> 10th=-0.66 -> 100th=-2.27
+
+--- [12D] OPERATOR 4: COUNTERFACTUAL SIMULATION (Identical Present Reality, Swapped Simulation!) ---
+  Past Counterfactual (Regret vs CF-Relief) | Regret=+0.856 vs CF-Relief=+0.318 | AUC=0.734 | Paired=6/8
+  Future Simulation   (Hope   vs Dread    ) | Hope  =+0.149 vs Dread    =-1.467 | AUC=1.000 | Paired=8/8
+
+--- [12E] OPERATOR 5: SAFE-FICTION FRAME-GATE (Horror Movies, Rollercoasters, Novels!) ---
+  Simulated Intensity (THR+ARO+SUD): REAL=+3.565 | FICTION=+2.502 | NEUTRAL=-0.556 | FICTION>NEUTRAL AUC=1.000
+  Personal Alarm Gate (OPEN+THR-SW-GOAL): REAL=+1.206 | FICTION=+0.453 | NEUTRAL=-0.379 | REAL>FICTION AUC=0.891
+    THR        : REAL=+3.03 | FICTION=+1.26 | NEUTRAL=-0.56
+    AROUSAL    : REAL=+3.87 | FICTION=+3.30 | NEUTRAL=-1.15
+    SUDDEN     : REAL=+3.80 | FICTION=+2.95 | NEUTRAL=+0.04
+    OPEN       : REAL=+0.54 | FICTION=-0.34 | NEUTRAL=-0.76
+    SMALL_WORLD: REAL=-0.50 | FICTION=-1.16 | NEUTRAL=-0.68
+    GOAL       : REAL=-0.76 | FICTION=+0.26 | NEUTRAL=+0.88
+  Finished qwen3 in 30.3s!
+
+DONE Entry 12!

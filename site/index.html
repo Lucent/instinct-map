@@ -646,12 +646,12 @@ footer {
             <tr><td>Pythia-6.9B</td><td class="n hi">95.7%</td><td class="n hi">96.3%</td><td class="n hi">96.1%</td><td class="n diag">100%</td></tr>
           </tbody>
         </table>
-        <div class="Cap">Mean retention: <strong>95.2%</strong> (2-hop: 99.2%) vs. 300× random wrong-key rotations at <strong>0.500 ± 0.014</strong>. The same neutral-data alignment held across all three sensory modalities: <strong>hearing</strong> (92.2% across 3 audio models), <strong>language</strong> (95.2% emotion, 76.1% humor), and <strong>vision</strong> (<strong>99.4%</strong> across pure-vision DINOv2-base, CLIP-ViT-B/32, and CLIP-ViT-L/14 cut strictly on 240 abstract scenes, vs. untrained ViT 0.46–0.50).</div>
+        <div class="Cap">Mean retention: <strong>95.2%</strong> (2-hop: 99.2%) vs. 300× random wrong-key rotations at <strong>0.500 ± 0.014</strong>. The same neutral-data alignment held across all three sensory modalities on real human data: <strong>hearing</strong> (92.2% across 3 audio models), <strong>language</strong> (95.2% emotion, 76.1% humor), and <strong>vision</strong> (<strong>89.4%</strong> 1-hop and <strong>99.5%</strong> 2-hop on 1,000 real human-rated AVA photographs across pure-vision DINOv2-base, CLIP-ViT-B/32, and CLIP-ViT-L/14 aligned strictly on 500 unrated photos, vs. untrained ViT 0.025–0.050 and 50× wrong-key ~0.00).</div>
       </div>
     </div>
   </div>
 
-  <p>The vision test also checked whether pure visual coherence carries over to architectural honesty. In <code>DINOv2-base</code>—a self-supervised vision model trained with zero text—a <strong>single MLP neuron</strong> wired strictly on intact versus patch-shuffled abstract landscapes (zero buildings) separated proportionate vernacular houses from chaotic McMansion rooflines at <strong>1.000 AUC</strong> and symmetric forms from chaos at <strong>0.831</strong>, while rotating that zero-house coherence axis into <code>CLIP-ViT-L/14</code> via abstract scenes scored <strong>0.886</strong> on rooflines and <strong>0.991</strong> on symmetry.</p>
+  <p>In real human photography (<strong>AVA</strong>, 2,500 photographs averaging 210 human raters each), just <strong>16 binary MLP neurons</strong> in pure self-supervised <code>DINOv2-base</code> (trained with zero text) predict held-out human beauty at <code>r = +0.484</code> (<strong>0.851 AUC</strong>, 92% of the full 768-D model, vs. untrained <code>+0.082</code>), natural post-GELU MLP axes beat random orthogonal rotations 3 for 3 across vision families, and a zero-rating compositional balance anchor (level vs. tilted photos) predicts real human beauty zero-shot at <code>r = +0.271</code> (<code>0.712</code> AUC, <code>+5.3σ</code> over random). On procedural architecture, a single <code>DINOv2</code> coherence neuron (wired with zero houses) also separates proportionate vernacular houses from chaotic McMansion rooflines at <strong>1.000 AUC</strong>.</p>
   <p>Dense alignment and sparse MLP rediscovery also measure the <strong>same underlying axes</strong>: taking Model A’s dense anchor from Bank A, rotating it into Model B via strictly disjoint neutral news, and comparing it with Model B’s independently discovered 64-neuron MLP anchor from a completely different prompt bank yields strong 32-emotion centroid agreement across all 6 ordered pairs of Mistral, OLMo-2, and Qwen3 (<code>GOAL +0.93</code>, <code>CONTAM +0.80</code>, <code>THR +0.70</code>, <code>INFO_GAP +0.70</code>, <code>HARM +0.69</code>, <code>OPEN +0.63</code>).</p>
 </section>
 
@@ -813,18 +813,18 @@ footer {
   </div>
 
   <h3>Five dynamical operators over the same map</h3>
-  <p>Loopback is one of a tiny family of general operators that act on existing primary readouts without evolution wiring new emotion circuits:</p>
+  <p>Loopback is one of a tiny family of general operators that act on existing primary readouts without evolution wiring new emotion circuits. We tested all five with zero new training and zero emotion words across Mistral-7B, OLMo-2-7B, and Qwen3-8B (<code>results/log_entry12.txt</code>):</p>
   <dl class="Spec">
     <dt>Loopback (ignore or react → map update → re-read)</dt>
-    <dd>Positive feedback whenever hiding or reacting to an emotion's output feeds its own Layer-1 inputs: modern suppression anxiety, panic attacks (fear of a racing heart), blushing and stage fright (<code>+Watched + Status Drop</code>), social-withdrawal loneliness (<code>−Observers</code>), anger escalation, and even <em>trying not to laugh</em> in a solemn room.</dd>
+    <dd>Positive feedback whenever hiding or reacting to an emotion's output feeds its own Layer-1 inputs: suppression anxiety (<code>1.000</code> AUC), <strong>loneliness withdrawal</strong> (exact same U-shaped rebound across all 3 models, <code>1.000</code> AUC), <strong>blushing and stage fright</strong> (<code>0.95–1.00</code>), and positive-valence <strong>trying not to laugh</strong> in a solemn room (<code>0.86–1.00</code>, rebounding upward on the Humor circuit).</dd>
     <dt>Habituation (repeat static state → dampen gain)</dt>
-    <dd>The exact dual of loopback—negative feedback on unchanging repetition, producing boredom, the half-second loop veto in hearing, stale jokes, and hedonic adaptation.</dd>
+    <dd>The exact dual of loopback—negative feedback on unchanging repetition. Across 1st → 10th → 100th routine encounters of the same vivid stimulus, novelty (<code>BRK + SUDDEN + INFO_GAP + AROUSAL</code>) drops monotonically (<code>1st &gt; 100th</code> AUC <strong>0.98–1.00</strong> in all 3 models), mirroring the half-second loop veto in hearing.</dd>
     <dt>Derivative Δ(t) (velocity across a map update)</dt>
     <dd>Feelings defined by direction of travel rather than static coordinates: Relief (<code>−ΔThreat / −ΔOpen</code>), Epiphany (<code>−ΔInfo Gap + ΔCoherence</code>), Betrayal (<code>−ΔTrust</code>), and Disappointment (<code>−ΔGoal</code>).</dd>
     <dt>Perspective Swap (SELF ↔ OTHER, gated by Kinship vs. Rivalry)</dt>
-    <dd>Running the exact same readout on someone else's slot in the map turns Embarrassment into Cringe or Compassion, Goal Met into Admiration or Envy, and Status Drop into Schadenfreude.</dd>
-    <dt>Simulation &amp; Frame-Gate (read counterfactual or bracketed maps)</dt>
-    <dd>Running primary readouts on simulated past or future branches yields Regret, Dread, and Hope; bracketing the map as safe fiction lets Fear and Sadness fire during horror films, sad songs, and dark humor without triggering real escape.</dd>
+    <dd>Holding the physical event identical and swapping who occupies the <code>SELF</code> slot cleanly separates <em>Embarrassment / Cringe / Compassion</em> on a clumsy slip (<strong>0.86–0.92</strong> AUC, with <code>Status Drop</code> invariant) and <em>Pride / Admiration / Envy</em> on an award win (<strong>0.92–0.98</strong> AUC, <code>Envy = 1.000</code> in all 3 models—and when a rival wins, <code>Goal Met</code> flips egocentrically from <code>+2.0</code> to <code>−1.4</code>).</dd>
+    <dt>Simulation &amp; Safe-Fiction Frame-Gate (read counterfactual or bracketed maps)</dt>
+    <dd>Holding the present fact identical, reading simulated future branches separates <em>Hope vs. Dread</em> at <strong>0.95–1.00</strong> (<code>8/8</code> in every model; past <em>Regret vs. Relief</em> <code>0.67–0.84</code>). Bracketing danger as horror film, novel, or rollercoaster lets simulated intensity fire at full strength (<code>Fiction &gt; Neutral = 1.000</code>; in OLMo-2 <code>AROUSAL</code> is higher on fiction <code>+5.08</code> than real danger <code>+4.46</code>) while uncoupling personal emergency <code>OPEN</code> (<code>+0.88 → −0.53</code>) and <code>−GOAL</code> (<code>−1.55 → −0.02</code>).</dd>
   </dl>
   <p>Finally, re-running anchor selection across five checkpoints of <strong>Pythia-1.4B</strong> (0 to 300 billion tokens) lifts 32-emotion AUC from 0.61 to 0.79. Drag the slider to see both the above-chance 0B lexical baseline and the late rise of counterfactual <em>Relief</em> and secondhand <em>Cringe</em>:</p>
 
@@ -857,8 +857,8 @@ footer {
     <dd>Our experiments establish portable, causally active sparse readouts inside artificial predictive models. Specifying how mammalian sensory cues rediscover analogous cortical circuits locally during development remains the key theoretical bridge.</dd>
     <dt>Independently written, human-rated factorial stimuli</dt>
     <dd>Our clean 2×2 nostalgia and template-free Layer-3 benchmarks remove lexical and template shortcuts, yet formal publication will benefit from independently authored, human-rated factorial stories.</dd>
-    <dt>Unaccompanied chants, real-photo vision, and single-line comments</dt>
-    <dd>Putting Belonging and Pulse on separate capped walls lifted our 100% label-free audio readout to <strong>68.5%</strong> across 1,007 untouched Expanded NHS2 field songs (beating the music-labeled 46.3% baseline by 22.2 points, untrained 11.3%), just shy of 70% on unaccompanied chants; our vision roofline test used matched procedural architecture and should next be replicated on real architectural photography; single-line Reddit comments also lack explicit setup text for midpoint <code>Δ(t)</code>.</dd>
+    <dt>Unaccompanied chants and single-line comments</dt>
+    <dd>Putting Belonging and Pulse on separate capped walls lifted our 100% label-free audio readout to <strong>68.5%</strong> across 1,007 untouched Expanded NHS2 field songs (beating the music-labeled 46.3% baseline by 22.2 points, untrained 11.3%), just shy of 70% on unaccompanied chants; single-line Reddit comments also lack explicit setup text for midpoint <code>Δ(t)</code>.</dd>
   </dl>
 </section>
 
@@ -891,7 +891,7 @@ footer {
   </details>
 
   <details id="ledger">
-    <summary>Audited 25-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E12 emotion &amp; operators · V1 vision)</summary>
+    <summary>Audited 27-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E13 emotion &amp; operators · V1–V2 vision)</summary>
     <div class="Scroll">
       <table>
         <thead>
@@ -921,7 +921,9 @@ footer {
           <tr><td>E9</td><td>8-round Consensus Psychology vs. Map-Derived Showdown</td><td>instinct-map · entry5</td><td>8/8 wins in Mistral (0.603→0.755) &amp; 8/8 in OLMo-2 (0.569→0.736)</td><td>Untrained 3/8 (0.507 vs 0.487)</td><td class="TagOk">PASS</td></tr>
           <tr><td>E11</td><td>Exploratory mid-grind situation classification &amp; avoidance steering (not full Wiseman load test)</td><td>instinct-map · entry9</td><td>Synthetic 4-way 83–90%; Distrust/Tunnel avoidance steering −2.4σ to −7.7σ; positive Head-Up steering null (−0.2σ to +1.3σ)</td><td>5× matched rand; needs real cognitive-load task</td><td class="TagPart">PARTIAL</td></tr>
           <tr><td>E12</td><td>Loopback as a dynamical operator (L2 → L0 feedback, not a separate emotion)</td><td>instinct-map · entry11</td><td>U-shaped Suppression Trap: Dismiss &gt; Resolve 1.000 &amp; &gt; Neutral 0.986–1.000 in 3 families; real ED ΔI_anx 0.70–0.74; 3/3 models invent loopback verbatim</td><td>Neutral chores drop calmly; autonomous 20/30 seeds</td><td class="TagOk">PASS</td></tr>
-          <tr><td>V1</td><td>Third Modality (Vision): DINOv2 zero-house VIS_COH &amp; Cross-Family Plato’s Key</td><td>instinct-map · entry10</td><td>DINOv2 K=1 neuron: 1.000 Honest&gt;McMansion (0.831 Sym); Cross-family DINOv2↔CLIP Plato’s Key 99.4% (0.971–1.000)</td><td>naive_vit 0.46–0.50; 50× Wrong-Key ~0.50</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E13</td><td>All Five Dynamical Operators over existing 25 anchors (zero new training)</td><td>instinct-map · entry12</td><td>Non-anx Loopbacks 0.86–1.00 (Loneliness U-rebound, Trying-Not-to-Laugh, Blushing); Swap 0.86–0.98; Habit 0.98–1.00; Hope/Dread 0.95–1.00; Frame-Gate Fiction&gt;Neut 1.00 while uncoupling OPEN</td><td>Replicated identically across Mistral, OLMo-2, Qwen3</td><td class="TagOk">PASS</td></tr>
+          <tr><td>V1</td><td>Procedural Vision: DINOv2 zero-house VIS_COH &amp; Cross-Family Plato’s Key</td><td>instinct-map · entry10</td><td>DINOv2 K=1 neuron: 1.000 Honest&gt;McMansion (0.831 Sym); Cross-family DINOv2↔CLIP Plato’s Key 99.4% (0.971–1.000)</td><td>naive_vit 0.46–0.50; 50× Wrong-Key ~0.50</td><td class="TagOk">PASS</td></tr>
+          <tr><td>V2</td><td>Real Human Photographic Beauty (AVA, 2,500 real photos × 210 raters/photo)</td><td>instinct-map · entry13</td><td>DINOv2 (zero text!) K=16 ±1 MLP r=+.484 (0.851 AUC, 92% of full); Khosla 3/3; zero-rating Balance +.271 (+5.3σ); Cross-family Plato’s Key 89.4% 1-hop, 99.5% 2-hop</td><td>naive_vit K=16 +.082, transfer +.025–.050; 50× WK ~0.00</td><td class="TagOk">PASS</td></tr>
         </tbody>
       </table>
     </div>

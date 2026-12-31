@@ -1,0 +1,119 @@
+Decoding 2,500 real AVA photographs (mean votes=210/photo, score range 2.18..7.57)...
+Prepared all 2,500 AVA photos + structural corruptions in 12.2s!
+
+================================================================================================
+ENTRY 13 REAL AVA PHOTOGRAPHY: dinov2_base (facebook/dinov2-base)
+================================================================================================
+  [13A] ZERO-RATING STRUCTURAL ANCHORS -> ZERO-SHOT REAL HUMAN AVA BEAUTY (1,000 Held-Out Photos!):
+    VIS_COH (intact>shuf)    | K=16: r=+0.067 (AUC=0.545) | K=64: r=-0.004 (AUC=0.498) | K=256: r=+0.014 (AUC=0.507)
+    VIS_CLARITY (sharp>blur) | K=16: r=-0.040 (AUC=0.464) | K=64: r=-0.051 (AUC=0.456) | K=256: r=-0.029 (AUC=0.473)
+    VIS_BALANCE (level>tilt) | K=16: r=+0.021 (AUC=0.523) | K=64: r=+0.028 (AUC=0.531) | K=256: r=+0.078 (AUC=0.571)
+    3-Anchor STRUCT (zero-r) | K=16: r=+0.060 (AUC=0.547) | K=64: r=+0.093 (AUC=0.574) | K=256: r=+0.092 (AUC=0.570)
+    10x RANDOM 64 MLP        | r=-0.011+-0.047 (AUC=0.488+-0.029)
+  [13B] SUPERVISED BINARY (+/-1) BEAUTY MLP CIRCUITS (800 train -> 1,000 held-out AVA photos!):
+    Beauty MLP K=  1 (+/-1)  | Held-out AVA r=+0.239 | Top20>Bot20 AUC=0.689
+    Beauty MLP K=  4 (+/-1)  | Held-out AVA r=+0.394 | Top20>Bot20 AUC=0.809
+    Beauty MLP K= 16 (+/-1)  | Held-out AVA r=+0.484 | Top20>Bot20 AUC=0.851
+    Beauty MLP K= 64 (+/-1)  | Held-out AVA r=+0.466 | Top20>Bot20 AUC=0.831
+    Beauty MLP K=256 (+/-1)  | Held-out AVA r=+0.377 | Top20>Bot20 AUC=0.769
+    Full Dense Residual (768-D)| Held-out AVA r=+0.528 | Top20>Bot20 AUC=0.877
+  [13B-Khosla] Layer L07/12 (3072 MLP neurons, top-64 +/-1):
+    NATURAL MLP basis : AVA r=+0.340 | Top20>Bot20=0.752 | corr-kurtosis=+0.23
+    ROTATED MLP basis : AVA r=+0.283 | Top20>Bot20=0.705 | corr-kurtosis=-0.20
+  Finished dinov2_base in 11.9s!
+
+================================================================================================
+ENTRY 13 REAL AVA PHOTOGRAPHY: clip_vit_b32 (laion/CLIP-ViT-B-32-laion2B-s34B-b79K)
+================================================================================================
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: laion/CLIP-ViT-B-32-laion2B-s34B-b79K
+
+  [13A] ZERO-RATING STRUCTURAL ANCHORS -> ZERO-SHOT REAL HUMAN AVA BEAUTY (1,000 Held-Out Photos!):
+    VIS_COH (intact>shuf)    | K=16: r=+0.027 (AUC=0.512) | K=64: r=-0.035 (AUC=0.476) | K=256: r=-0.020 (AUC=0.478)
+    VIS_CLARITY (sharp>blur) | K=16: r=+0.127 (AUC=0.579) | K=64: r=+0.164 (AUC=0.608) | K=256: r=+0.167 (AUC=0.614)
+    VIS_BALANCE (level>tilt) | K=16: r=+0.108 (AUC=0.587) | K=64: r=+0.150 (AUC=0.625) | K=256: r=+0.177 (AUC=0.642)
+    3-Anchor STRUCT (zero-r) | K=16: r=+0.159 (AUC=0.605) | K=64: r=+0.193 (AUC=0.630) | K=256: r=+0.203 (AUC=0.641)
+    10x RANDOM 64 MLP        | r=-0.010+-0.047 (AUC=0.495+-0.044)
+  [13B] SUPERVISED BINARY (+/-1) BEAUTY MLP CIRCUITS (800 train -> 1,000 held-out AVA photos!):
+    Beauty MLP K=  1 (+/-1)  | Held-out AVA r=+0.292 | Top20>Bot20 AUC=0.739
+    Beauty MLP K=  4 (+/-1)  | Held-out AVA r=+0.384 | Top20>Bot20 AUC=0.791
+    Beauty MLP K= 16 (+/-1)  | Held-out AVA r=+0.413 | Top20>Bot20 AUC=0.800
+    Beauty MLP K= 64 (+/-1)  | Held-out AVA r=+0.428 | Top20>Bot20 AUC=0.807
+    Beauty MLP K=256 (+/-1)  | Held-out AVA r=+0.370 | Top20>Bot20 AUC=0.769
+    Full Dense Residual (768-D)| Held-out AVA r=+0.588 | Top20>Bot20 AUC=0.921
+  [13B-Khosla] Layer L07/12 (3072 MLP neurons, top-64 +/-1):
+    NATURAL MLP basis : AVA r=+0.347 | Top20>Bot20=0.752 | corr-kurtosis=+0.24
+    ROTATED MLP basis : AVA r=+0.303 | Top20>Bot20=0.711 | corr-kurtosis=-0.09
+  Finished clip_vit_b32 in 5.2s!
+
+================================================================================================
+ENTRY 13 REAL AVA PHOTOGRAPHY: clip_vit_l14 (openai/clip-vit-large-patch14)
+================================================================================================
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: openai/clip-vit-large-patch14
+
+  [13A] ZERO-RATING STRUCTURAL ANCHORS -> ZERO-SHOT REAL HUMAN AVA BEAUTY (1,000 Held-Out Photos!):
+    VIS_COH (intact>shuf)    | K=16: r=+0.034 (AUC=0.519) | K=64: r=+0.072 (AUC=0.542) | K=256: r=+0.048 (AUC=0.522)
+    VIS_CLARITY (sharp>blur) | K=16: r=+0.104 (AUC=0.580) | K=64: r=+0.195 (AUC=0.638) | K=256: r=+0.205 (AUC=0.644)
+    VIS_BALANCE (level>tilt) | K=16: r=+0.210 (AUC=0.661) | K=64: r=+0.271 (AUC=0.712) | K=256: r=+0.269 (AUC=0.711)
+    3-Anchor STRUCT (zero-r) | K=16: r=+0.202 (AUC=0.650) | K=64: r=+0.240 (AUC=0.673) | K=256: r=+0.239 (AUC=0.673)
+    10x RANDOM 64 MLP        | r=-0.001+-0.051 (AUC=0.500+-0.035)
+  [13B] SUPERVISED BINARY (+/-1) BEAUTY MLP CIRCUITS (800 train -> 1,000 held-out AVA photos!):
+    Beauty MLP K=  1 (+/-1)  | Held-out AVA r=+0.293 | Top20>Bot20 AUC=0.723
+    Beauty MLP K=  4 (+/-1)  | Held-out AVA r=+0.353 | Top20>Bot20 AUC=0.757
+    Beauty MLP K= 16 (+/-1)  | Held-out AVA r=+0.473 | Top20>Bot20 AUC=0.834
+    Beauty MLP K= 64 (+/-1)  | Held-out AVA r=+0.474 | Top20>Bot20 AUC=0.834
+    Beauty MLP K=256 (+/-1)  | Held-out AVA r=+0.423 | Top20>Bot20 AUC=0.803
+    Full Dense Residual (1024-D)| Held-out AVA r=+0.644 | Top20>Bot20 AUC=0.940
+  [13B-Khosla] Layer L06/24 (4096 MLP neurons, top-64 +/-1):
+    NATURAL MLP basis : AVA r=+0.313 | Top20>Bot20=0.722 | corr-kurtosis=+1.11
+    ROTATED MLP basis : AVA r=+0.298 | Top20>Bot20=0.703 | corr-kurtosis=-0.39
+  Finished clip_vit_l14 in 12.2s!
+
+================================================================================================
+ENTRY 13 REAL AVA PHOTOGRAPHY: naive_vit (facebook/dinov2-base)
+================================================================================================
+  [13A] ZERO-RATING STRUCTURAL ANCHORS -> ZERO-SHOT REAL HUMAN AVA BEAUTY (1,000 Held-Out Photos!):
+    VIS_COH (intact>shuf)    | K=16: r=-0.057 (AUC=0.481) | K=64: r=-0.063 (AUC=0.475) | K=256: r=-0.057 (AUC=0.480)
+    VIS_CLARITY (sharp>blur) | K=16: r=+0.056 (AUC=0.520) | K=64: r=+0.060 (AUC=0.524) | K=256: r=+0.063 (AUC=0.527)
+    VIS_BALANCE (level>tilt) | K=16: r=+0.010 (AUC=0.486) | K=64: r=+0.012 (AUC=0.487) | K=256: r=+0.014 (AUC=0.487)
+    3-Anchor STRUCT (zero-r) | K=16: r=+0.028 (AUC=0.479) | K=64: r=+0.022 (AUC=0.478) | K=256: r=+0.007 (AUC=0.473)
+    10x RANDOM 64 MLP        | r=+0.020+-0.047 (AUC=0.511+-0.036)
+  [13B] SUPERVISED BINARY (+/-1) BEAUTY MLP CIRCUITS (800 train -> 1,000 held-out AVA photos!):
+    Beauty MLP K=  1 (+/-1)  | Held-out AVA r=+0.056 | Top20>Bot20 AUC=0.543
+    Beauty MLP K=  4 (+/-1)  | Held-out AVA r=+0.063 | Top20>Bot20 AUC=0.556
+    Beauty MLP K= 16 (+/-1)  | Held-out AVA r=+0.082 | Top20>Bot20 AUC=0.578
+    Beauty MLP K= 64 (+/-1)  | Held-out AVA r=+0.085 | Top20>Bot20 AUC=0.567
+    Beauty MLP K=256 (+/-1)  | Held-out AVA r=+0.079 | Top20>Bot20 AUC=0.564
+    Full Dense Residual (768-D)| Held-out AVA r=+0.095 | Top20>Bot20 AUC=0.585
+  [13B-Khosla] Layer L12/12 (3072 MLP neurons, top-64 +/-1):
+    NATURAL MLP basis : AVA r=+0.078 | Top20>Bot20=0.562 | corr-kurtosis=-0.57
+    ROTATED MLP basis : AVA r=+0.081 | Top20>Bot20=0.557 | corr-kurtosis=-0.39
+  Finished naive_vit in 6.5s!
+
+================================================================================================
+ENTRY 13C: CROSS-FAMILY REAL-PHOTO VISION PLATO'S KEY (Cut STRICTLY on 500 UNRATED AVA Photos!)
+================================================================================================
+  Native dinov2_base   (128-D) | Held-out AVA r=+0.513 | Top20>Bot20 AUC=0.867
+  Native clip_vit_b32  (128-D) | Held-out AVA r=+0.596 | Top20>Bot20 AUC=0.926
+  Native clip_vit_l14  (128-D) | Held-out AVA r=+0.642 | Top20>Bot20 AUC=0.938
+  Native naive_vit     (128-D) | Held-out AVA r=+0.088 | Top20>Bot20 AUC=0.579
+  dinov2_base   -> clip_vit_b32  | KeyCos=+0.646 | AVA r=+0.536 ( 89.9% ret) | AUC=0.892 | 50x WK=+0.003+-0.121
+  dinov2_base   -> clip_vit_l14  | KeyCos=+0.579 | AVA r=+0.582 ( 90.6% ret) | AUC=0.906 | 50x WK=-0.002+-0.145
+  dinov2_base   -> naive_vit     | KeyCos=+0.215 | AVA r=+0.025 ( 27.8% ret) | AUC=0.516 | 50x WK=-0.002+-0.052
+  clip_vit_b32  -> dinov2_base   | KeyCos=+0.646 | AVA r=+0.429 ( 83.7% ret) | AUC=0.817 | 50x WK=-0.016+-0.086
+  clip_vit_b32  -> clip_vit_l14  | KeyCos=+0.698 | AVA r=+0.590 ( 91.8% ret) | AUC=0.899 | 50x WK=-0.031+-0.121
+  clip_vit_b32  -> naive_vit     | KeyCos=+0.242 | AVA r=+0.047 ( 52.8% ret) | AUC=0.531 | 50x WK=-0.004+-0.053
+  clip_vit_l14  -> dinov2_base   | KeyCos=+0.579 | AVA r=+0.444 ( 86.5% ret) | AUC=0.832 | 50x WK=-0.009+-0.122
+  clip_vit_l14  -> clip_vit_b32  | KeyCos=+0.698 | AVA r=+0.559 ( 93.7% ret) | AUC=0.908 | 50x WK=-0.008+-0.110
+  clip_vit_l14  -> naive_vit     | KeyCos=+0.190 | AVA r=+0.050 ( 56.5% ret) | AUC=0.537 | 50x WK=-0.001+-0.047
+  naive_vit     -> dinov2_base   | KeyCos=+0.215 | AVA r=+0.222 ( 43.3% ret) | AUC=0.682 | 50x WK=+0.030+-0.101
+  naive_vit     -> clip_vit_b32  | KeyCos=+0.242 | AVA r=+0.358 ( 60.1% ret) | AUC=0.768 | 50x WK=+0.022+-0.092
+  naive_vit     -> clip_vit_l14  | KeyCos=+0.190 | AVA r=+0.334 ( 52.0% ret) | AUC=0.738 | 50x WK=+0.021+-0.120
+  2-Hop dinov2_base  -> clip_vit_b32 -> clip_vit_l14 | r2=+0.564 vs 1-hop r1=+0.582 ( 97.0%)
+  2-Hop dinov2_base  -> clip_vit_l14 -> clip_vit_b32 | r2=+0.537 vs 1-hop r1=+0.536 (100.2%)
+  2-Hop clip_vit_b32 -> dinov2_base  -> clip_vit_l14 | r2=+0.595 vs 1-hop r1=+0.590 (100.9%)
+  2-Hop clip_vit_b32 -> clip_vit_l14 -> dinov2_base  | r2=+0.426 vs 1-hop r1=+0.429 ( 99.3%)
+  2-Hop clip_vit_l14 -> dinov2_base  -> clip_vit_b32 | r2=+0.572 vs 1-hop r1=+0.559 (102.3%)
+  2-Hop clip_vit_l14 -> clip_vit_b32 -> dinov2_base  | r2=+0.433 vs 1-hop r1=+0.444 ( 97.4%)
+
+SUMMARY REAL-PHOTO VISION PLATO'S KEY: Mean 1-hop retention = 89.4% | Mean 2-hop/1-hop = 99.5%!
+DONE Entry 13!
