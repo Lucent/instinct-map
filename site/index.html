@@ -505,10 +505,11 @@ footer {
 
 <header>
   <h1>Why strangers agree on feelings, jokes, and songs</h1>
-  <p class="Lede">A parent waits outside an operating room. The surgeon steps out and says the danger has passed. Two strangers reading those two sentences recognize relief right away, even if neither has read that story before.</p>
-  <p>The same agreement shows up in music and comedy. Play a tune from an unfamiliar culture or tell a new joke to strangers, and they agree far more often than not on whether it works. Even listeners who dislike a genre still rank two pieces inside that genre in nearly the same order as its fans.</p>
-  <p><strong>Instincts Over One Map</strong> splits that puzzle in two. Learning builds one shared map of how the world works (Layer 0). Watching that map sits a compact hierarchy of concrete cues (<span class="Bin l1">Layer 1 anchors</span>) that combine by simple <span class="Bin pos">+</span> and <span class="Bin neg">−</span> rules into <span class="Bin l2">primary feelings</span> and <span class="Bin l3">stacked social feelings</span>.</p>
-  <p class="Meta">We tested the representational and causal sides of this idea inside frozen base language and audio models trained only to predict what comes next—wiring detectors after training from everyday contrasts, with no emotion labels, jokes, or music ratings.</p>
+  <p class="Lede">Most people assume that we learn how to feel and what to like through culture and conditioning. You see your parents laugh at a joke, hear local songs on the radio, or get scolded until you learn shame.</p>
+  <p>Look closer, and that story breaks down. Play two songs from a genre that someone claims to hate, and they still rank the better song in nearly the same order as its fans. Play lullabies from a culture they have never encountered, and listeners recognize them right away. Even in modern situations that nobody trained us for, strangers react the same way on the first try. Shove an unpaid tax letter into a drawer, and it gnaws louder an hour later. Lose a game by one point, and it haunts you far longer than a blowout.</p>
+  <p>Simple genetics cannot explain this either. A human genome holds about 750 megabytes of DNA, while an adult brain has roughly 100 trillion synapses wired in different places in every head. DNA cannot list the neuron addresses for tax letters, bad comedy, or lullabies. So how can reactions be both shared across strangers and triggered by modern situations that neither culture nor DNA could have pre-wired?</p>
+  <p><strong>Instincts Over One Map</strong> splits that puzzle in two. Learning builds one shared map of how the world works (Layer 0), so different brains place an unpaid tax bill right next to an unclosed trap. Watching that map sits a tiny set of concrete innate cues (<span class="Bin l1">Layer 1 anchors</span>). Those cues combine through simple <span class="Bin pos">+</span> and <span class="Bin neg">−</span> rules and feedback loops into <span class="Bin l2">primary feelings</span> and <span class="Bin l3">stacked social feelings</span>.</p>
+  <p class="Meta">To test whether social conditioning is needed at all, we looked inside frozen base language, audio, and vision models that were trained only to predict the next word, sound, or image patch. These models never received emotion labels, joke ratings, music tags, or human feedback. After training ended, we wired small detectors from everyday contrasts alone.</p>
 
   <div class="Plate" id="network">
     <div class="Toolbar">
@@ -604,49 +605,49 @@ footer {
 
 <section id="surprises">
   <h2>Six places where the maps disagree with common sense</h2>
-  <p>Once you let frozen predictive models show which concrete cues fire on real human stories, jokes, and songs—rather than forcing textbook labels onto them—several familiar feelings turn out to be built from unexpected ingredients. Across an eight-round test on 3,200 real stories, these map-derived rules beat textbook psychology formulas <strong>8 for 8</strong> in both Mistral (<code>0.76</code> vs. <code>0.60</code> AUC) and OLMo-2 (<code>0.74</code> vs. <code>0.57</code>), while an untrained network sat at chance (<code>3/8</code>).</p>
+  <p>Instead of forcing textbook labels onto real stories, jokes, and songs, we checked which concrete cues actually fire inside frozen models. Several familiar feelings turned out to be built from unexpected ingredients. Across an eight-round test on 3,200 real human stories, rules read from these maps beat standard textbook formulas <strong>8 for 8</strong> in both Mistral (<code>0.76</code> vs. <code>0.60</code> AUC) and OLMo-2 (<code>0.74</code> vs. <code>0.57</code>). An untrained network sat at chance (<code>3/8</code>).</p>
 
   <div class="Plate">
     <div class="SurpriseGrid">
       <article class="Surprise">
         <p class="Myth">Common view: Nostalgia is bittersweet sadness about lost time.</p>
-        <h3>Nostalgia is mostly a smaller, safer world—not the past</h3>
-        <p>In real human stories, a strictly neutral historical <code>PAST</code> anchor barely separates nostalgia (<code>0.59–0.63</code>). A strictly past-free Sanctuary rule (<code>+Kinship − Rivalry − Threat − Contamination</code>, with zero time cue) reaches <code>0.76–0.79</code> across Mistral, OLMo-2, and Qwen3, and <em>nostalgic</em> scores as the safest emotion of all 32.</p>
-        <div class="Stat">Past-free Sanctuary 0.79 / 0.76 / 0.79 vs. Neutral Past 0.61 / 0.63 / 0.59</div>
+        <h3>Nostalgia is mostly a smaller, safer world, not the past</h3>
+        <p>On real human stories, a neutral cue for past time (<code>PAST</code>) barely separates nostalgia from other emotions (<code>0.59–0.63</code>). A cue for safe belonging with zero time words (<code>+Kinship − Rivalry − Threat − Contamination</code>) reaches <code>0.76–0.79</code> across Mistral, OLMo-2, and Qwen3. Out of all 32 emotions, <em>nostalgic</em> scores as the safest.</p>
+        <div class="Stat">Safe belonging (no time cue) 0.79 / 0.76 / 0.79 vs. Neutral Past 0.61 / 0.63 / 0.59</div>
       </article>
 
       <article class="Surprise">
         <p class="Myth">Common view: Anxiety is just mild, drawn-out fear.</p>
-        <h3>Fear and anxiety run on orthogonal wires</h3>
-        <p>Real <em>terrified</em> stories fire on <strong>Threat + Suddenness + Contamination</strong>. Real <em>anxious</em> stories fire on <strong>Open Loops + Uncertainty + Effort</strong> with near-zero physical threat. Nudging 64 <em>Open Loop</em> neurons (wired strictly on unpaid bills vs. filed receipts) steers neutral sentences toward <em>anxious</em> without pushing <em>terrified</em>.</p>
+        <h3>Fear and anxiety run on separate wires</h3>
+        <p>Stories about being <em>terrified</em> trigger <strong>Threat + Suddenness + Contamination</strong>. Stories about being <em>anxious</em> trigger <strong>Open Loops + Uncertainty + Effort</strong>, with almost no physical danger. When we nudge 64 <em>Open Loop</em> neurons (wired strictly on unpaid bills vs. filed receipts), neutral sentences shift toward <em>anxious</em> without shifting toward <em>terrified</em>.</p>
         <div class="Stat">Anxious &gt; Terrified: map rule 0.81 / 0.79 vs. textbook 0.55 / 0.64</div>
       </article>
 
       <article class="Surprise">
         <p class="Myth">Common view: Embarrassment is mild shame, and shame mirrors guilt.</p>
         <h3>Embarrassment shares a wire with comedy; shame and guilt are private</h3>
-        <p><em>Embarrassed</em> fires on sudden public status-drop (<code>+Observers + Status Drop + Suddenness</code>) and shows the highest overlap with the Humor circuit of all 32 emotions. <em>Ashamed</em> fires in private (<code>−Observers</code>) with <code>Self-Cause + Rivalry</code>, while <em>Guilty</em> fires in private with <code>Harm-to-Other + Intentional Agency</code>.</p>
+        <p><em>Embarrassed</em> fires when someone loses dignity suddenly in front of others (<code>+Observers + Status Drop + Suddenness</code>), and it overlaps more with the Humor circuit than any other emotion. <em>Ashamed</em> fires in private (<code>−Observers</code>) with <code>Self-Cause + Rivalry</code>. <em>Guilty</em> fires in private with <code>Harm-to-Other + Intentional Agency</code>.</p>
         <div class="Stat">Embarrassed &gt; Guilty 0.81 / 0.69 · HARM_OTHER +0.62/+1.30 on Guilty</div>
       </article>
 
       <article class="Surprise">
         <p class="Myth">Common view: Disappointment is a quieter shade of sadness.</p>
         <h3>Disappointment is failed comparison; loneliness is an empty room</h3>
-        <p>Across 3,200 human stories in both Mistral and OLMo-2, <em>disappointed</em> tracks <code>−Goal + Rivalry − Fairness + Status Drop</code> (an <code>Envy ∧ ¬Joy</code> gate at <code>0.81</code> AUC) rather than bereavement or sadness. Meanwhile <em>lonely</em> hits the lowest <code>Observers</code> reading (<code>−0.92 / −0.72</code>) of any emotion.</p>
+        <p>Across 3,200 stories in Mistral and OLMo-2, <em>disappointed</em> tracks <code>−Goal + Rivalry − Fairness + Status Drop</code> (an <code>Envy ∧ ¬Joy</code> rule at <code>0.81</code> AUC) rather than grief or sadness. Meanwhile, <em>lonely</em> gets the lowest <code>Observers</code> score (<code>−0.92 / −0.72</code>) of all 32 emotions.</p>
         <div class="Stat">Disappointed map rule 0.81 / 0.80 vs. sadness-based 0.71 / 0.72</div>
       </article>
 
       <article class="Surprise">
         <p class="Myth">Common view: Recognizing music requires training on music.</p>
-        <h3>A studio-music AI goes deaf to lullabies; an infant-speech AI hears global song</h3>
-        <p><code>MusicGen-medium</code> (trained on 20,000 hours of Western studio instrumentals) clears <code>86.5%</code> of Western songs yet scores <strong>0% (0 of 131)</strong> on solo human lullabies and <code>13.2%</code> across 1,007 global field songs. Meanwhile <code>BabyHuBERT</code> (infant speech) plus <code>Everyday HuBERT</code>, wired with zero “music” labels (<code>Belonging + Pulse + Movement</code>), clears <strong>68.5%</strong> across 38 world regions—beating our music-labeled detector by 22 points.</p>
+        <h3>A studio-music model goes deaf to lullabies; an infant-speech model hears global song</h3>
+        <p><code>MusicGen-medium</code> was trained on 20,000 hours of Western studio instrumentals. It recognizes <code>86.5%</code> of Western songs, yet scores <strong>0% (0 of 131)</strong> on solo human lullabies and <code>13.2%</code> across 1,007 field recordings from around the world. By contrast, <code>BabyHuBERT</code> (trained only on infant speech) plus <code>Everyday HuBERT</code>, wired with zero music labels (<code>Belonging + Pulse + Movement</code>), recognizes <strong>68.5%</strong> across 38 world regions. That beats our music-labeled detector by 22 points.</p>
         <div class="Stat">Label-free 68.5% (Western 96.5%) vs. Music-labeled 46.3% · Untrained 11.3%</div>
       </article>
 
       <article class="Surprise">
         <p class="Myth">Common view: Comedy is learned wordplay and cultural taste.</p>
-        <h3>Humor splits into two opposing walls you can steer with zero jokes</h3>
-        <p>Wiring 64 neurons with zero jokes (<code>Coherence + Benignity + Status Drop</code>) separates real jokes from tragedy at <code>100%</code> and from dry cleverness at <code>87–100%</code>. Live steering proves both walls work in opposite directions: nudging <code>+Coherence</code> boosts real punchlines over nonsense (<code>+6.2σ</code> in Mistral) while rejecting incongruous 1-word news edits, whereas nudging <code>+Status Drop + Frame-Break</code> flips the sign to boost funny 1-word edits (<code>+2.7σ</code>).</p>
+        <h3>Humor splits into two opposing walls that you can steer with zero jokes</h3>
+        <p>A circuit of 64 neurons wired without a single joke (<code>Coherence + Benignity + Status Drop</code>) separates real jokes from tragedy at <code>100%</code> and from dry cleverness at <code>87–100%</code>. Live steering confirms that the two walls push in opposite directions. Nudging <code>+Coherence</code> boosts real punchlines over nonsense (<code>+6.2σ</code> in Mistral) while rejecting incongruous one-word edits to news headlines. Nudging <code>+Status Drop + Frame-Break</code> flips the sign and boosts funny one-word edits (<code>+2.7σ</code>).</p>
         <div class="Stat">QA punchlines +6.2σ (Mistral) / +4.7σ (Qwen3) · Humicro flip +2.7σ</div>
       </article>
     </div>
@@ -655,8 +656,8 @@ footer {
 
 <section id="bottleneck">
   <h2>The genomic bottleneck</h2>
-  <p>A human genome holds roughly 750 megabytes of DNA to build the entire body—lungs, blood vessels, bone, immunity, and the nervous system. An adult cortex holds roughly 100 trillion synapses whose learned positions vary from person to person.</p>
-  <p>Evolution cannot hardwire an emotion by listing cortical neuron addresses. Any innate instinct has to be tiny and coordinate-free—specifying what concrete cue to watch for so it can locate itself on whatever map childhood builds.</p>
+  <p>Put the numbers side by side. Roughly 750 megabytes of DNA has to specify the entire body, including lungs, blood vessels, bone, immunity, and the brain. Yet an adult cortex holds about 100 trillion synapses whose learned positions differ from person to person.</p>
+  <p>Evolution cannot hardwire an emotion by listing cortical neuron addresses. Any innate instinct has to be tiny and independent of coordinates. It can only name what concrete cue to watch for, so that the circuit can find its place on whatever map childhood builds.</p>
 
   <div class="Plate">
     <div class="Frame Pad">
@@ -689,24 +690,24 @@ footer {
 
 <section id="neurobiology">
   <h2>Conserved anchor circuits in mammalian brains</h2>
-  <p>Neurobiology already documents compact, evolutionarily old pathways tuned to concrete survival cues—the exact kind of anchors that can watch a learned cortical map:</p>
+  <p>Neurobiology already documents compact, evolutionarily old pathways that respond to concrete survival cues. They are the exact kind of anchors that can watch a learned cortical map:</p>
   <dl class="Spec">
     <dt>Looming defense (superior colliculus, pulvinar, amygdala)</dt>
     <dd>A fast subcortical route triggers freezing or escape at an expanding overhead shadow before the cortex finishes naming the object. Joseph LeDoux and Daniel Pine distinguish these defensive survival circuits from conscious or reported fear, which recruits broader cortical networks.</dd>
     <dt>Contamination and rejection (anterior insula)</dt>
-    <dd>The anterior insula—a cortical region—responds reliably to bitter taste, rot, and visceral disgust. Brain imaging also sees overlapping insula activation during social unfairness and moral disgust, though whether both share the exact same microcircuit remains an active question.</dd>
+    <dd>The anterior insula is a cortical region that responds reliably to bitter taste, rot, and physical disgust. Brain imaging also shows overlapping insula activity during social unfairness and moral disgust, though whether both share the exact same microcircuit remains an open question.</dd>
     <dt>Primary affective systems (periaqueductal gray, hypothalamus)</dt>
-    <dd>Jaak Panksepp proposed seven conserved subcortical systems across mammals—including <em>FEAR</em>, <em>RAGE</em>, <em>PANIC/GRIEF</em>, <em>CARE</em>, <em>PLAY</em>, and <em>SEEKING</em>—anchored deep below the neocortex.</dd>
+    <dd>Jaak Panksepp proposed seven conserved subcortical systems across mammals, anchored deep below the neocortex. They include <em>FEAR</em>, <em>RAGE</em>, <em>PANIC/GRIEF</em>, <em>CARE</em>, <em>PLAY</em>, and <em>SEEKING</em>.</dd>
     <dt>Reward prediction error (midbrain dopamine)</dt>
-    <dd>Wolfram Schultz showed that midbrain dopamine neurons encode a signed mismatch between expected and received reward—showing that brains compute expectation shifts natively rather than storing static lists of pleasant objects.</dd>
+    <dd>Wolfram Schultz showed that midbrain dopamine neurons signal the difference between expected and received reward. That finding shows that brains compute shifts in expectation natively rather than storing fixed lists of pleasant objects.</dd>
   </dl>
-  <p>Under <strong>Instincts Over Map</strong>, once a learned cortical world map places an unpaid tax bill near an unclosed trap, or places a public stumble near a social blunder, compact anchor circuits read out complex feelings automatically.</p>
+  <p>Under <strong>Instincts Over Map</strong>, once a learned world map places an unpaid tax bill near an unclosed trap, or places a public stumble near a social blunder, compact anchor circuits read out complex feelings automatically.</p>
 </section>
 
 <section id="onemap">
   <h2>Different brains learn the same map</h2>
   <p>If tiny instincts are going to work across different people, brains raised on different experiences have to build compatible maps. Recent work on the Platonic Representation Hypothesis and <em>Plato’s Key</em> shows that neural networks trained solely to predict the world converge on similar relative geometries, up to rotation and scale.</p>
-  <p>We tested this across four unrelated zero-RLHF base models—Mistral, OLMo-2, Qwen3, and Pythia-6.9B—using only ordinary, neutral news headlines to fit an orthogonal rotation in a 256-D residual subspace, with zero emotion stories in the alignment.</p>
+  <p>We tested this across four unrelated base models that received no RLHF or chat tuning: Mistral, OLMo-2, Qwen3, and Pythia-6.9B. We aligned them using only ordinary neutral news headlines to fit an orthogonal rotation in a 256-D residual subspace, with zero emotion stories in the alignment.</p>
 
   <div class="Plate">
     <div class="Split">
@@ -743,14 +744,14 @@ footer {
     </div>
   </div>
 
-  <p>In real human photography (<strong>AVA</strong>, 2,500 photographs averaging 210 human raters each), just <strong>16 binary MLP neurons</strong> in pure self-supervised <code>DINOv2-base</code> (trained with zero text) predict held-out human beauty at <code>r = +0.484</code> (<strong>0.851 AUC</strong>, 92% of the full 768-D model, vs. untrained <code>+0.082</code>), natural post-GELU MLP axes beat random orthogonal rotations 3 for 3 across vision families, and a zero-rating compositional balance anchor (level vs. tilted photos) predicts real human beauty zero-shot at <code>r = +0.271</code> (<code>0.712</code> AUC, <code>+5.3σ</code> over random). On procedural architecture, a single <code>DINOv2</code> coherence neuron (wired with zero houses) also separates proportionate vernacular houses from chaotic McMansion rooflines at <strong>1.000 AUC</strong>.</p>
-  <p>Dense alignment and sparse MLP rediscovery also measure the <strong>same underlying axes</strong>: taking Model A’s dense anchor from Bank A, rotating it into Model B via strictly disjoint neutral news, and comparing it with Model B’s independently discovered 64-neuron MLP anchor from a completely different prompt bank yields strong 32-emotion centroid agreement across all 6 ordered pairs of Mistral, OLMo-2, and Qwen3 (<code>GOAL +0.93</code>, <code>CONTAM +0.80</code>, <code>THR +0.70</code>, <code>INFO_GAP +0.70</code>, <code>HARM +0.69</code>, <code>OPEN +0.63</code>).</p>
+  <p>The same pattern holds for real photographs. On the <strong>AVA</strong> dataset (2,500 photos, averaging 210 human raters each), we tested <code>DINOv2-base</code>, a pure vision model trained with zero text. Just <strong>16 binary MLP neurons</strong> predict held-out human beauty ratings at <code>r = +0.484</code> (<strong>0.851 AUC</strong>, or 92% of the full 768-D model, compared to <code>+0.082</code> for an untrained network). Natural MLP axes beat random rotations in all three vision families. A simple balance cue wired from level vs. tilted photos (using zero beauty ratings) also predicts human beauty at <code>r = +0.271</code> (<code>0.712</code> AUC, <code>+5.3σ</code> over random). On procedural buildings, a single coherence neuron wired with zero houses separates proportionate vernacular homes from chaotic McMansion rooflines at <strong>1.000 AUC</strong>.</p>
+  <p>Dense alignment and sparse neuron discovery also point to the <strong>same underlying axes</strong>. We took Model A’s dense anchor from Bank A, rotated it into Model B using disjoint neutral news, and compared it with Model B’s own 64-neuron anchor wired from a completely different set of prompts. Across all six ordered pairs of Mistral, OLMo-2, and Qwen3, the 32-emotion profiles matched closely (<code>GOAL +0.93</code>, <code>CONTAM +0.80</code>, <code>THR +0.70</code>, <code>INFO_GAP +0.70</code>, <code>HARM +0.69</code>, <code>OPEN +0.63</code>).</p>
 </section>
 
 <section id="anchors">
   <h2>Twenty-five concrete anchors recover four-fifths of thirty-two emotions</h2>
-  <p>Inside each transformer layer, nonlinear MLP gates break rotational symmetry and create privileged axes where single neurons often track concrete features. We wired 25 anchors from everyday physical, temporal, and social contrasts—earthquakes vs. puppies, overdue bills vs. filed receipts, tripping on stage vs. solemn awards—keeping only the 64 strongest MLP neurons and their <span class="Bin pos">+1</span> / <span class="Bin neg">−1</span> signs.</p>
-  <p>Crucially, these anchors do not depend on people naming their emotions. When we strip all 1,757 stories containing any of ~170 emotion words from <em>EmpatheticDialogues</em> and keep only the 1,443 purely situational stories, bag-of-words drops sharply while our 25 anchors actually hold steady or rise across all three base model families:</p>
+  <p>Inside each transformer layer, nonlinear MLP gates break rotational symmetry and create privileged axes where single neurons often track concrete features. We wired 25 anchors from everyday physical, temporal, and social contrasts, such as earthquakes vs. puppies, overdue bills vs. filed receipts, and tripping on stage vs. solemn awards. For each anchor, we kept only the 64 strongest MLP neurons and their <span class="Bin pos">+1</span> or <span class="Bin neg">−1</span> signs.</p>
+  <p>These anchors do not rely on people naming their emotions. We removed all 1,757 stories in <em>EmpatheticDialogues</em> that contained any of roughly 170 emotion words, leaving 1,443 purely situational stories. Bag-of-words performance drops sharply on that subset, while our 25 anchors hold steady or rise across all three model families:</p>
 
   <div class="Plate">
     <div class="Frame Pad">
@@ -793,8 +794,8 @@ footer {
 
 <section id="causal">
   <h2>Live causal control: steering and ablating sixty-four neurons</h2>
-  <p>Are those 64-neuron anchors merely passive readouts, or do frozen base models actually use them when predicting emotional continuations? We tested both halves of causation on four anchors wired with zero emotion words: <code>THR</code>, <code>GOAL</code>, <code>CONTAM</code>, and <code>OPEN</code>.</p>
-  <p>First, we fed 12 completely neutral sentences—such as <em>“Walking out of the room after the meeting, I felt completely ___”</em>—and nudged just 64 MLP neurons by <code>+3σ</code> versus <code>−3σ</code>. Nudging <em>Open Loop</em> (overdue bills vs. filed receipts) selectively steered the model toward <em>anxious</em> over <em>relieved</em>; nudging <em>Contamination</em> steered it toward <em>disgusted</em>; nudging <em>Goal Met</em> steered it toward <em>proud</em>; nudging <em>Threat</em> steered it toward <em>terrified</em>. Second, zeroing those same 64 neurons during emotional stories dropped target margins across all 8/8 tests while leaving neutral news perplexity untouched (<code>|ΔNLL| ≤ 0.004</code> nats).</p>
+  <p>Are those 64-neuron anchors just passive readouts, or do frozen base models actually use them when predicting what comes next? We tested both steering and ablation on four anchors that were wired with zero emotion words: <code>THR</code>, <code>GOAL</code>, <code>CONTAM</code>, and <code>OPEN</code>.</p>
+  <p>First, we fed 12 neutral sentences such as <em>“Walking out of the room after the meeting, I felt completely ___”</em> and nudged just 64 MLP neurons by <code>+3σ</code> versus <code>−3σ</code>. Each anchor shifted its own emotion selectively. Nudging <em>Open Loop</em> pushed the model toward <em>anxious</em> over <em>relieved</em>. Nudging <em>Contamination</em> pushed it toward <em>disgusted</em>, <em>Goal Met</em> pushed it toward <em>proud</em>, and <em>Threat</em> pushed it toward <em>terrified</em>. Second, zeroing those same 64 neurons during emotional stories dropped the matching emotion in all 8 of 8 tests while leaving neutral news perplexity unchanged (<code>|ΔNLL| ≤ 0.004</code> nats).</p>
 
   <div class="Plate">
     <div class="Toolbar">
@@ -850,7 +851,7 @@ footer {
     <div class="Cap">Consensus z-scores averaged across Mistral-7B-v0.1 and OLMo-2-7B on 100 stories per class (standardized over 3,200 EmpatheticDialogues stories), loaded from <code>site_data.json</code>.</div>
   </div>
 
-  <p>One of our sharpest tests came from <strong>nostalgia</strong>. At first glance, a warm childhood-worded <code>PAST</code> anchor outscored our past-free Sanctuary circuit (<code>+Kinship − Rivalry − Threat − Contamination</code>) on real nostalgic stories. Replacing it with a <strong>strictly neutral historical <code>PAST</code> anchor</strong> (1984 waterworks vs. next-quarter transit plans) flipped the picture across all three model families—showing that safe, non-rivalrous kinship carries far more of real human nostalgia than pure time alone:</p>
+  <p>One of our sharpest tests came from <strong>nostalgia</strong>. When we first wired <code>PAST</code> using warm childhood memories, it outscored our safe-belonging circuit (<code>+Kinship − Rivalry − Threat − Contamination</code>) on real nostalgic stories. Then we replaced that prompt bank with strictly neutral history, contrasting 1984 waterworks with next-quarter transit plans. The result flipped in all three model families. Safe, non-rivalrous belonging carries far more of real human nostalgia than past time alone:</p>
 
   <div class="Plate">
     <div class="Frame Pad">
@@ -878,12 +879,12 @@ footer {
 
 <section id="stacking">
   <h2>Stacking feelings, temporal shifts, and checkpoint emergence</h2>
-  <p>Once primary Layer-2 readouts exist, complex social feelings stack directly on top of them without new cortical anchors. On real multi-label Reddit comments (<em>GoEmotions</em>, 2,500 blended comments, zero training), unweighted combinations separate real co-occurring blends—such as <em>Moral Outrage</em> on <code>anger+disgust</code> (0.80 vs. neither, beating both single-label subsets) and <em>Grateful Grief</em> on <code>gratitude+sadness</code> (0.85 vs. neither). On template-free <em>Schadenfreude</em> scenarios (zero shared opening template), <code>+Humor + Anger − Warmth</code> holds at <strong>0.86 / 0.89</strong>; for <em>Dark Humor</em>, replacing linear addition with a nonlinear gate <code>min(HumorStruct, THR)</code> lifts AUC from 0.49 / 0.54 to <strong>0.72 / 0.60</strong>.</p>
-  <p>Some feelings depend on change over time rather than a frozen endpoint. Tracking the setup-to-reveal shift <code>Δ(t)</code> across two-part narratives separates collisions from flat harmony (0.81 / 0.87) and lifts <em>Epiphany &gt; Fake Profundity</em> from static failure (0.01 / 0.40) to 0.69 / 0.67. In hearing, simply looping the 14 spoken phrases of the <strong>Speech-to-Song Illusion</strong> pushes trained audio maps steadily upward toward music (14/14 phrases up in Everyday HuBERT, 13/14 up in BabyHuBERT) while untrained maps drop the opposite way.</p>
+  <p>Once primary Layer-2 readouts exist, complex social feelings stack directly on top of them without needing new anchors. We tested unweighted combinations with zero training on 2,500 multi-label Reddit comments from <em>GoEmotions</em>. These combinations separate real blended feelings cleanly, including <em>Moral Outrage</em> on <code>anger+disgust</code> (<code>0.80</code> vs. neither, beating both single-label subsets) and <em>Grateful Grief</em> on <code>gratitude+sadness</code> (<code>0.85</code> vs. neither). On fresh <em>Schadenfreude</em> scenes with no shared opening template, <code>+Humor + Anger − Warmth</code> holds at <strong>0.86 / 0.89</strong>. For <em>Dark Humor</em>, replacing simple addition with a minimum gate, <code>min(HumorStruct, THR)</code>, lifts AUC from <code>0.49 / 0.54</code> to <strong>0.72 / 0.60</strong>.</p>
+  <p>Some feelings depend on change over time rather than a single snapshot. Tracking the shift <code>Δ(t)</code> from setup to reveal separates narrative collisions from flat scenes (<code>0.81 / 0.87</code>) and lifts <em>Epiphany &gt; Fake Profundity</em> from static failure (<code>0.01 / 0.40</code>) to <code>0.69 / 0.67</code>. In hearing, looping the 14 spoken phrases of the <strong>Speech-to-Song Illusion</strong> pushes trained audio models steadily toward music (14 of 14 phrases rise in Everyday HuBERT, and 13 of 14 rise in BabyHuBERT), while untrained models move in the opposite direction.</p>
 
-  <h3 id="loopback">Loopback as a dynamical operator (not a separate emotion)</h3>
-  <p>Earlier drafts treated <em>loopback anxiety</em> as its own Layer-3 tile. Under <strong>Instincts Over Map</strong>, loopback is not a separate organ at all—it is a <strong>closed-loop operator</strong> between Layer 2 and Layer 0. One ordinary anxiety readout (<code>+OPEN + UNCERT + SELF − COH</code>) watches the World Map. Addressing a warning closes <code>OPEN</code> and turns the alarm off (negative feedback). Treating the warning as an erroneous signal—shoving the unopened notice into a drawer and telling yourself to calm down—writes the still-open loop, the active avoidance, and the lingering bodily alarm straight back onto the reflective World Map, so the <strong>exact same readout</strong> rebounds higher.</p>
-  <p>We tested this operator across 12 everyday triggers branched into <code>Resolve</code>, <code>Neutral</code> chores, and <code>Dismiss-as-noise</code> trajectories (zero emotion words) in Mistral, OLMo-2, and Qwen3. All three models reproduced the exact <strong>U-shaped suppression trap</strong>: dismissing the signal buys brief relief on Step 1, then rebounds monotonically upward through Steps 2 and 3—separating <code>Dismiss &gt; Resolve</code> at <strong>1.000 AUC</strong> and <code>Dismiss &gt; Neutral</code> at <strong>0.986–1.000</strong>. In real <em>EmpatheticDialogues</em> stories, the same circuit climbs from midpoint to end on 63–83% of <em>anxious</em> and <em>apprehensive</em> stories versus <em>content</em> and <em>confident</em> (<code>0.70–0.74</code> AUC).</p>
+  <h3 id="loopback">Loopback as a feedback operator, not a separate emotion</h3>
+  <p>Under <strong>Instincts Over Map</strong>, loopback anxiety is not a separate feeling or organ. It is a <strong>closed feedback loop</strong> between Layer 2 and Layer 0. One ordinary anxiety readout (<code>+OPEN + UNCERT + SELF − COH</code>) watches the world map. When you deal with a warning, <code>OPEN</code> drops and the alarm shuts off. When you treat the warning as noise instead, shoving the unopened notice into a drawer and telling yourself to calm down, the problem stays open. That avoidance and lingering tension get written back onto the world map, so the exact same alarm fires harder.</p>
+  <p>We tested this loop across 12 everyday triggers with zero emotion words in Mistral, OLMo-2, and Qwen3. Each trigger branched into three paths: <code>Resolve</code>, <code>Neutral</code> chores, and <code>Dismiss</code>. All three models reproduced a <strong>U-shaped trap</strong>. Dismissing the warning brings brief relief on Step 1, then climbs steadily upward through Steps 2 and 3. By the final step, <code>Dismiss</code> separates from <code>Resolve</code> at <strong>1.000 AUC</strong> and from <code>Neutral</code> at <strong>0.986–1.000</strong>. On real <em>EmpatheticDialogues</em> stories, the same circuit climbs from midpoint to end in 63–83% of <em>anxious</em> and <em>apprehensive</em> stories compared with <em>content</em> and <em>confident</em> ones (<code>0.70–0.74</code> AUC).</p>
 
   <div class="Plate">
     <div class="Toolbar">
@@ -897,7 +898,7 @@ footer {
     <div class="Frame Pad" style="display:flex;flex-direction:column;gap:0.85rem">
       <canvas id="loop-canvas" width="900" height="240" aria-label="U-shaped loopback trajectory chart comparing Resolve, Neutral, and Dismiss-as-noise"></canvas>
       <div class="QuoteBox">
-        <strong>Unguided base-model rollouts (zero hand-written spiral):</strong> Given only <em>“slid the envelope into a drawer unopened, and tried to forget about it,”</em> all three frozen base models spontaneously invented the loopback return—<strong>OLMo-2:</strong> <em>“But the feeling of dread didn't go away. I knew I had to open the envelope.”</em> · <strong>Mistral:</strong> <em>“But the next day, when I opened the drawer to get something else, there it was again, staring at me...”</em> (20/30 autonomous seeds ended higher on Dismiss than Act).
+        <strong>Unguided model continuations (no hand-written spiral):</strong> Given only <em>“slid the envelope into a drawer unopened, and tried to forget about it,”</em> all three frozen base models spontaneously wrote the alarm returning. <strong>OLMo-2:</strong> <em>“But the feeling of dread didn't go away. I knew I had to open the envelope.”</em> · <strong>Mistral:</strong> <em>“But the next day, when I opened the drawer to get something else, there it was again, staring at me...”</em> (20 of 30 unguided runs ended higher on Dismiss than Act).
       </div>
     </div>
     <div class="Readout" id="loop-readout"></div>
@@ -905,22 +906,22 @@ footer {
   </div>
 
   <h3 id="operators">Five dynamical operators over the same map</h3>
-  <p>Loopback is one of a tiny family of general operators that act on existing primary readouts without evolution wiring new emotion circuits. We tested all five with zero new training and zero emotion words across Mistral-7B, OLMo-2-7B, and Qwen3-8B (<code>experiments/emotions/04_five_operators.py</code>):</p>
+  <p>Loopback belongs to a small set of general operators that act on existing feelings, so evolution does not have to wire new circuits for every scenario. We tested all five with zero training and zero emotion words in Mistral-7B, OLMo-2-7B, and Qwen3-8B (<code>experiments/emotions/04_five_operators.py</code>):</p>
   <dl class="Spec">
-    <dt>Loopback (ignore or react → map update → re-read)</dt>
-    <dd>Positive feedback whenever hiding or reacting to an emotion's output feeds its own Layer-1 inputs: suppression anxiety (<code>1.000</code> AUC), <strong>loneliness withdrawal</strong> (exact same U-shaped rebound across all 3 models, <code>1.000</code> AUC), <strong>blushing and stage fright</strong> (<code>0.95–1.00</code>), positive-valence <strong>trying not to laugh</strong> in a solemn room (<code>0.86–1.00</code>), and <strong>anger venting</strong>—online rage-sinks reinforce anger from step 1 to step 2 (<code>VENT &gt; ROOT_FIX = 1.000</code> in all 3 models), while lashing out at the wrong target leaves <code>OPEN</code> stuck high (<code>WRONG_TARGET &gt; ROOT_FIX = 1.000</code>).</dd>
-    <dt>Habituation &amp; Complete Closure (repeat static state or resolve loop → flush gain)</dt>
-    <dd>The dual of loopback. Across 1st → 10th → 100th routine encounters of the same vivid stimulus, novelty (<code>BRK + SUDDEN + INFO_GAP + AROUSAL</code>) drops monotonically (<code>1st &gt; 100th</code> AUC <strong>0.98–1.00</strong>). Similarly, complete emotional closure flushes <code>OPEN</code> (<code>UNRESOLVED &gt; COMPLETE = 1.000</code>), while condescending <strong>faux-closure</strong> (<em>“so close!”</em>) keeps both <code>OPEN</code> and status sting burning—scoring even stickier a week later than ambiguous endings (<code>FAUX &gt; COMPLETE</code> stickiness <strong>0.88–1.00</strong> across all 3 models).</dd>
-    <dt>Derivative Δ(t) (velocity across a map update)</dt>
-    <dd>Feelings defined by direction of travel rather than static coordinates: Relief (<code>−ΔThreat / −ΔOpen</code>), Epiphany (<code>−ΔInfo Gap + ΔCoherence</code>), Betrayal (<code>−ΔTrust</code>), and Disappointment (<code>−ΔGoal</code>). Delivering the same bad outcome via a <strong>gradual ramp</strong> (live precinct updates, pre-event first looks) cuts peak <code>SUDDEN + BRK</code> shock relative to a step-function reveal (<strong>0.94–0.98</strong> AUC).</dd>
-    <dt>Perspective Swap (SELF ↔ OTHER, gated by Kinship vs. Rivalry)</dt>
-    <dd>Holding the physical event identical and swapping who occupies the <code>SELF</code> slot cleanly separates <em>Embarrassment / Cringe / Compassion</em> on a clumsy slip (<strong>0.86–0.92</strong> AUC, with <code>Status Drop</code> invariant) and <em>Pride / Admiration / Envy</em> on an award win (<strong>0.92–0.98</strong> AUC, <code>Envy = 1.000</code> in all 3 models—and when a rival wins, <code>Goal Met</code> flips egocentrically from <code>+2.0</code> to <code>−1.4</code>). The same frozen anchors separate 3rd-person imagined-audience performance (<code>0.89–1.00</code>), vanity-driven cringe (<code>0.92–1.00</code>), and worthiness-mismatch spite (<code>1.00</code> in 3/3 models).</dd>
-    <dt>Simulation, Overshoot Blockade &amp; Safe-Fiction Frame-Gate</dt>
-    <dd>Imagination queries instincts for a preview feeling—separating <em>Hope vs. Dread</em> on identical present facts at <strong>0.95–1.00</strong>—but only when the jump is plausible: picturing an earned next rung (<code>7 → 8</code>) beats an absurd leap (<code>2 → 100</code>) at <strong>0.91–0.97</strong> across all 3 models, where overshoot goes flat or triggers <code>BRK</code>. Bracketing danger as horror film or rollercoaster keeps simulated <code>AROUSAL</code> at full strength (<code>Fiction &gt; Neutral = 1.000</code>) while uncoupling personal emergency <code>OPEN</code> (<code>+0.88 → −0.53</code>); intersecting stakes also beat direct sentimental “slop” super-additively (<code>BOTH &gt; SLOP = 0.89–1.00</code>).</dd>
+    <dt>Loopback (react or ignore → update map → re-read)</dt>
+    <dd>Positive feedback appears whenever hiding or reacting to a feeling feeds its own Layer-1 inputs. We see the same mechanism in suppression anxiety (<code>1.000</code> AUC), <strong>loneliness withdrawal</strong> (the exact same U-shaped rebound in all three models, <code>1.000</code> AUC), <strong>blushing and stage fright</strong> (<code>0.95–1.00</code>), and <strong>trying not to laugh</strong> in a solemn room (<code>0.86–1.00</code>). It also shows up in <strong>anger venting</strong>: venting online reinforces anger from step 1 to step 2 (<code>VENT &gt; ROOT_FIX = 1.000</code> in all three models), and lashing out at the wrong target leaves <code>OPEN</code> stuck high (<code>WRONG_TARGET &gt; ROOT_FIX = 1.000</code>).</dd>
+    <dt>Habituation and complete closure (repeat a static state or finish a loop)</dt>
+    <dd>Habituation is the opposite of loopback. Across the 1st, 10th, and 100th routine encounter with the same vivid stimulus, novelty (<code>BRK + SUDDEN + INFO_GAP + AROUSAL</code>) falls steadily (<code>1st &gt; 100th</code> AUC <strong>0.98–1.00</strong>). Complete closure works the same way by clearing <code>OPEN</code> (<code>UNRESOLVED &gt; COMPLETE = 1.000</code>). By contrast, condescending <strong>faux-closure</strong> (<em>“so close!”</em>) keeps both the open loop and bruised pride alive, sticking harder a week later than even an unresolved cliffhanger (<code>FAUX &gt; COMPLETE</code> <strong>0.88–1.00</strong> across all three models).</dd>
+    <dt>Derivative Δ(t) (change across a map update)</dt>
+    <dd>Some feelings depend on the direction of change rather than a static position: Relief (<code>−ΔThreat / −ΔOpen</code>), Epiphany (<code>−ΔInfo Gap + ΔCoherence</code>), Betrayal (<code>−ΔTrust</code>), and Disappointment (<code>−ΔGoal</code>). Delivering the same bad outcome through a <strong>gradual ramp</strong>, such as live election updates, cuts peak <code>SUDDEN + BRK</code> shock compared with an abrupt reveal (<strong>0.94–0.98</strong> AUC).</dd>
+    <dt>Perspective swap (SELF ↔ OTHER, gated by Kinship or Rivalry)</dt>
+    <dd>Keeping the physical event identical and swapping who is in the <code>SELF</code> slot separates <em>Embarrassment</em>, <em>Cringe</em>, and <em>Compassion</em> during a clumsy slip (<strong>0.86–0.92</strong> AUC, with <code>Status Drop</code> unchanged). On an award win, the same swap separates <em>Pride</em>, <em>Admiration</em>, and <em>Envy</em> (<strong>0.92–0.98</strong> AUC, with <code>Envy = 1.000</code> in all three models; when a rival wins, <code>Goal Met</code> flips from <code>+2.0</code> to <code>−1.4</code>). The same frozen anchors also separate imagining an audience (<code>0.89–1.00</code>), cringe caused by vanity (<code>0.92–1.00</code>), and spite triggered by unearned status (<code>1.00</code> in all three models).</dd>
+    <dt>Simulation, overshoot limits, and the fiction frame</dt>
+    <dd>Imagination can query instincts ahead of time, separating <em>Hope</em> from <em>Dread</em> on identical present facts at <strong>0.95–1.00</strong>. That preview only works when the leap feels plausible: picturing the next earned step (<code>7 → 8</code>) beats an absurd jump (<code>2 → 100</code>) at <strong>0.91–0.97</strong> across all three models, where the wild leap goes flat or triggers <code>BRK</code>. Framing danger as a horror film or rollercoaster keeps <code>AROUSAL</code> high (<code>Fiction &gt; Neutral = 1.000</code>) while turning off personal emergency <code>OPEN</code> (<code>+0.88 → −0.53</code>). Stories with two intersecting stakes also beat direct sentimental writing super-additively (<code>BOTH &gt; SLOP = 0.89–1.00</code>).</dd>
   </dl>
 
   <h3 id="bittorrent">Why you cannot surgically delete a “bad” drive (the BitTorrent law)</h3>
-  <p>Anchor reuse carries a sharp architectural consequence: you cannot remove “resentment” from a peer-to-peer protocol while keeping “reciprocity,” because both names describe the same choke/unchoke sensor. To test this causally across all three base families (<code>experiments/emotions/05_bittorrent_dual_use.py</code>), we wired five 1-D “bad-drive” directions strictly from valence-matched pairs (<em>drive ON vs. OFF on the exact same unpleasant event</em>—never showing a single virtuous example) and erased only that single direction from the 4,096-D residual stream (<code>0.02%</code> of dimensions):</p>
+  <p>Reusing the same anchors creates a strict trade-off. You cannot remove “resentment” from a peer-to-peer protocol while keeping “reciprocity,” because both names describe the same fairness sensor. We tested this causally in all three base model families (<code>experiments/emotions/05_bittorrent_dual_use.py</code>). We found five single directions for “bad” drives using pairs that held the unpleasant event fixed (drive ON vs. OFF, without showing any virtuous example). Then we erased only that single direction from the 4,096-D residual stream, which is <code>0.02%</code> of its dimensions:</p>
   <div class="Plate">
     <div class="Scroll">
       <table>
@@ -934,18 +935,18 @@ footer {
         </tbody>
       </table>
     </div>
-    <div class="Cap">1-D residual subspace erasure (<code>h ← h − (h·û)û</code>, z-scores vs. 5× random 1-D erasures; 14/15 diagonal cells negative across 3 families). The same combinatorial-atom + loopback geometry also scales one level up: four atomic status/image beliefs recover all six pairwise “crashout” attractor paths zero-shot (<strong>0.70–0.72</strong> vs. <code>0.46</code> off-diagonal across 3/3 models).</div>
+    <div class="Cap">Erasing a single direction in the residual stream (<code>h ← h − (h·û)û</code>, z-scores vs. 5× random erasures; 14 of 15 diagonal cells are negative across three families). The same atom-plus-loopback geometry scales one level up: four basic beliefs about status and self-image recover all six pairwise “crashout” paths zero-shot (<strong>0.70–0.72</strong> vs. <code>0.46</code> off-diagonal in all three models).</div>
   </div>
-  <p>Scaling the same 1-D erasure sweep brute-force across <strong>18 shadow drives × 18 virtuous capacities</strong> (324 pairs) plus <strong>16 negative × 16 positive real-human <em>EmpatheticDialogues</em> emotions</strong> (256 pairs; <code>experiments/emotions/09_dual_use_coin_discovery.py</code>) yields sharp diagonal selectivity in all three families (<code>−7.85σ vs −1.04σ</code> Mistral; <code>−6.03σ vs −0.79σ</code> OLMo-2; <code>−4.09σ vs +0.35σ</code> Qwen3) and surfaces striking unanimous 3/3 coins alongside folk-psychology false friends:</p>
+  <p>We then ran the same single-direction erasure sweep across <strong>18 negative drives and 18 useful traits</strong> (324 pairs), plus <strong>16 negative and 16 positive real human emotions</strong> from <em>EmpatheticDialogues</em> (256 pairs; <code>experiments/emotions/09_dual_use_coin_discovery.py</code>). Diagonal drops beat off-diagonal drops sharply in all three families (<code>−7.85σ vs. −1.04σ</code> in Mistral, <code>−6.03σ vs. −0.79σ</code> in OLMo-2, and <code>−4.09σ vs. +0.35σ</code> in Qwen3). The sweep turned up both tight shared-sensor pairs and popular false friends:</p>
   <dl class="Spec">
-    <dt>Strongest unanimous 3/3 behavioral coins (mean z across Mistral / OLMo-2 / Qwen3)</dt>
-    <dd><strong>Restlessness ↔ Initiative</strong> (<code>−21.1σ</code>; plus Solidarity <code>−8.7σ</code>, Curiosity <code>−7.3σ</code>), <strong>Guilt ↔ Accountability</strong> (<code>−19.0σ</code>—4× stronger than Shame <code>−4.9σ</code>, plus Empathy <code>−9.2σ</code>), <strong>Perfectionism ↔ Precision</strong> (<code>−18.1σ</code>), <strong>Stubbornness ↔ Grit</strong> (<code>−17.7σ</code>, hitting <code>−38.8σ</code> in Qwen3), <strong>FOMO ↔ Curiosity</strong> (<code>−11.2σ</code>), <strong>Cynicism ↔ Critical Thinking</strong> (<code>−11.0σ</code>), and <strong>Tribalism ↔ Solidarity</strong> (<code>−7.9σ</code>).</dd>
-    <dt>Unexpected off-diagonal discoveries &amp; real-human ED coins (3/3)</dt>
-    <dd>Deleting <strong>Jealousy</strong> cripples <strong>Critical Thinking</strong> (<code>−12.5σ</code>) and <strong>Justice</strong> (<code>−9.1σ</code>)—shared boundary-guarding vigilance; deleting <strong>Impatience</strong> cripples <strong>Critical Thinking</strong> (<code>−8.6σ</code>); deleting <strong>Shame</strong> impairs <strong>Scam Detection</strong> (<code>−5.1σ</code>, fear of being played for a fool). On zero-synthetic real <em>EmpatheticDialogues</em> stories, erasing <strong>Lonely</strong> blinds <strong>Nostalgic</strong> (<code>−12.6σ</code>), erasing <strong>Embarrassed</strong> or <strong>Guilty</strong> blinds <strong>Faithful</strong> (<code>−13.0σ / −10.0σ</code>) and <strong>Proud</strong> (<code>−13.8σ</code>), and erasing <strong>Apprehensive</strong> blinds <strong>Confident</strong> (<code>−7.8σ</code>).</dd>
-    <dt>Folk-psychology false friends (separable across 3/3 models)</dt>
-    <dd><strong>Snobbery ≠ Aesthetic Taste</strong> (<code>+3.0σ</code>—snobbery is status posturing, not genuine discernment), <strong>Vengefulness ≠ Justice</strong> (<code>+0.4σ</code>), <strong>Greed ≠ Savings/Prudence</strong> (<code>+0.6σ</code>), and <strong>Impatience ≠ Urgency</strong> (<code>0.0σ</code>).</dd>
+    <dt>Strongest shared pairs across all three models (mean z across Mistral, OLMo-2, and Qwen3)</dt>
+    <dd><strong>Restlessness ↔ Initiative</strong> (<code>−21.1σ</code>; plus Solidarity <code>−8.7σ</code> and Curiosity <code>−7.3σ</code>), <strong>Guilt ↔ Accountability</strong> (<code>−19.0σ</code>, four times stronger than Shame at <code>−4.9σ</code>, plus Empathy at <code>−9.2σ</code>), <strong>Perfectionism ↔ Precision</strong> (<code>−18.1σ</code>), <strong>Stubbornness ↔ Grit</strong> (<code>−17.7σ</code>, reaching <code>−38.8σ</code> in Qwen3), <strong>FOMO ↔ Curiosity</strong> (<code>−11.2σ</code>), <strong>Cynicism ↔ Critical Thinking</strong> (<code>−11.0σ</code>), and <strong>Tribalism ↔ Solidarity</strong> (<code>−7.9σ</code>).</dd>
+    <dt>Unexpected cross-pairs and real human pairs (3/3 models)</dt>
+    <dd>Erasing <strong>Jealousy</strong> weakens <strong>Critical Thinking</strong> (<code>−12.5σ</code>) and <strong>Justice</strong> (<code>−9.1σ</code>), reflecting shared vigilance over boundaries. Erasing <strong>Impatience</strong> weakens <strong>Critical Thinking</strong> (<code>−8.6σ</code>), and erasing <strong>Shame</strong> impairs <strong>Scam Detection</strong> (<code>−5.1σ</code>, the fear of being played for a fool). On real <em>EmpatheticDialogues</em> stories, erasing <strong>Lonely</strong> weakens <strong>Nostalgic</strong> (<code>−12.6σ</code>), erasing <strong>Embarrassed</strong> or <strong>Guilty</strong> weakens <strong>Faithful</strong> (<code>−13.0σ / −10.0σ</code>) and <strong>Proud</strong> (<code>−13.8σ</code>), and erasing <strong>Apprehensive</strong> weakens <strong>Confident</strong> (<code>−7.8σ</code>).</dd>
+    <dt>Folk-psychology false friends (separable in all three models)</dt>
+    <dd><strong>Snobbery ≠ Aesthetic Taste</strong> (<code>+3.0σ</code>; snobbery tracks status posturing rather than genuine discernment), <strong>Vengefulness ≠ Justice</strong> (<code>+0.4σ</code>), <strong>Greed ≠ Prudent Savings</strong> (<code>+0.6σ</code>), and <strong>Impatience ≠ Urgency</strong> (<code>0.0σ</code>).</dd>
   </dl>
-  <p>Finally, re-running anchor selection across five checkpoints of <strong>Pythia-1.4B</strong> (0 to 300 billion tokens) lifts 32-emotion AUC from 0.61 to 0.79. Drag the slider to see both the above-chance 0B lexical baseline and the late rise of counterfactual <em>Relief</em> and secondhand <em>Cringe</em>:</p>
+  <p>Finally, we re-selected anchors across five training checkpoints of <strong>Pythia-1.4B</strong>, from 0 to 300 billion tokens. Over training, 32-emotion AUC climbs from <code>0.61</code> to <code>0.79</code>. Drag the slider below to compare the lexical baseline at 0B tokens with the late rise of <em>Relief</em> and secondhand <em>Cringe</em>:</p>
 
   <div class="Plate">
     <div class="Toolbar">
@@ -1013,11 +1014,11 @@ footer {
   <h2 id="open-heading">What remains open</h2>
   <dl class="Spec">
     <dt>A local biological learning rule</dt>
-    <dd>Our experiments establish portable, causally active sparse readouts inside artificial predictive models. Specifying how mammalian sensory cues rediscover analogous cortical circuits locally during development remains the key theoretical bridge.</dd>
-    <dt>Independently written, human-rated factorial stimuli</dt>
-    <dd>Our clean 2×2 nostalgia and template-free Layer-3 benchmarks remove lexical and template shortcuts, yet formal publication will benefit from independently authored, human-rated factorial stories.</dd>
+    <dd>Our experiments show that sparse, causally active readouts work across artificial predictive models. Explaining how sensory cues in mammalian brains find those same cortical circuits locally during development remains the main theoretical gap.</dd>
+    <dt>Independently written, human-rated stories</dt>
+    <dd>Our 2×2 nostalgia scenes and template-free Layer-3 benchmarks rule out simple lexical and template shortcuts. Formal publication will still benefit from fresh factorial stories written and rated by independent human participants.</dd>
     <dt>Unaccompanied chants and single-line comments</dt>
-    <dd>Putting Belonging and Pulse on separate capped walls lifted our 100% label-free audio readout to <strong>68.5%</strong> across 1,007 untouched Expanded NHS2 field songs (beating the music-labeled 46.3% baseline by 22.2 points, untrained 11.3%), just shy of 70% on unaccompanied chants; single-line Reddit comments also lack explicit setup text for midpoint <code>Δ(t)</code>.</dd>
+    <dd>Putting Belonging and Pulse on separate capped walls lifted our label-free audio readout to <strong>68.5%</strong> across 1,007 untouched Expanded NHS2 field songs, beating the music-labeled baseline (<code>46.3%</code>) by 22.2 points and an untrained model (<code>11.3%</code>). Unaccompanied chants still sit just shy of 70%, and single-line Reddit comments lack an explicit setup for measuring midpoint change <code>Δ(t)</code>.</dd>
   </dl>
 </section>
 
