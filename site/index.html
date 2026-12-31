@@ -492,6 +492,85 @@ details[open] summary { margin-block-end: 0.85rem; }
 .RefList li strong { color: CanvasText; font-weight: 600; }
 a { color: var(--accent); text-underline-offset: 0.16em; }
 
+/* Competing models & Interactive Zero-Folk Atom Mixer */
+.CompTbl th.win, .CompTbl td.win { background: color-mix(in srgb, var(--w-pos) 9%, transparent); }
+.CompTbl td strong { color: CanvasText; }
+.AtomGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(11.2rem, 1fr));
+	gap: 0.45rem;
+}
+.AtomBtn {
+	appearance: none;
+	text-align: start;
+	cursor: pointer;
+	background: var(--blocks);
+	border: 1px solid var(--line);
+	border-radius: 0.3rem;
+	padding: 0.48rem 0.62rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+	color: CanvasText;
+	transition: border-color var(--tap), background-color var(--tap);
+}
+.AtomBtn:hover { border-color: var(--accent); }
+.AtomBtn.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--blocks)); box-shadow: inset 0 0 0 1px var(--accent); }
+.AtomBtn .AId { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem; font-weight: 700; color: var(--accent); }
+.AtomBtn .APoles { font-size: 0.78rem; line-height: 1.28; }
+.AtomBtn .APos { color: var(--w-pos); font-weight: 600; }
+.AtomBtn .ANeg { color: var(--w-neg); font-weight: 600; }
+
+.EmoPills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+}
+.EmoPill {
+	appearance: none;
+	cursor: pointer;
+	background: var(--blocks);
+	border: 1px solid var(--line);
+	border-radius: 0.25rem;
+	padding: 0.24rem 0.5rem;
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+	color: CanvasText;
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.32rem;
+	transition: border-color var(--tap), background-color var(--tap), opacity var(--dur);
+}
+.EmoPill:hover { border-color: var(--accent); }
+.EmoPill.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, var(--blocks)); font-weight: 600; }
+.EmoPill.ekman { border-style: dashed; }
+.EmoPill .PR { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.69rem; color: var(--muted); }
+.EmoPill.pos-hi { border-color: var(--w-pos); background: color-mix(in srgb, var(--w-pos) 15%, var(--blocks)); }
+.EmoPill.neg-hi { border-color: var(--w-neg); background: color-mix(in srgb, var(--w-neg) 14%, var(--blocks)); }
+
+.NonFolkGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
+	gap: 0.75rem;
+}
+.NFCard {
+	background: var(--blocks);
+	border: 1px solid var(--line);
+	border-radius: 0.35rem;
+	padding: 0.8rem 0.95rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.45rem;
+}
+.NFCard h4 { margin: 0; font-size: 0.95rem; line-height: 1.3; }
+.NFCard .NFMeta { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.73rem; color: var(--accent); }
+.NFPoles { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; font-size: 0.8rem; line-height: 1.42; }
+.NFPole { background: var(--recess); border-radius: 0.25rem; padding: 0.45rem 0.58rem; border-inline-start: 3px solid var(--w-pos); }
+.NFPole.neg { border-inline-start-color: var(--w-neg); }
+.NFPole b { display: block; font-size: 0.74rem; margin-block-end: 0.15rem; }
+.NFCard .NFWhy { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.45; max-inline-size: none; }
+.Hidden { display: none !important; }
+
 footer {
 	margin-block-start: 3.5rem;
 	padding-block-start: 1.2rem;
@@ -983,9 +1062,104 @@ footer {
 </section>
 
 <section id="open">
-  <h3 id="atoms">Throwing out folk psychology: eight base atoms from the data</h3>
-  <p>Instead of picking 25 concrete cues by hand, we asked real human stories (32 <em>EmpatheticDialogues</em> emotions and 27 <em>GoEmotions</em> labels) for the smallest set of axes that rebuilds every emotion as a simple sum of <code>-1</code>, <code>0</code>, and <code>+1</code> weights (<code>experiments/emotions/10_minimal_atom_discovery.py</code>). Just <strong>eight axes</strong> reach <strong>0.883, 0.877, and 0.865</strong> out-of-sample AUC across Mistral-7B, OLMo-2-7B, and Qwen3-8B. That recovers <code>84–88%</code> of the full 4,096-D linear ceiling and beats our 25 hand-picked anchors with three times fewer dimensions. Even two-atom sums (<code>±Aᵢ ± Aⱼ</code>) reach <code>0.849, 0.839, and 0.816</code>.</p>
-  <p>This decomposition <strong>inverts <a href="https://doi.org/10.1080/02699939208411068">Paul Ekman’s (1992)</a> hierarchy</strong>. When we count how many axes each emotion needs (its participation ratio across <code>A1–A8</code>), the purest single-axis feelings are <strong>Nostalgia</strong> (<code>PR = 1.39</code>, 84% on <code>+A4</code>), <strong>Anxiety</strong> (<code>1.63</code>, 77% on <code>+A6</code>), <strong>Faithful</strong> (<code>1.67</code>), and <strong>Devastated</strong> (<code>1.88</code>). Ekman’s textbook “basic” emotions turn out to be mixtures instead: <strong>Anger</strong> has <code>PR = 5.30</code> (<code>−A4 − A3 − A2</code>) and <strong>Joy</strong> has <code>PR = 5.62</code> (<code>+A8 − A1 − A6</code>). Sweeping roughly 450,000 MLP neurons turns up single neurons that correlate at <code>|r| = 0.68–0.75</code> with these axes, including an obituary and loss neuron on <code>A5</code> (<code>L25:n1443</code> in Mistral and <code>L30:n2722</code> in Qwen3). Erasing any single axis causally knocks down its predicted poles in all three models. On <strong>A4</strong>, deleting one direction drops both <strong>Nostalgia</strong> (<code>−20.7σ</code>) and <strong>Anger</strong> (<code>−12.2σ</code>) while leaving unrelated emotions unchanged (<code>+0.8σ</code>, <code>r = +0.822</code>).</p>
+  <h2 id="atoms">Putting the competing models side by side: folk labels vs. 25 anchors vs. zero-folk atoms</h2>
+  <p>We now have three competing models of emotion tested on the exact same real human stories and drives: textbook folk psychology (Paul Ekman’s basic emotions), our 25 hand-picked concrete anchors from the diagram above, and a pure zero-folk basis discovered directly from model geometry with no emotion labels. Putting them side by side shows why we keep the 25-anchor model as an intuitive map while the new zero-folk basis is sharper, smaller, and catches whole drives that folk wheels miss:</p>
+
+  <div class="Plate" id="competing">
+    <div class="Frame Pad">
+      <div class="Scroll">
+        <table class="CompTbl">
+          <thead>
+            <tr>
+              <th>Benchmark / Property</th>
+              <th>Folk Psychology (Ekman, 1992)</th>
+              <th>25 Hand-Picked Anchors (v1)</th>
+              <th class="win">Zero-Folk Minimal Atoms &amp; Unlabeled Drives (v2)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Dimensions needed</strong></td>
+              <td>6–7 named feelings</td>
+              <td>25 concrete cues (64 neurons each)</td>
+              <td class="win"><strong>8 emotion atoms</strong> (or <strong>20–24</strong> full-life axes, zero labels)</td>
+            </tr>
+            <tr>
+              <td><strong>32 Real Emotions (ED AUC)</strong></td>
+              <td>0.60 / 0.57 on textbook rules (loses 0–8)</td>
+              <td>0.854 (7B) → <strong>0.862</strong> (24B) · Zero-affect <strong>0.867</strong></td>
+              <td class="win"><strong>0.883 / 0.877 / 0.865</strong> with 8 atoms (3× fewer dims); <strong>0.853</strong> with 24 unlabeled axes</td>
+            </tr>
+            <tr>
+              <td><strong>Quiet OS Drives (Renewal, Grok, Agency)</strong></td>
+              <td>Not represented</td>
+              <td>7.2–9.6% variance in 8-D emotion subspace</td>
+              <td class="win"><strong>0.995 AUC</strong> in Mistral-24B (12.2–13.7% variance; 1.4–1.7× higher)</td>
+            </tr>
+            <tr>
+              <td><strong>What counts as “Basic”?</strong></td>
+              <td>Anger, Joy, Fear, Sadness, Disgust, Surprise</td>
+              <td>Physical &amp; social cues (Threat, Open Loop, Kinship…)</td>
+              <td class="win"><strong>Nostalgia</strong> (PR 1.39), <strong>Anxiety</strong> (1.63), <strong>Faithful</strong> (1.67), plus <strong>Pair-Bond Stakes</strong> &amp; <strong>Judgment Brake</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Dual-use coins &amp; feedback loops</strong></td>
+              <td>Treats bad drives as separate flaws</td>
+              <td>Explained via shared Layer-1 anchors</td>
+              <td class="win">Built directly into bipolar axes (erasing <code>A4</code> drops Nostalgia <code>−20.7σ</code> &amp; Anger <code>−12.2σ</code> together)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="Toolbar" style="margin-block-start:0.2rem">
+      <div class="Seg" id="pareto-mod" role="radiogroup" aria-label="Pareto curve base model">
+        <input type="radio" name="pmod" id="pm-mistral" value="mistral" checked><label for="pm-mistral">Mistral-7B</label>
+        <input type="radio" name="pmod" id="pm-olmo2" value="olmo2"><label for="pm-olmo2">OLMo-2-7B</label>
+        <input type="radio" name="pmod" id="pm-qwen3" value="qwen3"><label for="pm-qwen3">Qwen3-8B</label>
+      </div>
+    </div>
+    <div class="Frame Pad">
+      <canvas id="pareto-canvas" width="900" height="240" aria-label="Pareto efficiency curve comparing data-discovered minimal atoms, zero-label unlabeled axes, 25 hand-picked anchors, and the 4096-D ceiling"></canvas>
+    </div>
+    <div class="Readout" id="pareto-readout"></div>
+    <div class="Cap">Strict 5-fold out-of-sample AUC across 32 real human emotions (<code>site_data.json</code>). Only <strong>4 to 8 data-discovered atoms</strong> match or beat all 25 hand-picked anchors. Pure unlabeled axes discovered from 4,800 everyday situations (dashed blue) climb to the same ~0.85 range with zero emotion labels while simultaneously reaching 0.92–0.995 AUC on the six quiet OS drives.</div>
+  </div>
+
+  <h3>Interactive explorer: how the eight new atoms combine (and five axes folk psychology missed)</h3>
+  <p>This decomposition <strong>inverts <a href="https://doi.org/10.1080/02699939208411068">Paul Ekman’s (1992)</a> hierarchy</strong>. Click any of the 32 emotions below to see how the eight bipolar atoms (<code>A1–A8</code>) add up to produce it, or click any atom tile to highlight both of its opposite poles. Dashed pills mark Ekman’s textbook “basic” emotions. Notice how <em>angry</em> (<code>PR = 5.30</code>) and <em>joyful</em> (<code>5.62</code>) sit at the composite end while <em>nostalgic</em> (<code>1.39</code>) and <em>anxious</em> (<code>1.63</code>) sit at the pure single-atom end.</p>
+
+  <div class="Plate" id="atom-mixer">
+    <div class="Toolbar">
+      <div class="Seg" id="mixer-tab" role="radiogroup" aria-label="Zero-folk explorer view">
+        <input type="radio" name="mtab" id="mt-atoms" value="atoms" checked><label for="mt-atoms">8 Minimal Atoms → 32 Emotions</label>
+        <input type="radio" name="mtab" id="mt-nonfolk" value="nonfolk"><label for="mt-nonfolk">5 Conserved Non-Folk Axes (Zero Labels)</label>
+      </div>
+    </div>
+
+    <div id="view-atoms" class="Frame Pad" style="display:flex;flex-direction:column;gap:0.9rem">
+      <div>
+        <div class="TierHead" style="margin-block-end:0.4rem">Step 1 · Eight Bipolar Base Atoms (Click any atom to highlight its + and − poles across all 32 emotions)</div>
+        <div class="AtomGrid" id="atom-tiles"></div>
+      </div>
+      <div>
+        <div class="TierHead" style="margin-block-end:0.4rem">Step 2 · All 32 Real Emotions Sorted by Purity (Left = Purest 1-Atom Bases · Right = Composite Sums · Dashed = Ekman “Basic”)</div>
+        <div class="EmoPills" id="emo-pills"></div>
+      </div>
+      <div style="border-block-start:1px solid var(--line);padding-block-start:0.8rem">
+        <div class="TierHead" id="mixer-bar-head" style="margin-block-end:0.5rem">Atom recipe for selected emotion</div>
+        <div class="BarList" id="atom-bars"></div>
+      </div>
+    </div>
+
+    <div id="view-nonfolk" class="Frame Pad Hidden">
+      <div class="NonFolkGrid" id="nonfolk-grid"></div>
+    </div>
+
+    <div class="Readout" id="mixer-readout"></div>
+    <div class="Cap">All 32 × 8 loadings and single-neuron coordinates load directly from <code>site_data.json</code> (built from <code>minimal_atom_discovery.json</code> and <code>zero_folk_full_basis.json</code>). Single base neurons reach <code>|r| = 0.68–0.75</code> (e.g., <code>A5</code> obituary/loss neuron <code>L25:n1443</code> in Mistral and <code>L30:n2722</code> in Qwen3).</div>
+  </div>
 
   <h3 id="os-control">The invisible control system: bounded agency, renewal, and the emotion-chip fallacy</h3>
   <p>Folk psychology treats dramatic feelings like rage or grief as separate from the quiet drives that run daily life, such as getting out of bed, wanting a fresh start after a slump, joining a shared mission, or suddenly grasping a hard idea. That split is the premise behind Data’s “emotion chip” in <em>Star Trek</em>. We tested this control system directly in Mistral-7B, OLMo-2-7B, and Qwen3-8B (<code>experiments/emotions/11_affective_os_control.py</code>) and found why standard emotion wheels miss most of it:</p>
@@ -1023,22 +1197,8 @@ footer {
   <p>Modern SwiGLU models sharpen those neurons even further, reaching <code>22/32</code> in Mistral-7B and <code>24/32</code> in Mistral-Small-24B. Coarse boundaries are already well separated at 7B, including <em>embarrassed vs. ashamed</em>, <em>disgusted vs. angry</em>, and <em>anxious vs. afraid</em>. Between 7B and 24B, finer cognitive and intensity pairs continue to split apart, with 17 of 18 pairs widening. The largest gains appear for <strong>admiration vs. gratitude</strong> (<code>+0.74</code>), <strong>devastated vs. sad</strong> (<code>+0.32</code>), <strong>amusement vs. joy</strong> (<code>+0.26</code>), <strong>remorse vs. embarrassment</strong> (<code>+0.24</code>), and <strong>realization vs. surprise</strong> (<code>+0.23</code>).</p>
   <p>We also re-wired the full periodic table (32 emotions by 25 anchors, using 64 neurons per anchor) from scratch in Qwen3-14B and Mistral-Small-24B. Starting from a much larger base model produces a slightly sharper version of the exact same table rather than a different map. Across all 800 cells, Mistral-7B and Mistral-24B correlate at <strong>r = +0.929</strong>, and Mistral-7B and Qwen3-14B correlate at <strong>r = +0.912</strong> (core anchors like <code>GOAL</code>, <code>FAIR</code>, <code>SELF</code>, and <code>CONTAM</code> match at <code>0.98–1.00</code>). On stories that contain zero emotion words, Mistral-24B raises 25-anchor AUC from <code>0.8583</code> to <strong>0.8666</strong>. One caveat stands out: older GELU Pythia-12B scores lower when restricted to 64 individual neurons per anchor (<code>0.7207</code>, <code>r = +0.445</code>), even though its dense residual stream aligns well with Mistral-24B. That gap suggests that SwiGLU gating packs concrete cues into cleaner individual neurons than standard GELU.</p>
 
-  <h3 id="beyond-folk">Discarding folk labels completely: what base axes emerge from 4,800 unlabeled human situations?</h3>
-  <p>If folk emotion lists leave out much of the daily control system, what happens when we throw away every emotion label and every hand-picked cue? We collected 4,800 unlabeled real situations across five diverse sources (<code>r/confessions</code>, <code>r/AmItheAsshole</code>, <em>Dear Abby</em>, <em>ROCStories</em>, and <em>Moral Stories</em>), subtracted each corpus mean so style could not cheat, and ran unsupervised PCA and Varimax across Mistral-7B, OLMo-2-7B, Qwen3-8B, and Mistral-Small-24B (<code>experiments/emotions/15_zero_folk_full_basis.py</code>).</p>
-  <p>With zero emotion labels used during discovery, just 20 to 24 unsupervised axes recover <strong>both</strong> the 32 folk emotions (<code>0.853</code> AUC in Mistral-24B, or <code>80.6%</code> of the full 5,120-D ceiling) and the six quiet OS drives (<code>0.995</code> AUC in Mistral-24B, capturing <code>1.4×</code> to <code>1.7×</code> more OS variance than our folk-8D subspace). After we also regressed out 17 surface syntax controls (length, pronouns, tense, and corpus variance), five conserved base axes stood out because no standard emotion wheel names them:</p>
-  <dl class="Spec">
-    <dt>Pair-bond stakes vs. everyday routine (4-family r = 0.960; Mistral-24B L18:n20870, r = +0.780)</dt>
-    <dd>The single most conserved axis across all four model families is not valence. Love, jealousy, gratitude, and partner anger all sit on the same positive pole, while mundane errands and impersonal annoyances sit on the opposite pole.</dd>
-    <dt>Social-judgment brake vs. uninhibited impulse (Mistral ↔ Qwen r = 0.854)</dt>
-    <dd>One end tracks careful restraint and fear of being judged by others. The opposite end tracks blunt, shameless impulse without concern for optics.</dd>
-    <dt>Relational strain and drifting vs. solitary routine (4 of 5 corpora; 95% depth L38:n23977)</dt>
-    <dd>Fires on infidelity, drifting out of a relationship, or needing support from an ex, regardless of whether the narrator feels faithful, furious, or devastated.</dd>
-    <dt>Petty social exclusion vs. acute physical danger (4 of 5 corpora; folk-emotion max separation 0.29)</dt>
-    <dd>Almost invisible to traditional emotion wheels. Being kicked out of a friend group or dealing with a tag-along sits on the exact opposite pole from physical threats like weapons or a missing pet.</dd>
-    <dt>Active strategic maneuvering vs. passive collapse (4 of 5 corpora)</dt>
-    <dd>Groups scheming, reclaiming money, and dodging trouble on one pole, opposite sulking in bed for hours or feeling overwhelmed and frozen.</dd>
-  </dl>
-  <p>We also tested whether our narrative scale results hold on real human-rated Reddit writing (<code>experiments/emotions/16_real_story_quality_scaling.py</code>). Across 200 length-matched, same-prompt pairs from <code>r/WritingPrompts</code> (where story length alone sits at <code>0.485</code>), our zero-training Earned Mystery-Box direction jumps to <strong>0.630</strong> in Mistral-Small-24B (<code>126/200</code>, <code>p = 0.00014</code>), matching the <code>0.640</code> supervised ceiling without seeing a single Reddit score. On 300 length-matched stories from <code>r/TwoSentenceHorror</code>, the sharpest single twist-quality neurons climb steadily from <code>d = 0.550</code> at 410M to <code>0.620</code> at 24B. Two honest caveats appear on real amateur prose: simple fluency (negative log-likelihood) also rises from <code>0.600</code> to <code>0.655</code>, and our synthetic caps-lock slop detector sits at chance (<code>0.48–0.51</code>) because real low-scoring Reddit posts fail from clunky writing rather than melodramatic captions.</p>
+  <h3 id="beyond-folk">Testing real human-rated stories on Reddit (410M to 24B)</h3>
+  <p>We also tested whether our narrative scale findings hold on real human-rated writing (<code>experiments/emotions/16_real_story_quality_scaling.py</code>). Across 200 length-matched, same-prompt pairs from <code>r/WritingPrompts</code> (where story length alone sits at <code>0.485</code>), our zero-training Earned Mystery-Box direction jumps to <strong>0.630</strong> in Mistral-Small-24B (<code>126/200</code>, <code>p = 0.00014</code>), matching the <code>0.640</code> supervised ceiling without seeing a single Reddit score. On 300 length-matched stories from <code>r/TwoSentenceHorror</code>, the sharpest single twist-quality neurons climb steadily from <code>d = 0.550</code> at 410M to <code>0.620</code> at 24B. Two honest caveats appear on real amateur prose: simple fluency (negative log-likelihood) also rises from <code>0.600</code> to <code>0.655</code>, and our synthetic caps-lock slop detector sits at chance (<code>0.48–0.51</code>) because real low-scoring Reddit posts fail from clunky writing rather than melodramatic captions. (To explore the five non-folk control axes discovered from 4,800 unlabeled situations, switch to the second tab in the <a href="#atom-mixer">interactive explorer above</a>.)</p>
 
   <h2 id="open-heading">What remains open</h2>
   <dl class="Spec">
@@ -1188,10 +1348,12 @@ initCausalMatrix();
 initMicroscope(data);
 const redrawLoop = initLoopbackChart();
 initBirthOrder();
+const redrawPareto = initCompetingAndAtoms(data);
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
 	redrawL0();
 	redrawPlato();
 	redrawLoop();
+	redrawPareto();
 });
 
 function initHierarchy(data) {
@@ -2037,6 +2199,234 @@ function initBirthOrder() {
 	$("#birth-ctrl").addEventListener("change", e => setStep(Number(e.target.value)));
 	slider.addEventListener("input", () => setStep(Number(slider.value)));
 	setStep(1);
+}
+
+function initCompetingAndAtoms(data) {
+	const a8 = data.atoms8;
+	if (!a8) return () => {};
+
+	// 1. Live Pareto Efficiency Canvas
+	const pCanvas = $("#pareto-canvas");
+	const pCtx = pCanvas.getContext("2d");
+	const pReadout = $("#pareto-readout");
+	const hand25 = { mistral: 0.8541, olmo2: 0.8321, qwen3: 0.8544 };
+	const folkRef = { mistral: 0.603, olmo2: 0.569, qwen3: 0.603 };
+	const mLabels = { mistral: "Mistral-7B-v0.1", olmo2: "OLMo-2-7B", qwen3: "Qwen3-8B-Base" };
+
+	function drawPareto() {
+		const mk = document.querySelector('input[name="pmod"]:checked').value;
+		const pm = a8.pareto[mk];
+		const zf = a8.zerofolk_pareto[mk];
+		const th = themeColors();
+		const dpr = Math.min(window.devicePixelRatio || 1, 2);
+		const W = pCanvas.clientWidth || 860, H = 240;
+		pCanvas.width = W * dpr; pCanvas.height = H * dpr;
+		pCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+		pCtx.clearRect(0, 0, W, H);
+
+		const padL = 52, padR = 24, padT = 28, padB = 34;
+		const pW = W - padL - padR, pH = H - padT - padB;
+		const yMin = 0.54, yMax = 0.96, xMin = 1, xMax = 26;
+		const toX = k => padL + ((k - xMin) / (xMax - xMin)) * pW;
+		const toY = v => padT + (1 - (v - yMin) / (yMax - yMin)) * pH;
+
+		// Grid
+		pCtx.strokeStyle = th.grid; pCtx.lineWidth = 1;
+		for (const yv of [0.60, 0.70, 0.80, 0.90]) {
+			const yy = toY(yv);
+			pCtx.beginPath(); pCtx.moveTo(padL, yy); pCtx.lineTo(padL + pW, yy); pCtx.stroke();
+			pCtx.fillStyle = th.muted; pCtx.font = "11px ui-monospace, monospace"; pCtx.textAlign = "right";
+			pCtx.fillText(yv.toFixed(2), padL - 8, yy + 4);
+		}
+		for (const kv of [2, 4, 8, 12, 16, 20, 25]) {
+			const xx = toX(kv);
+			pCtx.fillStyle = th.muted; pCtx.font = "11px ui-monospace, monospace"; pCtx.textAlign = "center";
+			pCtx.fillText(`K=${kv}`, xx, H - 10);
+		}
+
+		// Reference lines: Full 4096-D ceiling & Folk textbook rules
+		pCtx.save(); pCtx.setLineDash([4, 4]);
+		pCtx.strokeStyle = th.muted; pCtx.beginPath(); pCtx.moveTo(padL, toY(pm.full)); pCtx.lineTo(padL + pW, toY(pm.full)); pCtx.stroke();
+		pCtx.fillStyle = th.muted; pCtx.font = "600 10.5px system-ui, sans-serif"; pCtx.textAlign = "right";
+		pCtx.fillText(`Full 4,096-D ceiling (${pm.full.toFixed(3)})`, padL + pW, toY(pm.full) - 5);
+		pCtx.strokeStyle = th.neg; pCtx.beginPath(); pCtx.moveTo(padL, toY(folkRef[mk])); pCtx.lineTo(padL + pW, toY(folkRef[mk])); pCtx.stroke();
+		pCtx.fillStyle = th.neg; pCtx.textAlign = "left";
+		pCtx.fillText(`Folk textbook rules (~${folkRef[mk].toFixed(2)})`, padL + 4, toY(folkRef[mk]) - 5);
+		pCtx.restore();
+
+		// Curve 1: Data-discovered minimal atoms (solid teal)
+		pCtx.strokeStyle = th.pos; pCtx.lineWidth = 2.6; pCtx.beginPath();
+		pm.pts.forEach(([k, lin], idx) => { const x = toX(k), y = toY(lin); idx === 0 ? pCtx.moveTo(x, y) : pCtx.lineTo(x, y); });
+		pCtx.stroke();
+		pm.pts.forEach(([k, lin]) => {
+			pCtx.beginPath(); pCtx.arc(toX(k), toY(lin), k === 8 ? 5 : 3.2, 0, Math.PI * 2);
+			pCtx.fillStyle = th.pos; pCtx.fill();
+		});
+		const pt8 = pm.pts.find(p => p[0] === 8);
+		if (pt8) {
+			pCtx.fillStyle = th.pos; pCtx.font = "600 11px system-ui, sans-serif"; pCtx.textAlign = "left";
+			pCtx.fillText(`8 data atoms (${pt8[1].toFixed(3)})`, toX(8) + 8, toY(pt8[1]) - 8);
+		}
+
+		// Curve 2: Pure zero-label unlabeled axes (dashed blue)
+		if (zf) {
+			pCtx.save(); pCtx.setLineDash([6, 4]); pCtx.strokeStyle = th.aDot; pCtx.lineWidth = 2.2; pCtx.beginPath();
+			zf.pts.forEach(([k, ed], idx) => { const x = toX(k), y = toY(ed); idx === 0 ? pCtx.moveTo(x, y) : pCtx.lineTo(x, y); });
+			pCtx.stroke(); pCtx.restore();
+			zf.pts.forEach(([k, ed]) => {
+				pCtx.beginPath(); pCtx.arc(toX(k), toY(ed), 3.2, 0, Math.PI * 2);
+				pCtx.fillStyle = th.aDot; pCtx.fill();
+			});
+			const lastZf = zf.pts[zf.pts.length - 1];
+			pCtx.fillStyle = th.aDot; pCtx.font = "600 10.5px system-ui, sans-serif"; pCtx.textAlign = "right";
+			pCtx.fillText(`Zero-label axes (K=24: ${lastZf[1].toFixed(3)} ED, ${lastZf[2].toFixed(3)} OS)`, toX(24) - 6, toY(lastZf[1]) + 18);
+		}
+
+		// Marker: 25 hand-picked anchors (amber diamond)
+		const hx = toX(25), hy = toY(hand25[mk]);
+		pCtx.fillStyle = th.bDot;
+		pCtx.beginPath(); pCtx.moveTo(hx, hy - 6); pCtx.lineTo(hx + 6, hy); pCtx.lineTo(hx, hy + 6); pCtx.lineTo(hx - 6, hy); pCtx.closePath(); pCtx.fill();
+		pCtx.font = "600 10.5px system-ui, sans-serif"; pCtx.textAlign = "right";
+		pCtx.fillText(`25 hand anchors (${hand25[mk].toFixed(3)})`, hx - 9, hy + 4);
+
+		const zf24 = zf ? zf.pts[zf.pts.length - 1] : null;
+		pReadout.innerHTML = `<strong>${mLabels[mk]}:</strong> Just <strong>8 data-discovered atoms</strong> reach <strong>${pt8[1].toFixed(3)} AUC</strong> (2-atom ±1 sums: ${pt8[2].toFixed(3)}), outperforming all 25 hand-picked anchors (${hand25[mk].toFixed(3)}) with 3× fewer dimensions. Pure unlabeled axes from 4,800 everyday situations reach <strong>${zf24[1].toFixed(3)}</strong> on emotions and <strong>${zf24[2].toFixed(3)}</strong> on the six quiet OS drives (capturing ${zf24[3]}% of OS variance vs. ${zf.os_folk8}% for folk-8D).`;
+	}
+	$("#pareto-mod").addEventListener("change", drawPareto);
+	drawPareto();
+
+	// 2. Interactive 8-Atom Mixer & 5 Non-Folk Axes
+	const atomMeta = [
+		{ id:"A1", pos:"Friction / Heat", neg:"Calm Control", causal:"Separates furious, apprehensive, and annoyed from content and confident." },
+		{ id:"A2", pos:"Looking Forward", neg:"Recoil / Flinch", causal:"Erasing A2 drops excited by −55.5σ and hopeful by −34.7σ while leaving unrelated emotions intact." },
+		{ id:"A3", pos:"Open Hope", neg:"Frustration", causal:"Erasing A3 drops angry (−78.0σ), annoyed (−47.0σ), and disgusted (−43.3σ) across all three models." },
+		{ id:"A4", pos:"Safe Nostalgia", neg:"Bitter Anger", causal:"One single direction drives both poles: erasing A4 drops Nostalgia (−20.7σ) and Anger (−12.2σ) together (r = +0.822)." },
+		{ id:"A5", pos:"Loss / Grief", neg:"Steady Ground", causal:"Houses the single-neuron obituary/loss detector (Mistral L25:n1443, Qwen3 L30:n2722). Erasing A5 drops sad (−37.6σ) and devastated (−20.2σ)." },
+		{ id:"A6", pos:"Open Tension", neg:"Earned Pride", causal:"Purest single axis for Anxiety (77% of its weight); erasing A6 drops proud (−32.5σ) and grateful (−18.7σ)." },
+		{ id:"A7", pos:"Hot Agitation", neg:"Heavy Weight", causal:"Splits active outward irritation (furious, annoyed, embarrassed) from heavy inward sorrow (devastated, sad)." },
+		{ id:"A8", pos:"Thrill / Novelty", neg:"Quiet Loyalty", causal:"Forms earliest in the network (mean layer 11.9). Erasing A8 drops opposite poles in lockstep (r = +0.627)." }
+	];
+	const ekmanSet = new Set(["angry", "disgusted", "afraid", "joyful", "sad", "surprised"]);
+	const sortedEmos = [...a8.emos].sort((a, b) => a.pr - b.pr);
+
+	const tilesEl = $("#atom-tiles");
+	const pillsEl = $("#emo-pills");
+	const barsEl = $("#atom-bars");
+	const barHead = $("#mixer-bar-head");
+	const mReadout = $("#mixer-readout");
+
+	const atomBtns = atomMeta.map((m, idx) => {
+		const b = document.createElement("button");
+		b.type = "button"; b.className = "AtomBtn";
+		b.innerHTML = `<span class="AId">${m.id}</span><span class="APoles"><span class="APos">+ ${m.pos}</span><br><span class="ANeg">− ${m.neg}</span></span>`;
+		b.addEventListener("click", () => selectAtom(idx));
+		tilesEl.appendChild(b);
+		return b;
+	});
+
+	const emoBtns = sortedEmos.map(row => {
+		const b = document.createElement("button");
+		b.type = "button";
+		b.className = "EmoPill" + (ekmanSet.has(row.e) ? " ekman" : "");
+		b.innerHTML = `<span>${row.e}</span><span class="PR">${row.pr.toFixed(2)}</span>`;
+		b.addEventListener("click", () => selectEmotion(row.e));
+		pillsEl.appendChild(b);
+		return { row, el: b };
+	});
+
+	// Build 8 diverging bars
+	const barRows = atomMeta.map(m => {
+		const r = document.createElement("div");
+		r.className = "BarRow";
+		r.innerHTML = `<span class="BarLbl">${m.id} · ${m.pos}</span><div class="Track"><div class="Zero" style="left:50%"></div><div class="Fill"></div></div><span class="BarVal" style="text-align:end">0.00</span>`;
+		barsEl.appendChild(r);
+		return { fill: r.querySelector(".Fill"), val: r.querySelector(".BarVal") };
+	});
+
+	function selectEmotion(name) {
+		const row = a8.emos.find(x => x.e === name) || sortedEmos[0];
+		atomBtns.forEach(b => b.classList.remove("active"));
+		emoBtns.forEach(({ row: r, el }) => {
+			el.classList.remove("pos-hi", "neg-hi");
+			el.classList.toggle("active", r.e === row.e);
+		});
+		const maxV = 3.3;
+		row.v.forEach((v, j) => {
+			const pct = Math.min(49, Math.abs(v) / maxV * 49);
+			const br = barRows[j];
+			br.fill.style.setProperty("--left", v >= 0 ? "50%" : `${50 - pct}%`);
+			br.fill.style.setProperty("--w", `${Math.max(1.2, pct)}%`);
+			br.fill.classList.toggle("pos", v >= 0);
+			br.fill.classList.toggle("neg", v < 0);
+			br.val.textContent = (v >= 0 ? "+" : "") + v.toFixed(2);
+		});
+		const topIdx = row.v.map((v, j) => [Math.abs(v), v, j]).sort((a, b) => b[0] - a[0]);
+		const recipe = topIdx.slice(0, row.pr < 2.2 ? 2 : 3).map(([, v, j]) => `${v >= 0 ? "+" : "−"}A${j + 1} (${v >= 0 ? atomMeta[j].pos : atomMeta[j].neg})`).join("  ");
+		const ekNote = ekmanSet.has(row.e) ? " · Listed as “basic” by Ekman" : "";
+		barHead.textContent = `Measured 8-atom recipe for “${row.e}” (Participation Ratio PR = ${row.pr.toFixed(2)} effective atoms${ekNote})`;
+		const kind = row.pr < 2.0 ? "a nearly pure single-atom base feeling" : (row.pr > 4.5 ? "a broad composite mixture across several atoms" : "a mid-level combination of two to three atoms");
+		mReadout.innerHTML = `<strong>${row.e}</strong> (<code>PR = ${row.pr.toFixed(2)}</code>) is <strong>${kind}</strong>.<span class="Form">Dominant terms: ${recipe}</span>`;
+	}
+
+	function selectAtom(idx) {
+		const m = atomMeta[idx];
+		atomBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+		emoBtns.forEach(({ row, el }) => {
+			el.classList.remove("active", "pos-hi", "neg-hi");
+			const v = row.v[idx];
+			if (v >= 1.1) el.classList.add("pos-hi");
+			else if (v <= -1.1) el.classList.add("neg-hi");
+		});
+		const nm = a8.neurons.mistral[m.id], nq = a8.neurons.qwen3[m.id];
+		const topP = [...a8.emos].sort((a, b) => b.v[idx] - a.v[idx]).slice(0, 3).map(r => `${r.e} (${r.v[idx] >= 0 ? "+" : ""}${r.v[idx].toFixed(2)})`).join(", ");
+		const topN = [...a8.emos].sort((a, b) => a.v[idx] - b.v[idx]).slice(0, 3).map(r => `${r.e} (${r.v[idx].toFixed(2)})`).join(", ");
+		mReadout.innerHTML = `<strong>${m.id}: ${m.pos} ↔ ${m.neg}.</strong> ${m.causal}<span class="Form">Top +: ${topP}  |  Top −: ${topN}  |  Sharpest single neurons: Mistral L${nm.L}:n${nm.n} (r=${nm.r}), Qwen3 L${nq.L}:n${nq.n} (r=${nq.r})</span>`;
+	}
+
+	// 3. Five Non-Folk Axes cards
+	const nonFolk = [
+		{ title:"1. Pair-Bond Stakes ↔ Everyday Routine", meta:"4-family r = 0.960 · Mistral-24B L18:n20870 (r = +0.78)",
+			posLbl:"+ Pair-bond stakes", posTxt:"“I am in love with my wife’s best friend” · “calling security on my long-distance girlfriend”",
+			negLbl:"− Everyday routine", negTxt:"“My rage at people who lean their seats back on airplanes” · “walking to buy a soda”",
+			why:"Why folk wheels miss it: Love (+0.39), jealousy (+0.54), gratitude (+0.60), and partner anger (+0.37) all sit on the exact same side. The model tracks relationship stakes first, before valence." },
+		{ title:"2. Social-Judgment Brake ↔ Uninhibited Impulse", meta:"Mistral ↔ Qwen r = 0.854 · Active in 3 of 5 corpora",
+			posLbl:"+ Restraint & optics", posTxt:"“I never post or comment because I’m scared of being judged” · “not liking how my dad treats me”",
+			negLbl:"− Uninhibited impulse", negTxt:"Acting on blunt physical impulses or leaving awkward objects out with zero concern for appearances",
+			why:"Why folk wheels miss it: Nobody lists social inhibition as an emotion. It acts like a behavioral brake knob (ON vs. OFF) across completely different topics." },
+		{ title:"3. Relational Strain ↔ Solitary Routine", meta:"4 of 5 corpora · Mistral-24B L38:n23977 (95% depth, r = −0.64)",
+			posLbl:"+ Bond strain / drifting", posTxt:"“I want to start a new life with someone else” · “wanting support from my ex after a miscarriage”",
+			negLbl:"− Unattached solo activity", negTxt:"“Working in the muddy yard” · “pretending to be an astronaut” · “I have forgotten how to enjoy myself”",
+			why:"Why folk wheels miss it: Scrambles traditional labels—faithful (+0.4), devastated (+0.4), and furious (+0.4) all fire together whenever an existing tie is under pull." },
+		{ title:"4. Petty Social Exclusion ↔ Acute Physical Danger", meta:"4 of 5 corpora · Folk-emotion max separation = 0.29",
+			posLbl:"+ Pecking-order friction", posTxt:"“My ‘friends’ kicked me from their YouTube channel” · “not wanting a friend to bring a tag-along”",
+			negLbl:"− Physical threat / stakes", negTxt:"“Threatened by a bully with a gun at home” · “couldn’t find his missing dog anywhere”",
+			why:"Why folk wheels miss it: Textbook models group both as negative valence. The world map puts low-stakes social friction and real survival danger at opposite ends of one axis." },
+		{ title:"5. Active Strategic Maneuvering ↔ Passive Collapse", meta:"4 of 5 corpora · OS overlap: Renewal +0.14, Collective +0.13",
+			posLbl:"+ Active maneuvering", posTxt:"Reclaiming a cash gift, dodging a speeding ticket, or reacting alertly to a late-night knock",
+			negLbl:"− Passive withdrawal", negTxt:"“I feel like I’m drowning at 23” · “Lucy was lying in bed sulking from 2 PM to 10 PM”",
+			why:"Why folk wheels miss it: Unites trusting (+0.6), furious (+0.5), and grateful (+0.5) on the active pole opposite lonely (−0.8), sentimental (−0.8), and nostalgic (−0.7)." }
+	];
+	const nfEl = $("#nonfolk-grid");
+	nonFolk.forEach(c => {
+		const art = document.createElement("article");
+		art.className = "NFCard";
+		art.innerHTML = `<h4>${c.title}</h4><div class="NFMeta">${c.meta}</div><div class="NFPoles"><div class="NFPole"><b>${c.posLbl}</b>${c.posTxt}</div><div class="NFPole neg"><b>${c.negLbl}</b>${c.negTxt}</div></div><p class="NFWhy">${c.why}</p>`;
+		nfEl.appendChild(art);
+	});
+
+	$("#mixer-tab").addEventListener("change", e => {
+		const v = e.target.value;
+		$("#view-atoms").classList.toggle("Hidden", v !== "atoms");
+		$("#view-nonfolk").classList.toggle("Hidden", v !== "nonfolk");
+		if (v === "nonfolk") {
+			mReadout.innerHTML = `<strong>Pure zero-label discovery (4,800 situations across 5 corpora, 17 surface syntax controls removed):</strong> These five conserved axes replicate across unrelated model families even though standard emotion wheels do not name them.`;
+		} else {
+			selectEmotion("angry");
+		}
+	});
+
+	selectEmotion("angry");
+	return drawPareto;
 }
 </script>
  </body>
