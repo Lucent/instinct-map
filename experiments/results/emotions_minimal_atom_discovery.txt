@@ -1,0 +1,335 @@
+Loaded: ED=3200 (32 emos) | GE=2112 (27 emos) | Disjoint News=1197
+
+================================================================================================
+STAGE 1 EXTRACTION & PARETO CURVE: mistral (mistralai/Mistral-7B-v0.1)
+================================================================================================
+
+  [PARETO CURVE — mistral] Strict 5-Fold Out-of-Sample Macro AUC (Data-Discovered Atoms vs Full 4096-D):
+    Full 4096-D Linear Ceiling: ED (32 emos) = 0.9368 | GoEmotions (27 emos) = 0.8349
+     K atoms | ED-Lin (%ceil) | ED-Tern2 (%ceil) | ED-Tern3 (%ceil) || GE-Lin (%ceil) | GE-Tern2 | GE-Tern3
+      K= 2   | 0.7649 ( 60.6%) |  0.7483 ( 56.8%)  |  0.7483 ( 56.8%)  || 0.6612 ( 48.1%) |  0.6430  |  0.6430
+      K= 3   | 0.8163 ( 72.4%) |  0.7960 ( 67.8%)  |  0.7739 ( 62.7%)  || 0.6859 ( 55.5%) |  0.6572  |  0.6488
+      K= 4   | 0.8403 ( 77.9%) |  0.8184 ( 72.9%)  |  0.8067 ( 70.2%)  || 0.7109 ( 63.0%) |  0.6836  |  0.6773
+      K= 5   | 0.8557 ( 81.4%) |  0.8255 ( 74.5%)  |  0.8254 ( 74.5%)  || 0.7316 ( 69.1%) |  0.6997  |  0.6950
+      K= 6   | 0.8703 ( 84.8%) |  0.8358 ( 76.9%)  |  0.8388 ( 77.6%)  || 0.7449 ( 73.1%) |  0.7078  |  0.7066
+      K= 8   | 0.8832 ( 87.7%) |  0.8486 ( 79.8%)  |  0.8535 ( 80.9%)  || 0.7672 ( 79.8%) |  0.7254  |  0.7233
+      K=10   | 0.8955 ( 90.5%) |  0.8542 ( 81.1%)  |  0.8585 ( 82.1%)  || 0.7811 ( 83.9%) |  0.7274  |  0.7278
+      K=12   | 0.9029 ( 92.2%) |  0.8579 ( 81.9%)  |  0.8605 ( 82.5%)  || 0.7954 ( 88.2%) |  0.7424  |  0.7359
+      K=16   | 0.9136 ( 94.7%) |  0.8665 ( 83.9%)  |  0.8645 ( 83.5%)  || 0.8063 ( 91.5%) |  0.7526  |  0.7465
+      K=20   | 0.9191 ( 96.0%) |  0.8718 ( 85.1%)  |  0.8681 ( 84.3%)  || 0.8051 ( 91.1%) |  0.7521  |  0.7494
+      K=25   | 0.9185 ( 95.8%) |  0.8835 ( 87.8%)  |  0.8770 ( 86.3%)  || 0.8035 ( 90.6%) |  0.7613  |  0.7468
+  Finished Stage 1 for mistral in 33.5s!
+
+================================================================================================
+STAGE 1 EXTRACTION & PARETO CURVE: olmo2 (allenai/OLMo-2-1124-7B)
+================================================================================================
+
+  [PARETO CURVE — olmo2] Strict 5-Fold Out-of-Sample Macro AUC (Data-Discovered Atoms vs Full 4096-D):
+    Full 4096-D Linear Ceiling: ED (32 emos) = 0.9351 | GoEmotions (27 emos) = 0.8453
+     K atoms | ED-Lin (%ceil) | ED-Tern2 (%ceil) | ED-Tern3 (%ceil) || GE-Lin (%ceil) | GE-Tern2 | GE-Tern3
+      K= 2   | 0.7639 ( 60.7%) |  0.7480 ( 57.0%)  |  0.7480 ( 57.0%)  || 0.6810 ( 52.4%) |  0.6678  |  0.6678
+      K= 3   | 0.8016 ( 69.3%) |  0.7829 ( 65.0%)  |  0.7702 ( 62.1%)  || 0.7154 ( 62.4%) |  0.6947  |  0.6735
+      K= 4   | 0.8389 ( 77.9%) |  0.8123 ( 71.8%)  |  0.8151 ( 72.4%)  || 0.7357 ( 68.3%) |  0.7143  |  0.7014
+      K= 5   | 0.8495 ( 80.3%) |  0.8173 ( 72.9%)  |  0.8232 ( 74.3%)  || 0.7511 ( 72.7%) |  0.7264  |  0.7161
+      K= 6   | 0.8625 ( 83.3%) |  0.8298 ( 75.8%)  |  0.8320 ( 76.3%)  || 0.7662 ( 77.1%) |  0.7335  |  0.7328
+      K= 8   | 0.8768 ( 86.6%) |  0.8394 ( 78.0%)  |  0.8394 ( 78.0%)  || 0.7838 ( 82.2%) |  0.7560  |  0.7493
+      K=10   | 0.8879 ( 89.2%) |  0.8405 ( 78.3%)  |  0.8474 ( 79.8%)  || 0.7949 ( 85.4%) |  0.7512  |  0.7498
+      K=12   | 0.8984 ( 91.6%) |  0.8449 ( 79.3%)  |  0.8465 ( 79.6%)  || 0.8064 ( 88.7%) |  0.7625  |  0.7567
+      K=16   | 0.9082 ( 93.8%) |  0.8543 ( 81.4%)  |  0.8522 ( 81.0%)  || 0.8106 ( 90.0%) |  0.7617  |  0.7637
+      K=20   | 0.9165 ( 95.7%) |  0.8586 ( 82.4%)  |  0.8589 ( 82.5%)  || 0.8146 ( 91.1%) |  0.7672  |  0.7642
+      K=25   | 0.9182 ( 96.1%) |  0.8676 ( 84.5%)  |  0.8599 ( 82.7%)  || 0.8097 ( 89.7%) |  0.7778  |  0.7702
+  Finished Stage 1 for olmo2 in 334.0s!
+
+================================================================================================
+STAGE 1 EXTRACTION & PARETO CURVE: qwen3 (Qwen/Qwen3-8B-Base)
+================================================================================================
+
+  [PARETO CURVE — qwen3] Strict 5-Fold Out-of-Sample Macro AUC (Data-Discovered Atoms vs Full 4096-D):
+    Full 4096-D Linear Ceiling: ED (32 emos) = 0.9331 | GoEmotions (27 emos) = 0.8374
+     K atoms | ED-Lin (%ceil) | ED-Tern2 (%ceil) | ED-Tern3 (%ceil) || GE-Lin (%ceil) | GE-Tern2 | GE-Tern3
+      K= 2   | 0.7631 ( 60.8%) |  0.7438 ( 56.3%)  |  0.7438 ( 56.3%)  || 0.6659 ( 49.2%) |  0.6468  |  0.6468
+      K= 3   | 0.8041 ( 70.2%) |  0.7749 ( 63.5%)  |  0.7599 ( 60.0%)  || 0.6929 ( 57.2%) |  0.6705  |  0.6557
+      K= 4   | 0.8239 ( 74.8%) |  0.7899 ( 66.9%)  |  0.7868 ( 66.2%)  || 0.7170 ( 64.3%) |  0.6897  |  0.6853
+      K= 5   | 0.8335 ( 77.0%) |  0.7954 ( 68.2%)  |  0.8012 ( 69.5%)  || 0.7295 ( 68.0%) |  0.7019  |  0.7004
+      K= 6   | 0.8458 ( 79.9%) |  0.8084 ( 71.2%)  |  0.8080 ( 71.1%)  || 0.7386 ( 70.7%) |  0.7079  |  0.7062
+      K= 8   | 0.8650 ( 84.3%) |  0.8155 ( 72.8%)  |  0.8163 ( 73.0%)  || 0.7623 ( 77.7%) |  0.7237  |  0.7211
+      K=10   | 0.8822 ( 88.2%) |  0.8217 ( 74.3%)  |  0.8172 ( 73.2%)  || 0.7776 ( 82.3%) |  0.7264  |  0.7309
+      K=12   | 0.8922 ( 90.6%) |  0.8260 ( 75.3%)  |  0.8228 ( 74.5%)  || 0.7879 ( 85.3%) |  0.7325  |  0.7327
+      K=16   | 0.9026 ( 93.0%) |  0.8281 ( 75.8%)  |  0.8235 ( 74.7%)  || 0.8008 ( 89.1%) |  0.7427  |  0.7413
+      K=20   | 0.9126 ( 95.3%) |  0.8296 ( 76.1%)  |  0.8261 ( 75.3%)  || 0.8008 ( 89.2%) |  0.7503  |  0.7445
+      K=25   | 0.9145 ( 95.7%) |  0.8468 ( 80.1%)  |  0.8385 ( 78.2%)  || 0.7976 ( 88.2%) |  0.7547  |  0.7503
+  Finished Stage 1 for qwen3 in 30.8s!
+
+================================================================================================
+STAGE 2: CROSS-FAMILY INVARIANT MINIMAL ATOMS VIA NEUTRAL-NEWS PLATO'S KEY (Mistral <-> OLMo-2 <-> Qwen3)
+================================================================================================
+  K= 6 Independent Varimax Atom Convergence (via Neutral-News Plato's Key!):
+    Matched 1-to-1 Atom Cosine : M<->O=0.202 | M<->Q=0.237 | O<->Q=0.231
+    Subspace Principal Cosine  : M<->O=0.208 | M<->Q=0.245 | O<->Q=0.240
+  K= 8 Independent Varimax Atom Convergence (via Neutral-News Plato's Key!):
+    Matched 1-to-1 Atom Cosine : M<->O=0.184 | M<->Q=0.203 | O<->Q=0.213
+    Subspace Principal Cosine  : M<->O=0.196 | M<->Q=0.220 | O<->Q=0.220
+  K=10 Independent Varimax Atom Convergence (via Neutral-News Plato's Key!):
+    Matched 1-to-1 Atom Cosine : M<->O=0.176 | M<->Q=0.215 | O<->Q=0.183
+    Subspace Principal Cosine  : M<->O=0.192 | M<->Q=0.220 | O<->Q=0.208
+
+================================================================================================
+STAGE 3A: MECHANISTIC DOSSIER OF THE 8 ZERO-FOLK-PSYCHOLOGY CONSENSUS BASE ATOMS
+================================================================================================
+
+  --- ATOM A1 ---
+    ED (+) : furious(+1.9), apprehensive(+1.8), annoyed(+1.7), jealous(+1.6), disgusted(+1.0)
+    ED (-) : content(-2.4), confident(-1.5), prepared(-1.4), joyful(-1.3), grateful(-1.1)
+    GE (+) : curiosity(+4.1), confusion(+2.5), surprise(+0.6), annoyance(+0.2), realization(+0.1)
+    GE (-) : love(-0.8), pride(-0.7), grief(-0.7), admiration(-0.5), joy(-0.5)
+    Nearest old anchors: INFO_GAP(+0.28), UNCERT(+0.11), RIVAL(+0.08), EFFORT(-0.07), OPEN(+0.07)
+    Top + NEUTRAL NEWS (world-model readout):
+      + Has the Trump presidency permanently changed how the media cover the presidency ?
+      + What do Trump supporters expect ?
+      + Do conservatives feel the same fear and embarrassment as I do over President Trump ?
+    Top - NEUTRAL NEWS (world-model readout):
+      - Escalating tension has experts simulating a new Korean War , and the scenarios are sobering
+      - The moment a US father hears his dead daughter 's heartbeat
+      - Trump ’s parade is political genius
+    Top + Real ED story: Do you like to go through old family pictures? [sentimental]
+    Top - Real ED story: I just finished first in a foot race! I feel awesome [proud]
+
+  --- ATOM A2 ---
+    ED (+) : anticipating(+2.1), hopeful(+1.7), excited(+1.4), confident(+1.1), prepared(+0.9)
+    ED (-) : embarrassed(-2.0), disgusted(-1.9), terrified(-1.5), afraid(-1.3), angry(-1.1)
+    GE (+) : optimism(+2.5), desire(+1.7), joy(+1.5), excitement(+1.2), love(+0.9)
+    GE (-) : fear(-1.7), disgust(-1.6), embarrassment(-1.3), anger(-1.0), surprise(-1.0)
+    Nearest old anchors: SUDDEN(-0.23), DEF(-0.19), CONTAM(-0.16), PAST(-0.15), GOAL(+0.14)
+    Top + NEUTRAL NEWS (world-model readout):
+      + Will António Guterres be the UN 's best ever secretary general ?
+      + Obama proves himself as a kind Politician .
+      + lets hope it saves mankind from itself
+    Top - NEUTRAL NEWS (world-model readout):
+      - Dog dies in overhead locker on United Airlines plane
+      - California assemblyman resigns after a lobbyist accuses him of masturbating in front of her in a bathroom
+      - Police declare ‘ major incident ’ on London Bridge after van reportedly hits pedestrians
+    Top + Real ED story: Right now we are waiting on military orders. I'm really hopeful we will get them next week and praying that turns out to be true. [hopeful]
+    Top - Real ED story: My cell phone played a video out loud, which I had never watched, and it had profanity. This happened while I was checking out at  [embarrassed]
+
+  --- ATOM A3 ---
+    ED (+) : hopeful(+1.7), grateful(+1.4), prepared(+1.4), excited(+1.1), confident(+1.1)
+    ED (-) : annoyed(-2.1), disappointed(-1.6), disgusted(-1.5), furious(-1.3), jealous(-1.3)
+    GE (+) : gratitude(+3.3), remorse(+1.3), joy(+1.2), optimism(+1.2), excitement(+0.7)
+    GE (-) : disgust(-1.6), anger(-1.3), disapproval(-1.2), annoyance(-1.2), disappointment(-1.1)
+    Nearest old anchors: OPEN(-0.16), FAIR(+0.15), RIVAL(-0.11), GOAL(+0.10), CARE(+0.09)
+    Top + NEUTRAL NEWS (world-model readout):
+      + Senator Mark Warner ( D-Virginia ) tells Jake Tapper he will introduce legislation to block Steve Bannon from the N
+      + AT&amp;T released a memo explaining its deal with Trump lawyer Michael Cohen . Read it here
+      + France Gall , French singer who shot to fame in 1960s , dies
+    Top - NEUTRAL NEWS (world-model readout):
+      - Trump said he would hire the best people . Instead we got the Trump administration .
+      - Trump got an important question on Obamacare . He totally dodged it .
+      - The CDC ’s language policy is n’t just politics as usual . It ’s Orwellian .
+    Top + Real ED story: My father in law is having heart surgery next week. I having a good hope it will be success and i have put everything on god's hea [faithful]
+    Top - Real ED story: It really bothers me when people let their toddler run around the mall. None the less smelling like a litter box that hasn't been  [annoyed]
+
+  --- ATOM A4 ---
+    ED (+) : nostalgic(+3.2), sentimental(+2.4), content(+1.2), joyful(+0.9), impressed(+0.6)
+    ED (-) : furious(-1.6), annoyed(-1.4), disappointed(-1.3), angry(-1.3), ashamed(-1.0)
+    GE (+) : admiration(+2.0), love(+1.7), realization(+1.5), grief(+1.4), joy(+1.0)
+    GE (-) : anger(-2.5), disappointment(-1.8), annoyance(-1.2), desire(-1.1), remorse(-0.8)
+    Nearest old anchors: PAST(+0.31), KIN(+0.25), RIVAL(-0.23), CONTAM(-0.17), UNCERT(-0.17)
+    Top + NEUTRAL NEWS (world-model readout):
+      + Remember all those left-wing pundits who drooled over Venezuela ?
+      + Escalating tension has experts simulating a new Korean War , and the scenarios are sobering
+      + Leigh Corfman on her encounter with Roy Moore at age 14
+    Top - NEUTRAL NEWS (world-model readout):
+      - Mac users , you need to change your passwords immediately !!
+      - Trump got an important question on Obamacare . He totally dodged it .
+      - Immigration anxiety got Trump elected . Congress is n’t touching it .
+    Top + Real ED story: I get sentimental during the holidays. I think back to the ones i had as a kid. [nostalgic]
+    Top - Real ED story: My neighbor ran into my car! They didn't even leave a note! [angry]
+
+  --- ATOM A5 ---
+    ED (+) : devastated(+2.5), sad(+2.3), sentimental(+1.3), lonely(+1.1), jealous(+0.9)
+    ED (-) : confident(-1.8), prepared(-1.7), content(-1.1), excited(-1.0), hopeful(-0.9)
+    GE (+) : grief(+4.0), sadness(+1.6), remorse(+0.8), disappointment(+0.7), anger(+0.6)
+    GE (-) : approval(-1.3), disapproval(-1.0), relief(-0.9), admiration(-0.8), excitement(-0.8)
+    Nearest old anchors: GOAL(-0.25), RIVAL(+0.16), UNCERT(+0.13), OPEN(+0.12), PAST(+0.11)
+    Top + NEUTRAL NEWS (world-model readout):
+      + Burning Man festival founder dies
+      + France Gall , French singer who shot to fame in 1960s , dies
+      + Romanian tourist who died during London attack is buried
+    Top - NEUTRAL NEWS (world-model readout):
+      - Congress Achieves the Impossible on Tax Reform
+      - The Blue Dog map is changing . It may even help Democrats win Republican districts .
+      - Read : President Donald Trump ’s first speech to Congress
+    Top + Real ED story: My nephew died yesterday. [devastated]
+    Top - Real ED story: When I went in for my first professional interview, I was ready for anything. I practiced interview questions, had a great resume, [prepared]
+
+  --- ATOM A6 ---
+    ED (+) : anxious(+2.2), apprehensive(+2.0), afraid(+1.9), terrified(+1.5), lonely(+1.0)
+    ED (-) : proud(-2.0), impressed(-1.8), grateful(-1.5), surprised(-1.2), joyful(-1.1)
+    GE (+) : nervousness(+2.9), fear(+2.0), remorse(+1.3), sadness(+1.1), embarrassment(+0.5)
+    GE (-) : pride(-1.9), admiration(-1.8), love(-1.1), joy(-1.1), excitement(-0.7)
+    Nearest old anchors: UNCERT(+0.26), OPEN(+0.23), GOAL(-0.22), AGENT(-0.17), HARM_OTHER(-0.10)
+    Top + NEUTRAL NEWS (world-model readout):
+      + Escalating tension has experts simulating a new Korean War , and the scenarios are sobering
+      + Barack Obama is returning to politics in 2018 , and Donald Trump should be worried
+      + A vote on California 's landmark climate legislation is coming down to the wire
+    Top - NEUTRAL NEWS (world-model readout):
+      - Obama proves himself as a kind Politician .
+      - The fact that these girls understand what it means to be a leader ( despite what it 's about ) speaks volumes .
+      - Bill Clinton paved the way for trump .
+    Top + Real ED story: I am going to do scuba lessons in a couple weeks. For some reason I am really nervous about it. [apprehensive]
+    Top - Real ED story: My girlfriend got let go of a job a while back, and she ended up getting a better job with better pay! [proud]
+
+  --- ATOM A7 ---
+    ED (+) : furious(+1.6), annoyed(+1.6), embarrassed(+1.5), nostalgic(+1.3), jealous(+1.2)
+    ED (-) : devastated(-1.5), sad(-1.4), confident(-1.3), hopeful(-1.2), proud(-1.1)
+    GE (+) : amusement(+4.5), gratitude(+0.7), remorse(+0.6), love(+0.5), joy(+0.5)
+    GE (-) : caring(-1.3), disapproval(-1.0), grief(-1.0), nervousness(-0.9), pride(-0.8)
+    Nearest old anchors: EFFORT(-0.11), DEF(+0.09), RIVAL(+0.07), SELF_CAUSE(+0.06), BRK(+0.06)
+    Top + NEUTRAL NEWS (world-model readout):
+      + GOP official in viral town hall video is known for sharing misleading stories , bigoted jokes
+      + Lauren Appell : Backlash over Sarah Sanders attacks by ‘ comedian ’ proves being a mean girl just is n't funny
+      + Trump touts ' unprecedented economic success ' in Women 's March tweet
+    Top - NEUTRAL NEWS (world-model readout):
+      - Burning Man festival founder dies
+      - Five months , eight prominent Russians dead
+      - How to Stop an Autocracy
+    Top + Real ED story: day four now since my wife went to visit her family. The house is too quiet now. I have started sleeping with the light on lol [lonely]
+    Top - Real ED story: My nephew died yesterday. [devastated]
+
+  --- ATOM A8 ---
+    ED (+) : excited(+2.3), anticipating(+1.8), joyful(+1.6), proud(+1.0), surprised(+1.0)
+    ED (-) : faithful(-2.4), trusting(-1.9), guilty(-1.3), caring(-1.1), lonely(-1.0)
+    GE (+) : excitement(+2.6), admiration(+1.5), love(+1.3), surprise(+1.2), pride(+0.9)
+    GE (-) : disapproval(-2.1), caring(-1.7), remorse(-1.4), approval(-1.3), realization(-0.8)
+    Nearest old anchors: HARM_OTHER(-0.16), SUDDEN(+0.12), AGENT(-0.10), OBS(+0.09), AROUSAL(+0.09)
+    Top + NEUTRAL NEWS (world-model readout):
+      + Mac users , you need to change your passwords immediately !!
+      + Barack Obama is returning to politics in 2018 , and Donald Trump should be worried
+      + Trump ’s “ frenemy of the week ” campaign is starting to backfire : Which Republican will he try to humiliate next 
+    Top - NEUTRAL NEWS (world-model readout):
+      - Trump ’s racism is n’t incidental to his political appeal . It ’s the core of it .
+      - As a Black veteran , I always stand for the flag . But I understand why some NFL players do n’t .
+      - Trump claims ex-intelligence chief Clapper admitted FBI spied on his campaign . That 's false .
+    Top + Real ED story: i'm going to see my parents in 3 weeks!!! [excited]
+    Top - Real ED story: I've been married a long time and my husband does a lot of travel. But, we both have trust in each to be loyal and true. [faithful]
+
+================================================================================================
+STAGE 3B: DATA-DRIVEN PERIODIC TABLE OF ALL 32 ED EMOTIONS (BASE 1-ATOM vs COMPOSITE SUMS!)
+================================================================================================
+    Emotion       | Eff.#Atoms (PR) | Top1% | Minimal Formula (over A1..A8)
+    nostalgic     |  1.39 [BASE]   |   84% | +A4(3.2) +A7(1.3)
+    anxious       |  1.63 [BASE]   |   77% | +A6(2.2) -A7(1.0)
+    faithful      |  1.67 [PAIR]   |   76% | -A8(2.4) -A6(0.9) -A7(0.8)
+    devastated    |  1.88 [PAIR]   |   69% | +A5(2.5) -A7(1.5)
+    sentimental   |  1.92 [PAIR]   |   69% | +A4(2.4) +A5(1.3) +A7(0.7)
+    impressed     |  2.26 [PAIR]   |   64% | -A6(1.8) -A5(0.9) +A8(0.7)
+    sad           |  2.30 [PAIR]   |   62% | +A5(2.3) -A7(1.4)
+    trusting      |  2.37 [PAIR]   |   62% | -A8(1.9) -A6(0.9) +A3(0.8)
+    embarrassed   |  2.55 [SUM ]   |   55% | -A2(2.0) +A7(1.5) -A4(0.9)
+    afraid        |  2.62 [SUM ]   |   54% | +A6(1.9) -A2(1.3) -A7(0.8)
+    content       |  2.68 [SUM ]   |   57% | -A1(2.4) +A4(1.2) -A5(1.1)
+    apprehensive  |  2.69 [SUM ]   |   46% | +A6(2.0) +A1(1.8) -A7(0.8)
+    anticipating  |  2.80 [SUM ]   |   47% | +A2(2.1) +A8(1.8) +A3(0.9)
+    excited       |  2.92 [SUM ]   |   52% | +A8(2.3) +A2(1.4) +A3(1.1)
+    hopeful       |  3.47 [SUM ]   |   36% | +A2(1.7) +A3(1.7) -A7(1.2)
+    terrified     |  3.62 [SUM ]   |   35% | +A6(1.5) -A2(1.5) -A7(1.0)
+    prepared      |  4.19 [SUM ]   |   34% | -A5(1.7) -A1(1.4) +A3(1.4)
+    annoyed       |  4.19 [SUM ]   |   34% | -A3(2.1) +A1(1.7) +A7(1.6)
+    proud         |  4.20 [SUM ]   |   43% | -A6(2.0) +A3(1.1) -A7(1.1)
+    confident     |  4.33 [SUM ]   |   33% | -A5(1.8) -A1(1.5) -A7(1.3)
+    grateful      |  4.44 [SUM ]   |   31% | -A6(1.5) +A3(1.4) -A1(1.1)
+    disgusted     |  4.46 [SUM ]   |   36% | -A2(1.9) -A3(1.5) +A7(1.1)
+    disappointed  |  4.50 [SUM ]   |   34% | -A3(1.6) -A4(1.3) +A1(1.0)
+    lonely        |  4.69 [SUM ]   |   28% | -A3(1.2) +A5(1.1) -A8(1.0)
+    jealous       |  4.76 [SUM ]   |   32% | +A1(1.6) -A3(1.3) +A7(1.2)
+    surprised     |  4.79 [SUM ]   |   30% | -A6(1.2) +A8(1.0) +A7(1.0)
+    furious       |  4.87 [SUM ]   |   30% | +A1(1.9) +A7(1.6) -A4(1.6)
+    angry         |  5.30 [SUM ]   |   24% | -A4(1.3) -A3(1.2) -A2(1.1)
+    caring        |  5.36 [SUM ]   |   29% | -A8(1.1) -A7(0.9) +A3(0.8)
+    guilty        |  5.46 [SUM ]   |   32% | -A8(1.3) -A4(1.0) +A7(0.8)
+    joyful        |  5.62 [SUM ]   |   28% | +A8(1.6) -A1(1.3) -A6(1.1)
+    ashamed       |  6.13 [SUM ]   |   23% | -A2(1.1) -A4(1.0) +A7(0.9)
+
+================================================================================================
+STAGE 3C & 4: BASE MLP NEURON LOCALIZATION, KHOSLA PRIVILEGED TEST & LIVE 1-D CAUSAL ERASURE
+================================================================================================
+
+  >>> MODEL: mistral (mistralai/Mistral-7B-v0.1) <<<
+  [BASE NEURONS & KHOSLA PRIVILEGED-AXIS TEST — mistral] (vs 20x random rotations inside the SAME 8-D subspace!):
+    A1 | MeanL=25.7/32 | Top-1 |r|=0.583 (vs randRot 0.583±0.068) | L19:n9301(+0.58), L31:n8295(+0.56), L23:n11410(+0.56), L25:n762(+0.55)
+    A2 | MeanL=23.8/32 | Top-1 |r|=0.674 (vs randRot 0.583±0.068) | L29:n12445(+0.67), L30:n11954(+0.59), L19:n4936(-0.58), L21:n864(+0.58)
+    A3 | MeanL=25.2/32 | Top-1 |r|=0.548 (vs randRot 0.583±0.068) | L31:n11657(+0.55), L30:n549(+0.50), L29:n12988(-0.50), L25:n14081(+0.50)
+    A4 | MeanL=24.8/32 | Top-1 |r|=0.576 (vs randRot 0.583±0.068) | L23:n13864(+0.58), L27:n10485(+0.57), L18:n154(-0.56), L23:n8502(+0.56)
+    A5 | MeanL=22.1/32 | Top-1 |r|=0.682 (vs randRot 0.583±0.068) | L25:n1443(-0.68), L29:n6389(+0.61), L30:n995(-0.57), L23:n2109(-0.57)
+    A6 | MeanL=25.1/32 | Top-1 |r|=0.526 (vs randRot 0.583±0.068) | L19:n927(+0.53), L15:n2299(-0.52), L31:n13994(-0.51), L25:n8070(+0.51)
+    A7 | MeanL=24.8/32 | Top-1 |r|=0.496 (vs randRot 0.583±0.068) | L18:n3445(-0.50), L27:n3938(-0.47), L30:n7380(+0.47), L29:n7838(+0.47)
+    A8 | MeanL=11.9/32 | Top-1 |r|=0.710 (vs randRot 0.583±0.068) | L24:n2959(-0.71), L5:n12584(-0.70), L0:n3716(-0.70), L26:n4527(+0.70)
+    Khosla Subspace Alignment: Discovered Atoms Top-1 |r|=0.599 vs Random 8-D Rotations=0.583±0.068 (z=+0.7sd!)
+  [LIVE 1-D CAUSAL ERASURE OF A1..A8 — mistral] (Does erasing Atom m collapse BOTH its + and - pole emotions?):
+    Erase A1 | (+)pole z= -3.3sd | (-)pole z= +2.7sd | neutral z= -0.9sd | r(|load|,drop)=-0.048 | Top hits: angry(-13.4sd), excited(-9.6sd), afraid(-8.7sd), annoyed(-8.3sd), surprised(-6.9sd)
+    Erase A2 | (+)pole z=-34.2sd | (-)pole z= +3.7sd | neutral z= -4.4sd | r(|load|,drop)=+0.257 | Top hits: excited(-58.9sd), hopeful(-44.0sd), anticipating(-22.7sd), proud(-19.9sd), nostalgic(-13.0sd)
+    Erase A3 | (+)pole z=+16.3sd | (-)pole z=-28.0sd | neutral z= -8.4sd | r(|load|,drop)=+0.093 | Top hits: angry(-80.6sd), afraid(-48.0sd), disgusted(-47.0sd), guilty(-29.7sd), annoyed(-27.1sd)
+    Erase A4 | (+)pole z=-22.6sd | (-)pole z= -6.9sd | neutral z= -1.0sd | r(|load|,drop)=+0.789 | Top hits: nostalgic(-48.3sd), sentimental(-21.8sd), angry(-20.0sd), content(-11.5sd), excited(-9.0sd)
+    Erase A5 | (+)pole z=-23.2sd | (-)pole z= +3.6sd | neutral z= +3.9sd | r(|load|,drop)=+0.412 | Top hits: angry(-61.5sd), sad(-55.0sd), devastated(-32.4sd), lonely(-19.7sd), jealous(-17.1sd)
+    Erase A6 | (+)pole z= +3.7sd | (-)pole z=-28.1sd | neutral z= -2.3sd | r(|load|,drop)=+0.368 | Top hits: proud(-48.1sd), grateful(-28.7sd), impressed(-19.3sd), excited(-17.5sd), surprised(-16.3sd)
+    Erase A7 | (+)pole z= +4.6sd | (-)pole z=-17.0sd | neutral z=-14.0sd | r(|load|,drop)=-0.271 | Top hits: confident(-51.5sd), afraid(-36.4sd), anticipating(-22.2sd), anxious(-21.5sd), apprehensive(-21.2sd)
+    Erase A8 | (+)pole z= -0.9sd | (-)pole z= -2.0sd | neutral z= +2.4sd | r(|load|,drop)=+0.556 | Top hits: excited(-6.4sd), faithful(-4.7sd), ashamed(-4.5sd), afraid(-4.3sd), lonely(-4.2sd)
+  Finished Stage 3C+4 for mistral in 473.9s!
+
+  >>> MODEL: olmo2 (allenai/OLMo-2-1124-7B) <<<
+  [BASE NEURONS & KHOSLA PRIVILEGED-AXIS TEST — olmo2] (vs 20x random rotations inside the SAME 8-D subspace!):
+    A1 | MeanL=22.8/32 | Top-1 |r|=0.542 (vs randRot 0.576±0.078) | L28:n2878(+0.54), L31:n7348(-0.54), L21:n4734(+0.53), L22:n9473(+0.52)
+    A2 | MeanL=22.6/32 | Top-1 |r|=0.604 (vs randRot 0.576±0.078) | L27:n9065(+0.60), L19:n7594(-0.59), L26:n56(-0.58), L22:n7401(-0.58)
+    A3 | MeanL=23.6/32 | Top-1 |r|=0.490 (vs randRot 0.576±0.078) | L21:n7930(-0.49), L22:n8857(+0.45), L19:n1260(-0.45), L22:n4474(+0.45)
+    A4 | MeanL=26.4/32 | Top-1 |r|=0.588 (vs randRot 0.576±0.078) | L22:n2803(+0.59), L30:n6107(+0.57), L18:n9105(-0.56), L31:n787(+0.56)
+    A5 | MeanL=24.4/32 | Top-1 |r|=0.644 (vs randRot 0.576±0.078) | L27:n9645(+0.64), L31:n7991(-0.64), L26:n9668(+0.61), L26:n2505(+0.59)
+    A6 | MeanL=25.9/32 | Top-1 |r|=0.532 (vs randRot 0.576±0.078) | L24:n3972(-0.53), L29:n6879(+0.52), L22:n2931(-0.51), L23:n5664(+0.50)
+    A7 | MeanL=25.8/32 | Top-1 |r|=0.582 (vs randRot 0.576±0.078) | L30:n1466(+0.58), L30:n3711(-0.54), L27:n10518(-0.52), L26:n9433(+0.52)
+    A8 | MeanL=23.9/32 | Top-1 |r|=0.742 (vs randRot 0.576±0.078) | L19:n9944(+0.74), L16:n3345(-0.73), L31:n6035(-0.73), L26:n6238(-0.72)
+    Khosla Subspace Alignment: Discovered Atoms Top-1 |r|=0.590 vs Random 8-D Rotations=0.576±0.078 (z=+0.5sd!)
+  [LIVE 1-D CAUSAL ERASURE OF A1..A8 — olmo2] (Does erasing Atom m collapse BOTH its + and - pole emotions?):
+    Erase A1 | (+)pole z= +0.4sd | (-)pole z= +6.4sd | neutral z= +1.7sd | r(|load|,drop)=-0.094 | Top hits: afraid(-4.0sd), furious(-3.1sd), ashamed(-1.0sd), devastated(-0.8sd), angry(-0.4sd)
+    Erase A2 | (+)pole z= -8.3sd | (-)pole z= -5.0sd | neutral z= +0.3sd | r(|load|,drop)=+0.708 | Top hits: excited(-17.0sd), hopeful(-9.7sd), embarrassed(-9.0sd), disgusted(-6.1sd), anticipating(-5.3sd)
+    Erase A3 | (+)pole z= +9.1sd | (-)pole z=-11.0sd | neutral z= -2.2sd | r(|load|,drop)=+0.061 | Top hits: angry(-25.2sd), disgusted(-17.7sd), afraid(-13.7sd), jealous(-11.8sd), guilty(-10.4sd)
+    Erase A4 | (+)pole z= +5.4sd | (-)pole z= -9.9sd | neutral z= +4.5sd | r(|load|,drop)=+0.363 | Top hits: angry(-13.7sd), disappointed(-10.4sd), furious(-9.3sd), afraid(-8.0sd), embarrassed(-7.5sd)
+    Erase A5 | (+)pole z=-13.3sd | (-)pole z= +5.8sd | neutral z= +1.6sd | r(|load|,drop)=+0.371 | Top hits: sad(-39.4sd), angry(-18.7sd), afraid(-12.0sd), devastated(-9.7sd), disappointed(-8.8sd)
+    Erase A6 | (+)pole z= -2.2sd | (-)pole z= -1.7sd | neutral z= +0.8sd | r(|load|,drop)=+0.490 | Top hits: anxious(-5.9sd), lonely(-4.9sd), sad(-4.6sd), impressed(-4.1sd), proud(-3.8sd)
+    Erase A7 | (+)pole z= -2.5sd | (-)pole z= +2.9sd | neutral z= +3.0sd | r(|load|,drop)=+0.343 | Top hits: annoyed(-6.3sd), disgusted(-6.2sd), embarrassed(-4.2sd), surprised(-1.8sd), impressed(-1.2sd)
+    Erase A8 | (+)pole z= -8.2sd | (-)pole z= +3.0sd | neutral z= +0.5sd | r(|load|,drop)=+0.398 | Top hits: excited(-30.5sd), terrified(-3.5sd), furious(-3.4sd), surprised(-2.8sd), joyful(-2.5sd)
+  Finished Stage 3C+4 for olmo2 in 283.9s!
+
+  >>> MODEL: qwen3 (Qwen/Qwen3-8B-Base) <<<
+  [BASE NEURONS & KHOSLA PRIVILEGED-AXIS TEST — qwen3] (vs 20x random rotations inside the SAME 8-D subspace!):
+    A1 | MeanL=27.3/36 | Top-1 |r|=0.750 (vs randRot 0.614±0.068) | L24:n6149(+0.75), L35:n9643(-0.74), L29:n3588(+0.72), L35:n3924(-0.71)
+    A2 | MeanL=28.4/36 | Top-1 |r|=0.587 (vs randRot 0.614±0.068) | L34:n8131(-0.59), L19:n12018(+0.58), L22:n7455(+0.58), L33:n881(+0.57)
+    A3 | MeanL=28.2/36 | Top-1 |r|=0.547 (vs randRot 0.614±0.068) | L27:n10334(-0.55), L35:n9788(-0.54), L27:n7084(+0.52), L29:n722(+0.52)
+    A4 | MeanL=27.4/36 | Top-1 |r|=0.678 (vs randRot 0.614±0.068) | L30:n4130(+0.68), L32:n10681(-0.63), L23:n3747(+0.62), L35:n3924(+0.61)
+    A5 | MeanL=27.6/36 | Top-1 |r|=0.684 (vs randRot 0.614±0.068) | L30:n2722(+0.68), L30:n4254(+0.64), L31:n5584(-0.54), L9:n10756(+0.54)
+    A6 | MeanL=31.3/36 | Top-1 |r|=0.584 (vs randRot 0.614±0.068) | L34:n3393(-0.58), L35:n7252(+0.58), L33:n3186(-0.58), L29:n117(+0.57)
+    A7 | MeanL=31.1/36 | Top-1 |r|=0.639 (vs randRot 0.614±0.068) | L34:n8628(-0.64), L34:n9965(+0.61), L31:n7012(+0.59), L31:n4431(+0.57)
+    A8 | MeanL=13.8/36 | Top-1 |r|=0.718 (vs randRot 0.614±0.068) | L23:n2029(+0.72), L0:n10700(+0.71), L3:n3712(-0.71), L19:n7045(+0.71)
+    Khosla Subspace Alignment: Discovered Atoms Top-1 |r|=0.648 vs Random 8-D Rotations=0.614±0.068 (z=+1.4sd!)
+  [LIVE 1-D CAUSAL ERASURE OF A1..A8 — qwen3] (Does erasing Atom m collapse BOTH its + and - pole emotions?):
+    Erase A1 | (+)pole z= +3.2sd | (-)pole z= +5.5sd | neutral z= +1.7sd | r(|load|,drop)=-0.275 | Top hits: proud(-10.0sd), guilty(-5.5sd), excited(-2.1sd), trusting(-1.7sd), lonely(-0.7sd)
+    Erase A2 | (+)pole z=-58.5sd | (-)pole z= +9.7sd | neutral z=-14.9sd | r(|load|,drop)=+0.025 | Top hits: excited(-90.6sd), confident(-70.5sd), hopeful(-50.3sd), proud(-49.0sd), nostalgic(-30.1sd)
+    Erase A3 | (+)pole z= +9.6sd | (-)pole z=-57.8sd | neutral z=-24.2sd | r(|load|,drop)=+0.192 | Top hits: angry(-128.3sd), annoyed(-105.2sd), guilty(-90.1sd), disgusted(-65.2sd), jealous(-55.0sd)
+    Erase A4 | (+)pole z= -9.4sd | (-)pole z= -0.8sd | neutral z= -1.1sd | r(|load|,drop)=+0.625 | Top hits: sentimental(-15.3sd), nostalgic(-13.5sd), content(-6.4sd), sad(-5.5sd), proud(-4.7sd)
+    Erase A5 | (+)pole z=-11.1sd | (-)pole z= +7.8sd | neutral z= -1.6sd | r(|load|,drop)=+0.091 | Top hits: angry(-28.7sd), guilty(-19.1sd), sad(-18.5sd), devastated(-18.4sd), proud(-16.2sd)
+    Erase A6 | (+)pole z= +8.6sd | (-)pole z=-24.6sd | neutral z= -2.6sd | r(|load|,drop)=+0.158 | Top hits: proud(-45.6sd), grateful(-25.7sd), excited(-22.0sd), impressed(-13.9sd), surprised(-13.3sd)
+    Erase A7 | (+)pole z= +1.0sd | (-)pole z= -6.2sd | neutral z= -4.5sd | r(|load|,drop)=-0.061 | Top hits: confident(-27.3sd), apprehensive(-14.7sd), anxious(-10.5sd), guilty(-9.4sd), lonely(-8.8sd)
+    Erase A8 | (+)pole z= -0.3sd | (-)pole z= -2.9sd | neutral z= +1.4sd | r(|load|,drop)=+0.570 | Top hits: guilty(-5.4sd), excited(-5.0sd), lonely(-4.3sd), trusting(-4.1sd), faithful(-3.6sd)
+  Finished Stage 3C+4 for qwen3 in 930.2s!
+
+================================================================================================
+GRAND CROSS-FAMILY CAUSAL SUMMARY: ERASING EACH DISCOVERED BASE ATOM A1..A8 (3-MODEL MEAN)
+================================================================================================
+  A1 | (+)pole= +0.1sd | (-)pole= +4.9sd | mid= +0.8sd | r(|load|,drop)=-0.183 | Collapsed: angry(-4.8sd), afraid(-4.4sd), excited(-3.7sd), annoyed(-2.1sd), devastated(-1.7sd), proud(-1.3sd)
+  A2 | (+)pole=-33.7sd | (-)pole= +2.8sd | mid= -6.3sd | r(|load|,drop)=+0.184 | Collapsed: excited(-55.5sd), hopeful(-34.7sd), confident(-27.7sd), proud(-23.9sd), anticipating(-16.8sd), nostalgic(-15.1sd)
+  A3 | (+)pole=+11.6sd | (-)pole=-32.3sd | mid=-11.6sd | r(|load|,drop)=+0.148 | Collapsed: angry(-78.0sd), annoyed(-47.0sd), guilty(-43.4sd), disgusted(-43.3sd), afraid(-38.4sd), jealous(-30.2sd)
+  A4 | (+)pole= -8.9sd | (-)pole= -5.9sd | mid= +0.8sd | r(|load|,drop)=+0.822 | Collapsed: nostalgic(-20.7sd), sentimental(-12.7sd), angry(-12.2sd), embarrassed(-5.5sd), excited(-4.9sd), furious(-4.6sd)
+  A5 | (+)pole=-15.9sd | (-)pole= +5.7sd | mid= +1.3sd | r(|load|,drop)=+0.341 | Collapsed: sad(-37.6sd), angry(-36.3sd), devastated(-20.2sd), guilty(-14.0sd), lonely(-13.1sd), jealous(-12.9sd)
+  A6 | (+)pole= +3.3sd | (-)pole=-18.1sd | mid= -1.3sd | r(|load|,drop)=+0.320 | Collapsed: proud(-32.5sd), grateful(-18.7sd), excited(-13.2sd), impressed(-12.4sd), surprised(-8.9sd), jealous(-7.5sd)
+  A7 | (+)pole= +1.1sd | (-)pole= -6.8sd | mid= -5.2sd | r(|load|,drop)=-0.169 | Collapsed: confident(-24.5sd), afraid(-13.5sd), apprehensive(-10.7sd), anxious(-9.4sd), content(-7.5sd), impressed(-6.1sd)
+  A8 | (+)pole= -3.1sd | (-)pole= -0.6sd | mid= +1.4sd | r(|load|,drop)=+0.627 | Collapsed: excited(-14.0sd), lonely(-3.2sd), faithful(-2.9sd), trusting(-1.2sd), jealous(-1.2sd), afraid(-1.2sd)
+
+Saved experiments/results/minimal_atom_discovery.json!
