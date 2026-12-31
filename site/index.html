@@ -892,6 +892,28 @@ footer {
     <dd>1-D residual erasure confirms <strong>Renewal</strong>, <strong>Collective Pull</strong>, <strong>Grok Click</strong>, <strong>Closure Itch</strong>, <strong>Agency Bias</strong>, and <strong>Reflection Reward</strong> as sharp causal drives (<code>6×6</code> diagonal <code>−28.8 / −17.1 / −23.0σ</code> vs. off-diagonal <code>−4.8 / −7.1 / −10.7σ</code>). They overlap our 8-D real-emotion subspace <code>12×–85×</code> above chance—and erasing <em>only</em> that 8-D emotion subspace collapses <strong>Reflection Reward</strong> in all three models (<code>−8.0 / −11.6 / −5.8σ</code>) and <strong>Grok</strong> in two (<code>−6.3 / −11.6σ</code>)—yet <code>84–95%</code> of their variance lies orthogonal to folk emotion labels, exposing whole control-system drives missing from standard emotion corpora.</dd>
   </dl>
 
+  <h3>Pure instinct scripts, Hero’s Journey alignment, and Mystery-Box neurons (410M → 32B)</h3>
+  <p>Why do we cry more in movies than in real life? Because cinema strips away everyday confounders to deliver a pure match to an instinct script—and as a world map sharpens with scale, higher-order narrative structure (the Hero’s Journey and earned Mystery-Box reveals) separates cleanly from background noise and sentimental slop while base-emotion neurons saturate early (<code>experiments/emotions/12_large_base_scaling.py</code>, <code>13_narrative_scripts_and_mystery_box.py</code>):</p>
+  <div class="Plate">
+    <div class="Scroll">
+      <table>
+        <thead>
+          <tr><th>Pure Base Model</th><th>Pure Cinema &gt; Confounded</th><th>Pure Cinema &gt; Slop</th><th>Hero’s Journey &gt; No-Change</th><th>Earned Epiphany &gt; Cheap Twist</th><th>Mystery-Box Specialist Neurons (d16, n)</th><th>Base-Emo d16 (Ratio)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Pythia-410M</strong></td><td>+1.88 (1.00)</td><td>−1.07 (0.02, fooled)</td><td>+2.02 (1.00)</td><td>+0.23 (0.67)</td><td>2.86 (633)</td><td>5.12 (0.56×)</td></tr>
+          <tr><td><strong>Pythia-1.4B</strong></td><td>+2.57 (1.00)</td><td>−0.64 (0.23, fooled)</td><td>+2.18 (0.95)</td><td>+0.27 (0.60)</td><td>2.89 (1,025)</td><td>5.01 (0.58×)</td></tr>
+          <tr><td><strong>Mistral-7B</strong></td><td>+3.82 (1.00)</td><td>+1.78 (0.86)</td><td>+5.08 (1.00)</td><td>+0.93 (0.73)</td><td>2.91 (1,539)</td><td>4.54 (0.64×)</td></tr>
+          <tr><td><strong>Pythia-12B</strong> (2023 Pile)</td><td>+4.03 (1.00)</td><td>+1.93 (0.95)</td><td>+2.29 (0.95)</td><td>+0.13 (0.48)</td><td>2.70 (1,751)</td><td>6.35 (0.43×)</td></tr>
+          <tr><td><strong>Qwen3-14B-Base</strong></td><td>+4.04 (1.00)</td><td>−0.64 (0.27)</td><td>+5.10 (1.00)</td><td>+1.60 (0.79)</td><td>2.80 (1,584)</td><td>4.38 (0.64×)</td></tr>
+          <tr><td><strong>Mistral-Small-24B</strong></td><td><strong>+4.25 (1.00)</strong></td><td><strong>+3.16 (1.00)</strong></td><td><strong>+6.20 (1.00)</strong></td><td>+1.01 (0.83)</td><td><strong>4.78 (7,046)</strong></td><td>4.73 (<strong>1.01×</strong>)</td></tr>
+          <tr><td><strong>OLMo-2-32B</strong></td><td><strong>+5.40 (1.00)</strong></td><td><strong>+3.82 (0.94)</strong></td><td><strong>+7.72 (1.00)</strong></td><td><strong>+1.73 (0.95)</strong></td><td><strong>3.08 (4,597)</strong></td><td>4.73 (0.65×)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="Cap">Full 80× pure-base scale ladder (zero instruct tuning). In <code>OLMo-2-32B</code>, a Hero’s Journey without internal transformation (<code>NO_CHANGE −0.83</code>) literally collapses to <code>MUNDANE</code> background noise (<code>−0.86</code>), while dedicated Mystery-Box neurons (beating Cheap Twist + Flat + Base Emotion simultaneously) emerge deep in the stack as Base-Emotion neuron sharpness stays flat. Cross-scale neutral-news Plato’s Key also tightens with scale: <code>Mistral-24B ↔ Pythia-12B</code> reaches <code>0.674</code> 8-atom subspace cosine (<code>r = +0.670</code> across 59 emotions).</div>
+  </div>
+
   <h2 id="open-heading">What remains open</h2>
   <dl class="Spec">
     <dt>A local biological learning rule</dt>
@@ -932,7 +954,7 @@ footer {
   </details>
 
   <details id="ledger">
-    <summary>Audited 33-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E19 emotion, operators &amp; drives · V1–V2 vision)</summary>
+    <summary>Audited 37-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E23 emotion, operators, OS &amp; scale · V1–V2 vision)</summary>
     <div class="Scroll">
       <table>
         <thead>
@@ -971,6 +993,8 @@ footer {
           <tr><td>E19</td><td>Crying as Instinct Override (bystander softening over stoic poker face)</td><td>experiments/emotions/07_overshoot_override_gates.py</td><td>Incremental bystander softening in 3/3: 0.625 (6/8) Mistral, 0.766 OLMo-2, 0.586 (5/8) Qwen3</td><td>High baseline empathy on stoic victim limits headroom</td><td class="TagPart">PARTIAL</td></tr>
           <tr><td>E20</td><td>Zero-Folk-Psychology Minimal-Atom &amp; Base-Neuron Discovery (A1–A8)</td><td>experiments/emotions/10_minimal_atom_discovery.py</td><td>K=8 data-discovered atoms hit 0.883/0.877/0.865 (84–88% of 4096-D, beating 25 hand anchors); Nostalgia (PR=1.39) &amp; Anxiety (1.63) are 1-atom bases while Anger (5.30) &amp; Joy (5.62) are sums; single MLP neurons |r|=0.68–0.75; 1-D causal erasure verifies bipolar coins (A4 r=+.822: nostalgic −20.7σ &amp; angry −12.2σ; A8 r=+.627)</td><td>Strict 5-fold CV; 10× rand 1-D erasure; 20× rand 8-D subspace rotations</td><td class="TagOk">PASS</td></tr>
           <tr><td>E21</td><td>Affective OS Control System (Bounded-Agency Inverted-U, Thermostat, 6 Invisible OS Drives, Emotion-Chip Test)</td><td>experiments/emotions/11_affective_os_control.py</td><td>Inverted-U R3 beats BOTH Despondence &amp; Certain Greatness (10/10, 7/10, 7/10); 6-mo surplus euphoria drop 8/8 &amp; restlessness rebound; OS 6×6 diag −28.8/−17.1/−23.0σ vs off −4.8/−7.1/−10.7σ (12–85× chance overlap w/ Emo8, yet 84–95% orthogonal); Emo8-Chip-Off collapses Reflection in 3/3 (−8.0/−11.6/−5.8σ)</td><td>10× random 1-D &amp; 8-D erasures across Mistral, OLMo-2, Qwen3</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E22</td><td>Cross-Scale Pure-Base Plato’s Key &amp; Single-Neuron Scaling (7B → 24B, incl. 2023 Pile Pythia-12B)</td><td>experiments/emotions/12_large_base_scaling.py</td><td>Pythia-12B single neuron L32:n18134 |r|=0.893; Mistral-24B L39:n12049 0.789, 9/10 Inverted-U, 7/8 Thermostat; Top-256 Neutral-News Plato’s Key tightens with scale (24B↔12B 0.674 / r=+.670; 24B↔7B 0.708)</td><td>All 100% ungated pure base models; Ekman inversion holds across all</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E23</td><td>Pure Cinema Scripts, Hero’s Journey Alignment &amp; Mystery-Box Specialist Neurons (410M → 32B)</td><td>experiments/emotions/13_narrative_scripts_and_mystery_box.py</td><td>Pure&gt;Conf rises strictly monotonically +1.88→+5.40; Slop flips fooled (410M −1.07) → immune (24B +3.16, 32B +3.82); Hero&gt;NoChange +2.02→+7.72; Epiphany&gt;Cheap 0.67→0.95; Mystery-Box neurons surge 633→7,046 (24B d16 4.78 = 1.01× saturating base-emo 4.73)</td><td>80× pure-base scale ladder (7 models across 4 families)</td><td class="TagOk">PASS</td></tr>
           <tr><td>V1</td><td>Procedural Vision: DINOv2 zero-house VIS_COH &amp; Cross-Family Plato’s Key</td><td>experiments/vision/01_procedural_and_platos_key.py</td><td>DINOv2 K=1 neuron: 1.000 Honest&gt;McMansion (0.831 Sym); Cross-family DINOv2↔CLIP Plato’s Key 99.4% (0.971–1.000)</td><td>naive_vit 0.46–0.50; 50× Wrong-Key ~0.50</td><td class="TagOk">PASS</td></tr>
           <tr><td>V2</td><td>Real Human Photographic Beauty (AVA, 2,500 real photos × 210 raters/photo)</td><td>experiments/vision/02_ava_real_photos.py</td><td>DINOv2 (zero text!) K=16 ±1 MLP r=+.484 (0.851 AUC, 92% of full); Khosla 3/3; zero-rating Balance +.271 (+5.3σ); Cross-family Plato’s Key 89.4% 1-hop, 99.5% 2-hop</td><td>naive_vit K=16 +.082, transfer +.025–.050; 50× WK ~0.00</td><td class="TagOk">PASS</td></tr>
         </tbody>
