@@ -542,34 +542,6 @@ footer {
   <p>Look closer, and that story breaks down. Play two songs from a genre that someone claims to hate, and they still rank the better song in nearly the same order as its fans. Play solo lullabies from a distant culture, and listeners recognize them right away. Even in modern situations that nobody conditioned us for, strangers react the same way on the first try. Shove an unpaid tax letter into a drawer and tell yourself to calm down, and it gnaws louder an hour later. Lose a game by one point, and it stays in your head far longer than a blowout. Get cut off in traffic, and you can feel the heat spill onto an innocent bystander ten minutes later.</p>
   <p>Simple genetics cannot explain this either. A human genome holds roughly 750 megabytes of DNA to specify the entire body, from lungs and bone to immunity and the brain. An adult cortex holds about 100 trillion synapses whose learned positions sit in different places in every head. DNA cannot store cortical neuron addresses for unpaid tax letters, stand-up comedy, or foreign lullabies.</p>
 
-  <div class="Plate">
-    <div class="Frame Pad">
-      <div class="BarList" aria-label="Log-scale comparison of cortical synapses, genome size, and compact anchor circuits">
-        <div class="BarRow">
-          <span class="BarLbl">Cortical synapses</span>
-          <div class="Track"><div class="Fill mut" style="--left:0%;--w:100%"></div></div>
-          <span class="BarVal">~10¹⁴</span>
-        </div>
-        <div class="BarRow">
-          <span class="BarLbl">Whole human genome</span>
-          <div class="Track"><div class="Fill acc" style="--left:0%;--w:63%"></div></div>
-          <span class="BarVal">~750 MB</span>
-        </div>
-        <div class="BarRow">
-          <span class="BarLbl">25 anchors (addresses)</span>
-          <div class="Track"><div class="Fill pos" style="--left:0%;--w:26%"></div></div>
-          <span class="BarVal">~4 KB</span>
-        </div>
-        <div class="BarRow">
-          <span class="BarLbl">25 anchors (signs only)</span>
-          <div class="Track"><div class="Fill pos" style="--left:0%;--w:16%"></div></div>
-          <span class="BarVal">200 B</span>
-        </div>
-      </div>
-    </div>
-    <div class="Cap">Logarithmic order-of-magnitude scale comparing cortical synapses, the genome, explicit addresses for 25 64-neuron anchors (~4 KB), and just their +/− signs (200 B, if development finds the matching cortical landmarks). Neither social conditioning nor hard-coded cortical addresses fits the facts.</div>
-  </div>
-
   <p><strong><a href="https://lucent.substack.com/p/instincts-over-map">Instincts Over One Map</a></strong> splits the problem into two jobs. First, ordinary predictive learning builds one shared geometric map of how the world works (Layer 0), so every brain puts an unpaid tax notice right next to an unclosed trap. Second, a tiny set of innate cues (<span class="Bin l1">Layer 1 anchors</span>) watches that map and combines through simple <span class="Bin pos">+</span> and <span class="Bin neg">−</span> rules and feedback loops into <span class="Bin l2">primary feelings</span> and <span class="Bin l3">social feelings</span>.</p>
   <p class="Meta">To test whether social conditioning is needed at all, we looked inside frozen base language, audio, and vision models trained only to predict the next word, sound, or image patch. They received zero emotion labels, joke ratings, music tags, or human feedback. After training ended, we wired tiny detectors from everyday contrasts alone and checked what emerged.</p>
 </header>
@@ -671,7 +643,7 @@ footer {
 <section id="circuit">
   <h2>Part II · Tiny scripts watching that map (v1: 25 concrete anchors)</h2>
   <p>If independent learners converge on the same relative map, can a small set of concrete cues read that shared structure? Mammalian brains already contain compact, evolutionarily old circuits tuned to survival landmarks: looming defense through the superior colliculus and amygdala (<a href="https://doi.org/10.1176/appi.ajp.2016.16030353">LeDoux &amp; Pine, 2016</a>), contamination rejection in the anterior insula, seven conserved subcortical affective systems (Panksepp, 1998), and signed reward prediction error in midbrain dopamine (<a href="https://doi.org/10.1126/science.275.5306.1593">Schultz, Dayan, &amp; Montague, 1997</a>).</p>
-  <p>Just like Philosophy 101’s “justified true belief,” each instinct script is a small conjunctive rule over landmarks that the general world map already maintains. Explore the interactive 4-layer circuit below, and swap base models in Layer 0 to watch real measured MLP neurons jump to completely different layers and indices while the simple <span class="Bin pos">+</span> and <span class="Bin neg">−</span> wiring above stays fixed:</p>
+  <p>Each instinct script is a tiny rule combining a handful of cues that the general world map already maintains, using only <span class="Bin pos">+1</span> and <span class="Bin neg">−1</span> weights. Explore the interactive 4-layer circuit below, and swap base models in Layer 0 to watch real measured MLP neurons jump to completely different layers and indices while the simple <span class="Bin pos">+</span> and <span class="Bin neg">−</span> wiring above stays fixed:</p>
 
   <div class="Plate" id="network">
     <div class="Toolbar">
@@ -761,6 +733,36 @@ footer {
       </div>
     </div>
     <div class="Cap">Macro 1-vs-31 AUC above 0.50 chance in Mistral-7B (Qwen3-8B hits 0.852 / 83.3% retention on zero-emotion-word stories; OLMo-2 hits 0.824 / 76.3%; Mistral-Small-24B climbs to <strong>0.867</strong>). On a completely disjoint second prompt bank, all 8 of 8 tested anchors generalize at 0.98–1.00 AUC even when selecting mostly different neurons.</div>
+  </div>
+
+  <p>That tiny footprint is why this architecture clears the genomic bottleneck from the opening. Wiring 64 neurons for each of the 25 anchors takes only 1,600 connections in total (about 4 KB even if every neuron address were written out explicitly, or 200 bytes for the +/− signs alone once development locks onto the matching cortical landmarks):</p>
+
+  <div class="Plate">
+    <div class="Frame Pad">
+      <div class="BarList" aria-label="Log-scale comparison of cortical synapses, genome size, and compact anchor circuits">
+        <div class="BarRow">
+          <span class="BarLbl">Cortical synapses</span>
+          <div class="Track"><div class="Fill mut" style="--left:0%;--w:100%"></div></div>
+          <span class="BarVal">~10¹⁴</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">Whole human genome</span>
+          <div class="Track"><div class="Fill acc" style="--left:0%;--w:63%"></div></div>
+          <span class="BarVal">~750 MB</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">25 anchors (addresses)</span>
+          <div class="Track"><div class="Fill pos" style="--left:0%;--w:26%"></div></div>
+          <span class="BarVal">~4 KB</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">25 anchors (signs only)</span>
+          <div class="Track"><div class="Fill pos" style="--left:0%;--w:16%"></div></div>
+          <span class="BarVal">200 B</span>
+        </div>
+      </div>
+    </div>
+    <div class="Cap">Logarithmic order-of-magnitude scale comparing cortical synapses (~10¹⁴), the whole human genome (~750 MB), explicit addresses for 25 64-neuron anchors (~4 KB), and just their +/− signs (200 B).</div>
   </div>
 
   <h3 id="appraisals">Where the maps disagree with common sense (beating textbook rules 8 for 8)</h3>
