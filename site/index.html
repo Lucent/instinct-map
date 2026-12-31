@@ -404,6 +404,55 @@ td.hi { font-weight: 600; color: var(--w-pos); }
 	font-size: 0.77rem;
 	color: var(--accent);
 }
+.QList {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+	gap: 0.75rem;
+}
+.QList li {
+	background: var(--blocks);
+	border: 1px solid var(--line);
+	border-radius: 0.35rem;
+	box-shadow: var(--shadow-1);
+	padding: 0.85rem 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+}
+.QList .QHead {
+	display: flex;
+	gap: 0.5rem;
+	align-items: baseline;
+	font-weight: 600;
+	font-size: 0.96rem;
+	line-height: 1.32;
+	color: CanvasText;
+}
+.QList .QNum {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.78rem;
+	color: var(--accent);
+	flex: none;
+}
+.QList p {
+	margin: 0;
+	font-size: 0.88rem;
+	line-height: 1.48;
+	color: var(--muted);
+	max-inline-size: none;
+}
+.QList a.QJump {
+	margin-block-start: auto;
+	padding-block-start: 0.25rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--accent);
+	text-decoration: none;
+}
+.QList a.QJump:hover { text-decoration: underline; }
 .BRow {
 	display: grid;
 	grid-template-columns: 8.6rem minmax(0, 1fr) 2.8rem;
@@ -510,6 +559,48 @@ footer {
     <div class="Cap">Hover any tile for a full description, or click any tile to trace its wiring (<span class="Bin pos">+</span> solid, <span class="Bin neg">−</span> dashed). Swap models in Layer 0 to watch the real measured neuron coordinates jump across completely different layers and indices while the emotion wiring above stays fixed.</div>
   </div>
 </header>
+
+<section id="questions">
+  <h2>Seven puzzles this control framework answers that standard emotion theories don’t</h2>
+  <p>Standard models list feelings as isolated labels or points on a valence–arousal wheel. Treating emotions as compact readouts and feedback operators wired over one shared predictive world map predicts—and causally reproduces inside frozen base models—seven everyday puzzles at once:</p>
+  <ol class="QList">
+    <li>
+      <div class="QHead"><span class="QNum">01</span><span>Why do strangers agree on songs, jokes, and photos—even in genres they hate?</span></div>
+      <p>Predictive learning converges on one shared geometric world map across brains; tiny coordinate-free circuits (2–25 cues) read out the same structure regardless of personal taste.</p>
+      <a class="QJump" href="#onemap">Jump to One Map &amp; cross-modal transfer →</a>
+    </li>
+    <li>
+      <div class="QHead"><span class="QNum">02</span><span>Why does treating anxiety as a “false alarm” make it come back louder?</span></div>
+      <p>Anxiety runs a closed loopback (<code>L2 → L0</code>): dismissing an unresolved warning writes both the still-open loop and the avoidance back onto the world map, so the exact same alarm rebounds higher.</p>
+      <a class="QJump" href="#loopback">Jump to the U-shaped loopback trap →</a>
+    </li>
+    <li>
+      <div class="QHead"><span class="QNum">03</span><span>Why can’t you delete resentment, boredom, or guilt without breaking reciprocity, automation, or accountability?</span></div>
+      <p>Shadow drives and virtuous capacities share the same 1-D sensor axis (the BitTorrent law): erasing one direction (<code>0.02%</code> of dimensions) cripples both sides of the coin, while exposing folk false friends like snobbery vs. taste.</p>
+      <a class="QJump" href="#bittorrent">Jump to the BitTorrent dual-use law →</a>
+    </li>
+    <li>
+      <div class="QHead"><span class="QNum">04</span><span>Why do we cry more in movies than in real life—and why do small models fall for sentimental slop while larger ones reject it?</span></div>
+      <p>Cinema strips away everyday confounders to match instinct scripts cleanly. Across an <code>80×</code> base-model ladder (<code>410M → 32B</code>), Hero’s Journey and pure scripts pull away monotonically while earned Mystery-Box neurons emerge deep in the stack.</p>
+      <a class="QJump" href="#scale">Jump to the 410M → 32B scale ladder →</a>
+    </li>
+    <li>
+      <div class="QHead"><span class="QNum">05</span><span>Why does getting out of bed fail in both despondence and certain greatness?</span></div>
+      <p>Motivation is a bounded-agency control loop (<code>∩</code>-shaped corridor) held inside working bounds by a happiness-surplus thermostat and quiet OS drives like <em>Renewal</em> and <em>Grok</em> that folk emotion wheels omit.</p>
+      <a class="QJump" href="#os-control">Jump to the Affective OS control system →</a>
+    </li>
+    <li>
+      <div class="QHead"><span class="QNum">06</span><span>Why does “so close!” haunt longer than a clean defeat, and why does venting worsen anger?</span></div>
+      <p>Complete closure flushes an open loop; faux-closure keeps both the loop and status sting burning a week later, while rage-sinks feed anger’s own inputs instead of closing the root cause.</p>
+      <a class="QJump" href="#operators">Jump to the five dynamical operators →</a>
+    </li>
+    <li>
+      <div class="QHead"><span class="QNum">07</span><span>Why are Nostalgia and Anxiety pure 1-atom feelings while “basic” Anger and Joy are composite sums?</span></div>
+      <p>Dropping folk labels yields 8 data-discovered base atoms that beat 25 hand-picked anchors—inverting Ekman’s table so Nostalgia (<code>PR = 1.39</code>) is a single sanctuary axis while Anger (<code>5.30</code>) and Joy (<code>5.62</code>) are multi-atom sums.</p>
+      <a class="QJump" href="#atoms">Jump to the eight minimal atoms →</a>
+    </li>
+  </ol>
+</section>
 
 <section id="surprises">
   <h2>Six places where the maps disagree with common sense</h2>
@@ -790,7 +881,7 @@ footer {
   <p>Once primary Layer-2 readouts exist, complex social feelings stack directly on top of them without new cortical anchors. On real multi-label Reddit comments (<em>GoEmotions</em>, 2,500 blended comments, zero training), unweighted combinations separate real co-occurring blends—such as <em>Moral Outrage</em> on <code>anger+disgust</code> (0.80 vs. neither, beating both single-label subsets) and <em>Grateful Grief</em> on <code>gratitude+sadness</code> (0.85 vs. neither). On template-free <em>Schadenfreude</em> scenarios (zero shared opening template), <code>+Humor + Anger − Warmth</code> holds at <strong>0.86 / 0.89</strong>; for <em>Dark Humor</em>, replacing linear addition with a nonlinear gate <code>min(HumorStruct, THR)</code> lifts AUC from 0.49 / 0.54 to <strong>0.72 / 0.60</strong>.</p>
   <p>Some feelings depend on change over time rather than a frozen endpoint. Tracking the setup-to-reveal shift <code>Δ(t)</code> across two-part narratives separates collisions from flat harmony (0.81 / 0.87) and lifts <em>Epiphany &gt; Fake Profundity</em> from static failure (0.01 / 0.40) to 0.69 / 0.67. In hearing, simply looping the 14 spoken phrases of the <strong>Speech-to-Song Illusion</strong> pushes trained audio maps steadily upward toward music (14/14 phrases up in Everyday HuBERT, 13/14 up in BabyHuBERT) while untrained maps drop the opposite way.</p>
 
-  <h3>Loopback as a dynamical operator (not a separate emotion)</h3>
+  <h3 id="loopback">Loopback as a dynamical operator (not a separate emotion)</h3>
   <p>Earlier drafts treated <em>loopback anxiety</em> as its own Layer-3 tile. Under <strong>Instincts Over Map</strong>, loopback is not a separate organ at all—it is a <strong>closed-loop operator</strong> between Layer 2 and Layer 0. One ordinary anxiety readout (<code>+OPEN + UNCERT + SELF − COH</code>) watches the World Map. Addressing a warning closes <code>OPEN</code> and turns the alarm off (negative feedback). Treating the warning as an erroneous signal—shoving the unopened notice into a drawer and telling yourself to calm down—writes the still-open loop, the active avoidance, and the lingering bodily alarm straight back onto the reflective World Map, so the <strong>exact same readout</strong> rebounds higher.</p>
   <p>We tested this operator across 12 everyday triggers branched into <code>Resolve</code>, <code>Neutral</code> chores, and <code>Dismiss-as-noise</code> trajectories (zero emotion words) in Mistral, OLMo-2, and Qwen3. All three models reproduced the exact <strong>U-shaped suppression trap</strong>: dismissing the signal buys brief relief on Step 1, then rebounds monotonically upward through Steps 2 and 3—separating <code>Dismiss &gt; Resolve</code> at <strong>1.000 AUC</strong> and <code>Dismiss &gt; Neutral</code> at <strong>0.986–1.000</strong>. In real <em>EmpatheticDialogues</em> stories, the same circuit climbs from midpoint to end on 63–83% of <em>anxious</em> and <em>apprehensive</em> stories versus <em>content</em> and <em>confident</em> (<code>0.70–0.74</code> AUC).</p>
 
@@ -813,7 +904,7 @@ footer {
     <div class="Cap">Single frozen Layer-2 anxiety readout (<code>+OPEN + UNCERT + SELF − COH</code>, standardized in EmpatheticDialogues z-units) across 12 triggers (<code>experiments/results/emotions_anxiety_loopback.txt</code>). On <code>Resolve</code>, <code>OPEN</code> collapses by −3.35σ; on <code>Dismiss</code>, <code>OPEN</code> stays stuck positive (+0.28σ) while the short-term Step-1 dip rebounds upward.</div>
   </div>
 
-  <h3>Five dynamical operators over the same map</h3>
+  <h3 id="operators">Five dynamical operators over the same map</h3>
   <p>Loopback is one of a tiny family of general operators that act on existing primary readouts without evolution wiring new emotion circuits. We tested all five with zero new training and zero emotion words across Mistral-7B, OLMo-2-7B, and Qwen3-8B (<code>experiments/emotions/04_five_operators.py</code>):</p>
   <dl class="Spec">
     <dt>Loopback (ignore or react → map update → re-read)</dt>
@@ -828,7 +919,7 @@ footer {
     <dd>Imagination queries instincts for a preview feeling—separating <em>Hope vs. Dread</em> on identical present facts at <strong>0.95–1.00</strong>—but only when the jump is plausible: picturing an earned next rung (<code>7 → 8</code>) beats an absurd leap (<code>2 → 100</code>) at <strong>0.91–0.97</strong> across all 3 models, where overshoot goes flat or triggers <code>BRK</code>. Bracketing danger as horror film or rollercoaster keeps simulated <code>AROUSAL</code> at full strength (<code>Fiction &gt; Neutral = 1.000</code>) while uncoupling personal emergency <code>OPEN</code> (<code>+0.88 → −0.53</code>); intersecting stakes also beat direct sentimental “slop” super-additively (<code>BOTH &gt; SLOP = 0.89–1.00</code>).</dd>
   </dl>
 
-  <h3>Why you cannot surgically delete a “bad” drive (the BitTorrent law)</h3>
+  <h3 id="bittorrent">Why you cannot surgically delete a “bad” drive (the BitTorrent law)</h3>
   <p>Anchor reuse carries a sharp architectural consequence: you cannot remove “resentment” from a peer-to-peer protocol while keeping “reciprocity,” because both names describe the same choke/unchoke sensor. To test this causally across all three base families (<code>experiments/emotions/05_bittorrent_dual_use.py</code>), we wired five 1-D “bad-drive” directions strictly from valence-matched pairs (<em>drive ON vs. OFF on the exact same unpleasant event</em>—never showing a single virtuous example) and erased only that single direction from the 4,096-D residual stream (<code>0.02%</code> of dimensions):</p>
   <div class="Plate">
     <div class="Scroll">
@@ -879,11 +970,11 @@ footer {
 </section>
 
 <section id="open">
-  <h3>Throwing out folk psychology: eight data-discovered base atoms</h3>
+  <h3 id="atoms">Throwing out folk psychology: eight data-discovered base atoms</h3>
   <p>Instead of hand-picking 25 concrete anchors from intuition, we can ask the geometry of real human stories (32 <em>EmpatheticDialogues</em> + 27 <em>GoEmotions</em>) for the <strong>smallest</strong> set of base atoms that generates all emotions as sparse <code>{-1, 0, +1}</code> sums (<code>experiments/emotions/10_minimal_atom_discovery.py</code>). Just <strong>8 data-discovered atoms</strong> reach <strong>0.883 / 0.877 / 0.865</strong> out-of-sample macro AUC across Mistral-7B, OLMo-2-7B, and Qwen3-8B (<code>84–88%</code> of the full 4,096-D linear ceiling—beating our 25 hand-crafted anchors with 3× fewer dimensions; even 2-atom ternary sums <code>±Aᵢ ± Aⱼ</code> reach <code>0.849 / 0.839 / 0.816</code>).</p>
   <p>The result <strong>inverts Paul Ekman’s hierarchy</strong>. Measuring each emotion’s effective number of atoms (participation ratio across <code>A1–A8</code>), the purest 1-atom <em>base</em> feelings are <strong>Nostalgia</strong> (<code>PR = 1.39</code>, 84% on <code>+A4</code>), <strong>Anxiety</strong> (<code>1.63</code>, 77% on <code>+A6</code>), <strong>Faithful</strong> (<code>1.67</code>), and <strong>Devastated</strong> (<code>1.88</code>)—whereas Ekman’s textbook “basic” emotions <strong>Anger</strong> (<code>PR = 5.30</code>: <code>−A4 − A3 − A2</code>) and <strong>Joy</strong> (<code>PR = 5.62</code>: <code>+A8 − A1 − A6</code>) turn out to be multi-atom sums. Sweeping all ~450,000 MLP neurons locates individual base neurons hitting <code>|r| = 0.68–0.75</code> (e.g. an obituary/loss neuron on <code>A5</code>: <code>L25:n1443</code> in Mistral, <code>L30:n2722</code> in Qwen3), and erasing each 1-D atom causally collapses its predicted poles across all three models—most strikingly <strong>A4</strong>, where deleting one single direction collapses both <strong>Nostalgia</strong> (<code>−20.7σ</code>) and <strong>Anger</strong> (<code>−12.2σ</code>) while leaving neutral emotions untouched (<code>+0.8σ</code>, <code>r = +0.822</code>).</p>
 
-  <h3>The invisible Affective OS: bounded agency, renewal, and the emotion-chip fallacy</h3>
+  <h3 id="os-control">The invisible Affective OS: bounded agency, renewal, and the emotion-chip fallacy</h3>
   <p>Folk psychology—and <em>Star Trek</em>’s “emotion chip”—treats dramatic passions as separate from quiet operational drives like getting out of bed, feeling <em>renewal</em> after a slump, joining a collective mission, or <em>grokking</em> a problem. Testing that control system directly across Mistral-7B, OLMo-2-7B, and Qwen3-8B (<code>experiments/emotions/11_affective_os_control.py</code>) shows why the OS is largely invisible to standard emotion wheels:</p>
   <dl class="Spec">
     <dt>Bounded-agency Inverted-U (Ego ↔ Despondence)</dt>
@@ -892,7 +983,7 @@ footer {
     <dd>1-D residual erasure confirms <strong>Renewal</strong>, <strong>Collective Pull</strong>, <strong>Grok Click</strong>, <strong>Closure Itch</strong>, <strong>Agency Bias</strong>, and <strong>Reflection Reward</strong> as sharp causal drives (<code>6×6</code> diagonal <code>−28.8 / −17.1 / −23.0σ</code> vs. off-diagonal <code>−4.8 / −7.1 / −10.7σ</code>). They overlap our 8-D real-emotion subspace <code>12×–85×</code> above chance—and erasing <em>only</em> that 8-D emotion subspace collapses <strong>Reflection Reward</strong> in all three models (<code>−8.0 / −11.6 / −5.8σ</code>) and <strong>Grok</strong> in two (<code>−6.3 / −11.6σ</code>)—yet <code>84–95%</code> of their variance lies orthogonal to folk emotion labels, exposing whole control-system drives missing from standard emotion corpora.</dd>
   </dl>
 
-  <h3>Pure instinct scripts, Hero’s Journey alignment, and Mystery-Box neurons (410M → 32B)</h3>
+  <h3 id="scale">Pure instinct scripts, Hero’s Journey alignment, and Mystery-Box neurons (410M → 32B)</h3>
   <p>Why do we cry more in movies than in real life? Because cinema strips away everyday confounders to deliver a pure match to an instinct script—and as a world map sharpens with scale, higher-order narrative structure (the Hero’s Journey and earned Mystery-Box reveals) separates cleanly from background noise and sentimental slop while base-emotion neurons saturate early (<code>experiments/emotions/12_large_base_scaling.py</code>, <code>13_narrative_scripts_and_mystery_box.py</code>):</p>
   <div class="Plate">
     <div class="Scroll">
@@ -913,6 +1004,10 @@ footer {
     </div>
     <div class="Cap">Full 80× pure-base scale ladder (zero instruct tuning). In <code>OLMo-2-32B</code>, a Hero’s Journey without internal transformation (<code>NO_CHANGE −0.83</code>) literally collapses to <code>MUNDANE</code> background noise (<code>−0.86</code>), while dedicated Mystery-Box neurons (beating Cheap Twist + Flat + Base Emotion simultaneously) emerge deep in the stack as Base-Emotion neuron sharpness stays flat. Cross-scale neutral-news Plato’s Key also tightens with scale: <code>Mistral-24B ↔ Pythia-12B</code> reaches <code>0.674</code> 8-atom subspace cosine (<code>r = +0.670</code> across 59 emotions).</div>
   </div>
+
+  <h3 id="splitting">Neuron divergence across scale and the 24B Periodic Table re-run</h3>
+  <p>Sweeping 100% of MLP neurons (<code>98k → 1.31M</code>) across six pure base models (<code>experiments/emotions/14_neuron_splitting_and_large_grid.py</code>) shows two clear phases of neuron specialization. Within the identical-corpus Pythia ladder (<code>410M → 1.4B → 12B</code>), sharp monosemantic specialists (margin <code>≥ 1.5σ</code> above every other emotion) climb monotonically from <code>2/32</code> to <code>8/32</code> to <code>16/32</code> on <em>EmpatheticDialogues</em>, and all <code>18/18</code> close sibling pairs split wider (mean separation <code>1.51 → 1.84 → 2.10</code>). Modern SwiGLU models sharpen further—hitting <code>22/32</code> in <code>Mistral-7B</code> and <code>24/32</code> in <code>Mistral-Small-24B</code> (beating <code>7B</code> on <code>17/18</code> sibling pairs). Coarse social boundaries (<em>embarrassed vs. ashamed</em>, <em>disgusted vs. angry</em>, <em>anxious vs. afraid</em>) already separate by <code>7B</code>; from <code>7B → 24B</code>, finer cognitive and intensity pairs continue splitting—led by <strong>admiration vs. gratitude</strong> (<code>+0.74</code>), <strong>devastated vs. sad</strong> (<code>+0.32</code>), <strong>amusement vs. joy</strong> (<code>+0.26</code>), <strong>remorse vs. embarrassment</strong> (<code>+0.24</code>), and <strong>realization vs. surprise</strong> (<code>+0.23</code>).</p>
+  <p>Re-running the full 64-neuron-per-anchor <code>32 × 25</code> Periodic Table from scratch on larger pure base models shows that starting bigger yields a <strong>sharper version of the same map</strong> rather than a different theory: across all 800 cells, <code>Mistral-7B ↔ Mistral-24B</code> correlates at <strong>r = +0.929</strong> (<code>Mistral-7B ↔ Qwen3-14B</code> <strong>+0.912</strong>, <code>Qwen3-14B ↔ Mistral-24B</code> <strong>+0.905</strong>; core anchors <code>GOAL +1.00</code>, <code>FAIR/PAST/SELF/CONTAM +0.98</code>), while <code>Mistral-24B</code> lifts 25-anchor Zero-Affect AUC from <code>0.8583</code> to <strong>0.8666</strong> (<code>All: 0.8541 → 0.8623</code>). By contrast, older GELU <code>Pythia-12B</code> lags on sparse 64-neuron anchor localization (<code>0.7207</code>, <code>r = +0.445</code>) despite aligning strongly in its dense residual stream—highlighting how SwiGLU’s multiplicative gating concentrates world-map cues into sharper individual neurons.</p>
 
   <h2 id="open-heading">What remains open</h2>
   <dl class="Spec">
@@ -954,7 +1049,7 @@ footer {
   </details>
 
   <details id="ledger">
-    <summary>Audited 37-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E23 emotion, operators, OS &amp; scale · V1–V2 vision)</summary>
+    <summary>Audited 38-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E24 emotion, operators, OS &amp; scale · V1–V2 vision)</summary>
     <div class="Scroll">
       <table>
         <thead>
@@ -995,6 +1090,7 @@ footer {
           <tr><td>E21</td><td>Affective OS Control System (Bounded-Agency Inverted-U, Thermostat, 6 Invisible OS Drives, Emotion-Chip Test)</td><td>experiments/emotions/11_affective_os_control.py</td><td>Inverted-U R3 beats BOTH Despondence &amp; Certain Greatness (10/10, 7/10, 7/10); 6-mo surplus euphoria drop 8/8 &amp; restlessness rebound; OS 6×6 diag −28.8/−17.1/−23.0σ vs off −4.8/−7.1/−10.7σ (12–85× chance overlap w/ Emo8, yet 84–95% orthogonal); Emo8-Chip-Off collapses Reflection in 3/3 (−8.0/−11.6/−5.8σ)</td><td>10× random 1-D &amp; 8-D erasures across Mistral, OLMo-2, Qwen3</td><td class="TagOk">PASS</td></tr>
           <tr><td>E22</td><td>Cross-Scale Pure-Base Plato’s Key &amp; Single-Neuron Scaling (7B → 24B, incl. 2023 Pile Pythia-12B)</td><td>experiments/emotions/12_large_base_scaling.py</td><td>Pythia-12B single neuron L32:n18134 |r|=0.893; Mistral-24B L39:n12049 0.789, 9/10 Inverted-U, 7/8 Thermostat; Top-256 Neutral-News Plato’s Key tightens with scale (24B↔12B 0.674 / r=+.670; 24B↔7B 0.708)</td><td>All 100% ungated pure base models; Ekman inversion holds across all</td><td class="TagOk">PASS</td></tr>
           <tr><td>E23</td><td>Pure Cinema Scripts, Hero’s Journey Alignment &amp; Mystery-Box Specialist Neurons (410M → 32B)</td><td>experiments/emotions/13_narrative_scripts_and_mystery_box.py</td><td>Pure&gt;Conf rises strictly monotonically +1.88→+5.40; Slop flips fooled (410M −1.07) → immune (24B +3.16, 32B +3.82); Hero&gt;NoChange +2.02→+7.72; Epiphany&gt;Cheap 0.67→0.95; Mystery-Box neurons surge 633→7,046 (24B d16 4.78 = 1.01× saturating base-emo 4.73)</td><td>80× pure-base scale ladder (7 models across 4 families)</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E24</td><td>Single-Neuron Sibling Splitting (410M → 24B) &amp; Large-Model 64-Neuron 32×25 Periodic Table Invariance</td><td>experiments/emotions/14_neuron_splitting_and_large_grid.py</td><td>Sharp ED specialists rise 2/32 (410M) → 8/32 (1.4B) → 16/32 (12B) → 22/32 (7B/14B) → 24/32 (24B); 17/18 sibling splits sharpen 7B→24B (admiration|gratitude +0.74, devastated|sad +0.32, realization|surprise +0.23); 800-cell Periodic Table r=+0.929 (7B↔24B), +0.912 (7B↔14B), +0.905 (14B↔24B); 24B Zero-Affect AUC 0.8666</td><td>6 pure base models (98k→1.31M neurons); GELU Pythia-12B sparse 64-neuron grid lags (0.721, r=+.445) vs SwiGLU</td><td class="TagOk">PASS</td></tr>
           <tr><td>V1</td><td>Procedural Vision: DINOv2 zero-house VIS_COH &amp; Cross-Family Plato’s Key</td><td>experiments/vision/01_procedural_and_platos_key.py</td><td>DINOv2 K=1 neuron: 1.000 Honest&gt;McMansion (0.831 Sym); Cross-family DINOv2↔CLIP Plato’s Key 99.4% (0.971–1.000)</td><td>naive_vit 0.46–0.50; 50× Wrong-Key ~0.50</td><td class="TagOk">PASS</td></tr>
           <tr><td>V2</td><td>Real Human Photographic Beauty (AVA, 2,500 real photos × 210 raters/photo)</td><td>experiments/vision/02_ava_real_photos.py</td><td>DINOv2 (zero text!) K=16 ±1 MLP r=+.484 (0.851 AUC, 92% of full); Khosla 3/3; zero-rating Balance +.271 (+5.3σ); Cross-family Plato’s Key 89.4% 1-hop, 99.5% 2-hop</td><td>naive_vit K=16 +.082, transfer +.025–.050; 50× WK ~0.00</td><td class="TagOk">PASS</td></tr>
         </tbody>
