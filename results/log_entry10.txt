@@ -1,0 +1,91 @@
+Generated visual benchmarks: STD=120, COH=80x2, ALIGN=240, ROOFLINE=80x2, SYM=60x2
+
+================================================================================================
+ENTRY 10 VISION MAP: dinov2_base (facebook/dinov2-base)
+================================================================================================
+  Loaded dinov2_base in 0.6s | layers=12, d_mlp=3072, total=36,864 MLP neurons
+  [10A] ZERO-ARCHITECTURE VISUAL COHERENCE (VIS_COH) -> ZERO-SHOT ROOFLINE & SYMMETRY TRANSFER:
+    VIS_COH MLP K=  1 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=1.000 | Zero-Shot Sym>Chaos AUC=0.831
+    VIS_COH MLP K=  4 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.757 | Zero-Shot Sym>Chaos AUC=0.290
+    VIS_COH MLP K= 16 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.975 | Zero-Shot Sym>Chaos AUC=0.405
+    VIS_COH MLP K= 64 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.917 | Zero-Shot Sym>Chaos AUC=0.281
+    VIS_COH MLP K=256 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.973 | Zero-Shot Sym>Chaos AUC=0.399
+    10x RANDOM 64 MLP                 | Honest>McMansion=0.387+-0.187 | Sym>Chaos=0.554+-0.244
+    Held-out Roofline MLP K=64        | Honest>McMansion (te 40v40) AUC=1.000 | -> Sym=1.000
+  [10B] KHOSLA PRIVILEGED AXES on Layer L06/12 (3072 MLP neurons):
+    NATURAL MLP basis : Honest>McMansion=0.998 | Sym>Chaos=0.482 | t-kurtosis=+0.64
+    ROTATED MLP basis : Honest>McMansion=0.908 | Sym>Chaos=0.408 | t-kurtosis=-0.26
+
+================================================================================================
+ENTRY 10 VISION MAP: clip_vit_b32 (laion/CLIP-ViT-B-32-laion2B-s34B-b79K)
+================================================================================================
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: laion/CLIP-ViT-B-32-laion2B-s34B-b79K
+
+  Loaded clip_vit_b32 in 0.3s | layers=12, d_mlp=3072, total=36,864 MLP neurons
+  [10A] ZERO-ARCHITECTURE VISUAL COHERENCE (VIS_COH) -> ZERO-SHOT ROOFLINE & SYMMETRY TRANSFER:
+    VIS_COH MLP K=  1 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.548 | Zero-Shot Sym>Chaos AUC=0.827
+    VIS_COH MLP K=  4 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.555 | Zero-Shot Sym>Chaos AUC=0.419
+    VIS_COH MLP K= 16 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.388 | Zero-Shot Sym>Chaos AUC=0.398
+    VIS_COH MLP K= 64 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.576 | Zero-Shot Sym>Chaos AUC=0.429
+    VIS_COH MLP K=256 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.728 | Zero-Shot Sym>Chaos AUC=0.501
+    10x RANDOM 64 MLP                 | Honest>McMansion=0.464+-0.174 | Sym>Chaos=0.439+-0.168
+    Held-out Roofline MLP K=64        | Honest>McMansion (te 40v40) AUC=1.000 | -> Sym=1.000
+  [10B] KHOSLA PRIVILEGED AXES on Layer L02/12 (3072 MLP neurons):
+    NATURAL MLP basis : Honest>McMansion=0.618 | Sym>Chaos=0.545 | t-kurtosis=+0.42
+    ROTATED MLP basis : Honest>McMansion=0.618 | Sym>Chaos=0.478 | t-kurtosis=-0.17
+
+================================================================================================
+ENTRY 10 VISION MAP: clip_vit_l14 (openai/clip-vit-large-patch14)
+================================================================================================
+[transformers] [1mCLIPVisionModel LOAD REPORT[0m from: openai/clip-vit-large-patch14
+
+  Loaded clip_vit_l14 in 13.4s | layers=24, d_mlp=4096, total=98,304 MLP neurons
+  [10A] ZERO-ARCHITECTURE VISUAL COHERENCE (VIS_COH) -> ZERO-SHOT ROOFLINE & SYMMETRY TRANSFER:
+    VIS_COH MLP K=  1 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.899 | Zero-Shot Sym>Chaos AUC=0.764
+    VIS_COH MLP K=  4 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.639 | Zero-Shot Sym>Chaos AUC=0.552
+    VIS_COH MLP K= 16 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.656 | Zero-Shot Sym>Chaos AUC=0.613
+    VIS_COH MLP K= 64 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.884 | Zero-Shot Sym>Chaos AUC=0.552
+    VIS_COH MLP K=256 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.948 | Zero-Shot Sym>Chaos AUC=0.528
+    10x RANDOM 64 MLP                 | Honest>McMansion=0.507+-0.244 | Sym>Chaos=0.390+-0.281
+    Held-out Roofline MLP K=64        | Honest>McMansion (te 40v40) AUC=1.000 | -> Sym=0.989
+  [10B] KHOSLA PRIVILEGED AXES on Layer L11/24 (4096 MLP neurons):
+    NATURAL MLP basis : Honest>McMansion=0.698 | Sym>Chaos=0.481 | t-kurtosis=+0.41
+    ROTATED MLP basis : Honest>McMansion=0.961 | Sym>Chaos=0.374 | t-kurtosis=-0.29
+
+================================================================================================
+ENTRY 10 VISION MAP: naive_vit (facebook/dinov2-base)
+================================================================================================
+  Loaded naive_vit in 1.1s | layers=12, d_mlp=3072, total=36,864 MLP neurons
+  [10A] ZERO-ARCHITECTURE VISUAL COHERENCE (VIS_COH) -> ZERO-SHOT ROOFLINE & SYMMETRY TRANSFER:
+    VIS_COH MLP K=  1 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.604 | Zero-Shot Sym>Chaos AUC=0.354
+    VIS_COH MLP K=  4 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.565 | Zero-Shot Sym>Chaos AUC=0.346
+    VIS_COH MLP K= 16 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.683 | Zero-Shot Sym>Chaos AUC=0.374
+    VIS_COH MLP K= 64 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.671 | Zero-Shot Sym>Chaos AUC=0.383
+    VIS_COH MLP K=256 (ZERO houses!) | Zero-Shot Honest>McMansion AUC=0.668 | Zero-Shot Sym>Chaos AUC=0.371
+    10x RANDOM 64 MLP                 | Honest>McMansion=0.469+-0.051 | Sym>Chaos=0.547+-0.058
+    Held-out Roofline MLP K=64        | Honest>McMansion (te 40v40) AUC=0.836 | -> Sym=0.422
+  [10B] KHOSLA PRIVILEGED AXES on Layer L02/12 (3072 MLP neurons):
+    NATURAL MLP basis : Honest>McMansion=0.692 | Sym>Chaos=0.380 | t-kurtosis=+0.17
+    ROTATED MLP basis : Honest>McMansion=0.690 | Sym>Chaos=0.376 | t-kurtosis=-0.14
+
+================================================================================================
+ENTRY 10C: CROSS-FAMILY VISION PLATO'S KEY (Cut STRICTLY on 240 Disjoint Abstract Scenes!)
+================================================================================================
+  Native dinov2_base    | Roofline(te)=1.000 | ZeroShot VIS_COH->Roof=0.853 ->Sym=0.487
+  Native clip_vit_b32   | Roofline(te)=1.000 | ZeroShot VIS_COH->Roof=0.964 ->Sym=0.741
+  Native clip_vit_l14   | Roofline(te)=1.000 | ZeroShot VIS_COH->Roof=0.516 ->Sym=0.679
+  Native naive_vit      | Roofline(te)=0.502 | ZeroShot VIS_COH->Roof=0.573 ->Sym=0.408
+  dinov2_base   -> clip_vit_b32  | KeyCos=+0.435 | Roof=0.971 (50x WK=0.490+-0.261) | VIS_COH->Roof=0.874 ->Sym=0.744
+  dinov2_base   -> clip_vit_l14  | KeyCos=+0.304 | Roof=0.998 (50x WK=0.451+-0.287) | VIS_COH->Roof=0.886 ->Sym=0.991
+  dinov2_base   -> naive_vit     | KeyCos=+0.097 | Roof=0.489 (50x WK=0.498+-0.048) | VIS_COH->Roof=0.469 ->Sym=0.598
+  clip_vit_b32  -> dinov2_base   | KeyCos=+0.435 | Roof=0.997 (50x WK=0.597+-0.332) | VIS_COH->Roof=0.931 ->Sym=0.562
+  clip_vit_b32  -> clip_vit_l14  | KeyCos=+0.545 | Roof=1.000 (50x WK=0.580+-0.268) | VIS_COH->Roof=0.967 ->Sym=0.696
+  clip_vit_b32  -> naive_vit     | KeyCos=-0.055 | Roof=0.464 (50x WK=0.484+-0.038) | VIS_COH->Roof=0.490 ->Sym=0.527
+  clip_vit_l14  -> dinov2_base   | KeyCos=+0.304 | Roof=1.000 (50x WK=0.502+-0.373) | VIS_COH->Roof=0.011 ->Sym=0.016
+  clip_vit_l14  -> clip_vit_b32  | KeyCos=+0.545 | Roof=1.000 (50x WK=0.548+-0.297) | VIS_COH->Roof=0.537 ->Sym=0.517
+  clip_vit_l14  -> naive_vit     | KeyCos=+0.033 | Roof=0.498 (50x WK=0.512+-0.045) | VIS_COH->Roof=0.573 ->Sym=0.533
+  naive_vit     -> dinov2_base   | KeyCos=+0.097 | Roof=0.217 (50x WK=0.507+-0.353) | VIS_COH->Roof=0.471 ->Sym=0.583
+  naive_vit     -> clip_vit_b32  | KeyCos=-0.055 | Roof=0.634 (50x WK=0.567+-0.298) | VIS_COH->Roof=0.666 ->Sym=0.873
+  naive_vit     -> clip_vit_l14  | KeyCos=+0.033 | Roof=0.212 (50x WK=0.464+-0.258) | VIS_COH->Roof=0.365 ->Sym=0.199
+
+DONE Entry 10 Vision!
