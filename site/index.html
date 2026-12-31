@@ -1,318 +1,778 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Instincts Over One Map</title>
-<meta name="description" content="How a thin, 200-byte stack of zero-label instincts watching a converged predictive world map reproduces human emotion, humor, and musical taste across unrelated base models.">
-<link rel="canonical" href="https://instinct.lucent.tools/">
-<meta property="og:title" content="Instincts Over One Map">
-<meta property="og:description" content="A 200-byte stack of zero-label circuits watching one converged world map reproduces human emotion, humor, and musical taste across unrelated base models.">
-<meta property="og:url" content="https://instinct.lucent.tools/">
-<meta property="og:image" content="https://instinct.lucent.tools/figs/fig1_architecture.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #f4f5f6; --panel: #ffffff; --ink: #1b2026; --muted: #55606b; --line: #d7dce1;
-    --accent: #a8432a; --blue: #1f6f8b; --gold: #9a6e19; --green: #1f7a4c;
-    --code-bg: #eaecef; --fig-bg: #ffffff;
-    --display: "Source Serif 4", Georgia, serif;
-    --body: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
-    --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #14171a; --panel: #1c2024; --ink: #e9ecee; --muted: #9aa4ae; --line: #2f353b;
-      --accent: #e0795c; --blue: #58b3d1; --gold: #d9ad55; --green: #54b883;
-      --code-bg: #252b31; --fig-bg: #f8f9fa; color-scheme: dark;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { background: var(--bg); scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1rem/1.62 var(--body); }
-  main { max-width: 68rem; margin: 0 auto; padding: 1.75rem 1.25rem 4.5rem; display: flex; flex-direction: column; gap: 3.25rem; }
-  header { display: flex; flex-direction: column; gap: 1rem; }
-  h1, h2, h3 { font-family: var(--display); font-weight: 600; text-wrap: balance; margin: 0; line-height: 1.18; }
-  h1 { font-size: clamp(2.05rem, 5vw, 3.15rem); }
-  h2 { font-size: 1.6rem; padding-top: 0.25rem; }
-  h3 { font-size: 1.18rem; margin-top: 0.4rem; }
-  p { margin: 0; max-width: 68ch; }
-  a { color: var(--accent); text-underline-offset: 2px; }
-  a:hover { text-decoration-thickness: 2px; }
-  code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 0.12em 0.34em; border-radius: 4px; }
-  section { display: flex; flex-direction: column; gap: 1.1rem; }
-  .eyebrow { font-size: 0.85rem; color: var(--muted); letter-spacing: 0.02em; }
-  .dek { font-size: 1.14rem; color: var(--muted); max-width: 66ch; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
-  .btn { display: inline-flex; align-items: center; gap: 0.4rem; font: 500 0.92rem var(--body); text-decoration: none;
-         padding: 0.48rem 0.95rem; border-radius: 6px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); }
-  .btn:hover { border-color: var(--accent); color: var(--accent); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn.primary:hover { filter: brightness(1.06); color: #fff; }
-  .toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; font-size: 0.88rem; color: var(--muted); padding: 0.55rem 0; border-top: 1px solid var(--line); }
-  .toc a { color: var(--muted); text-decoration: none; }
-  .toc a:hover { color: var(--accent); text-decoration: underline; }
+<html lang="en" class="Document">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instincts Over One Map</title>
+  <meta name="description" content="Why strangers agree on feelings, jokes, and songs — an interactive guide to compact concrete anchor circuits over one converged world map.">
+  <link rel="canonical" href="https://instinct.lucent.tools/">
+  <meta property="og:title" content="Instincts Over One Map">
+  <meta property="og:description" content="Interactive guide to Instincts Over One Map: 25 concrete anchor circuits across emotion, humor, and music.">
+  <meta property="og:url" content="https://instinct.lucent.tools/">
+  <meta property="og:image" content="https://instinct.lucent.tools/figs/fig1_architecture.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap">
+  <style>
+@property --left { syntax: "<percentage>"; inherits: false; initial-value: 50%; }
+@property --w { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+@property --measure { syntax: "<length>"; inherits: true; initial-value: 0px; }
 
-  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0; padding: 0; }
-  .facts div { padding: 0.85rem 1.1rem 0.85rem 0; }
-  .facts dt { font-size: 0.8rem; color: var(--muted); }
-  .facts dd { margin: 0.12rem 0 0; font: 600 1.45rem/1.18 var(--display); font-variant-numeric: tabular-nums; }
-  .facts small { display: block; font: 400 0.78rem/1.35 var(--body); color: var(--muted); margin-top: 0.2rem; }
+:root {
+	color-scheme: light dark;
+	--body-bg: light-dark(#f8f8f6, #181a1c);
+	--blocks: light-dark(#ffffff, #222528);
+	--recess: light-dark(#efefec, #141618);
+	--accent: light-dark(oklch(44% 0.12 195), oklch(75% 0.11 195));
+	--muted: light-dark(#666, #aaa);
+	--line: color-mix(in srgb, CanvasText 20%, transparent);
+	--lightshadow: light-dark(rgb(0 0 0 / 10%), rgb(255 255 255 / 10%));
+	--darkshadow: light-dark(rgb(0 0 0 / 22%), rgb(255 255 255 / 22%));
+	--shadow-1: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow);
+	--node-shadow: 0 0.1em 0.35em -0.1em rgb(0 0 0 / 32%);
+	--recess-shadow: inset 0 0 4px var(--lightshadow), inset 0 0 3px var(--darkshadow);
+	--tap: 0.14s;
+	--dur: 0.22s;
+	--gutter: clamp(1rem, 4vw, 2.5rem);
+	--page-width: 64rem;
+	/* Canonical mineral OKLCH data colors: black text clears WCAG AA 4.5:1 in both themes */
+	--d-l3: oklch(85% 0.075 292);
+	--d-l2: oklch(87% 0.07 224);
+	--d-l1: oklch(91% 0.05 90);
+	--d-pos: oklch(84% 0.11 148);
+	--d-neg: oklch(82% 0.115 28);
+	--d-sub: oklch(88% 0.075 198);
+	--w-pos: light-dark(oklch(46% 0.14 148), oklch(74% 0.13 148));
+	--w-neg: light-dark(oklch(48% 0.16 26), oklch(72% 0.15 28));
+	--w-l3: light-dark(oklch(45% 0.13 225), oklch(74% 0.12 215));
+}
 
-  figure { margin: 0.25rem 0; display: flex; flex-direction: column; gap: 0.55rem; }
-  figure img { display: block; width: 100%; height: auto; border-radius: 6px; background: var(--fig-bg); border: 1px solid var(--line); padding: 0.4rem; }
-  figcaption { font-size: 0.9rem; color: var(--muted); max-width: 78ch; line-height: 1.5; }
-  figcaption strong { color: var(--ink); font-weight: 600; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+	margin: 0;
+	background: var(--body-bg);
+	color: CanvasText;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	line-height: 1.62;
+}
+main {
+	--measure: 74ch;
+	max-inline-size: var(--page-width);
+	margin-inline: auto;
+	padding: clamp(1.5rem, 3.5vw, 2.75rem) var(--gutter) clamp(3rem, 6vw, 4.5rem);
+}
 
-  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.15rem; list-style: none; margin: 0; padding: 0; }
-  .cards li { background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 6px; padding: 0.95rem 1rem; font-size: 0.95rem; }
-  .cards li.blue { border-top-color: var(--blue); }
-  .cards li.gold { border-top-color: var(--gold); }
-  .cards li.green { border-top-color: var(--green); }
-  .cards b { display: block; font: 600 1.05rem var(--display); margin-bottom: 0.2rem; }
-  .cards span { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 0.45rem; font-variant-numeric: tabular-nums; }
+/* One consistent prose measure across all text elements — no jumping column widths */
+h1, h2, h3, p, ul, ol, dl.Spec, .Readout, .Cap, footer { max-inline-size: var(--measure); }
+h1, h2, h3 { font-family: "Source Serif 4", ui-serif, Georgia, serif; line-height: 1.22; margin: 0; }
+h1 { font-size: clamp(2rem, 4.4vw, 2.9rem); font-weight: 500; color: var(--accent); margin-block-end: 0.7rem; }
+h2 {
+	margin-block: 3.1rem 0.9rem;
+	padding-block-start: 1.1rem;
+	border-block-start: 1px solid color-mix(in oklch, var(--accent) 24%, var(--line));
+	font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+	font-style: italic;
+	font-weight: 400;
+	color: var(--accent);
+}
+h3 { margin-block: 1.7rem 0.5rem; font-size: 1.12rem; font-weight: 500; }
+p { margin-block: 0 1rem; }
+ul, ol { margin-block: 0 1.15rem; padding-inline-start: 1.35em; }
+li + li { margin-block-start: 0.45em; }
+.Lede { font-size: 1.12rem; line-height: 1.56; color: color-mix(in srgb, CanvasText 86%, var(--muted)); }
+.Meta { font-size: 0.9rem; color: var(--muted); }
+a {
+	color: var(--accent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
+	transition: color var(--tap), text-decoration-color var(--tap);
+}
+a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+code, .Mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; }
+code {
+	background: color-mix(in oklch, var(--accent) 7%, var(--blocks));
+	border: 1px solid color-mix(in oklch, var(--line) 65%, transparent);
+	padding: 0.06em 0.34em;
+	border-radius: 0.25rem;
+}
+.Bin {
+	display: inline-block;
+	padding-inline: 0.34em;
+	border-radius: 0.25rem;
+	outline: 1px solid var(--line);
+	color: #000;
+	font-size: 0.88em;
+	font-weight: 500;
+	line-height: 1.35;
+}
+.Bin.l3 { background: var(--d-l3); }
+.Bin.l2 { background: var(--d-l2); }
+.Bin.l1 { background: var(--d-l1); }
+.Bin.pos { background: var(--d-pos); }
+.Bin.neg { background: var(--d-neg); }
 
-  .rules { counter-reset: r; list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; }
-  .rules li { counter-increment: r; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.95rem 1rem; font-size: 0.93rem; }
-  .rules li::before { content: counter(r); display: block; font: 600 1.3rem var(--display); color: var(--accent); margin-bottom: 0.15rem; }
-  .rules b { display: block; margin-bottom: 0.25rem; }
+dl.Spec { line-height: 1.56; margin-block: 0.8rem 1.35rem; }
+dl.Spec dt { margin-block-start: 1rem; font-weight: 600; }
+dl.Spec dt:first-child { margin-block-start: 0; }
+dl.Spec dd { margin-inline-start: 0; margin-block-start: 0.2rem; }
 
-  .bullets { margin: 0; padding-left: 1.2rem; max-width: 72ch; display: flex; flex-direction: column; gap: 0.6rem; }
-  .bullets li strong { font-weight: 600; }
+/* Connected tactile radio controls (Ptable .Raised / Recessed grammar) */
+.Seg {
+	display: inline-flex;
+	flex-wrap: wrap;
+	max-inline-size: 100%;
+	border-radius: 0.35rem;
+	overflow: hidden;
+	box-shadow: var(--shadow-1);
+	background: var(--blocks);
+	border: 1px solid var(--line);
+}
+.Seg input[type=radio] { position: absolute; opacity: 0; pointer-events: none; }
+.Seg label {
+	padding: 0.38rem 0.72rem;
+	font-size: 0.84rem;
+	font-weight: 500;
+	cursor: pointer;
+	user-select: none;
+	border-inline-end: 1px solid var(--line);
+	transition: background-color var(--tap), color var(--tap), box-shadow var(--tap);
+}
+.Seg label:last-of-type { border-inline-end: 0; }
+.Seg label:hover { background: color-mix(in oklch, var(--accent) 9%, var(--blocks)); }
+.Seg input[type=radio]:checked + label {
+	background: color-mix(in oklch, var(--accent) 16%, var(--recess));
+	color: var(--accent);
+	box-shadow: var(--recess-shadow);
+	font-weight: 600;
+}
+.Seg input[type=radio]:focus-visible + label, button:focus-visible, input[type=range]:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+.BarBtn {
+	padding: 0.36rem 0.78rem;
+	font: inherit;
+	font-size: 0.84rem;
+	font-weight: 500;
+	background: var(--blocks);
+	color: CanvasText;
+	border: 1px solid var(--line);
+	border-radius: 0.35rem;
+	box-shadow: var(--shadow-1);
+	cursor: pointer;
+	transition: border-color var(--tap), color var(--tap);
+}
+.BarBtn:hover { border-color: var(--accent); color: var(--accent); }
+input[type=range] { flex: 1; min-inline-size: 8rem; accent-color: var(--accent); }
 
-  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
-  th, td { text-align: left; padding: 0.5rem 0.85rem 0.5rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { font-weight: 600; color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; }
-  td.n, th.n { text-align: right; white-space: nowrap; }
-  .tag { display: inline-block; font: 600 0.72rem var(--mono); padding: 0.15rem 0.45rem; border-radius: 4px; letter-spacing: 0.02em; }
-  .tag.pass { background: rgba(31, 122, 76, 0.14); color: var(--green); }
-  .tag.part { background: rgba(185, 138, 47, 0.18); color: var(--gold); }
-  .tag.miss { background: rgba(168, 67, 42, 0.15); color: var(--accent); }
+/* Visual plates step cleanly to full container width */
+.Plate {
+	margin-block: 1.3rem 1.9rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.7rem;
+}
+.Toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.55rem 0.9rem;
+	align-items: center;
+	justify-content: space-between;
+}
+.Frame {
+	background: var(--blocks);
+	border: 1px solid var(--line);
+	border-radius: 0.4rem;
+	box-shadow: var(--shadow-1);
+	overflow: hidden;
+}
+.Pad { padding: 1rem 1.15rem; }
 
-  details { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 0.85rem 1.05rem; }
-  summary { cursor: pointer; font-weight: 600; font-family: var(--display); font-size: 1.08rem; }
-  details[open] summary { margin-bottom: 0.85rem; }
+/* 4-layer interactive hierarchy + SVG wires behind intrinsic HTML tiles */
+.NetWrap {
+	position: relative;
+	padding: 1rem 1rem 1.1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.6rem;
+	background: var(--recess);
+}
+.Wires { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.Wires path { fill: none; stroke-linecap: round; stroke-width: 1.45; opacity: 0.25; transition: opacity var(--dur), stroke-width var(--dur); }
+.Wires path.pos { stroke: var(--w-pos); }
+.Wires path.neg { stroke: var(--w-neg); stroke-dasharray: 5 4; }
+.Wires path.l3pos { stroke: var(--w-l3); }
+.Wires path.l3neg { stroke: var(--w-neg); stroke-dasharray: 5 4; }
+.Wires path.dim { opacity: 0.05; }
+.Wires path.hi { opacity: 0.95; stroke-width: 2.35; }
+.Wires path.hi-sub { opacity: 0.52; stroke-width: 1.5; }
 
-  footer { font-size: 0.88rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 1.15rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
-</style>
-</head>
-<body>
+.Tier { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.45rem; }
+.TierHead { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.TierRow { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem 0.5rem; }
+
+.Tile {
+	font: inherit;
+	color: #000;
+	border: 1px solid rgb(0 0 0 / 28%);
+	border-radius: 0.3rem;
+	padding: 0.34rem 0.62rem;
+	box-shadow: var(--node-shadow);
+	cursor: pointer;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.05rem;
+	text-align: center;
+	transition: opacity var(--dur), transform var(--tap), outline-color var(--tap), background-color var(--dur);
+}
+.Tile b { font-size: 0.84rem; font-weight: 650; line-height: 1.18; white-space: nowrap; }
+.Tile small { font-size: 0.68rem; line-height: 1.18; color: #2b2b2b; white-space: nowrap; }
+.Tile.t3 { background: var(--d-l3); }
+.Tile.t2 { background: var(--d-l2); }
+.Tile.t1 { background: var(--d-l1); }
+.Tile:hover { transform: translateY(-1px); outline: 1.5px solid CanvasText; }
+.Tile.dim { opacity: 0.24; box-shadow: none; }
+.Tile.lit-pos { background: var(--d-pos); }
+.Tile.lit-neg { background: var(--d-neg); }
+.Tile.lit-sub { background: var(--d-sub); }
+.Tile.active { outline: 2.5px solid CanvasText; outline-offset: 1px; z-index: 2; }
+
+.L0 {
+	border-block-start: 1px solid var(--line);
+	background: var(--blocks);
+	padding: 0.8rem 1rem 0.9rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+.L0Head { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; align-items: center; justify-content: space-between; }
+.L0 canvas { display: block; inline-size: 100%; height: auto; }
+.L0Meta { font-size: 0.8rem; color: var(--muted); line-height: 1.48; }
+.L0Meta b { color: CanvasText; }
+
+.Readout {
+	border-inline-start: 3px solid var(--accent);
+	background: var(--blocks);
+	padding: 0.65rem 0.95rem;
+	border-radius: 0 0.3rem 0.3rem 0;
+	font-size: 0.95rem;
+	line-height: 1.52;
+}
+.Readout .Form { display: block; margin-block-start: 0.3rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: var(--muted); }
+.Cap { font-size: 0.84rem; color: var(--muted); line-height: 1.5; }
+
+/* Clean graphic comparison strips (replaces number soup in prose!) */
+.BarList { display: flex; flex-direction: column; gap: 0.5rem; }
+.BarRow {
+	display: grid;
+	grid-template-columns: 11.5rem minmax(0, 1fr) 4.4rem;
+	gap: 0.65rem;
+	align-items: center;
+	font-size: 0.82rem;
+	font-variant-numeric: tabular-nums;
+}
+.BarRow.Short { grid-template-columns: 7.4rem minmax(0, 1fr) 3.1rem; }
+.BarLbl { text-align: end; white-space: nowrap; }
+.Track {
+	position: relative;
+	block-size: 0.92rem;
+	background: var(--recess);
+	box-shadow: var(--recess-shadow);
+	border-radius: 0.2rem;
+	overflow: hidden;
+}
+.Zero { position: absolute; inset-block: 0; inline-size: 1px; background: color-mix(in srgb, CanvasText 35%, transparent); }
+.Fill {
+	position: absolute;
+	inset-block: 1.5px;
+	left: var(--left);
+	width: var(--w);
+	border-radius: 0.14rem;
+	transition: --left var(--dur), --w var(--dur), background-color var(--dur);
+}
+.Fill.pos { background: var(--w-pos); }
+.Fill.neg { background: var(--w-neg); }
+.Fill.acc { background: var(--accent); }
+.Fill.mut { background: color-mix(in srgb, CanvasText 32%, transparent); }
+.BarVal { color: var(--muted); white-space: nowrap; }
+
+/* Two-column graphic layouts */
+.Split {
+	display: grid;
+	grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+	gap: 1rem;
+	align-items: stretch;
+}
+.SplitEq {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+	gap: 1rem;
+}
+.PanelCol { padding: 0.95rem 1.1rem; display: flex; flex-direction: column; justify-content: space-between; gap: 0.7rem; }
+
+/* Tables & Ptree OKLCH heatmaps */
+.Scroll { overflow-x: auto; }
+table { border-collapse: collapse; inline-size: 100%; font-variant-numeric: tabular-nums; font-size: 0.86rem; }
+th, td { padding: 0.45rem 0.65rem; border-block-end: 1px solid var(--line); text-align: start; vertical-align: top; }
+thead th { border-block-end-width: 2px; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+td.n, th.n { text-align: end; white-space: nowrap; }
+td.diag { color: var(--muted); }
+td.hi { font-weight: 600; color: var(--w-pos); }
+
+/* 4x4 Causal Double-Dissociation Heatmap */
+.Heat td.cell {
+	text-align: center;
+	font-weight: 600;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.82rem;
+	border: 1px solid var(--line);
+	border-radius: 2px;
+	transition: background-color var(--dur), color var(--dur);
+}
+.Heat td.cell.on-diag { outline: 2px solid CanvasText; outline-offset: -2px; }
+
+.MicroGrid {
+	padding: 1rem 1.15rem;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+	gap: 1.4rem;
+}
+.MicroCol h3 { margin: 0 0 0.65rem; font-size: 1.05rem; display: flex; justify-content: space-between; align-items: baseline; }
+.MicroCol h3 span { font-family: system-ui, sans-serif; font-size: 0.76rem; color: var(--muted); font-weight: 400; }
+
+.BirthGrid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+	gap: 0.55rem 1.4rem;
+}
+.BRow {
+	display: grid;
+	grid-template-columns: 8.6rem minmax(0, 1fr) 2.8rem;
+	gap: 0.5rem;
+	align-items: center;
+	font-size: 0.8rem;
+	font-variant-numeric: tabular-nums;
+}
+
+details {
+	background: var(--blocks);
+	border: 1px solid var(--line);
+	border-radius: 0.35rem;
+	padding: 0.75rem 1rem;
+	margin-block: 0.75rem;
+}
+summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+details[open] summary { margin-block-end: 0.85rem; }
+.FigStack { display: flex; flex-direction: column; gap: 1.4rem; }
+.FigStack figure { margin: 0; }
+.FigStack img { display: block; max-inline-size: 100%; border-radius: 0.25rem; background: #fff; padding: 0.3rem; border: 1px solid var(--line); }
+.FigStack figcaption { margin-block-start: 0.45rem; font-size: 0.84rem; color: var(--muted); }
+
+.TagOk { color: var(--w-pos); font-weight: 600; }
+.TagPart { color: light-dark(oklch(48% 0.14 68), oklch(78% 0.12 75)); font-weight: 600; }
+.TagMiss { color: var(--w-neg); font-weight: 600; }
+
+footer {
+	margin-block-start: 3.5rem;
+	padding-block-start: 1.2rem;
+	border-block-start: 1px solid var(--line);
+	font-size: 0.88rem;
+	color: var(--muted);
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root { --dur: 0s; --tap: 0s; }
+}
+@media screen and (width <= 760px) {
+	.Split { grid-template-columns: 1fr; }
+	.BarRow { grid-template-columns: 8.5rem minmax(0, 1fr) 3.8rem; }
+}
+  </style>
+ </head>
+ <body>
 <main>
 
 <header>
-  <span class="eyebrow">Michael Dayah · Working Explainer (Pre-Paper Synthesis)</span>
-  <h1>Instincts Over One Map</h1>
-  <p class="dek">How a 200-byte stack of zero-label, coordinate-free circuits watching one converged predictive world map reproduces human emotion, humor, and musical taste across unrelated base models.</p>
-  <div class="actions">
-    <a class="btn primary" href="explainer.pdf">Download PDF (8 pp.)</a>
-    <a class="btn" href="https://github.com/Lucent/instinct-map">Code &amp; Logs on GitHub</a>
-    <a class="btn" href="#ledger">Claims Ledger (19 rows)</a>
+  <h1>Why strangers agree on feelings, jokes, and songs</h1>
+  <p class="Lede">A parent waits outside an operating room. The surgeon steps out and says the danger has passed. Two strangers reading those two sentences recognize relief right away, even if neither has read that story before.</p>
+  <p>The same agreement shows up in music and comedy. Play a tune from an unfamiliar culture or tell a new joke to strangers, and they agree far more often than not on whether it works. Even listeners who dislike a genre still rank two pieces inside that genre in nearly the same order as its fans.</p>
+  <p><strong>Instincts Over One Map</strong> splits that puzzle in two. Learning builds one shared map of how the world works (Layer 0). Watching that map sits a compact hierarchy of concrete cues (<span class="Bin l1">Layer 1 anchors</span>) that combine by simple <span class="Bin pos">+</span> and <span class="Bin neg">−</span> rules into <span class="Bin l2">primary feelings</span> and <span class="Bin l3">stacked social feelings</span>.</p>
+  <p class="Meta">We tested the representational and causal sides of this idea inside frozen base language and audio models trained only to predict what comes next—wiring detectors after training from everyday contrasts, with no emotion labels, jokes, or music ratings.</p>
+
+  <div class="Plate" id="network">
+    <div class="Toolbar">
+      <div class="Seg" id="net-presets" role="radiogroup" aria-label="Circuit presets">
+        <input type="radio" name="preset" id="p-schad" value="schadenfreude" checked><label for="p-schad">Schadenfreude</label>
+        <input type="radio" name="preset" id="p-fa" value="fear-anxiety"><label for="p-fa">Fear vs. Anxiety</label>
+        <input type="radio" name="preset" id="p-eg" value="embarrassed-guilty"><label for="p-eg">Embarrassed vs. Guilt</label>
+        <input type="radio" name="preset" id="p-nost" value="nostalgia"><label for="p-nost">Nostalgia</label>
+        <input type="radio" name="preset" id="p-mo" value="moral-outrage"><label for="p-mo">Moral Outrage</label>
+        <input type="radio" name="preset" id="p-thr" value="threat-reuse"><label for="p-thr">Reuse of Threat</label>
+        <input type="radio" name="preset" id="p-all" value="all"><label for="p-all">Show all</label>
+      </div>
+    </div>
+
+    <div class="Frame">
+      <div class="NetWrap" id="net-wrap">
+        <svg class="Wires" id="net-wires" aria-hidden="true"></svg>
+        <div class="Tier">
+          <span class="TierHead">Layer 3 · Composite &amp; Temporal Feelings</span>
+          <div class="TierRow" id="tier-3"></div>
+        </div>
+        <div class="Tier">
+          <span class="TierHead">Layer 2 · Primary Feelings (Unweighted + / − Combinations)</span>
+          <div class="TierRow" id="tier-2"></div>
+        </div>
+        <div class="Tier">
+          <span class="TierHead">Layer 1 · Concrete Anchors (64 Signed MLP Neurons Each — Hover Any Tile for Details)</span>
+          <div class="TierRow" id="tier-1"></div>
+        </div>
+      </div>
+
+      <div class="L0">
+        <div class="L0Head">
+          <span class="TierHead">Layer 0 · Learned World Map (Real Measured MLP Neuron Positions)</span>
+          <div class="Seg" id="model-ctrl" role="radiogroup" aria-label="Base language model">
+            <input type="radio" name="model" id="m-mistral" value="mistral" checked><label for="m-mistral">Mistral-7B (32L)</label>
+            <input type="radio" name="model" id="m-olmo2" value="olmo2"><label for="m-olmo2">OLMo-2-7B (32L)</label>
+            <input type="radio" name="model" id="m-qwen3" value="qwen3"><label for="m-qwen3">Qwen3-8B (36L)</label>
+          </div>
+        </div>
+        <canvas id="l0-canvas" width="900" height="156" aria-label="Cross-section of transformer layers showing real measured MLP neurons for active anchors"></canvas>
+        <div class="L0Meta" id="l0-coords">Loading measured neuron coordinates…</div>
+      </div>
+    </div>
+
+    <div class="Readout" id="net-readout"></div>
+    <div class="Cap">Hover any tile for a full description, or click any tile to trace its wiring (<span class="Bin pos">+</span> solid, <span class="Bin neg">−</span> dashed). Swap models in Layer 0 to watch the real measured neuron coordinates jump across completely different layers and indices while the emotion wiring above stays fixed.</div>
   </div>
-  <dl class="facts">
-    <div>
-      <dt>Layer-1 genome</dt>
-      <dd>200 bytes</dd>
-      <small>25 concrete 64-bit MLP anchors, zero emotion labels</small>
-    </div>
-    <div>
-      <dt>32-emotion recovery</dt>
-      <dd>81.0%</dd>
-      <small>of 4,096-D ceiling (AUC 0.853 Mistral / 0.832 OLMo-2)</small>
-    </div>
-    <div>
-      <dt>Cross-family transfer</dt>
-      <dd>95.2%</dd>
-      <small>neutral-news Plato’s Key across 4 base families (99.2% 2-hop)</small>
-    </div>
-    <div>
-      <dt>Anti-consensus sweep</dt>
-      <dd>8 / 8</dd>
-      <small>zero-training wins in both Mistral &amp; OLMo-2 (naive 3/8)</small>
-    </div>
-  </dl>
-  <nav class="toc" aria-label="Sections">
-    <a href="#problem">1. The problem</a>
-    <a href="#controls">2. Controls</a>
-    <a href="#layer0">3. Layer 0: One map</a>
-    <a href="#layer1">4. Layer 1: 200-byte basis</a>
-    <a href="#layer2">5. Layer 2: Showdown</a>
-    <a href="#layer3">6. Layer 3: Meta &amp; Δ(t)</a>
-    <a href="#birth">7. Birth order</a>
-    <a href="#limits">8. Limits &amp; misses</a>
-    <a href="#ledger">Claims ledger</a>
-  </nav>
 </header>
 
-<section id="problem">
-  <h2>1. The problem, stated plainly</h2>
-  <p>Play a listener a melody they have never heard, tell them a joke they have never seen, or describe an ordinary human situation in two sentences. Within seconds they know whether the melody works, whether the joke lands, or whether the person in the story feels relieved, betrayed, embarrassed, nostalgic, or angry. They cannot state the rules they used, and strangers from unrelated languages agree far more often than not. Even people who strongly dislike a musical genre or comedy style still rank unseen pieces <em>inside</em> that disliked style in nearly the same order as its fans (<code>r = 0.77–0.99</code> across Jester jokes, opera/rock/pop voices, chords, and 28-language field songs).</p>
-  <p>This creates an evolutionary puzzle—the <strong>genomic bottleneck</strong>. A genome carries far too few bits to wire millions of cortical synapses by neuron index, and cortical representations rotate arbitrarily from one brain to the next. Evolution cannot write <em>“connect auditory neuron #4,812 to reward”</em> or <em>“connect prefrontal neuron #91,004 to disgust.”</em> The hypothesis tested across three sibling repositories—<code>melody-hash</code> (123 entries on hearing), <code>humor-hash</code> (9 entries on humor), and <code>instinct-map</code> (6 entries on emotion and narrative)—is that <strong>two separate things do the work</strong>:</p>
-  <ul class="cards">
-    <li><b>Layer 0 · One converged map</b><span>Next-step prediction only</span>Any capable learner predicting raw sensory or linguistic streams converges on nearly the same internal geometry up to orthogonal rotation (<em>One Map</em> / <em>Plato’s Key</em>). The map itself has no opinion on beauty, humor, or morality.</li>
-    <li class="blue"><b>Layer 1 · 200-byte anchors</b><span>25 × 64-bit ±1 MLP directions</span>Biology specifies a tiny set of coordinate-free concrete contrasts (threat, contamination, status drop, open loop, kinship) that self-locate onto any converged map—containing zero music, humor, or emotion labels.</li>
-    <li class="gold"><b>Layer 2 · Primary instincts</b><span>Zero-training ±1 unions</span>Primary emotions, humor, and musical belonging emerge as unweighted boolean conjunctions over the same conserved landmarks—reusing shared anchors across domains.</li>
-    <li class="green"><b>Layer 3 · Meta &amp; Δ(t)</b><span>Layer-2 outputs + map change</span>Complex social feelings (schadenfreude, cringe, moral outrage, relief), narrative epiphanies, and human desires sit one layer higher, reading only Layer-2 outputs and how the map moves over time.</li>
-  </ul>
-  <figure>
-    <img src="figs/fig1_architecture.png" alt="Four-layer architecture of Instincts Over One Map across hearing, humor, and emotion, showing Layer 0 frozen predictive base maps, Layer 1 200-byte concrete MLP anchors, Layer 2 unweighted primary instincts, and Layer 3 hierarchical meta-emotions and temporal transitions.">
-    <figcaption><strong>Figure 1.</strong> The four-layer architecture tested across hearing, humor, and emotion. Every experiment enforces three strict controls: frozen zero-RLHF base models, zero cultural or emotion labels in Layer 1, and comparison against byte-matched random neuron circuits and an untrained random-weight twin (<code>naive</code>).</figcaption>
-  </figure>
+<section id="bottleneck">
+  <h2>The genomic bottleneck</h2>
+  <p>A human genome holds roughly 750 megabytes of DNA to build the entire body—lungs, blood vessels, bone, immunity, and the nervous system. An adult cortex holds roughly 100 trillion synapses whose learned positions vary from person to person.</p>
+  <p>Evolution cannot hardwire an emotion by listing cortical neuron addresses. Any innate instinct has to be tiny and coordinate-free—specifying what concrete cue to watch for so it can locate itself on whatever map childhood builds.</p>
+
+  <div class="Plate">
+    <div class="Frame Pad">
+      <div class="BarList" aria-label="Log-scale comparison of synapses, genome size, and compact anchor circuits">
+        <div class="BarRow">
+          <span class="BarLbl">Cortical synapses</span>
+          <div class="Track"><div class="Fill mut" style="--left:0%;--w:100%"></div></div>
+          <span class="BarVal">~10¹⁴</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">Whole human genome</span>
+          <div class="Track"><div class="Fill acc" style="--left:0%;--w:63%"></div></div>
+          <span class="BarVal">~750 MB</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">25 anchors (addresses)</span>
+          <div class="Track"><div class="Fill pos" style="--left:0%;--w:26%"></div></div>
+          <span class="BarVal">~4 KB</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">25 anchors (signs only)</span>
+          <div class="Track"><div class="Fill pos" style="--left:0%;--w:16%"></div></div>
+          <span class="BarVal">200 B</span>
+        </div>
+      </div>
+    </div>
+    <div class="Cap">Logarithmic scale of orders of magnitude. Storing explicit neuron addresses in Mistral takes ~4 KB (1,600 connections × 20 bits); the signs alone take 200 bytes. The biological hypothesis is that innate sensory cues rediscover those addresses locally without DNA storing them.</div>
+  </div>
 </section>
 
-<section id="controls">
-  <h2>2. How to read the evidence and controls</h2>
-  <ol class="rules">
-    <li><b>No self-rating</b>All headline evaluations use independent human datasets: 28-language field songs &amp; 1,007-song Expanded NHS2, 4,845 FMA songs, 447-listener Speech-to-Song (<code>OSF 7dgb2</code>), 19,636 joke raters (<code>Jester</code>), <code>Humicroedit</code>, New Yorker Caption Contest (<code>NYCC</code>), <code>EmpatheticDialogues</code> (32 emotions), <code>GoEmotions</code> (28 Reddit emotions), and <code>dair-ai/emotion</code>.</li>
-    <li><b>Zero cultural labels in Layer 1</b>An anchor for <em>Threat</em> contrasts an earthquake with puppies playing; <em>Status-Drop</em> contrasts slipping on shoelaces with receiving an award; <em>Open Loop</em> contrasts an overdue tax deadline with a filed receipt. No emotion word, joke, or <code>"music"</code> label ever enters Layer 1.</li>
-    <li><b>Three null baselines</b>Every trained model is tested against (a) an identical untrained random-weight twin (<code>naive</code>), (b) byte-matched random ±1 neuron sets in the same trained brain, and (c) scrambled labels or mismatched rotations (<code>Wrong-Key</code>).</li>
-    <li><b>Pre-registered marks &amp; honest misses</b>Thresholds are fixed before running. Where a test misses—live causal ablation in redundant generative maps, 1-line Reddit <code>realization</code>, or linear cancellation on <code>Dark Humor</code>—it is kept in the ledger and used to refine the mechanism.</li>
-  </ol>
+<section id="neurobiology">
+  <h2>Conserved anchor circuits in mammalian brains</h2>
+  <p>Neurobiology already documents compact, evolutionarily old pathways tuned to concrete survival cues—the exact kind of anchors that can watch a learned cortical map:</p>
+  <dl class="Spec">
+    <dt>Looming defense (superior colliculus, pulvinar, amygdala)</dt>
+    <dd>A fast subcortical route triggers freezing or escape at an expanding overhead shadow before the cortex finishes naming the object. Joseph LeDoux and Daniel Pine distinguish these defensive survival circuits from conscious or reported fear, which recruits broader cortical networks.</dd>
+    <dt>Contamination and rejection (anterior insula)</dt>
+    <dd>The anterior insula—a cortical region—responds reliably to bitter taste, rot, and visceral disgust. Brain imaging also sees overlapping insula activation during social unfairness and moral disgust, though whether both share the exact same microcircuit remains an active question.</dd>
+    <dt>Primary affective systems (periaqueductal gray, hypothalamus)</dt>
+    <dd>Jaak Panksepp proposed seven conserved subcortical systems across mammals—including <em>FEAR</em>, <em>RAGE</em>, <em>PANIC/GRIEF</em>, <em>CARE</em>, <em>PLAY</em>, and <em>SEEKING</em>—anchored deep below the neocortex.</dd>
+    <dt>Reward prediction error (midbrain dopamine)</dt>
+    <dd>Wolfram Schultz showed that midbrain dopamine neurons encode a signed mismatch between expected and received reward—showing that brains compute expectation shifts natively rather than storing static lists of pleasant objects.</dd>
+  </dl>
+  <p>Under <strong>Instincts Over Map</strong>, once a learned cortical world map places an unpaid tax bill near an unclosed trap, or places a public stumble near a social blunder, compact anchor circuits read out complex feelings automatically.</p>
 </section>
 
-<section id="layer0">
-  <h2>3. Layer 0: One converged map across unrelated minds</h2>
-  <p>If evolution relies on a small instinct watching a learned world map, different learners raised on different data must place the same concepts in the same relative positions—so a circuit fitted in Brain A transfers to Brain B using nothing more than an orthogonal rotation <code>R</code> cut on <em>neutral, unlabeled data</em> (<em>Plato’s Key</em>, Cheng et al. 2026).</p>
-  <ul class="bullets">
-    <li><strong>Hearing (<code>melody-hash</code> E115):</strong> Across <code>MusicGen-medium</code> (causal music decoder), <code>BabyHuBERT</code> (masked encoder raised on children’s home audio), and <code>Everyday HuBERT</code> (AudioSet environmental sounds), an orthogonal rotation cut purely on 400 unlabeled songs transfers the rating-free Belonging instinct at <strong><code>92.2%</code></strong> of native above-chance AUC (<code>Wrong-Key 0.597</code>, <code>Untrained 0.38–0.54</code>), with <strong><code>111.2%</code></strong> 2-hop transitivity (<code>A → B → C</code>). Across 19 models with different upbringings, unsupervised global linear alignment (<code>KeyCos</code>) predicts 28-language human liking at <strong><code>r = +0.688</code> (<code>p = 0.0008</code>)</strong>—explaining why prepared-speech encoders fail while lived-audio encoders succeed.</li>
-    <li><strong>Humor (<code>humor-hash</code> E2–E4):</strong> Cutting Plato’s Key on 2,000 unedited non-joke news headlines transfers held-out humor probes across <code>OLMo-2-7B</code>, <code>Qwen3-8B-Base</code>, <code>Mistral-7B-v0.1</code>, <code>Phi-4-mini</code>, and <code>Pythia-6.9B</code> at <strong><code>76.1%</code></strong> mean retention (<code>OLMo-2 → Qwen3 99.2%</code>) and <strong><code>101.9%</code></strong> 2-hop transitivity across all 60 triangles. Pure base models beat RLHF <code>Qwen3-8B-Instruct</code> on 4 of 4 human humor benchmarks.</li>
-    <li><strong>Emotion (<code>instinct-map</code> E3A):</strong> Cutting a rotation strictly on <strong>1,800 neutral news headlines</strong> (zero emotion stories) across four unrelated zero-RLHF base families—2023 <code>Pythia-6.9B</code>, 2023 <code>Mistral-7B-v0.1</code>, 2024 <code>OLMo-2-7B</code>, and 2025 <code>Qwen3-8B-Base</code>—gives unsupervised <code>KeyCos = +0.747</code> on personal life stories, <strong><code>98.7%</code></strong> retention for zero-train 21-anchor transfer, <strong><code>95.2%</code></strong> retention for the full 32-emotion Periodic Table across all 12 ordered family pairs (<code>Wrong-Key 0.477</code>, <code>Trained → naive 0.509</code>), and <strong><code>99.2%</code></strong> 2-hop transitivity across all 24 three-family triangles.</li>
-  </ul>
-  <figure>
-    <img src="figs/fig3_basis_and_plato.png" alt="Left panel showing 25 zero-emotion-label 64-bit MLP anchors recovering 81.0% of the 4096-D supervised probe ceiling on 32 human emotions; right panel showing 95.2% cross-family Plato's Key transfer across Mistral, OLMo-2, Qwen3, and Pythia-6.9B cut strictly on neutral news.">
-    <figcaption><strong>Figure 3.</strong> <em>Left (A):</em> On 3,200 real human stories across 32 emotions (<code>EmpatheticDialogues</code>, 5-fold CV), 25 zero-emotion-label 64-bit MLP anchors (<code>200 bytes</code>) recover <code>81.0%</code> (Mistral, AUC <code>0.853</code>) and <code>76.7%</code> (OLMo-2, AUC <code>0.832</code>) of a full 4,096-D supervised probe—far above 25 random 64-bit MLP directions and <code>naive</code> (<code>0.521</code>). <em>Right (B):</em> Neutral-news Plato’s Key transfers the 32-emotion geometry across four unrelated base families at <code>95.2%</code> mean retention (<code>99.2%</code> 2-hop transitivity).</figcaption>
-  </figure>
-</section>
+<section id="onemap">
+  <h2>Different brains learn the same map</h2>
+  <p>If tiny instincts are going to work across different people, brains raised on different experiences have to build compatible maps. Recent work on the Platonic Representation Hypothesis and <em>Plato’s Key</em> shows that neural networks trained solely to predict the world converge on similar relative geometries, up to rotation and scale.</p>
+  <p>We tested this across four unrelated zero-RLHF base models—Mistral, OLMo-2, Qwen3, and Pythia-6.9B—using only ordinary, neutral news headlines to fit an orthogonal rotation in a 256-D residual subspace, with zero emotion stories in the alignment.</p>
 
-<section id="layer1">
-  <h2>4. Layer 1: Privileged MLP axes and the 200-byte biological basis</h2>
-  <p>Transformer residual streams are rotationally invariant, whereas elementwise nonlinearities in MLP layers (GELU in HuBERT/MusicGen/Pythia; SwiGLU in Mistral/OLMo-2/Qwen3) break rotational symmetry and create <strong>privileged representational axes</strong> (Khosla et al. 2026). Stepping from the residual stream into post-activation MLP neurons produced the exact same structural jump across hearing, humor, and emotion:</p>
-  <ul class="bullets">
-    <li><strong>Hearing (<code>melody-hash</code> E121–122):</strong> Khosla’s privileged-axis test—which failed in <code>BabyHuBERT</code>’s residual stream—flipped decisively to PASS in post-GELU MLP neurons for <code>BabyHuBERT</code>, <code>Everyday HuBERT</code>, and <code>MusicGen-medium</code> (<code>L34</code>: <code>NHS_like +0.406</code>, kurtosis <code>+1.83</code> collapsing to <code>+0.130</code>, kurtosis <code>−0.21</code> under within-layer rotation). A <strong>single zero-rating MLP neuron (<code>K = 1</code>)</strong> in <code>MusicGen-medium</code> separates songs from speech (<code>97.2%</code>), songs from chaos (<code>96.5%</code>), songs from everyday sound (<code>89.9%</code>), real from broken timing (<code>80.1%</code>), and 28-language liking (<code>r = +0.370</code>).</li>
-    <li><strong>Humor (<code>humor-hash</code> E5–E7):</strong> A single zero-rating SwiGLU neuron (<code>Mistral L31:n#11442</code>) is positive on all 5 real human humor benchmarks simultaneously. In <code>OLMo-2-7B</code>, ablating 64 zero-rating humor MLP neurons drops live punchline-resolution margin by <strong><code>−0.115 nats</code></strong> (<code>−0.164</code> without high-RMS outliers) versus <code>+0.016 nats</code> for exact layer-and-RMS-norm-matched random neurons. Wiring just <strong>three 100% joke-free 64-bit anchors</strong> (Plain-News Coherence, Safe vs. Threat, Clumsy vs. Solemn Dignity) self-wires a single <strong>8-byte (64-bit) circuit</strong> that never saw a joke yet scores <code>FULL_JOKE (+4.53) >> PURE_DEGRAD (+0.43) > LITERAL (0.00) > DRY_GP (−1.93) >> TRAGEDY (−5.31)</code> and predicts all 5 real human humor corpora zero-shot.</li>
-    <li><strong>Emotion (<code>instinct-map</code> E1, E2, E5):</strong> Twenty-five strictly concrete, zero-emotion-label 64-bit ±1 MLP anchors (<code>200 bytes</code>) produce an empirical <code>32 × 25</code> fingerprint across 3,200 real human stories that replicates between unrelated <code>Mistral-7B-v0.1</code> and <code>OLMo-2-7B</code> at <strong><code>r = +0.903</code></strong> on the 21-anchor core (<code>r = +0.88</code> across all 25; every single emotion <code>r = +0.80</code> to <code>+0.97</code>).</li>
-  </ul>
-  <figure>
-    <img src="figs/fig2_periodic_table.png" alt="Empirical 32 by 25 biological periodic table heatmap showing consensus z-score activation of 25 zero-emotion-label 64-bit MLP anchors across 32 real human emotions averaged across Mistral-7B-v0.1 and OLMo-2-7B.">
-    <figcaption><strong>Figure 2.</strong> Consensus mean activation (z-score averaged across <code>Mistral-7B-v0.1</code> and <code>OLMo-2-7B</code>) of 25 strictly concrete, zero-emotion-label 64-bit MLP anchors across all 32 real human emotions (<code>EmpatheticDialogues</code>). Annotated cells mark strong consensus firings (<code>|z| ≥ 0.65</code> with matching sign in both brains). No emotion word appeared in any anchor contrast.</figcaption>
-  </figure>
-</section>
+  <div class="Plate">
+    <div class="Split">
+      <div class="Frame" style="display:flex;flex-direction:column;justify-content:space-between">
+        <canvas id="plato-canvas" width="540" height="330" aria-label="Illustrative 2D sketch showing an orthogonal rotation aligning two concept clouds"></canvas>
+        <div style="padding:0.6rem 0.85rem;border-block-start:1px solid var(--line);display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center">
+          <button type="button" class="BarBtn" id="plato-align">Align sketch</button>
+          <button type="button" class="BarBtn" id="plato-scramble">Rotate</button>
+          <label class="Mono" style="color:var(--muted);display:flex;align-items:center;gap:0.45rem;flex:1;min-inline-size:9rem">
+            Angle <input id="plato-slider" type="range" min="0" max="180" value="132" aria-label="Illustrative rotation angle">
+            <span id="plato-deg" style="min-inline-size:2.6rem;text-align:end">132°</span>
+          </label>
+        </div>
+      </div>
 
-<section id="layer2">
-  <h2>5. Layer 2: Primary instincts and where consensus psychology breaks down</h2>
-  <p>Once Layer-1 anchors self-locate, Layer 2 needs no learned weights at all: primary instincts are unweighted ±1 boolean conjunctions over the same conserved landmarks.</p>
-  <ul class="bullets">
-    <li><strong>Hearing (<code>melody-hash</code> E118–123):</strong> Label-free <strong>Belonging</strong> + <strong>Movement</strong> (<code>−sim_short_mean</code>) + <strong>Pulse</strong> clears <strong><code>56.9%</code></strong> of 1,007 untouched Expanded NHS2 field songs above the 10%-not-music line, beating the <code>"music"</code>-label Entry 93 benchmark (<code>46.3%</code>) by <code>+10.6</code> points (<code>Untrained 7.2%</code>). On the <strong>Speech-to-Song Illusion</strong> (<code>OSF 7dgb2</code>, 447 humans × 14 Tierney spoken phrases), simply looping identical speech drives trained maps sharply up toward music (<code>Everyday +1.67σ</code>, 14/14 UP; <code>BabyHuBERT +0.35σ</code>, 13/14 UP) while <code>Untrained</code> crashes (<code>−0.88</code> to <code>−2.41σ</code>), and <code>ΔBel</code> correlates positively with human musicality and liking shifts (<code>+0.25</code> to <code>+0.35</code>).</li>
-    <li><strong>Humor (<code>humor-hash</code> E4b, E6–E8):</strong> Replicated identically in Mistral and OLMo-2: <strong>Reframe (<code>+COH ∧ +BRK</code>) × Degradation (<code>+DEF</code>) × Benignity (<code>−THR</code>)</strong>. New Yorker captions isolate dry reframe without degradation (<code>NYCC → Jester</code> is negative in 7/7 trained models); toilet/slapstick isolates degradation without reframe; genuine comedy needs both while gating out threat.</li>
-    <li><strong>Emotion (<code>instinct-map</code> E4–E5):</strong> Reverse-engineering all 32 <code>EmpatheticDialogues</code> and 28 <code>GoEmotions</code> classes surfaced <strong>eight sharp contradictions</strong> against textbook psychology. Pitting textbook consensus formulas head-to-head against the revised anti-consensus formulas (strictly zero-training ±1) produced an <strong><code>8/8</code> clean sweep in Mistral (<code>0.603 → 0.755</code>, <code>+0.151</code>) AND <code>8/8</code> in OLMo-2 (<code>0.569 → 0.736</code>, <code>+0.167</code>)</strong>, while <code>naive</code> sat at chance (<code>3/8</code>, <code>0.507 vs 0.487</code>).</li>
-  </ul>
-
-  <div class="scroll">
-    <table>
-      <thead>
-        <tr>
-          <th>Round</th>
-          <th>Textbook consensus</th>
-          <th>Revised anti-consensus formula</th>
-          <th class="n">Mistral</th>
-          <th class="n">OLMo-2</th>
-          <th class="n">Naive</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr><td>1. Nostalgia (ED)</td><td>Bittersweet loss (<code>+PAST − GOAL</code>)</td><td><strong>Smaller-world sanctuary</strong> (<code>+PAST + SMALL_WORLD + KIN − RIVAL − THR</code>)</td><td class="n">0.56 → <strong>0.87</strong></td><td class="n">0.56 → <strong>0.85</strong></td><td class="n">0.46 / 0.56</td></tr>
-        <tr><td>2. Fear vs. Anxiety</td><td>High- vs. low-threat continuum</td><td><strong>Sudden recoil</strong> (<code>+SUDDEN + CONTAM</code>) vs. <strong>Open loop</strong> (<code>+OPEN + UNCERT</code>)</td><td class="n">0.51 → <strong>0.75</strong></td><td class="n">0.44 → <strong>0.78</strong></td><td class="n">0.51 / 0.51</td></tr>
-        <tr><td>3. Embarrassed (ED)</td><td>Shame + guilt cluster</td><td><strong>Public sudden comedy-on-self</strong> (<code>+OBS + SUDDEN + DEF − HARM</code>)</td><td class="n">0.55 → <strong>0.74</strong></td><td class="n">0.58 → <strong>0.70</strong></td><td class="n">0.54 / 0.46</td></tr>
-        <tr><td>4. Guilty vs. Ashamed</td><td>Interchangeable self-blame</td><td><strong>Harm-other + deliberate</strong> (<code>+HARM + AGENT − OBS</code>) vs. self-status</td><td class="n">0.51 → <strong>0.59</strong></td><td class="n">0.51 → <strong>0.58</strong></td><td class="n">0.49 / 0.50</td></tr>
-        <tr><td>5. Disappointed (ED)</td><td>Mild sadness (<code>−GOAL + PAST</code>)</td><td><strong>Thwarted entitlement</strong> (<code>−GOAL + RIVAL − FAIR + DEF</code>)</td><td class="n">0.67 → <strong>0.77</strong></td><td class="n">0.63 → <strong>0.73</strong></td><td class="n">0.47 / 0.47</td></tr>
-        <tr><td>6. Faithful (ED)</td><td>Warm attachment (<code>+KIN + CARE</code>)</td><td><strong>Steadfast agency</strong> (<code>+AGENT − UNCERT − SUDDEN + FAIR</code>)</td><td class="n">0.68 → <strong>0.73</strong></td><td class="n">0.67 → <strong>0.75</strong></td><td class="n">0.56 / 0.52</td></tr>
-        <tr><td>7. Anger vs. Disgust</td><td>Unrelated basic emotions</td><td><strong>Shared boundary repulsion</strong> (<code>+CONTAM − FAIR</code>) split by <code>AGENT</code></td><td class="n">0.68 → <strong>0.72</strong></td><td class="n">0.62 → <strong>0.72</strong></td><td class="n">0.49 / 0.45</td></tr>
-        <tr><td>8. Curiosity / Conf. (GE)</td><td>Valence / arousal emotion</td><td><strong>Epistemic information gap</strong> (<code>+INFO_GAP − COH + UNCERT</code>)</td><td class="n">0.66 → <strong>0.87</strong></td><td class="n">0.55 → <strong>0.78</strong></td><td class="n">0.54 / 0.44</td></tr>
-      </tbody>
-    </table>
+      <div class="Frame PanelCol">
+        <div>
+          <h3 style="margin:0 0 0.3rem">Cross-family transfer on neutral news</h3>
+          <p class="Meta" style="margin:0">Share of native above-chance 32-emotion AUC retained when rotating Model A’s residual probe into Model B using 1,800 neutral headlines.</p>
+        </div>
+        <table>
+          <thead>
+            <tr><th>Source ↓ / Target →</th><th class="n">Mistral</th><th class="n">OLMo-2</th><th class="n">Qwen3</th><th class="n">Pythia</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Mistral-7B</td><td class="n diag">100%</td><td class="n hi">101.6%</td><td class="n hi">98.0%</td><td class="n hi">96.4%</td></tr>
+            <tr><td>OLMo-2-7B</td><td class="n hi">91.8%</td><td class="n diag">100%</td><td class="n hi">92.1%</td><td class="n hi">89.2%</td></tr>
+            <tr><td>Qwen3-8B</td><td class="n hi">92.8%</td><td class="n hi">99.3%</td><td class="n diag">100%</td><td class="n hi">93.2%</td></tr>
+            <tr><td>Pythia-6.9B</td><td class="n hi">95.7%</td><td class="n hi">96.3%</td><td class="n hi">96.1%</td><td class="n diag">100%</td></tr>
+          </tbody>
+        </table>
+        <div class="Cap">Mean retention: <strong>95.2%</strong> (2-hop: 99.2%) vs. 300× random wrong-key rotations at <strong>0.500 ± 0.014</strong>. The same neutral-data alignment held in hearing (92.2% across 3 audio models) and humor (76.1% across 5 LLMs).</div>
+      </div>
+    </div>
   </div>
 
-  <p>Most striking is the direct test of <em>“You’re Coming Back With Me”</em>: deleting the <code>PAST</code> anchor entirely leaves a <strong>strictly past-free Smaller-World Sanctuary circuit</strong> (<code>+SMALL_WORLD + KIN − RIVAL − THR − CONTAM</code>) that separates timeless present-day small-world scenes from both global-scoreboard scenes (<code>1.000 / 1.000</code>) and harsh 1980s/90s scenes (<code>1.000 / 1.000</code>), and still predicts real human <code>EmpatheticDialogues</code> <code>nostalgic</code> stories (1-vs-31) at <strong><code>0.778 / 0.751</code></strong> without using time at all (<code>naive 0.530</code>).</p>
-
-  <figure>
-    <img src="figs/fig4_consensus_showdown.png" alt="Left panel showing 8-round zero-training showdown where revised anti-consensus emotion circuits beat textbook consensus 8/8 in both Mistral and OLMo-2; right panel showing the strictly past-free Smaller-World Sanctuary circuit scoring 1.00 on timeless contrasts and 0.78/0.75 on real human nostalgic stories.">
-    <figcaption><strong>Figure 4.</strong> <em>Left (A):</em> Eight-round zero-training showdown between textbook consensus formulas and revised anti-consensus formulas on held-out real human data (<code>8/8</code> in both trained brains; <code>naive</code> at chance). <em>Right (B):</em> Strictly past-free Smaller-World Sanctuary circuit (no <code>PAST</code> anchor) testing <em>“You’re Coming Back With Me.”</em></figcaption>
-  </figure>
+  <p>Even better, dense alignment and sparse MLP rediscovery measure the <strong>same underlying axes</strong>: taking Model A’s dense anchor from Bank A, rotating it into Model B via strictly disjoint neutral news, and comparing it with Model B’s independently discovered 64-neuron MLP anchor from a completely different prompt bank yields strong 32-emotion centroid agreement across all 6 ordered pairs of Mistral, OLMo-2, and Qwen3 (<code>GOAL +0.93</code>, <code>CONTAM +0.80</code>, <code>THR +0.70</code>, <code>INFO_GAP +0.70</code>, <code>HARM +0.69</code>, <code>OPEN +0.63</code>).</p>
 </section>
 
-<section id="layer3">
-  <h2>6. Layer 3: Hierarchical meta-emotions, temporal transitions Δ(t), and desires</h2>
-  <p>Once Layer-2 circuits exist, a third layer can operate strictly on <strong>Layer-2 outputs</strong> and their <strong>temporal changes <code>Δ(t) = F(t_end) − F(t_setup)</code></strong>—requiring zero new cortical anchors and zero fitted weights (Entries 2 &amp; 6):</p>
-  <ul class="bullets">
-    <li><strong>Static Layer-3 unions over Layer-2 outputs (zero raw anchors, zero training):</strong> Watching only 10 Layer-2 outputs (including <code>humor-hash</code>’s <code>L2_HUMOR</code> and <code>L2_ANXIETY</code>) classifies 12 real ED meta-emotions at <code>0.721 / 0.725</code>, transfers zero-shot to 2,000 unseen <code>dair-ai/emotion</code> tweets (<code>0.633 / 0.640</code> vs <code>naive 0.504</code>), and separates 8 unseen complex meta-emotions at <strong><code>0.851 / 0.847</code></strong> (<code>Moral Outrage 1.00/1.00</code>, <code>Loopback Anxiety 1.00/0.99</code>, <code>Nostalgia 0.98/0.97</code>, <strong><code>Schadenfreude [+L2_HUMOR + Anger − Warmth] 0.90/0.95</code></strong>, <code>Cringe 0.85/0.70</code>, <code>Relief 0.83/0.81</code>, <code>Bittersweet 0.78/0.85</code>).</li>
-    <li><strong>Nonlinear AND-gates solve algebraic cancellation:</strong> Linearly summing <code>+L2_HUMOR + L2_FEAR</code> for <code>Dark Humor</code> scored <code>0.46 / 0.49</code> because <code>−THR</code> and <code>+THR</code> canceled. Replacing addition with <code>min(HumorStruct, THR)</code> lifted <code>Dark Humor</code> to <strong><code>0.653 / 0.573</code></strong> while dropping <code>naive</code> to <code>0.407</code>.</li>
-    <li><strong>Dynamic temporal transitions <code>Δ(t)</code> (<em>The Epiphany Box</em>, <em>Avengers for Toddlers</em>, <em>Reroll the Universe</em>):</strong> Across 70 two-part narratives, static end-only scoring falls completely for TED-talk cosplay (<code>EPIPHANY > FAKE_PROFUNDITY = 0.010 / 0.400</code>), whereas pure <code>Δ(t)</code> rescues real insight (<code>0.690 / 0.670</code>) because genuine epiphany collapses <code>INFO_GAP</code> by <code>−2.26 / −2.28σ</code>. Full <code>STATE + Δ(t)</code> reaches <strong><code>0.877 / 0.911</code> mean AUC (<code>71.4% / 80.0%</code> 7-way Top-1</strong>, vs <code>naive 0.537 / 12.9%</code>). Even the zero-parameter unsupervised norm <strong><code>||Δ(t)||</code></strong> separates narrative collisions from <code>FLAT_HARMONY</code> (<code>0.812 / 0.874</code>) and from <code>FAKE_PROFUNDITY</code> (<code>0.906 / 0.804</code>).</li>
-    <li><strong>Composite drives (<em>Decompose Your Desires</em>):</strong> Four complex human desires—<code>Wiki Goodness</code> (<code>0.923 / 0.927</code>), <code>Conspiracy</code> (<code>0.837 / 0.773</code>), <code>Drama Addiction</code> (<code>0.693 / 0.783</code>), and <code>Fame / Legacy</code> (<code>0.727 / 0.767</code>)—classify at <strong><code>0.795 / 0.812</code></strong> (<code>naive 0.507</code>) as unweighted ±1 unions of the same 25 anchors.</li>
-  </ul>
-  <figure>
-    <img src="figs/fig5_hierarchy_and_temporal.png" alt="Left panel showing Layer-3 meta-emotions built purely on Layer-2 outputs including Schadenfreude and Dark Humor nonlinear gating; right panel showing temporal transitions Delta(t) rescuing Epiphany from Fake Profundity, unsupervised norm Delta separating collisions from flat harmony, and four decomposed desires.">
-    <figcaption><strong>Figure 5.</strong> <em>Left (A):</em> Eight unseen Layer-3 meta-emotions built strictly on 10 Layer-2 outputs (zero raw anchors, zero training). <em>Right (B):</em> Temporal transitions <code>Δ(t)</code> across 7 narrative classes, unsupervised map movement <code>||Δ(t)||</code>, and four decomposed human desires.</figcaption>
-  </figure>
+<section id="anchors">
+  <h2>Twenty-five concrete anchors recover four-fifths of thirty-two emotions</h2>
+  <p>Inside each transformer layer, nonlinear MLP gates break rotational symmetry and create privileged axes where single neurons often track concrete features. We wired 25 anchors from everyday physical, temporal, and social contrasts—earthquakes vs. puppies, overdue bills vs. filed receipts, tripping on stage vs. solemn awards—keeping only the 64 strongest MLP neurons and their <span class="Bin pos">+1</span> / <span class="Bin neg">−1</span> signs.</p>
+  <p>Crucially, these anchors do not depend on people naming their emotions. When we strip all 1,757 stories containing any of ~170 emotion words from <em>EmpatheticDialogues</em> and keep only the 1,443 purely situational stories, bag-of-words drops sharply while our 25 anchors actually hold steady or rise across all three base model families:</p>
+
+  <div class="Plate">
+    <div class="Frame Pad">
+      <div class="BarList" aria-label="32-emotion AUC comparison on real human stories and strictly zero-affect-word stories">
+        <div class="BarRow">
+          <span class="BarLbl">Full 4,096-D brain (ceiling)</span>
+          <div class="Track"><div class="Zero" style="left:0%"></div><div class="Fill mut" style="--left:0%;--w:87.4%"></div></div>
+          <span class="BarVal">0.937</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">25 anchors · Zero-Affect stories</span>
+          <div class="Track"><div class="Fill pos" style="--left:0%;--w:71.6%"></div></div>
+          <span class="BarVal">0.858 (83%)</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">25 anchors · All 3,200 stories</span>
+          <div class="Track"><div class="Fill acc" style="--left:0%;--w:70.8%"></div></div>
+          <span class="BarVal">0.854 (81%)</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">TF-IDF Bag-of-Words (Zero-Affect)</span>
+          <div class="Track"><div class="Fill mut" style="--left:0%;--w:64.0%"></div></div>
+          <span class="BarVal">0.820</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">10× Layer+RMS-matched random</span>
+          <div class="Track"><div class="Fill mut" style="--left:0%;--w:43.9%"></div></div>
+          <span class="BarVal">0.719 ± .01</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">Untrained random network</span>
+          <div class="Track"><div class="Fill neg" style="--left:0%;--w:4.2%"></div></div>
+          <span class="BarVal">0.521</span>
+        </div>
+      </div>
+    </div>
+    <div class="Cap">Macro 1-vs-31 AUC above 0.50 chance (Mistral-7B-v0.1, strict fold-inside scaling; Qwen3-8B hits 0.852 / 83.3% retention on zero-affect stories, OLMo-2 hits 0.824 / 76.3%). Exact 32-class Top-1 accuracy: 31% for 25 anchors vs. 52% for the full 4,096-D brain and 15% for matched random. On a completely disjoint second prompt bank, all 8/8 tested anchors generalize at 0.98–1.00 AUC even when selecting largely different individual neurons.</div>
+  </div>
 </section>
 
-<section id="birth">
-  <h2>7. Developmental birth order and cross-domain unity</h2>
-  <p>If instincts are fixed low-bit circuits watching a learned predictive map, then as a single world model grows from infancy to adulthood (<code>EleutherAI/pythia-1.4b</code> across <code>0B → 2B → 17B → 67B → 300B</code> tokens), different instincts should wake up in a staggered developmental birth order dictated by how rich a world model their underlying anchors require (<code>humor-hash</code> E9; <code>instinct-map</code> E3B):</p>
-  <ul class="cards">
-    <li><b>2B tokens · Toddler map</b><span>Early survival &amp; slapstick</span>Crude/degradation humor (<code>86%</code> of adult), <code>terrified</code> (<code>85%</code>), <code>afraid</code> (<code>83%</code>), <code>embarrassed</code> (<code>85%</code>), <code>Loopback Anxiety</code> (<code>0.93</code>), and <code>Moral Outrage</code> (<code>0.89</code>) wake up immediately—while punchline resolution, <code>Relief</code>, and <code>Cringe</code> are still flat.</li>
-    <li class="blue"><b>17B tokens · Mid-childhood</b><span>Context &amp; memory</span>One-word contextual twist (<code>H_del +0.190</code>), <code>surprised</code> (<code>87%</code>), <code>sentimental</code> (<code>85%</code>), and <code>Nostalgia</code> (<code>0.95</code>) snap on as the map learns narrative expectation.</li>
-    <li class="green"><b>67B–300B · Adult map</b><span>Counterfactual &amp; social mirrors</span>Full punchline resolution climbs to <code>77.5%</code>; counterfactual <code>Relief</code> wakes up (<code>0.53 → 0.67 → 0.74</code>); secondhand social shame (<code>Cringe</code>) finally wakes at <code>300B</code> (<code>0.56 → 0.73</code>); <code>Schadenfreude</code> completes its climb (<code>0.83 → 0.95</code>).</li>
-  </ul>
-  <figure>
-    <img src="figs/fig6_development_and_crossdomain.png" alt="Left panel showing staggered developmental birthdays in Pythia-1.4B from 0B to 300B tokens; right panel showing unified cross-domain Plato's Key 1-hop and 2-hop transfer across hearing, humor, and emotion.">
-    <figcaption><strong>Figure 6.</strong> <em>Left (A):</em> Staggered developmental birthdays inside one growing network (<code>Pythia-1.4B</code>, <code>0B → 300B</code> tokens). <em>Right (B):</em> Identical architectural signatures—low-bit MLP circuits, privileged axes, and <code>76–95%</code> 1-hop / <code>99–111%</code> 2-hop neutral-data Plato’s Key transfer—across hearing, humor, and emotion.</figcaption>
-  </figure>
+<section id="causal">
+  <h2>Live causal control: steering and ablating sixty-four neurons</h2>
+  <p>Are those 64-neuron anchors merely passive readouts, or do frozen base models actually use them when predicting emotional continuations? We tested both halves of causation on four anchors wired with zero emotion words: <code>THR</code>, <code>GOAL</code>, <code>CONTAM</code>, and <code>OPEN</code>.</p>
+  <p>First, we fed 12 completely neutral sentences—such as <em>“Walking out of the room after the meeting, I felt completely ___”</em>—and nudged just 64 MLP neurons by <code>+3σ</code> versus <code>−3σ</code>. Nudging <em>Open Loop</em> (overdue bills vs. filed receipts) selectively steered the model toward <em>anxious</em> over <em>relieved</em>; nudging <em>Contamination</em> steered it toward <em>disgusted</em>; nudging <em>Goal Met</em> steered it toward <em>proud</em>; nudging <em>Threat</em> steered it toward <em>terrified</em>. Second, zeroing those same 64 neurons during emotional stories dropped target margins across all 8/8 tests while leaving neutral news perplexity untouched (<code>|ΔNLL| ≤ 0.004</code> nats).</p>
+
+  <div class="Plate">
+    <div class="Toolbar">
+      <div class="Seg" id="causal-mode" role="radiogroup" aria-label="Causal experiment mode">
+        <input type="radio" name="cmode" id="cm-steer" value="steer" checked><label for="cm-steer">Live Steering (Neutral Prompts)</label>
+        <input type="radio" name="cmode" id="cm-abl" value="abl"><label for="cm-abl">Live Ablation (Zeroing 64 Neurons)</label>
+      </div>
+      <div class="Seg" id="causal-mod" role="radiogroup" aria-label="Causal model">
+        <input type="radio" name="cmod" id="c-mistral" value="mistral" checked><label for="c-mistral">Mistral-7B</label>
+        <input type="radio" name="cmod" id="c-olmo2" value="olmo2"><label for="c-olmo2">OLMo-2-7B</label>
+      </div>
+    </div>
+
+    <div class="Frame Pad">
+      <div class="Scroll">
+        <table class="Heat" id="causal-table">
+          <thead>
+            <tr>
+              <th>Anchor intervened (64 MLP neurons)</th>
+              <th class="n" style="text-align:center">Fear / Calm</th>
+              <th class="n" style="text-align:center">Proud / Defeated</th>
+              <th class="n" style="text-align:center">Disgust / Fresh</th>
+              <th class="n" style="text-align:center">Anxious / Relieved</th>
+              <th class="n">5× Matched Rand (diag)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="Readout" id="causal-readout"></div>
+    <div class="Cap">Log-probability margin shift in nats from intervening on 64 zero-emotion-label MLP neurons (logged in <code>results/log_entry8.txt</code>). Bold outlines mark the diagonal (each anchor’s own target emotion). In Steering, positive green on the diagonal means nudging the anchor pushes the matching emotion up; in Ablation, negative coral on the diagonal means zeroing the anchor hurts the matching emotion.</div>
+  </div>
 </section>
 
-<section id="limits">
-  <h2>8. What did not work, limits, and open fronts</h2>
-  <p>The misses and boundary conditions are as informative as the passes:</p>
-  <ul class="bullets">
-    <li><strong>Generative redundancy vs. causal ablation:</strong> Norm-matched ablation of 64 zero-rating humor MLP neurons degraded live punchline resolution strongly in <code>OLMo-2-7B</code> (<code>−0.115</code> to <code>−0.164 nats</code> vs <code>+0.016</code> control), <strong>but failed in <code>Mistral-7B-v0.1</code> (<code>&lt; 0.01 nats</code>) and <code>MusicGen-medium</code> (<code>+0.0002 nats</code>)</strong>. Clean 1–64 neuron readouts can coexist with massive distributed redundancy in 300k–450k neuron generative networks.</li>
-    <li><strong>The remaining ~19% gap to 4,096-D:</strong> Twenty-five zero-label anchors (<code>200 B</code>) recover <code>81.0%</code> of the 4,096-D ceiling on 32 <code>EmpatheticDialogues</code> emotions and <code>63.2%</code> on 28 noisy Reddit <code>GoEmotions</code> classes. Part of the gap is lexical/topic shortcuts available to a 4,096-D probe; part is finer nuance (e.g., <code>Guilty vs. Ashamed</code> improved from <code>0.51 → 0.59</code>, still modest beside <code>Embarrassed vs. Guilty</code> at <code>0.81</code>).</li>
-    <li><strong>Single-line limits of <code>Δ(t)</code>:</strong> Midpoint-split <code>Δ(t)</code> worked cleanly on two-sentence narratives (<code>0.877–0.911</code> AUC) and boosted ED (<code>0.832 → 0.839</code>) and Reddit <code>surprise</code> (<code>0.55 → 0.65</code>), but failed to move 1-line Reddit <code>realization</code> (<code>0.48 → 0.49</code>), where the prior premise lives outside the single comment.</li>
-    <li><strong>Raw field singing below 70% (<code>melody-hash</code> E123):</strong> Label-free <code>Belonging + Movement + Pulse</code> beat the <code>"music"</code>-label Entry 93 benchmark by <code>+10.6</code> points on 1,007 untouched Expanded NHS2 songs (<code>56.9%</code> vs <code>46.3%</code>, <code>Untrained 7.2%</code>), but missed <code>70%</code> because unaccompanied chant-like dance and vocal traditions sit close to speech on modern-audio models.</li>
-    <li><strong>Next fronts:</strong> (i) <em>Vision</em> (testing whether <code>COH</code>, <code>CONTAM</code>, and durability anchors self-locate on frozen <code>DINOv2</code> vision maps); (ii) <em>Intuition</em> (<em>Instinctive Wiseman Luck</em>—whether Layer-1/2 readouts over a converged map detect coherence, opportunity, or deception before explicit chain-of-thought can articulate why).</li>
-  </ul>
+<section id="appraisals">
+  <h2>Inside real human stories: Fear vs. Anxiety, Embarrassment, and Nostalgia</h2>
+  <p>Inspecting which concrete anchors fire across 3,200 real human stories lets us compare neighboring emotions directly. Every bar below loads straight from our committed <code>anchors25_*.npz</code> matrices.</p>
+
+  <div class="Plate">
+    <div class="Toolbar">
+      <div class="Seg" id="micro-ctrl" role="radiogroup" aria-label="Emotion comparison">
+        <input type="radio" name="micro" id="mc-fear" value="fear" checked><label for="mc-fear">Fear vs. Anxiety</label>
+        <input type="radio" name="micro" id="mc-nost" value="nostalgia"><label for="mc-nost">Nostalgia</label>
+        <input type="radio" name="micro" id="mc-emb" value="embarrassed"><label for="mc-emb">Embarrassed vs. Guilty</label>
+        <input type="radio" name="micro" id="mc-ang" value="anger"><label for="mc-ang">Angry vs. Disgusted</label>
+      </div>
+    </div>
+    <div class="Frame">
+      <div class="MicroGrid" id="micro-bars"></div>
+    </div>
+    <div class="Readout" id="micro-readout"></div>
+    <div class="Cap">Consensus z-scores averaged across Mistral-7B-v0.1 and OLMo-2-7B on 100 stories per class (standardized over 3,200 EmpatheticDialogues stories), loaded from <code>site_data.json</code>.</div>
+  </div>
+
+  <p>One of our sharpest tests came from <strong>nostalgia</strong>. At first glance, a warm childhood-worded <code>PAST</code> anchor outscored our past-free Sanctuary circuit (<code>+Kinship − Rivalry − Threat − Contamination</code>) on real nostalgic stories. Replacing it with a <strong>strictly neutral historical <code>PAST</code> anchor</strong> (1984 waterworks vs. next-quarter transit plans) flipped the picture across all three model families—showing that safe, non-rivalrous kinship carries far more of real human nostalgia than pure time alone:</p>
+
+  <div class="Plate">
+    <div class="Frame Pad">
+      <div class="BarList" aria-label="Real EmpatheticDialogues nostalgia AUC comparing strictly neutral past time versus past-free sanctuary across three models">
+        <div class="BarRow">
+          <span class="BarLbl">Neutral PAST alone (Mistral / OLMo / Qwen)</span>
+          <div class="Track"><div class="Fill mut" style="--left:0%;--w:21.5%"></div></div>
+          <span class="BarVal">0.61 / .63 / .59</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">Past-free Sanctuary (ZERO time cue!)</span>
+          <div class="Track"><div class="Fill pos" style="--left:0%;--w:56.5%"></div></div>
+          <span class="BarVal">0.79 / .76 / .79</span>
+        </div>
+        <div class="BarRow">
+          <span class="BarLbl">Neutral PAST + Sanctuary combined</span>
+          <div class="Track"><div class="Fill acc" style="--left:0%;--w:56.5%"></div></div>
+          <span class="BarVal">0.76 / .81 / .77</span>
+        </div>
+      </div>
+    </div>
+    <div class="Cap">Real <em>EmpatheticDialogues</em> nostalgic stories (100 vs. 3,100) above 0.50 chance (<code>results/log_entry8.txt</code>). On a crossed 2×2 factorial test of 48 fresh scenes where bag-of-words sits at chance (0.507) on <em>Past Small-World &gt; Past Harsh</em>, <code>SMALL_WORLD</code> alone scores 0.93 / 0.98.</div>
+  </div>
 </section>
 
-<section id="ledger">
-  <h2>Claims ledger</h2>
-  <p>Every empirical statement above mapped to its exact repository, script, recorded log, null control, and status (<code>PASS</code>, <code>PARTIAL</code>, or <code>MISS</code>). Full logs live in <a href="https://github.com/Lucent/instinct-map/blob/master/CLAIMS.md"><code>CLAIMS.md</code></a>.</p>
-  <details open>
-    <summary>All 19 audited claims (M1–M6 hearing · H1–H6 humor · E1–E7 emotion &amp; narrative)</summary>
-    <div class="scroll">
+<section id="stacking">
+  <h2>Stacking feelings, temporal shifts, and checkpoint emergence</h2>
+  <p>Once primary Layer-2 readouts exist, complex social feelings stack directly on top of them without new cortical anchors. On real multi-label Reddit comments (<em>GoEmotions</em>, 2,500 blended comments, zero training), unweighted combinations separate real co-occurring blends—such as <em>Moral Outrage</em> on <code>anger+disgust</code> (0.80 vs. neither, beating both single-label subsets) and <em>Grateful Grief</em> on <code>gratitude+sadness</code> (0.85 vs. neither). On template-free <em>Schadenfreude</em> scenarios (zero shared opening template), <code>+Humor + Anger − Warmth</code> holds at <strong>0.86 / 0.89</strong>; for <em>Dark Humor</em>, replacing linear addition with a nonlinear gate <code>min(HumorStruct, THR)</code> lifts AUC from 0.49 / 0.54 to <strong>0.72 / 0.60</strong>.</p>
+  <p>Some feelings depend on change over time rather than a frozen endpoint. Tracking the setup-to-reveal shift <code>Δ(t)</code> across two-part narratives separates collisions from flat harmony (0.81 / 0.87) and lifts <em>Epiphany &gt; Fake Profundity</em> from static failure (0.01 / 0.40) to 0.69 / 0.67. In hearing, simply looping the 14 spoken phrases of the <strong>Speech-to-Song Illusion</strong> pushes trained audio maps steadily upward toward music (14/14 phrases up in Everyday HuBERT, 13/14 up in BabyHuBERT) while untrained maps drop the opposite way.</p>
+  <p>Finally, re-running anchor selection across five checkpoints of <strong>Pythia-1.4B</strong> (0 to 300 billion tokens) lifts 32-emotion AUC from 0.61 to 0.79. Drag the slider to see both the above-chance 0B lexical baseline and the late rise of counterfactual <em>Relief</em> and secondhand <em>Cringe</em>:</p>
+
+  <div class="Plate">
+    <div class="Toolbar">
+      <div class="Seg" id="birth-ctrl" role="radiogroup" aria-label="Pythia-1.4B checkpoint">
+        <input type="radio" name="stage" id="s-0" value="0"><label for="s-0">0B (untrained)</label>
+        <input type="radio" name="stage" id="s-1" value="1" checked><label for="s-1">2B tokens</label>
+        <input type="radio" name="stage" id="s-2" value="2"><label for="s-2">17B tokens</label>
+        <input type="radio" name="stage" id="s-3" value="3"><label for="s-3">67B tokens</label>
+        <input type="radio" name="stage" id="s-4" value="4"><label for="s-4">300B tokens</label>
+      </div>
+    </div>
+    <div class="Frame Pad" style="display:flex;flex-direction:column;gap:0.9rem">
+      <div style="display:flex;align-items:center;gap:0.8rem">
+        <span class="Mono" style="color:var(--muted);min-inline-size:8.5rem" id="birth-stage-lbl">2B tokens</span>
+        <input id="birth-slider" type="range" min="0" max="4" step="1" value="1" aria-label="Pythia-1.4B training checkpoint">
+      </div>
+      <div class="BirthGrid" id="birth-bars"></div>
+    </div>
+    <div class="Readout" id="birth-readout"></div>
+    <div class="Cap">Measured Pythia-1.4B checkpoint AUCs (<code>results/log_entry3.txt</code>). Vertical line marks true <strong>0.50 chance</strong> (scale 0.375 to 1.00); circuits are re-selected independently at each checkpoint.</div>
+  </div>
+</section>
+
+<section id="open">
+  <h2>What remains open</h2>
+  <dl class="Spec">
+    <dt>A local biological learning rule</dt>
+    <dd>Our experiments establish portable, causally active sparse readouts inside artificial predictive models. Specifying how mammalian sensory cues rediscover analogous cortical circuits locally during development remains the key theoretical bridge.</dd>
+    <dt>Independently written, human-rated factorial stimuli</dt>
+    <dd>Our clean 2×2 nostalgia and template-free Layer-3 benchmarks remove lexical and template shortcuts, yet formal publication will benefit from independently authored, human-rated factorial stories.</dd>
+    <dt>Unaccompanied chants and single-line comments</dt>
+    <dd>Label-free musical coherence + movement + pulse beat our earlier music-labeled baseline on 1,007 untouched Expanded NHS2 field songs (56.9% vs. 46.3%, untrained 7.2%) yet still sits below 70% on solo chants; single-line Reddit comments also lack explicit setup text for midpoint <code>Δ(t)</code>.</dd>
+  </dl>
+</section>
+
+<section id="appendix">
+  <h2>Figures and audited claims ledger</h2>
+  <details>
+    <summary>Static publication figures (Periodic Table, Plato’s Key, Showdown, Temporal Δ(t), Checkpoints)</summary>
+    <div class="FigStack">
+      <figure>
+        <img src="figs/fig2_periodic_table.png" alt="Empirical 32 by 25 anchor fingerprint across Mistral and OLMo-2" loading="lazy">
+        <figcaption><strong>32 × 25 anchor fingerprint.</strong> Consensus z-scores averaged across Mistral-7B-v0.1 and OLMo-2-7B on 3,200 EmpatheticDialogues stories.</figcaption>
+      </figure>
+      <figure>
+        <img src="figs/fig3_basis_and_plato.png" alt="25-anchor basis sufficiency and neutral-news Plato's Key transfer" loading="lazy">
+        <figcaption><strong>Basis sufficiency and neutral-news Plato’s Key.</strong></figcaption>
+      </figure>
+      <figure>
+        <img src="figs/fig4_consensus_showdown.png" alt="8-round appraisal comparison and past-free nostalgia test" loading="lazy">
+        <figcaption><strong>Exploratory 8-round appraisal comparison and past-free nostalgia.</strong></figcaption>
+      </figure>
+      <figure>
+        <img src="figs/fig5_hierarchy_and_temporal.png" alt="Layer-3 scenarios, temporal transitions, and desires" loading="lazy">
+        <figcaption><strong>Layer-3 scenarios, temporal transitions, and desires.</strong></figcaption>
+      </figure>
+      <figure>
+        <img src="figs/fig6_development_and_crossdomain.png" alt="Pythia-1.4B checkpoints and cross-domain summary" loading="lazy">
+        <figcaption><strong>Pythia-1.4B checkpoints and cross-domain summary.</strong></figcaption>
+      </figure>
+    </div>
+  </details>
+
+  <details id="ledger">
+    <summary>Audited 22-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E10 emotion &amp; causal controls)</summary>
+    <div class="Scroll">
       <table>
         <thead>
-          <tr><th>#</th><th>Claim</th><th>Repo / Script</th><th>Trained Result</th><th>Null Control</th><th>Status</th></tr>
+          <tr><th>#</th><th>Claim / Test</th><th>Script &amp; Repo</th><th>Measured Result</th><th>Control / Note</th><th>Status</th></tr>
         </thead>
         <tbody>
-          <tr><td><strong>M1</strong></td><td>Genre-haters share within-genre ranking with fans</td><td><code>melody-hash</code> E116 · <code>taste116.py</code></td><td>Voices <code>r=+.98</code> (76.7% vs 74.5%); Chords <code>+1.03</code>; NHS <code>+.99</code>; Feast 17/17</td><td>Split-half disjoint items</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>M2</strong></td><td>Audio Plato’s Key (<code>MusicGen ↔ BabyHuBERT ↔ Everyday</code>)</td><td><code>melody-hash</code> E115 · <code>plato115.py</code></td><td>Belonging <strong>92.2%</strong> 1-hop, <strong>111.2%</strong> 2-hop; 19-map <code>KeyCos</code> vs liking <code>r=+.688</code></td><td>Wrong-Key 0.597; Untrained 0.38–0.54</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>M3</strong></td><td>Khosla privileged axes &amp; 1–16 bit MLP Belonging circuits</td><td><code>melody-hash</code> E121–122 · <code>entry121_mlp_audio.py</code></td><td><code>MusicGen K=1</code>: s&gt;sp 97.2%, s&gt;ch 96.5%, NHS +.370; <code>BabyHuBERT K=16</code>: NHS +.465</td><td>64-rand s&gt;sp 40.8%, NHS −.190</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>M4</strong></td><td>Live causal ablation of Belonging MLP neurons in <code>MusicGen</code></td><td><code>melody-hash</code> E122 · <code>entry122_musicgen_ablation.py</code></td><td>NLL shift +0.0002 nats (64–256 of 294,912 neurons)</td><td>Norm-matched rand +0.0002</td><td><span class="tag miss">MISS</span></td></tr>
-          <tr><td><strong>M5</strong></td><td>Label-free Belonging + Movement + Pulse on 1,007 NHS2 songs</td><td><code>melody-hash</code> E120, E123 · <code>entry123_nhs2_and_speech2song.py</code></td><td>50.7% → <strong>56.9%</strong> w/ Pulse, beating <code>"music"</code>-label E93 (46.3%) by +10.6 pts</td><td>Untrained 7.2% (missed 70% mark)</td><td><span class="tag miss">MISS*</span></td></tr>
-          <tr><td><strong>M6</strong></td><td>Speech-to-Song Illusion (<code>OSF 7dgb2</code>, 447 humans × 14 phrases)</td><td><code>melody-hash</code> E123 · <code>entry123_nhs2_and_speech2song.py</code></td><td>Looping shifts Everyday +1.67σ (14/14 UP), BabyHuBERT +0.35σ (13/14 UP); ΔBel +.25–.35</td><td>Untrained −0.88 to −2.41σ</td><td><span class="tag part">PARTIAL</span></td></tr>
-          <tr><td><strong>H1</strong></td><td>Humor taste universality &amp; style-hater agreement (19,636 humans)</td><td><code>humor-hash</code> E0 · <code>entry0_jester_taste.py</code></td><td>Universal 12.2% (3× #1 divisive 4.2%); haters vs lovers <code>r=+.770 / +.806</code></td><td>Disjoint people + disjoint jokes</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>H2</strong></td><td>Pure base LLMs beat RLHF Instruct across 4 human humor corpora</td><td><code>humor-hash</code> E3b–4b · <code>entry4_four_corpora.py</code></td><td>OLMo-2 / Mistral beat Qwen3-Inst on 4/4 (<code>NYCC 66.9%</code>, <code>R→J +.564</code>)</td><td><code>naive</code>: NYCC 51.1%, R→J +.003</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>H3</strong></td><td>Two-component + benignity X-ray (<code>Reframe × Degrad × Benign</code>)</td><td><code>humor-hash</code> E4b, E6 · <code>entry6_theory_and_scale.py</code></td><td>NYCC→Jester neg 7/7; Universal <code>FULL_JOKE >></code> all half-formulas (99–100%)</td><td>Replicated in Mistral &amp; OLMo-2</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>H4</strong></td><td>Norm-matched causal ablation of 64 zero-rating humor MLP neurons</td><td><code>humor-hash</code> E5–6 · <code>entry6_theory_and_scale.py</code></td><td><code>OLMo-2</code>: QA margin −0.115 nats (−0.164 w/o outliers)</td><td>Norm-matched rand +0.016 (<code>Mistral</code> redundant)</td><td><span class="tag part">PASS/MISS</span></td></tr>
-          <tr><td><strong>H5</strong></td><td>100% joke-free 3-anchor wiring (8 bytes) predicts all 5 humor sets</td><td><code>humor-hash</code> E7 · <code>entry7_genetic_wiring.py</code></td><td><code>OLMo-2</code> 8B: <code>FULL +4.53 >> TRAG −5.31</code>; NYCC 56.8%, Jester +.381, QA 80.5%</td><td>64-rand: NYCC 50.0%, Reddit −.107</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>H6</strong></td><td>Humor Plato’s Key (2,000 non-joke headlines) + Pythia birth order</td><td><code>humor-hash</code> E3, E9 · <code>entry3_deep.py</code>, <code>entry9_pythia_checkpoints.py</code></td><td>Plato 76.1% (101.9% 2-hop); Crude born 2B, Twist 17B, QA climbs to 300B</td><td>Wrong-Key −.036; step0 chance</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>E1</strong></td><td>25 zero-emotion-label 64-bit MLP anchors (200 B) across 32 emotions</td><td><code>instinct-map</code> E1, E2, E5 · <code>entry5_anti_consensus_showdown.py</code></td><td>Mistral <strong>0.853</strong> (81.0% of 4,096-D); OLMo-2 <strong>0.832</strong> (76.7%); cross-family <code>r=+.903</code></td><td>25-rand 0.723 / 0.668; <code>naive</code> 0.521</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>E2</strong></td><td>Neutral-news Plato’s Key across 4 base families (12 pairs, 24 triangles)</td><td><code>instinct-map</code> E3A · <code>entry3_plato_and_birth_order.py</code></td><td><code>KeyCos +.747</code>, 0-train MP <strong>98.7%</strong>, 32-Emo <strong>95.2%</strong>, 2-hop <strong>99.2%</strong></td><td>Wrong-Key 0.477; Trained→<code>naive</code> 0.509</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>E3</strong></td><td>Hierarchical Layer-3 meta-emotions strictly on 10 Layer-2 outputs</td><td><code>instinct-map</code> E2 · <code>entry2_refined_and_layer3.py</code></td><td>8 unseen L3 <strong>0.851 / 0.847</strong> (<code>Schadenfreude 0.90/0.95</code>); <code>min()</code> fixes Dark Humor</td><td><code>naive</code> 0.594 (Dark Humor 0.407)</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>E4</strong></td><td>Staggered developmental birth order of 32 emotions &amp; L3 (<code>Pythia-1.4B</code>)</td><td><code>instinct-map</code> E3B · <code>entry3_plato_and_birth_order.py</code></td><td>32-Emo 0.613→0.785; early 2B: terrified/Loopback; late 300B: Cringe/Relief</td><td><code>step0</code> 0-train MP 0.529</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>E5</strong></td><td>Consensus vs. Anti-Consensus 8-round zero-training showdown</td><td><code>instinct-map</code> E4–5 · <code>entry5_anti_consensus_showdown.py</code></td><td><strong>8/8</strong> in Mistral (0.603→0.755) &amp; <strong>8/8</strong> in OLMo-2 (0.569→0.736)</td><td><code>naive</code> 3/8 (0.507 vs 0.487)</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>E6</strong></td><td>Strictly past-free Smaller-World Nostalgia (<em>You’re Coming Back With Me</em>)</td><td><code>instinct-map</code> E5 · <code>entry5_anti_consensus_showdown.py</code></td><td>Timeless contrasts <strong>1.000 / 1.000</strong>; real ED <code>nostalgic</code> w/o PAST <strong>0.778 / 0.751</strong></td><td><code>naive</code> on ED <code>nostalgic</code> 0.530</td><td><span class="tag pass">PASS</span></td></tr>
-          <tr><td><strong>E7</strong></td><td>Temporal <code>Δ(t)</code> (70 narratives) + unsupervised <code>||Δ||</code> + 4 Desires</td><td><code>instinct-map</code> E6 · <code>entry6_temporal_and_desires.py</code></td><td><code>STATE+Δ(t)</code> <strong>0.877 / 0.911</strong> (71–80% Top-1); <code>||Δ||</code> 0.81–0.91; Desires <strong>0.80 / 0.81</strong></td><td><code>naive</code> 0.537 / 0.507; 1-line GE flat</td><td><span class="tag part">PASS/PART</span></td></tr>
+          <tr><td>M1</td><td>Genre-haters rank unseen items like fans</td><td>melody-hash · taste116.py</td><td>Disattenuated group r: Voices +.98, Chords +1.03, NHS +.99; Feast 17/17</td><td>Split-half disjoint items</td><td class="TagOk">PASS</td></tr>
+          <tr><td>M2</td><td>Audio Plato’s Key across 3 encoders</td><td>melody-hash · plato115.py</td><td>Belonging 92.2% 1-hop; Bel+Like avg 111.2% 2-hop; 16-model KeyCos r=+.688</td><td>Wrong-Key 0.597; Untrained 0.38–0.54</td><td class="TagOk">PASS</td></tr>
+          <tr><td>M3</td><td>Privileged MLP axes &amp; 1–16 neuron audio readouts</td><td>melody-hash · entry121–122</td><td>MusicGen K=1: s&gt;sp 0.972 AUC, NHS +.370; BabyHuBERT K=16: +.465</td><td>64-rand s&gt;sp 25.3%, NHS −.190</td><td class="TagOk">PASS</td></tr>
+          <tr><td>M4</td><td>Live causal ablation in MusicGen-medium</td><td>melody-hash · entry122</td><td>Audio NLL shift +0.0002 nats</td><td>Norm-matched rand +0.0002</td><td class="TagMiss">MISS</td></tr>
+          <tr><td>M5</td><td>Label-free readout on 1,007 untouched NHS2 songs</td><td>melody-hash · entry120/123</td><td>50.7% logged E123 (56.9% w/ Pulse), beating 46.3% E93</td><td>Untrained 7.2%; below 70% mark</td><td class="TagMiss">MISS</td></tr>
+          <tr><td>M6</td><td>Speech-to-Song Illusion (14 Tierney phrases)</td><td>melody-hash · entry123</td><td>Everyday +1.67σ (14/14 UP), BabyHuBERT +0.35σ (13/14 UP); Δmusic r=+.21/+.27</td><td>Untrained −0.88 to −2.41σ; n=14</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>H1</td><td>Humor universality &amp; style-hater agreement</td><td>humor-hash · entry0</td><td>Universal 12.2% (3× #1 divisive); haters vs lovers r=+.77/+.81</td><td>Disjoint people + disjoint jokes</td><td class="TagOk">PASS</td></tr>
+          <tr><td>H2</td><td>Base models vs. Instruct on 4 humor corpora</td><td>humor-hash · entry4</td><td>OLMo-2 / Mistral beat Qwen3-Inst on 4/4 (NYCC 66.9%, R→J +.564)</td><td>Matched Qwen3-Inst beats Base on Reddit</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>H3</td><td>Reframe × Degradation × Benignity split</td><td>humor-hash · entry6</td><td>NYCC→Jester neg 7/7; Full joke beats half-formulas (99–100%)</td><td>Replicated in Mistral &amp; OLMo-2</td><td class="TagOk">PASS</td></tr>
+          <tr><td>H4</td><td>Causal ablation of 64 joke-contrast neurons</td><td>humor-hash · entry6</td><td>OLMo-2: QA −0.115 nats (news NLL +0.244); Mistral near-zero</td><td>Nearest-RMS control (+0.016 / +0.174)</td><td class="TagPart">PASS/MISS</td></tr>
+          <tr><td>H5</td><td>3-anchor joke-free circuit (64 signs)</td><td>humor-hash · entry7</td><td>OLMo-2: Full +4.53 &gt;&gt; Trag −5.31; NYCC 56.8%, Jester +.381</td><td>64-rand: NYCC 50.0%, Reddit −.107</td><td class="TagOk">PASS</td></tr>
+          <tr><td>H6</td><td>Humor Plato’s Key on unedited news</td><td>humor-hash · entry2–3</td><td>5-model 2,000-news 76.1% (E3); 600-news 2-hop 101.9% (E2)</td><td>Wrong-Key −.036 (E2)</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E1</td><td>25 concrete MLP anchors across 32 ED emotions + Zero-Affect</td><td>instinct-map · entry5,7,8</td><td>All: 0.854/0.832/0.854; Zero-Affect (1,443): 0.858/0.824/0.852 (83%/76%/83% of 4096-D)</td><td>Beats 10× matched rand (+14.5σ/+18.5σ) &amp; BoW (0.820)</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E2</td><td>Neutral-news Plato’s Key + Dense→Sparse Bridge</td><td>instinct-map · entry3,8</td><td>1,800-news 95.2% (2-hop 99.2%); 0-COH-overlap 65.3% vs 300× Wrong-Key 0.500±.014; Bridge r=+.58–.93</td><td>Dense residual alignment predicts disjoint Bank-B sparse MLP</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E3</td><td>Disjoint Prompt Bank A↔B rediscovery</td><td>instinct-map · entry7</td><td>8/8 anchors 0.984–1.000 A→B in Mistral &amp; OLMo-2; GOAL ED r=+.90/+.81</td><td>Only 1–14/64 neuron overlap; beats BoW on THR/HARM/PAST</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E4</td><td>Live 4×4 Causal Emotion Ablation &amp; Bidirectional Steering</td><td>instinct-map · entry7,8</td><td>8/8 ablation drops (news |ΔNLL|≤.004); 4×4 Steering diag +.575/+.399 vs off −.087/−.260</td><td>All 4 OLMo rows &amp; 3/4 Mistral rows peak on diagonal vs 5× matched rand</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E5</td><td>Layer-3 linear rules, clean Schadenfreude, Dark Humor gate &amp; multi-label GE</td><td>instinct-map · entry2,7,8</td><td>Clean Schadenfreude 0.864/0.889; Dark Humor min() 0.49/0.54→0.721/0.604; real multi-label Moral Outrage 0.80, Grateful Grief 0.85</td><td>Shuffled L2→L3 0/200 match on real ED/GE</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E6</td><td>Neutral PAST vs. Past-Free Sanctuary on real ED Nostalgia</td><td>instinct-map · entry5,7,8</td><td>Past-free Sanctuary 0.791/0.763/0.793 beats Neutral PAST alone 0.606/0.630/0.586 in all 3 families</td><td>2×2 factorial SMALL_WORLD 0.93/0.98 vs 0.507 BoW</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E7</td><td>Pythia-1.4B checkpoint emergence (0B → 300B)</td><td>instinct-map · entry3</td><td>32-emo 0.613→0.785; Relief 0.61→0.74, Cringe 0.42→0.73</td><td>Re-selected per checkpoint; strong 0B baseline</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>E8</td><td>Temporal Δ(t) (70 scenes) &amp; Desires (40 scenes)</td><td>instinct-map · entry6</td><td>Combined 0.877/0.911; ||Δ|| 0.812/0.874; Epiphany pure-Δ 0.69/0.67</td><td>Missed ≥.80 Epiphany &amp; ≥.85 Desire marks</td><td class="TagPart">PARTIAL</td></tr>
         </tbody>
       </table>
     </div>
@@ -320,10 +780,740 @@
 </section>
 
 <footer>
-  <span>Instincts Over One Map · Michael Dayah · <a href="https://lucent.substack.com/">lucent.substack.com</a></span>
-  <span><a href="explainer.pdf">PDF (8 pp.)</a> · <a href="https://github.com/Lucent/instinct-map">github.com/Lucent/instinct-map</a></span>
+  <div>Michael Dayah · <a href="explainer.pdf">Technical draft PDF (8 pp.)</a> · <a href="https://github.com/Lucent/instinct-map">Code, scripts &amp; logs on GitHub</a> · <a href="https://lucent.substack.com/">Essays on Substack</a></div>
+  <div>Interactive measurements load directly from <code>site_data.json</code> (built from committed <code>results/anchors25_*.npz</code> and <code>results/anchor_layer_map.json</code>).</div>
 </footer>
 
 </main>
-</body>
+
+<script type="module">
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+function themeColors() {
+	const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+	return {
+		grid: dark ? "#2e343a" : "#dedede",
+		text: dark ? "#d8dce0" : "#222",
+		muted: dark ? "#9aa3ac" : "#666",
+		bgDot: dark ? "rgba(124,196,228,0.16)" : "rgba(31,111,139,0.14)",
+		pos: dark ? "#6ec47e" : "#237a47",
+		neg: dark ? "#e87868" : "#c0402d",
+		hist: dark ? "rgba(124,196,228,0.18)" : "rgba(31,111,139,0.13)",
+		aDot: dark ? "#64b5d6" : "#1d6c8a",
+		bDot: dark ? "#e3a642" : "#b86b14"
+	};
+}
+
+const data = await fetch("site_data.json").then(r => r.json());
+const redrawL0 = initHierarchy(data);
+const redrawPlato = initPlato();
+initCausalMatrix();
+initMicroscope(data);
+initBirthOrder();
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+	redrawL0();
+	redrawPlato();
+});
+
+function initHierarchy(data) {
+	const wrap = $("#net-wrap");
+	const wiresSvg = $("#net-wires");
+	const readout = $("#net-readout");
+	const l0Canvas = $("#l0-canvas");
+	const l0Ctx = l0Canvas.getContext("2d");
+	const l0Coords = $("#l0-coords");
+	const NS = "http://www.w3.org/2000/svg";
+
+	const nodes = [
+		{ id:"schadenfreude", tier:3, label:"Schadenfreude", sub:"Humor + Anger − Warmth",
+			formula:"SCHADENFREUDE = +Humor + Anger − Warmth",
+			tip:"Pleasure at a rival's or wrongdoer's misfortune. Built strictly from Layer-2 outputs: Humor plus Anger minus Warmth, requiring no anchor of its own (0.86 / 0.89 on template-free scenes).",
+			desc:"<strong>Schadenfreude</strong> fires when <em>Humor</em> and <em>Anger</em> are active while <em>Warmth</em> is suppressed—built purely on Layer-2 outputs." },
+		{ id:"moral_outrage", tier:3, label:"Moral Outrage", sub:"Anger + Disgust − Humor",
+			formula:"MORAL OUTRAGE = +Anger + Disgust − Humor",
+			tip:"Hot anger fused with contamination-like disgust while rejecting playful framing (−Humor). Separates real multi-label anger+disgust Reddit comments at 0.80 vs. neither.",
+			desc:"<strong>Moral Outrage</strong> stacks <em>Anger</em> and <em>Disgust</em> while shutting down <em>Humor</em>." },
+		{ id:"cringe", tier:3, label:"Cringe", sub:"Embarrassed + Disgust − Warmth",
+			formula:"CRINGE = +Embarrassed + Disgust − Warmth",
+			tip:"Secondhand recoil at a clumsy public violation without protective warmth. Combines Embarrassment/Shame and Disgust while suppressing Warmth.",
+			desc:"<strong>Cringe</strong> combines <em>Embarrassment</em> with <em>Disgust</em> while suppressing <em>Warmth</em>—recoiling from a social slip rather than cushioning it." },
+		{ id:"bittersweet", tier:3, label:"Bittersweet", sub:"Joy + Past − Goal",
+			formula:"BITTERSWEET = +Joy + Past Memory − Goal Met",
+			tip:"Warm appreciation mixed with a past-oriented sense of loss or ending: positive Joy paired with Past Memory and an unattained or closed Goal.",
+			desc:"<strong>Bittersweet</strong> pairs <em>Joy</em> with <em>Past Memory</em> and an unattained or ending <em>Goal</em>." },
+		{ id:"relief", tier:3, label:"Relief", sub:"Joy − Fear − Anxiety − Anger",
+			formula:"RELIEF = +Joy − Fear − Anxiety − Anger",
+			tip:"Safety and positive resolution replacing fear, anxiety, and anger. Fires when Joy rises as Fear, Anxiety, and Anger all drop.",
+			desc:"<strong>Relief</strong> fires when <em>Joy</em> rises as <em>Fear</em>, <em>Anxiety</em>, and <em>Anger</em> all fall—built strictly on Layer-2 outputs." },
+		{ id:"epiphany", tier:3, label:"Epiphany (Δt)", sub:"−Δ(Info Gap) + Coherence",
+			formula:"EPIPHANY (Δt) = −Δ(Info Gap) + Coherence − Δ(Uncertainty)",
+			tip:"A sudden realization measured across time: a steep drop in Information Gap and Uncertainty paired with rising Coherence between setup and reveal.",
+			desc:"<strong>Epiphany (Δt)</strong> watches anchors move across time: a sharp drop in <em>Info Gap</em> and <em>Uncertainty</em> paired with <em>Coherence</em>." },
+
+		{ id:"humor", tier:2, label:"Humor", sub:"Coh + Break + Drop − Threat",
+			formula:"HUMOR = +Coherence + Rule Break + Status Drop − Threat",
+			tip:"A coherent reframe (+Coherence, +Rule Break) paired with a mild Status Drop while blocking real Threat. Drop Status Drop for dry wit; drop Rule Break for slapstick.",
+			desc:"<strong>Humor</strong> pairs a coherent <em>Rule Break</em> with a <em>Status Drop</em> while suppressing real <em>Threat</em>." },
+		{ id:"embarrassed", tier:2, label:"Embarrassed", sub:"Drop + Watched + Sudden",
+			formula:"EMBARRASSED = +Status Drop + Watched + Sudden − Harm Other",
+			tip:"Sudden, public loss of composure in front of other eyes (+Watched), without deliberate harm to another person. Fires the highest humor score of all 32 emotions.",
+			desc:"<strong>Embarrassed</strong> is a <em>Sudden</em>, public (<em>+Watched</em>) <em>Status Drop</em> without harming anyone else." },
+		{ id:"guilt", tier:2, label:"Guilt / Shame", sub:"Harm + Agency + Rivalry",
+			formula:"GUILT = +Harm Other + Agency − Watched − Fairness (Shame adds +Rivalry +Status Drop)",
+			tip:"Guilt centers on deliberate Harm to another person (+Harm Other, +Agency) even when unwatched; private Shame shifts toward self-status loss (+Rivalry, +Status Drop).",
+			desc:"<strong>Guilt</strong> centers on deliberate <em>Harm Other</em> and <em>Agency</em> even when unwatched; <em>Shame</em> leans harder on <em>Rivalry</em> and <em>Status Drop</em>." },
+		{ id:"disgust", tier:2, label:"Disgust", sub:"Contam − Fair + Drop",
+			formula:"DISGUST = +Contamination − Fairness + Status Drop",
+			tip:"Boundary rejection driven strongly by Contamination (+1.19 z) and Fairness violation (−1.13 z), without requiring an intentional attacker.",
+			desc:"<strong>Disgust</strong> fires on <em>Contamination</em>, broken <em>Fairness</em>, and <em>Status Drop</em> without requiring deliberate intent." },
+		{ id:"anger", tier:2, label:"Anger", sub:"Contam − Fair + Agency",
+			formula:"ANGER = +Contamination − Fairness + Agency + Threat",
+			tip:"Shares Disgust's boundary-repulsion core (+Contamination, −Fairness) and adds deliberate Agency and Threat.",
+			desc:"<strong>Anger</strong> shares Disgust's <em>Contamination</em> and <em>−Fairness</em> core while adding deliberate <em>Agency</em> and <em>Threat</em>." },
+		{ id:"fear", tier:2, label:"Fear", sub:"Threat + Uncert + Sudden",
+			formula:"FEAR = +Threat + Uncertainty − Goal Met + Sudden",
+			tip:"Sudden danger and blocked safety (+Threat, +Sudden, +Uncertainty, −Goal). Partially overlaps Anxiety (r = +0.62 / +0.57) via shared Uncertainty.",
+			desc:"<strong>Fear</strong> combines <em>Threat</em>, <em>Sudden</em> shock, <em>Uncertainty</em>, and blocked <em>Goal</em>." },
+		{ id:"anxiety", tier:2, label:"Anxiety", sub:"Open Loop + Uncert − Past",
+			formula:"ANXIETY = +Open Loop + Uncertainty − Past Memory",
+			tip:"Future-facing unresolved obligation (+Open Loop, +Uncertainty, −Past Memory). Overlaps Fear on Uncertainty while separating sharply on Open Loop and Suddenness.",
+			desc:"<strong>Anxiety</strong> combines an unresolved <em>Open Loop</em> with <em>Uncertainty</em> and future orientation (<em>−Past</em>)." },
+		{ id:"joy", tier:2, label:"Joy", sub:"Goal + Fair − Threat",
+			formula:"JOY = +Goal Met + Fairness − Threat",
+			tip:"Goal attainment in a fair, safe setting (+Goal Met, +Fairness, −Threat). Primary positive ingredient inside Relief and Bittersweet.",
+			desc:"<strong>Joy</strong> fires on <em>Goal Met</em> and <em>Fairness</em> with low <em>Threat</em>, feeding both <em>Relief</em> and <em>Bittersweet</em>." },
+		{ id:"warmth", tier:2, label:"Warmth", sub:"Kinship + Fair − Threat",
+			formula:"WARMTH = +Kinship + Fairness − Threat − Rivalry",
+			tip:"Affiliative closeness and trust (+Kinship, +Fairness, −Threat, −Rivalry). Suppressing Warmth turns Humor+Anger into Schadenfreude and Embarrassed+Disgust into Cringe.",
+			desc:"<strong>Warmth</strong> combines <em>Kinship</em> and <em>Fairness</em> with low <em>Threat</em> and low <em>Rivalry</em>." },
+		{ id:"nostalgia", tier:2, label:"Nostalgia", sub:"Kin − Rival − Threat (+Past)",
+			formula:"NOSTALGIA SANCTUARY = +Kinship − Rivalry − Threat − Contamination (+Neutral Past)",
+			tip:"In real human stories, safe non-rivalrous Kinship without time (0.76–0.79 AUC) beats strictly neutral historical Past (0.59–0.63 AUC) across all three base model families.",
+			desc:"<strong>Nostalgia</strong> centers on a safe, non-rivalrous <em>Kinship</em> sanctuary—beating pure neutral <em>Past</em> across all three base model families." },
+
+		{ id:"COH", tier:1, label:"Coherence", sub:"intact vs. shuffled",
+			tip:"Intact news headlines contrasted with mismatched halves. Lives deepest in the network (mean L28.4 Mistral, L26.5 OLMo-2, L26.8 Qwen3).",
+			desc:"<strong>Coherence (COH):</strong> intact prose versus mismatched halves—located near the deepest predictive layers in all three models." },
+		{ id:"BRK", tier:1, label:"Rule Break", sub:"twist vs. expected",
+			tip:"Surprising reversals (picking an unlocked vault) contrasted with routine continuations. The reframe half of Humor.",
+			desc:"<strong>Rule Break (BRK):</strong> unexpected reversals versus routine continuations—paired with Coherence and Status Drop inside Humor." },
+		{ id:"DEF", tier:1, label:"Status Drop", sub:"clumsy vs. solemn",
+			tip:"Tripping on stage or spilling coffee contrasted with solemn honors. Reused across Humor, Embarrassment, Disgust, and Shame.",
+			desc:"<strong>Status Drop (DEF):</strong> awkward slips versus solemn dignity—reused across Humor, Embarrassment, and Disgust." },
+		{ id:"OBS", tier:1, label:"Watched", sub:"public vs. alone",
+			tip:"Acting under public scrutiny contrasted with being completely alone. Splits public Embarrassment from private Guilt.",
+			desc:"<strong>Watched (OBS):</strong> public eyes versus solitude—separating public Embarrassment from private Guilt." },
+		{ id:"HARM_OTHER", tier:1, label:"Harm Other", sub:"hurt other vs. self",
+			tip:"Hurting or betraying another person contrasted with accidental personal mishaps. Generalizes 0.98–1.00 across disjoint prompt banks and drives Guilt.",
+			desc:"<strong>Harm Other (HARM_OTHER):</strong> hurting another person versus accidental personal mishap—primary cue for Guilt." },
+		{ id:"CONTAM", tier:1, label:"Contamination", sub:"spoiled vs. clean",
+			tip:"Rot, filth, and toxic spills contrasted with clean surroundings. Causally steers disgusted vs. refreshed (+0.54 / +0.65 nats) on neutral prompts.",
+			desc:"<strong>Contamination (CONTAM):</strong> spoiled or toxic boundary violations versus clean surroundings—causally steers Disgust in both models." },
+		{ id:"FAIR", tier:1, label:"Fairness", sub:"just vs. cheated",
+			tip:"Fair play and reciprocity contrasted with cheating and exploitation. Strongly negative in Anger (−1.13 z) and Disgust (−1.13 z).",
+			desc:"<strong>Fairness (FAIR):</strong> reciprocity versus cheating—strongly negative in Anger, Disgust, and Guilt; positive in Joy and Warmth." },
+		{ id:"AGENT", tier:1, label:"Agency", sub:"deliberate vs. chance",
+			tip:"Deliberate human intent contrasted with natural accidents. Helps split intentional Anger and Guilt from impersonal Disgust.",
+			desc:"<strong>Agency (AGENT):</strong> intentional action versus accident—helps separate Anger and Guilt from impersonal Disgust." },
+		{ id:"GOAL", tier:1, label:"Goal Met", sub:"success vs. blocked",
+			tip:"Achieving a target contrasted with hitting a dead end. Highest cross-model & cross-bank stability (+0.93 dense→sparse bridge) and strongest causal steering (+0.86 / +0.69 nats).",
+			desc:"<strong>Goal Met (GOAL):</strong> progress and success versus blockage—highest stability across models and strongest causal steering." },
+		{ id:"THR", tier:1, label:"Threat", sub:"danger vs. safe",
+			tip:"Earthquakes, ambushes, and fires contrasted with puppies and sunny parks. Reused across six feelings and causally steers terrified vs. calm on neutral prompts.",
+			desc:"<strong>Threat (THR):</strong> physical danger versus calm safety—reused across six feelings and causally active during generation." },
+		{ id:"SUDDEN", tier:1, label:"Sudden", sub:"abrupt vs. gradual",
+			tip:"Abrupt shocks and bangs contrasted with slow gradual change. Separates sudden Fear (+0.94 z) and Embarrassment (+0.94 z) from Anxiety and Guilt.",
+			desc:"<strong>Sudden (SUDDEN):</strong> abrupt shock versus gradual drift—separates Fear and Embarrassment from Anxiety and Guilt." },
+		{ id:"UNCERT", tier:1, label:"Uncertainty", sub:"unknown vs. settled",
+			tip:"Unresolved gambles and ambiguous outcomes contrasted with settled certainties. The shared bridge connecting Fear and Anxiety.",
+			desc:"<strong>Uncertainty (UNCERT):</strong> unresolved outcomes versus settled facts—shared by both Fear and Anxiety." },
+		{ id:"OPEN", tier:1, label:"Open Loop", sub:"unfinished vs. closed",
+			tip:"Overdue tasks and lingering obligations contrasted with finished receipts. Causally steers anxious vs. relieved (+0.39 / +0.20 nats) on neutral prompts.",
+			desc:"<strong>Open Loop (OPEN):</strong> unfinished obligation versus closed receipt—causally steers Anxiety selectively over Fear." },
+		{ id:"INFO_GAP", tier:1, label:"Info Gap", sub:"mystery vs. known",
+			tip:"Missing puzzle pieces and unexplained clues contrasted with settled facts. Drives Curiosity and collapses during Epiphany.",
+			desc:"<strong>Info Gap (INFO_GAP):</strong> unexplained mystery versus settled fact—drives Curiosity and drops sharply during Epiphany." },
+		{ id:"PAST", tier:1, label:"Past Memory", sub:"retrospect vs. ahead",
+			tip:"Historical or retrospective time contrasted with upcoming schedules. Negative in future-facing Anxiety.",
+			desc:"<strong>Past Memory (PAST):</strong> retrospective time versus upcoming plans—negative in Anxiety and secondary to Sanctuary in Nostalgia." },
+		{ id:"KIN", tier:1, label:"Kinship", sub:"family vs. strangers",
+			tip:"Family and close companions contrasted with impersonal strangers. Lives relatively early in OLMo-2 (mean L4.7) and Qwen3 (L12.3).",
+			desc:"<strong>Kinship (KIN):</strong> family and close companions versus strangers—shared positive anchor of Warmth and Nostalgia." },
+		{ id:"RIVAL", tier:1, label:"Rivalry", sub:"zero-sum vs. shared",
+			tip:"Zero-sum status contests contrasted with non-competitive leisure. Suppressed in Warmth and Nostalgia (−0.53 z); elevated in Disappointment (+1.03 z).",
+			desc:"<strong>Rivalry (RIVAL):</strong> zero-sum competition versus non-competitive abundance—suppressed in Warmth and Nostalgia." }
+	];
+
+	const edges = [
+		["COH","humor",1], ["BRK","humor",1], ["DEF","humor",1], ["THR","humor",-1],
+		["DEF","embarrassed",1], ["OBS","embarrassed",1], ["SUDDEN","embarrassed",1], ["HARM_OTHER","embarrassed",-1],
+		["HARM_OTHER","guilt",1], ["AGENT","guilt",1], ["OBS","guilt",-1], ["FAIR","guilt",-1], ["RIVAL","guilt",1],
+		["CONTAM","disgust",1], ["FAIR","disgust",-1], ["DEF","disgust",1],
+		["CONTAM","anger",1], ["FAIR","anger",-1], ["AGENT","anger",1], ["THR","anger",1],
+		["THR","fear",1], ["UNCERT","fear",1], ["SUDDEN","fear",1], ["GOAL","fear",-1],
+		["OPEN","anxiety",1], ["UNCERT","anxiety",1], ["PAST","anxiety",-1],
+		["GOAL","joy",1], ["FAIR","joy",1], ["THR","joy",-1],
+		["KIN","warmth",1], ["FAIR","warmth",1], ["THR","warmth",-1], ["RIVAL","warmth",-1],
+		["PAST","nostalgia",1], ["KIN","nostalgia",1], ["RIVAL","nostalgia",-1], ["THR","nostalgia",-1],
+
+		["humor","schadenfreude",1], ["anger","schadenfreude",1], ["warmth","schadenfreude",-1],
+		["anger","moral_outrage",1], ["disgust","moral_outrage",1], ["humor","moral_outrage",-1],
+		["embarrassed","cringe",1], ["disgust","cringe",1], ["warmth","cringe",-1],
+		["joy","bittersweet",1], ["PAST","bittersweet",1], ["GOAL","bittersweet",-1],
+		["joy","relief",1], ["fear","relief",-1], ["anxiety","relief",-1], ["anger","relief",-1],
+		["INFO_GAP","epiphany",-1], ["COH","epiphany",1], ["UNCERT","epiphany",-1]
+	];
+
+	const byId = Object.fromEntries(nodes.map(n => [n.id, n]));
+	const nodeEls = {};
+
+	nodes.forEach(n => {
+		const btn = document.createElement("button");
+		btn.type = "button";
+		btn.className = `Tile t${n.tier}`;
+		btn.dataset.id = n.id;
+		btn.title = n.tip;
+		btn.innerHTML = `<b>${n.label}</b><small>${n.sub}</small>`;
+		btn.addEventListener("click", () => {
+			$$('#net-presets input[type="radio"]').forEach(r => r.checked = false);
+			focusSelection([n.id], n.desc, n.formula);
+		});
+		$(`#tier-${n.tier}`).appendChild(btn);
+		nodeEls[n.id] = btn;
+	});
+
+	const edgeEls = edges.map(([a, b, s]) => {
+		const path = document.createElementNS(NS, "path");
+		const cls = byId[b].tier === 3 ? (s > 0 ? "l3pos" : "l3neg") : (s > 0 ? "pos" : "neg");
+		path.classList.add(cls);
+		wiresSvg.appendChild(path);
+		return { a, b, s, el: path };
+	});
+
+	function layoutWires() {
+		const wr = wrap.getBoundingClientRect();
+		wiresSvg.setAttribute("viewBox", `0 0 ${wr.width} ${wr.height}`);
+		edgeEls.forEach(e => {
+			const ra = nodeEls[e.a].getBoundingClientRect();
+			const rb = nodeEls[e.b].getBoundingClientRect();
+			const x1 = ra.left + ra.width / 2 - wr.left;
+			const y1 = ra.top - wr.top;
+			const x2 = rb.left + rb.width / 2 - wr.left;
+			const y2 = rb.bottom - wr.top;
+			const my = (y1 + y2) / 2;
+			e.el.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${my.toFixed(1)}, ${x2.toFixed(1)} ${my.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+		});
+	}
+	new ResizeObserver(layoutWires).observe(wrap);
+
+	let currentAnchors = [];
+
+	function drawLayer0() {
+		const th = themeColors();
+		const modelKey = $('#model-ctrl input[name="model"]:checked').value;
+		const m = data.models[modelKey];
+		const W = l0Canvas.width;
+		const H = l0Canvas.height;
+		const padL = 50;
+		const padR = 16;
+		const padT = 18;
+		const padB = 24;
+		const plotW = W - padL - padR;
+		const plotH = H - padT - padB;
+		l0Ctx.clearRect(0, 0, W, H);
+
+		l0Ctx.strokeStyle = th.grid;
+		l0Ctx.lineWidth = 1;
+		l0Ctx.font = '500 10px ui-monospace, Menlo, monospace';
+		l0Ctx.fillStyle = th.muted;
+		const step = m.nl === 36 ? 6 : 4;
+		for (let li = 0; li < m.nl; li += step) {
+			const x = padL + (li / (m.nl - 1)) * plotW;
+			l0Ctx.beginPath();
+			l0Ctx.moveTo(x, padT);
+			l0Ctx.lineTo(x, padT + plotH);
+			l0Ctx.stroke();
+			l0Ctx.textAlign = "center";
+			l0Ctx.fillText(`L${li}`, x, H - 7);
+		}
+		l0Ctx.textAlign = "center";
+		l0Ctx.fillText(`L${m.nl - 1}`, padL + plotW, H - 7);
+		l0Ctx.textAlign = "right";
+		l0Ctx.fillText(`n#${m.w}`, padL - 6, padT + 8);
+		l0Ctx.fillText("n#0", padL - 6, padT + plotH);
+
+		l0Ctx.textAlign = "left";
+		l0Ctx.fillText("← shallow token layers", padL + 2, 11);
+		l0Ctx.textAlign = "center";
+		l0Ctx.fillText("mid-deep semantic layers", padL + plotW * 0.5, 11);
+		l0Ctx.textAlign = "right";
+		l0Ctx.fillText("deep predictive layers →", padL + plotW - 2, 11);
+
+		l0Ctx.fillStyle = th.bgDot;
+		data.anchors.forEach(ak => {
+			m.a[ak].n.forEach(([li, ni]) => {
+				const x = padL + (li / (m.nl - 1)) * plotW;
+				const y = padT + (1 - ni / m.w) * plotH;
+				l0Ctx.fillRect(x - 1, y - 1, 2, 2);
+			});
+		});
+
+		const activeSet = currentAnchors.length ? currentAnchors : data.anchors;
+		const summary = activeSet
+			.filter(ak => m.a[ak])
+			.map(ak => {
+				const aObj = m.a[ak];
+				if (activeSet.length <= 2) {
+					const maxH = Math.max(...aObj.h, 1);
+					aObj.h.forEach((cnt, li) => {
+						if (!cnt)
+							return;
+						const x = padL + (li / (m.nl - 1)) * plotW;
+						const bh = (cnt / maxH) * (plotH * 0.3);
+						l0Ctx.fillStyle = th.hist;
+						l0Ctx.fillRect(x - 4, padT + plotH - bh, 8, bh);
+					});
+				}
+				aObj.n.forEach(([li, ni, sgn]) => {
+					const x = padL + (li / (m.nl - 1)) * plotW;
+					const y = padT + (1 - ni / m.w) * plotH;
+					l0Ctx.fillStyle = sgn > 0 ? th.pos : th.neg;
+					l0Ctx.beginPath();
+					l0Ctx.arc(x, y, activeSet.length === 1 ? 3.2 : 2.3, 0, Math.PI * 2);
+					l0Ctx.fill();
+				});
+				const top = aObj.t[0];
+				return `<b>${ak}</b> mean L${aObj.m.toFixed(1)} (top L${top[0]}:n#${top[1]} ${top[2] > 0 ? "+" : "−"})`;
+			});
+
+		l0Coords.innerHTML = `<b>${m.label}</b> (${m.nl}L × ${m.w.toLocaleString()}W = ${(m.nl * m.w).toLocaleString()} MLP neurons) · ` +
+			(summary.length <= 5 ? summary.join(" · ") : `${activeSet.length} active anchors (${activeSet.length * 64} signed neurons) — click any single anchor tile to see its top neuron IDs.`);
+	}
+
+	function focusSelection(ids, htmlDesc, formulaText) {
+		nodes.forEach(n => nodeEls[n.id].classList.remove("active", "lit-pos", "lit-neg", "lit-sub", "dim"));
+		edgeEls.forEach(e => e.el.classList.remove("dim", "hi", "hi-sub"));
+
+		if (!ids) {
+			currentAnchors = [];
+			readout.innerHTML = htmlDesc + (formulaText ? `<span class="Form">${formulaText}</span>` : "");
+			drawLayer0();
+			return;
+		}
+
+		const active = new Set(ids);
+		const pos = new Set();
+		const neg = new Set();
+		const sub = new Set();
+		const directEdges = new Set();
+		const subEdges = new Set();
+		const anchorSet = new Set(ids.filter(id => byId[id].tier === 1));
+
+		edgeEls.forEach(e => {
+			if (active.has(e.b)) {
+				directEdges.add(e);
+				(e.s < 0 ? neg : pos).add(e.a);
+				if (byId[e.a].tier === 1)
+					anchorSet.add(e.a);
+			} else if (active.has(e.a)) {
+				directEdges.add(e);
+				(e.s < 0 ? neg : pos).add(e.b);
+			}
+		});
+
+		if (ids.some(id => byId[id].tier === 3)) {
+			[...pos, ...neg]
+				.filter(id => byId[id].tier === 2)
+				.forEach(mid => {
+					edgeEls
+						.filter(e => e.b === mid && byId[e.a].tier === 1)
+						.forEach(e => {
+							subEdges.add(e);
+							anchorSet.add(e.a);
+							if (!active.has(e.a) && !pos.has(e.a) && !neg.has(e.a))
+								sub.add(e.a);
+						});
+				});
+		}
+
+		nodes.forEach(n => {
+			const g = nodeEls[n.id];
+			if (active.has(n.id))
+				g.classList.add("active");
+			else if (pos.has(n.id))
+				g.classList.add("lit-pos");
+			else if (neg.has(n.id))
+				g.classList.add("lit-neg");
+			else if (sub.has(n.id))
+				g.classList.add("lit-sub");
+			else
+				g.classList.add("dim");
+		});
+		edgeEls.forEach(e => {
+			if (directEdges.has(e))
+				e.el.classList.add("hi");
+			else if (subEdges.has(e))
+				e.el.classList.add("hi-sub");
+			else
+				e.el.classList.add("dim");
+		});
+
+		currentAnchors = [...anchorSet];
+		readout.innerHTML = htmlDesc + (formulaText ? `<span class="Form">${formulaText}</span>` : "");
+		drawLayer0();
+	}
+
+	const presets = {
+		schadenfreude: [["schadenfreude"], byId.schadenfreude.desc, byId.schadenfreude.formula],
+		"fear-anxiety": [["fear", "anxiety"], "<strong>Fear vs. Anxiety:</strong> Partially overlapping profiles (r = +0.62 / +0.57 via shared <em>Uncertainty</em>) that separate cleanly on <em>Threat</em> + <em>Sudden</em> versus future-facing <em>Open Loop</em>.", "FEAR = +THR + UNCERT − GOAL + SUDDEN  |  ANXIETY = +OPEN + UNCERT − PAST"],
+		"embarrassed-guilty": [["embarrassed", "guilt"], "<strong>Embarrassed vs. Guilt:</strong> Embarrassment is public (<em>+Watched</em>), <em>Sudden</em>, and tied to a <em>Status Drop</em>. Guilt is private (<em>−Watched</em>) and driven by deliberate <em>Harm Other</em>.", "EMBARRASSED = +DEF + OBS + SUDDEN − HARM  |  GUILT = +HARM + AGENT − OBS − FAIR"],
+		nostalgia: [["nostalgia"], byId.nostalgia.desc, byId.nostalgia.formula],
+		"moral-outrage": [["moral_outrage"], byId.moral_outrage.desc, byId.moral_outrage.formula],
+		"threat-reuse": [["THR"], byId.THR.desc, "THR (64 signed MLP neurons) feeds +Fear, +Anger, −Humor, −Joy, −Warmth, −Nostalgia"],
+		all: [null, "<strong>Full hierarchy over Layer 0:</strong> Hover any tile for a full description, click any tile to trace its wiring, or swap models in Layer 0 below.", "25 concrete anchors × 64 signed neurons = 1,600 connections per model"]
+	};
+
+	$("#net-presets").addEventListener("change", e => focusSelection(...presets[e.target.value]));
+	$("#model-ctrl").addEventListener("change", drawLayer0);
+
+	requestAnimationFrame(() => {
+		layoutWires();
+		focusSelection(...presets.schadenfreude);
+	});
+	return drawLayer0;
+}
+
+function initPlato() {
+	const canvas = $("#plato-canvas");
+	const ctx = canvas.getContext("2d");
+	const slider = $("#plato-slider");
+	const degSpan = $("#plato-deg");
+
+	const pts = [
+		{ name:"earthquake", x:-0.72, y:-0.55, grp:"emo", dx:0.04, dy:-0.03 },
+		{ name:"unpaid bill", x:-0.52, y:0.48, grp:"emo", dx:-0.03, dy:0.04 },
+		{ name:"betrayal", x:-0.12, y:-0.66, grp:"emo", dx:0.03, dy:0.02 },
+		{ name:"tripping", x:0.24, y:0.62, grp:"emo", dx:-0.04, dy:-0.02 },
+		{ name:"punchline", x:0.66, y:0.34, grp:"emo", dx:0.03, dy:-0.03 },
+		{ name:"puppies", x:0.54, y:-0.60, grp:"emo", dx:0.03, dy:0.04 },
+		{ name:"news: bridge", x:-0.20, y:0.10, grp:"news", dx:0.02, dy:-0.02 },
+		{ name:"news: harvest", x:0.30, y:-0.16, grp:"news", dx:-0.02, dy:0.02 },
+		{ name:"news: council", x:-0.04, y:0.44, grp:"news", dx:0.02, dy:0.02 }
+	];
+
+	let angle = 132;
+	let animId = null;
+
+	function draw() {
+		const th = themeColors();
+		const W = canvas.width;
+		const H = canvas.height;
+		const cx = W * 0.5;
+		const cy = H * 0.53;
+		const R = Math.min(W, H) * 0.36;
+		ctx.clearRect(0, 0, W, H);
+
+		ctx.strokeStyle = th.grid;
+		ctx.lineWidth = 1;
+		[0.4, 0.75, 1.0].forEach(f => {
+			ctx.beginPath();
+			ctx.arc(cx, cy, R * f, 0, Math.PI * 2);
+			ctx.stroke();
+		});
+		ctx.beginPath();
+		ctx.moveTo(cx - R * 1.1, cy);
+		ctx.lineTo(cx + R * 1.1, cy);
+		ctx.moveTo(cx, cy - R * 1.05);
+		ctx.lineTo(cx, cy + R * 1.05);
+		ctx.stroke();
+
+		const rad = angle * Math.PI / 180;
+		const c = Math.cos(rad);
+		const s = Math.sin(rad);
+
+		const meanErr = pts.reduce((acc, p) => {
+			const bx0 = p.x + p.dx;
+			const by0 = p.y + p.dy;
+			const rx = bx0 * c - by0 * s;
+			const ry = bx0 * s + by0 * c;
+			const ax = cx + p.x * R;
+			const ay = cy + p.y * R;
+			const bx = cx + rx * R;
+			const by = cy + ry * R;
+
+			ctx.strokeStyle = p.grp === "news" ? th.pos : th.grid;
+			ctx.lineWidth = p.grp === "news" ? 1.5 : 1.1;
+			ctx.setLineDash(p.grp === "news" ? [] : [4, 4]);
+			ctx.beginPath();
+			ctx.moveTo(ax, ay);
+			ctx.lineTo(bx, by);
+			ctx.stroke();
+			ctx.setLineDash([]);
+
+			ctx.fillStyle = p.grp === "news" ? th.pos : th.aDot;
+			ctx.beginPath();
+			ctx.arc(ax, ay, 5, 0, Math.PI * 2);
+			ctx.fill();
+
+			ctx.fillStyle = p.grp === "news" ? th.pos : th.bDot;
+			ctx.beginPath();
+			ctx.arc(bx, by, 4.5, 0, Math.PI * 2);
+			ctx.fill();
+
+			ctx.font = '600 11px ui-monospace, Menlo, monospace';
+			ctx.fillStyle = p.grp === "news" ? th.pos : th.text;
+			ctx.fillText(p.name, ax + 8, ay + 4);
+			return acc + Math.hypot(p.x - rx, p.y - ry);
+		}, 0) / pts.length;
+
+		ctx.font = '600 11px ui-monospace, Menlo, monospace';
+		ctx.fillStyle = th.muted;
+		ctx.fillText("ILLUSTRATIVE 2D SKETCH", 14, 22);
+		ctx.fillStyle = th.aDot;
+		ctx.fillText("● Model A", 14, 40);
+		ctx.fillStyle = th.bDot;
+		ctx.fillText("● Model B", 94, 40);
+		ctx.fillStyle = th.pos;
+		ctx.fillText("● News pair", 174, 40);
+
+		ctx.textAlign = "right";
+		ctx.fillStyle = angle < 6 ? th.pos : th.muted;
+		ctx.fillText(`toy gap: ${meanErr.toFixed(2)}`, W - 14, 22);
+		ctx.textAlign = "left";
+
+		degSpan.textContent = `${Math.round(angle)}°`;
+		slider.value = Math.round(angle);
+	}
+
+	function animateTo(target) {
+		cancelAnimationFrame(animId);
+		const start = angle;
+		const t0 = performance.now();
+		function step(now) {
+			const u = Math.min(1, (now - t0) / 650);
+			angle = start + (target - start) * (1 - Math.pow(1 - u, 3));
+			draw();
+			if (u < 1)
+				animId = requestAnimationFrame(step);
+		}
+		animId = requestAnimationFrame(step);
+	}
+
+	$("#plato-align").addEventListener("click", () => animateTo(0));
+	$("#plato-scramble").addEventListener("click", () => animateTo(100 + Math.random() * 75));
+	slider.addEventListener("input", () => {
+		cancelAnimationFrame(animId);
+		angle = Number(slider.value);
+		draw();
+	});
+	draw();
+	return draw;
+}
+
+function initCausalMatrix() {
+	// Exact measured 4x4 matrices from results/log_entry8.txt (Mistral-7B-v0.1 & OLMo-2-7B)
+	const labels = ["THR (earthquakes vs. puppies)", "GOAL (success vs. stalled)", "CONTAM (sewage vs. spring)", "OPEN (unpaid vs. filed)"];
+	const matrices = {
+		steer: {
+			mistral: {
+				vals: [
+					[ 0.510, -0.258,  0.570,  0.078],
+					[-0.529,  0.858, -0.723, -0.662],
+					[ 0.542, -0.651,  0.543,  0.396],
+					[ 0.100, -0.172,  0.260,  0.388]
+				],
+				rand: ["+0.01 ± .09", "−0.00 ± .03", "+0.03 ± .09", "+0.02 ± .07"],
+				note: "<strong>Mistral-7B live steering on 12 neutral prompts:</strong> Diagonal mean <strong>+0.575 nats</strong> vs. off-diagonal <strong>−0.087 nats</strong>. Nudging <em>Open Loop</em> (overdue bills) shifts <em>anxious &gt; relieved</em> by +0.39 nats while barely moving <em>terrified</em> (+0.10)."
+			},
+			olmo2: {
+				vals: [
+					[ 0.060, -0.076, -0.010, -0.061],
+					[-1.099,  0.689, -1.435, -0.675],
+					[ 0.378, -0.398,  0.654,  0.087],
+					[ 0.128, -0.120,  0.167,  0.195]
+				],
+				rand: ["−0.06 ± .09", "+0.04 ± .15", "−0.01 ± .19", "−0.03 ± .09"],
+				note: "<strong>OLMo-2-7B live steering on 12 neutral prompts:</strong> Diagonal mean <strong>+0.399 nats</strong> vs. off-diagonal <strong>−0.260 nats</strong>. Every single one of the four anchors peaks on its own exact diagonal emotion."
+			}
+		},
+		abl: {
+			mistral: {
+				vals: [
+					[-0.063,  0.008,  0.004, -0.013],
+					[-0.253, -0.147, -0.247, -0.078],
+					[-0.112,  0.035, -0.270, -0.075],
+					[-0.052, -0.046,  0.005, -0.150]
+				],
+				rand: ["+0.01 ± .01", "+0.01 ± .01", "+0.03 ± .01", "−0.01 ± .01"],
+				note: "<strong>Mistral-7B live ablation (zeroing 64 neurons):</strong> Diagonal mean <strong>−0.157 nats</strong> vs. off-diagonal <strong>−0.069</strong> (2.3× specificity), with neutral news perplexity untouched (|ΔNLL| ≤ 0.002)."
+			},
+			olmo2: {
+				vals: [
+					[-0.026,  0.005, -0.016,  0.027],
+					[-0.232, -0.294, -0.128, -0.116],
+					[-0.123, -0.128, -0.121, -0.058],
+					[-0.037, -0.092, -0.052, -0.070]
+				],
+				rand: ["+0.01 ± .02", "−0.02 ± .00", "−0.00 ± .02", "−0.01 ± .01"],
+				note: "<strong>OLMo-2-7B live ablation (zeroing 64 neurons):</strong> Diagonal mean <strong>−0.128 nats</strong> vs. off-diagonal <strong>−0.079</strong> (1.6× specificity), with neutral news perplexity untouched (|ΔNLL| ≤ 0.004)."
+			}
+		}
+	};
+
+	const tbody = $("#causal-table tbody");
+	const readout = $("#causal-readout");
+
+	function render() {
+		const mode = $('#causal-mode input[name="cmode"]:checked').value;
+		const mod = $('#causal-mod input[name="cmod"]:checked').value;
+		const m = matrices[mode][mod];
+		const scale = mode === "steer" ? 0.9 : 0.3;
+
+		tbody.innerHTML = m.vals.map((row, r) => `<tr>
+			<td>${labels[r]}</td>
+			${row.map((v, c) => {
+				const mag = Math.min(1, Math.abs(v) / scale);
+				const tint = v >= 0
+					? `color-mix(in oklch, var(--d-pos) ${Math.round(mag * 88)}%, transparent)`
+					: `color-mix(in oklch, var(--d-neg) ${Math.round(mag * 88)}%, transparent)`;
+				const fg = mag > 0.42 ? "#000" : "CanvasText";
+				return `<td class="cell${r === c ? " on-diag" : ""}" style="background:${tint};color:${fg}">${v >= 0 ? "+" : ""}${v.toFixed(3)}</td>`;
+			}).join("")}
+			<td class="n Meta">${m.rand[r]}</td>
+		</tr>`).join("");
+		readout.innerHTML = m.note;
+	}
+
+	$("#causal-mode").addEventListener("change", render);
+	$("#causal-mod").addEventListener("change", render);
+	render();
+}
+
+function initMicroscope(data) {
+	const wrap = $("#micro-bars");
+	const readout = $("#micro-readout");
+	const M = data.means;
+
+	const labelMap = {
+		SUDDEN:"Sudden", CONTAM:"Contamination", UNCERT:"Uncertainty", THR:"Threat",
+		AGENT:"Agency", OPEN:"Open Loop", SMALL_WORLD:"Smaller World", EFFORT:"Effort",
+		PAST:"Past Memory", RIVAL:"Rivalry", KIN:"Kinship", FAIR:"Fairness",
+		DEF:"Status Drop", BRK:"Rule Break", HARM_OTHER:"Harm Other", GOAL:"Goal Met", CARE:"Care"
+	};
+
+	const cases = {
+		fear: {
+			cols: [
+				{ emo:"terrified", title:"Terrified", sub:"100 ED stories", keys:["SUDDEN","CONTAM","UNCERT","THR","OPEN","AGENT"] },
+				{ emo:"anxious", title:"Anxious", sub:"100 ED stories", keys:["UNCERT","OPEN","SMALL_WORLD","EFFORT","PAST","THR"] }
+			],
+			note: `<strong>Partially overlapping, distinct drivers:</strong> Fear and Anxiety correlate at r = +${data.r_fear_anx[0].toFixed(2)} / +${data.r_fear_anx[1].toFixed(2)} through shared <em>Uncertainty</em>, yet split sharply on <em>Sudden</em> shock and <em>Contamination</em> versus <em>Open Loop</em> and <em>−Past</em>.`
+		},
+		nostalgia: {
+			cols: [
+				{ emo:"nostalgic", title:"Nostalgic", sub:"100 ED stories", keys:["PAST","THR","CONTAM","RIVAL","KIN","FAIR","UNCERT","SMALL_WORLD"] }
+			],
+			note: "<strong>Nostalgia on real stories:</strong> Nostalgic stories show low <em>Threat</em> (−0.89), low <em>Rivalry</em> (−0.53), and positive <em>Kinship</em> (+0.52). Replacing warm childhood Past with strictly neutral historical Past drops Past alone to 0.59–0.63 while past-free Sanctuary holds at 0.76–0.79."
+		},
+		embarrassed: {
+			cols: [
+				{ emo:"embarrassed", title:"Embarrassed", sub:"100 ED stories", keys:["DEF","SUDDEN","CONTAM","BRK","FAIR","HARM_OTHER"] },
+				{ emo:"guilty", title:"Guilty", sub:"100 ED stories", keys:["HARM_OTHER","FAIR","GOAL","RIVAL","AGENT","SUDDEN"] }
+			],
+			note: "<strong>Embarrassed vs. Guilty:</strong> Embarrassment spikes on <em>Status Drop</em> (+1.05), <em>Sudden</em> (+0.94), and <em>Rule Break</em> (+0.72), with negative <em>Harm Other</em> (−0.33). Guilt spikes on <em>Harm Other</em> (+0.96) and <em>Agency</em> (+0.44)."
+		},
+		anger: {
+			cols: [
+				{ emo:"angry", title:"Angry", sub:"100 ED stories", keys:["FAIR","CONTAM","CARE","RIVAL","THR","OPEN"] },
+				{ emo:"disgusted", title:"Disgusted", sub:"100 ED stories", keys:["CONTAM","FAIR","SUDDEN","BRK","EFFORT","HARM_OTHER"] }
+			],
+			note: "<strong>Angry vs. Disgusted:</strong> Both share strong <em>Contamination</em> and negative <em>Fairness</em> (−1.13). Anger adds ongoing <em>Open Loop</em> friction and <em>Threat</em>; Disgust is sharper and more impersonal."
+		}
+	};
+
+	function render(key) {
+		const c = cases[key];
+		wrap.innerHTML = c.cols.map(col => `
+			<div class="MicroCol">
+				<h3>${col.title} <span>${col.sub}</span></h3>
+				<div class="BarList">${col.keys.map(ak => {
+					const val = M[col.emo][ak];
+					const pct = Math.min(48, Math.abs(val) / 2.2 * 48);
+					const left = val >= 0 ? 50 : 50 - pct;
+					return `<div class="BarRow Short">
+						<span class="BarLbl">${labelMap[ak]}</span>
+						<div class="Track"><div class="Zero" style="left:50%"></div><div class="Fill ${val >= 0 ? "pos" : "neg"}" style="--left:${left}%;--w:${pct}%"></div></div>
+						<span class="BarVal">${val >= 0 ? "+" : ""}${val.toFixed(2)}</span>
+					</div>`;
+				}).join("")}</div>
+			</div>`).join("");
+		readout.innerHTML = c.note;
+	}
+
+	$("#micro-ctrl").addEventListener("change", e => render(e.target.value));
+	render("fear");
+}
+
+function initBirthOrder() {
+	const stages = [
+		{ lbl:"0B (untrained)", note:"<strong>0B (untrained weights):</strong> Random networks already pick up lexical cues—<em>Schadenfreude</em> (0.86) and <em>Loopback Anxiety</em> (0.76) start above 0.50, while <em>Cringe</em> sits below chance (0.42)." },
+		{ lbl:"2B tokens", note:"<strong>2B tokens:</strong> 32-emotion AUC climbs from 0.613 to 0.684. Early cues (<em>Terrified</em>, <em>Faithful</em>, <em>Guilty</em>, <em>Embarrassed</em>) rise right away while <em>Relief</em> (0.52) and <em>Cringe</em> (0.59) stay near chance." },
+		{ lbl:"17B tokens", note:"<strong>17B tokens:</strong> 32-emotion AUC reaches 0.721. <em>Surprised</em> (0.73) and <em>Nostalgia</em> (0.95) rise sharply while <em>Relief</em> (0.53) and <em>Cringe</em> (0.55) still lag." },
+		{ lbl:"67B tokens", note:"<strong>67B tokens:</strong> 32-emotion AUC reaches 0.749. Counterfactual <em>Relief</em> finally climbs (0.53 → 0.67) while secondhand <em>Cringe</em> (0.56) still waits." },
+		{ lbl:"300B tokens", note:"<strong>300B tokens:</strong> 32-emotion AUC reaches 0.785. Secondhand <em>Cringe</em> makes its late jump (0.56 → 0.73), <em>Relief</em> reaches 0.74, and <em>Schadenfreude</em> climbs to 0.95." }
+	];
+
+	const tracks = [
+		{ name:"Faithful (ED)", vals:[0.62, 0.73, 0.69, 0.73, 0.73] },
+		{ name:"Guilty (ED)", vals:[0.62, 0.70, 0.68, 0.71, 0.72] },
+		{ name:"Terrified (ED)", vals:[0.67, 0.72, 0.77, 0.72, 0.75] },
+		{ name:"Embarrassed (ED)", vals:[0.68, 0.74, 0.76, 0.76, 0.78] },
+		{ name:"Surprised (ED)", vals:[0.65, 0.63, 0.73, 0.66, 0.76] },
+		{ name:"Loopback Anx (L3)", vals:[0.76, 0.93, 0.97, 0.97, 0.96] },
+		{ name:"Moral Outrage (L3)", vals:[0.73, 0.89, 0.92, 0.96, 0.97] },
+		{ name:"Nostalgia (L3)", vals:[0.58, 0.84, 0.95, 0.96, 0.93] },
+		{ name:"Schadenfreude (L3)", vals:[0.86, 0.85, 0.82, 0.83, 0.95] },
+		{ name:"Relief (L3)", vals:[0.61, 0.52, 0.53, 0.67, 0.74] },
+		{ name:"Cringe (L3)", vals:[0.42, 0.59, 0.55, 0.56, 0.73] }
+	];
+
+	const barsEl = $("#birth-bars");
+	const slider = $("#birth-slider");
+	const stageLbl = $("#birth-stage-lbl");
+	const readout = $("#birth-readout");
+	const toX = v => Math.max(0, Math.min(100, (v - 0.375) / 0.625 * 100));
+	const x50 = toX(0.50);
+
+	const rows = tracks.map(t => {
+		const row = document.createElement("div");
+		row.className = "BRow";
+		row.innerHTML = `<span>${t.name}</span><div class="Track"><div class="Zero" style="left:${x50}%"></div><div class="Fill"></div></div><span class="BarVal" style="text-align:end"></span>`;
+		barsEl.appendChild(row);
+		return { t, fill: row.querySelector(".Fill"), val: row.querySelector(".BarVal") };
+	});
+
+	function setStep(idx) {
+		slider.value = idx;
+		$(`#s-${idx}`).checked = true;
+		stageLbl.textContent = stages[idx].lbl;
+		readout.innerHTML = stages[idx].note;
+		rows.forEach(({ t, fill, val }) => {
+			const v = t.vals[idx];
+			const xv = toX(v);
+			fill.style.setProperty("--left", `${Math.min(x50, xv)}%`);
+			fill.style.setProperty("--w", `${Math.max(1.2, Math.abs(xv - x50))}%`);
+			fill.classList.toggle("neg", v < 0.50);
+			fill.classList.toggle("pos", v >= 0.50);
+			fill.style.opacity = v >= 0.74 ? "1" : (v >= 0.62 ? "0.72" : "0.42");
+			val.textContent = v.toFixed(2);
+		});
+	}
+
+	$("#birth-ctrl").addEventListener("change", e => setStep(Number(e.target.value)));
+	slider.addEventListener("input", () => setStep(Number(slider.value)));
+	setStep(1);
+}
+</script>
+ </body>
 </html>

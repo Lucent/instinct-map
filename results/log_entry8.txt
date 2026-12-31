@@ -1,0 +1,133 @@
+ED affect audit: 3200 total | 1757 explicit-affect | 1443 STRICTLY ZERO-AFFECT-WORD stories!
+GoEmotions multi-label pool: 8747 total -> 2500 evaluated! Blend counts: anger+disgust=66, anger+annoyance=344, amuse+annoy=48, fear+nervousness=43, joy+sadness=15, gratitude+sadness=20, embarrass+remorse=7, disappoint+sad=163, admiration+grat=341
+Disjoint Plato's Key news headlines: 1197 (overlap with COH = 0!)
+TF-IDF BoW ED 5-fold CV: All=0.8621 (T1 41.4%) | ExplicitAffect=0.8907 (T1 47.2%) | ZeroAffect=0.8198 (T1 34.4%)
+
+================================================================================================
+ENTRY 8 UNASSAILABLE CONTROLS: mistral (mistralai/Mistral-7B-v0.1)
+================================================================================================
+
+  [8C] STRICT ZERO-AFFECT-WORD ED AUDIT (1443 pure-situation stories!):
+    25 Clean Anchors : All=0.8538 (T1 31.0%) | ExplicitAffect=0.8470 (T1 29.2%) | ZERO-AFFECT=0.8581 (T1 33.3%)
+    4096-D Full Res  : All=0.9368 (T1 52.3%) | ExplicitAffect=0.9391 (T1 51.7%) | ZERO-AFFECT=0.9303 (T1 53.0%)
+    Above-chance AUC retention of 4096-D: All=81.0% | ZERO-AFFECT=83.2% (vs BoW ZeroAffect=0.8198 / T1 34.4%!)
+
+  [8E] CLEAN NEUTRAL PAST (Bank B) vs WARM PAST (Bank A) ON REAL ED NOSTALGIA:
+    Bank A PAST alone (warm childhood wording)        : AUC=0.901
+    Bank B PAST alone (strictly neutral history)      : AUC=0.606
+    Past-free Sanctuary (+KIN -RIVAL -THR -CONTAM)    : AUC=0.791
+    Neutral PAST (Bank B) + Sanctuary (+KIN -RIV -THR): AUC=0.763
+    Neutral PAST (Bank B) + Sanctuary + BankB SW      : AUC=0.749
+
+  [8B] REAL-HUMAN MULTI-LABEL GoEmotions COMPOSITION (2500 real multi-label Reddit comments, ZERO training!):
+    Moral Outrage (+ANG +DIS -HUM) on anger+disgust          (n= 66) | vsRest=0.760 | vsNeither=0.796 | vsAonly=0.591 | vsBonly=0.702
+    Hostile Comedy (+HUM +ANG -WRM) on amusement+annoyance   (n= 48) | vsRest=0.646 | vsNeither=0.707 | vsAonly=0.652 | vsBonly=0.433
+    Threat+Loop (+FEA +ANX) on fear+nervousness              (n= 43) | vsRest=0.672 | vsNeither=0.675 | vsAonly=0.512 | vsBonly=0.530
+    Bittersweet (+JOY +SAD) on joy+sadness                   (n= 15) | vsRest=0.515 | vsNeither=0.526 | vsAonly=0.461 | vsBonly=0.462
+    Grateful Grief (+WRM +SAD) on gratitude+sadness          (n= 20) | vsRest=0.825 | vsNeither=0.849 | vsAonly=0.800 | vsBonly=0.700
+    Self-Blame (+EMB +GUI) on embarrassment+remorse          (n=  7) | vsRest=0.440 | vsNeither=0.441 | vsAonly=0.329 | vsBonly=0.423
+    Warm Admiration (+JOY +WRM) on admiration+gratitude      (n=341) | vsRest=0.691 | vsNeither=0.746 | vsAonly=0.448 | vsBonly=0.502
+    25-Anchor Multi-Label GoEmotions (27 emotions, 5-fold CV) macro AUC = 0.7340
+
+  [8A-1] FULL 4x4 CAUSAL DOUBLE-DISSOCIATION ABLATION MATRIX (64 zero-emotion-label MLP neurons):
+    Ablate \ Task |    THR       GOAL     CONTAM     OPEN
+    THR           |  -0.0630   +0.0078   +0.0039   -0.0125
+    GOAL          |  -0.2527   -0.1471   -0.2469   -0.0781
+    CONTAM        |  -0.1116   +0.0352   -0.2695   -0.0750
+    OPEN          |  -0.0518   -0.0456   +0.0047   -0.1500
+    Ablation Specificity: DIAGONAL mean=-0.1574 vs OFF-DIAGONAL mean=-0.0685 (ratio=2.3x!)
+
+  [8A-2] LIVE BIDIRECTIONAL STEERING (+3sd vs -3sd) ON 12 NEUTRAL PROMPTS (4x4 SPECIFICITY + 5x MATCHED RAND):
+    Steer \ Target|    THR       GOAL     CONTAM     OPEN     | 5x matched rand (diag)
+    THR           |  +0.5104   -0.2578   +0.5703   +0.0781 | +0.0148±0.0927
+    GOAL          |  -0.5286   +0.8581   -0.7233   -0.6615 | -0.0042±0.0285
+    CONTAM        |  +0.5417   -0.6510   +0.5430   +0.3958 | +0.0294±0.0855
+    OPEN          |  +0.1003   -0.1719   +0.2598   +0.3880 | +0.0172±0.0737
+    Steering Specificity: DIAGONAL mean=+0.5749 vs OFF-DIAGONAL mean=-0.0873
+  Finished mistral in 79.9s!
+
+================================================================================================
+ENTRY 8 UNASSAILABLE CONTROLS: olmo2 (allenai/OLMo-2-1124-7B)
+================================================================================================
+
+  [8C] STRICT ZERO-AFFECT-WORD ED AUDIT (1443 pure-situation stories!):
+    25 Clean Anchors : All=0.8323 (T1 25.0%) | ExplicitAffect=0.8352 (T1 23.7%) | ZERO-AFFECT=0.8237 (T1 26.6%)
+    4096-D Full Res  : All=0.9351 (T1 51.0%) | ExplicitAffect=0.9403 (T1 50.4%) | ZERO-AFFECT=0.9242 (T1 51.7%)
+    Above-chance AUC retention of 4096-D: All=76.4% | ZERO-AFFECT=76.3% (vs BoW ZeroAffect=0.8198 / T1 34.4%!)
+
+  [8E] CLEAN NEUTRAL PAST (Bank B) vs WARM PAST (Bank A) ON REAL ED NOSTALGIA:
+    Bank A PAST alone (warm childhood wording)        : AUC=0.924
+    Bank B PAST alone (strictly neutral history)      : AUC=0.630
+    Past-free Sanctuary (+KIN -RIVAL -THR -CONTAM)    : AUC=0.763
+    Neutral PAST (Bank B) + Sanctuary (+KIN -RIV -THR): AUC=0.810
+    Neutral PAST (Bank B) + Sanctuary + BankB SW      : AUC=0.737
+
+  [8B] REAL-HUMAN MULTI-LABEL GoEmotions COMPOSITION (2500 real multi-label Reddit comments, ZERO training!):
+    Moral Outrage (+ANG +DIS -HUM) on anger+disgust          (n= 66) | vsRest=0.740 | vsNeither=0.780 | vsAonly=0.557 | vsBonly=0.637
+    Hostile Comedy (+HUM +ANG -WRM) on amusement+annoyance   (n= 48) | vsRest=0.590 | vsNeither=0.640 | vsAonly=0.647 | vsBonly=0.402
+    Threat+Loop (+FEA +ANX) on fear+nervousness              (n= 43) | vsRest=0.798 | vsNeither=0.800 | vsAonly=0.619 | vsBonly=0.690
+    Bittersweet (+JOY +SAD) on joy+sadness                   (n= 15) | vsRest=0.528 | vsNeither=0.534 | vsAonly=0.500 | vsBonly=0.500
+    Grateful Grief (+WRM +SAD) on gratitude+sadness          (n= 20) | vsRest=0.689 | vsNeither=0.687 | vsAonly=0.772 | vsBonly=0.561
+    Self-Blame (+EMB +GUI) on embarrassment+remorse          (n=  7) | vsRest=0.585 | vsNeither=0.587 | vsAonly=0.410 | vsBonly=0.574
+    Warm Admiration (+JOY +WRM) on admiration+gratitude      (n=341) | vsRest=0.807 | vsNeither=0.855 | vsAonly=0.623 | vsBonly=0.583
+    25-Anchor Multi-Label GoEmotions (27 emotions, 5-fold CV) macro AUC = 0.7218
+
+  [8A-1] FULL 4x4 CAUSAL DOUBLE-DISSOCIATION ABLATION MATRIX (64 zero-emotion-label MLP neurons):
+    Ablate \ Task |    THR       GOAL     CONTAM     OPEN
+    THR           |  -0.0259   +0.0052   -0.0161   +0.0266
+    GOAL          |  -0.2321   -0.2943   -0.1279   -0.1156
+    CONTAM        |  -0.1225   -0.1276   -0.1206   -0.0578
+    OPEN          |  -0.0372   -0.0924   -0.0517   -0.0703
+    Ablation Specificity: DIAGONAL mean=-0.1278 vs OFF-DIAGONAL mean=-0.0791 (ratio=1.6x!)
+
+  [8A-2] LIVE BIDIRECTIONAL STEERING (+3sd vs -3sd) ON 12 NEUTRAL PROMPTS (4x4 SPECIFICITY + 5x MATCHED RAND):
+    Steer \ Target|    THR       GOAL     CONTAM     OPEN     | 5x matched rand (diag)
+    THR           |  +0.0599   -0.0755   -0.0104   -0.0612 | -0.0552±0.0922
+    GOAL          |  -1.0990   +0.6888   -1.4349   -0.6745 | +0.0361±0.1514
+    CONTAM        |  +0.3776   -0.3978   +0.6536   +0.0872 | -0.0089±0.1893
+    OPEN          |  +0.1276   -0.1198   +0.1667   +0.1953 | -0.0263±0.0927
+    Steering Specificity: DIAGONAL mean=+0.3994 vs OFF-DIAGONAL mean=-0.2595
+  Finished olmo2 in 794.0s!
+
+================================================================================================
+ENTRY 8 UNASSAILABLE CONTROLS: qwen3 (Qwen/Qwen3-8B-Base)
+================================================================================================
+
+  [8C] STRICT ZERO-AFFECT-WORD ED AUDIT (1443 pure-situation stories!):
+    25 Clean Anchors : All=0.8543 (T1 27.0%) | ExplicitAffect=0.8510 (T1 26.4%) | ZERO-AFFECT=0.8515 (T1 27.8%)
+    4096-D Full Res  : All=0.9331 (T1 50.3%) | ExplicitAffect=0.9383 (T1 50.0%) | ZERO-AFFECT=0.9221 (T1 50.8%)
+    Above-chance AUC retention of 4096-D: All=81.8% | ZERO-AFFECT=83.3% (vs BoW ZeroAffect=0.8198 / T1 34.4%!)
+
+  [8E] CLEAN NEUTRAL PAST (Bank B) vs WARM PAST (Bank A) ON REAL ED NOSTALGIA:
+    Bank A PAST alone (warm childhood wording)        : AUC=0.759
+    Bank B PAST alone (strictly neutral history)      : AUC=0.586
+    Past-free Sanctuary (+KIN -RIVAL -THR -CONTAM)    : AUC=0.793
+    Neutral PAST (Bank B) + Sanctuary (+KIN -RIV -THR): AUC=0.774
+    Neutral PAST (Bank B) + Sanctuary + BankB SW      : AUC=0.760
+  Finished qwen3 in 1109.0s!
+
+================================================================================================
+[8D] STRICTLY DISJOINT PLATO'S KEY (0 COH OVERLAP!) + 50x WRONG-KEY NULL + DENSE->SPARSE BRIDGE
+================================================================================================
+  mistral  native 256-D disjoint-news-PCA 32-emo AUC = 0.8834
+  olmo2    native 256-D disjoint-news-PCA 32-emo AUC = 0.8768
+  qwen3    native 256-D disjoint-news-PCA 32-emo AUC = 0.8822
+  mistral -> olmo2   | 32-emo AUC=0.7447 ( 64.9% ret) | 50x Wrong-Key=0.4978±0.0129 | Dense->Sparse Bridge GOAL=+0.56/+0.94, CONTAM=+0.22/+0.74, THR=+0.22/+0.74
+  mistral -> qwen3   | 32-emo AUC=0.7300 ( 60.2% ret) | 50x Wrong-Key=0.5011±0.0146 | Dense->Sparse Bridge GOAL=+0.54/+0.94, CONTAM=+0.41/+0.84, THR=+0.48/+0.82
+  olmo2   -> mistral | 32-emo AUC=0.7760 ( 72.0% ret) | 50x Wrong-Key=0.5008±0.0144 | Dense->Sparse Bridge GOAL=+0.54/+0.95, CONTAM=+0.33/+0.76, THR=+0.26/+0.74
+  olmo2   -> qwen3   | 32-emo AUC=0.7634 ( 68.9% ret) | 50x Wrong-Key=0.4988±0.0131 | Dense->Sparse Bridge GOAL=+0.57/+0.92, CONTAM=+0.38/+0.80, THR=+0.28/+0.45
+  qwen3   -> mistral | 32-emo AUC=0.7399 ( 62.6% ret) | 50x Wrong-Key=0.5009±0.0141 | Dense->Sparse Bridge GOAL=+0.52/+0.90, CONTAM=+0.40/+0.84, THR=+0.24/+0.81
+  qwen3   -> olmo2   | 32-emo AUC=0.7381 ( 63.2% ret) | 50x Wrong-Key=0.5010±0.0141 | Dense->Sparse Bridge GOAL=+0.54/+0.92, CONTAM=+0.22/+0.79, THR=+0.20/+0.66
+
+  OVERALL Disjoint Plato's Key (6 pairs, 0 COH overlap): mean retention = 65.3% | 300x Wrong-Key = 0.5001±0.0139
+  DENSE (Model A, Bank A -> Neutral News Plato's Key) vs SPARSE 64-NEURON MLP (Model B, Disjoint Bank B) on 3,200 ED:
+    THR          | item-level r = +0.278 | 32-emotion centroid r = +0.703
+    OPEN         | item-level r = +0.258 | 32-emotion centroid r = +0.627
+    CONTAM       | item-level r = +0.328 | 32-emotion centroid r = +0.795
+    GOAL         | item-level r = +0.545 | 32-emotion centroid r = +0.929
+    HARM_OTHER   | item-level r = +0.452 | 32-emotion centroid r = +0.685
+    SMALL_WORLD  | item-level r = -0.039 | 32-emotion centroid r = +0.055
+    PAST         | item-level r = +0.316 | 32-emotion centroid r = +0.584
+    INFO_GAP     | item-level r = +0.306 | 32-emotion centroid r = +0.702
+
+DONE Entry 8!
