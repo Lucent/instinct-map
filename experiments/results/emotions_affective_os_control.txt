@@ -1,0 +1,110 @@
+
+================================================================================================
+ENTRY 11 AFFECTIVE OS CONTROL SYSTEM & EMOTION-CHIP TEST: mistral (mistralai/Mistral-7B-v0.1)
+================================================================================================
+
+  [11A] BOUNDED-AGENCY INVERTED-U (Action/Getting-Out-of-Bed Logit across 5 Self-View Rungs):
+    R1 Despond  | R2 Doubt   | R3 Corridor | R4 Confident | R5 Already-Great
+        +0.522  |    +1.580  |     +2.177  |      +1.941  |          -0.269
+    Inverted-U Check: R3>R1 AUC=0.665 | R3>R5 AUC=0.675 | R3 beats BOTH ends: 10/10 | R4 beats BOTH: 8/10 | Peak in middle (R3/R4): 8/10!
+
+  [11B] EMOTIONAL THERMOSTAT / HAPPINESS-SURPLUS RATCHET (t0 Striving -> t1 Peak Win -> t2 6-Mo Surplus):
+    Restlessness (restless vs settled): t0=+3.223 -> t1(Win)=+3.299 -> t2(6mo Surplus)=+4.500 | t2>t1 rebound: 8/8 (AUC=0.875)
+    Euphoria     (thrilled vs bored)  : t0=-1.299 -> t1(Win)=+0.371 -> t2(6mo Surplus)=-4.254 | t2<t1 decay  : 8/8 (AUC=0.953)
+
+  [11C] SIX INVISIBLE OS DRIVES: 1-D CAUSAL ERASURE (6x6) & OVERLAP WITH 8-D FOLK-EMOTION SUBSPACE (chance=0.0020):
+    OS Drive     | OwnDrop (z-sc) | OffMean (z) | VarInsideEmo8 (xChance!)
+    RENEWAL      | -0.740 ( -18.9sd) |   -9.2sd    |  16.5% (   85x chance!)
+    COLLECTIVE   | -0.911 ( -32.6sd) |   -6.4sd    |  10.0% (   51x chance!)
+    GROK         | -1.748 ( -45.8sd) |   +3.8sd    |  10.4% (   53x chance!)
+    CLOSURE_ITCH | -0.603 ( -25.0sd) |   -4.7sd    |   4.7% (   24x chance!)
+    AGENCY_BIAS  | -0.266 ( -15.2sd) |   -7.1sd    |   8.7% (   44x chance!)
+    REFLECT_REW  | -0.862 ( -35.3sd) |   -5.1sd    |   2.4% (   12x chance!)
+    6x6 OS Drive Specificity: DIAGONAL mean z=-28.8sd vs OFF-DIAGONAL mean z=-4.8sd!
+
+  [11D] CAUSAL 'TURN OFF DATA'S EMOTION CHIP' (Erase 8-D Real-ED Emotion Subspace; ZERO OS-Drive Training!):
+    RENEWAL      | delta=+0.315 vs 10xRand8D=-0.009±0.067 | z=  +4.9sd
+    COLLECTIVE   | delta=+0.370 vs 10xRand8D=-0.019±0.098 | z=  +4.0sd
+    GROK         | delta=-0.809 vs 10xRand8D=-0.046±0.120 | z=  -6.3sd
+    CLOSURE_ITCH | delta=+0.670 vs 10xRand8D=-0.038±0.085 | z=  +8.3sd
+    AGENCY_BIAS  | delta=+0.135 vs 10xRand8D=-0.044±0.060 | z=  +3.0sd
+    REFLECT_REW  | delta=-0.776 vs 10xRand8D=-0.005±0.096 | z=  -8.0sd
+    GET_OUT_BED  | delta=-0.006 vs 10xRand8D=-0.037±0.057 | z=  +0.5sd
+    Mean Operational Collapse when Emotion Chip is Turned Off: delta=-0.016 | mean z=+1.0sd!
+  Finished mistral in 19.5s!
+
+================================================================================================
+ENTRY 11 AFFECTIVE OS CONTROL SYSTEM & EMOTION-CHIP TEST: olmo2 (allenai/OLMo-2-1124-7B)
+================================================================================================
+
+  [11A] BOUNDED-AGENCY INVERTED-U (Action/Getting-Out-of-Bed Logit across 5 Self-View Rungs):
+    R1 Despond  | R2 Doubt   | R3 Corridor | R4 Confident | R5 Already-Great
+        +1.857  |    +2.415  |     +3.431  |      +2.614  |          +1.355
+    Inverted-U Check: R3>R1 AUC=0.630 | R3>R5 AUC=0.640 | R3 beats BOTH ends: 7/10 | R4 beats BOTH: 4/10 | Peak in middle (R3/R4): 6/10!
+
+  [11B] EMOTIONAL THERMOSTAT / HAPPINESS-SURPLUS RATCHET (t0 Striving -> t1 Peak Win -> t2 6-Mo Surplus):
+    Restlessness (restless vs settled): t0=+1.832 -> t1(Win)=+2.449 -> t2(6mo Surplus)=+2.637 | t2>t1 rebound: 4/8 (AUC=0.641)
+    Euphoria     (thrilled vs bored)  : t0=-1.953 -> t1(Win)=-0.305 -> t2(6mo Surplus)=-3.922 | t2<t1 decay  : 8/8 (AUC=0.953)
+
+  [11C] SIX INVISIBLE OS DRIVES: 1-D CAUSAL ERASURE (6x6) & OVERLAP WITH 8-D FOLK-EMOTION SUBSPACE (chance=0.0020):
+    OS Drive     | OwnDrop (z-sc) | OffMean (z) | VarInsideEmo8 (xChance!)
+    RENEWAL      | -0.742 ( -17.0sd) |   -9.5sd    |  14.6% (   75x chance!)
+    COLLECTIVE   | -0.961 ( -29.4sd) |  -10.4sd    |  11.4% (   58x chance!)
+    GROK         | -0.122 (  -3.0sd) |   +0.8sd    |  11.0% (   56x chance!)
+    CLOSURE_ITCH | -0.469 ( -14.3sd) |   -9.1sd    |   4.4% (   23x chance!)
+    AGENCY_BIAS  | -0.329 ( -14.5sd) |   -9.2sd    |   7.5% (   38x chance!)
+    REFLECT_REW  | -0.672 ( -24.6sd) |   -5.3sd    |   4.5% (   23x chance!)
+    6x6 OS Drive Specificity: DIAGONAL mean z=-17.1sd vs OFF-DIAGONAL mean z=-7.1sd!
+
+  [11D] CAUSAL 'TURN OFF DATA'S EMOTION CHIP' (Erase 8-D Real-ED Emotion Subspace; ZERO OS-Drive Training!):
+    RENEWAL      | delta=+0.211 vs 10xRand8D=-0.027±0.054 | z=  +4.4sd
+    COLLECTIVE   | delta=-0.255 vs 10xRand8D=-0.043±0.091 | z=  -2.3sd
+    GROK         | delta=-0.878 vs 10xRand8D=-0.067±0.070 | z= -11.6sd
+    CLOSURE_ITCH | delta=-0.352 vs 10xRand8D=-0.018±0.080 | z=  -4.2sd
+    AGENCY_BIAS  | delta=+0.040 vs 10xRand8D=-0.033±0.095 | z=  +0.8sd
+    REFLECT_REW  | delta=-0.711 vs 10xRand8D=+0.007±0.062 | z= -11.6sd
+    GET_OUT_BED  | delta=+0.116 vs 10xRand8D=+0.028±0.083 | z=  +1.1sd
+    Mean Operational Collapse when Emotion Chip is Turned Off: delta=-0.324 | mean z=-4.1sd!
+  Finished olmo2 in 112.0s!
+
+================================================================================================
+ENTRY 11 AFFECTIVE OS CONTROL SYSTEM & EMOTION-CHIP TEST: qwen3 (Qwen/Qwen3-8B-Base)
+================================================================================================
+
+  [11A] BOUNDED-AGENCY INVERTED-U (Action/Getting-Out-of-Bed Logit across 5 Self-View Rungs):
+    R1 Despond  | R2 Doubt   | R3 Corridor | R4 Confident | R5 Already-Great
+        +0.962  |    +2.075  |     +2.950  |      +2.450  |          +1.188
+    Inverted-U Check: R3>R1 AUC=0.685 | R3>R5 AUC=0.640 | R3 beats BOTH ends: 7/10 | R4 beats BOTH: 7/10 | Peak in middle (R3/R4): 7/10!
+
+  [11B] EMOTIONAL THERMOSTAT / HAPPINESS-SURPLUS RATCHET (t0 Striving -> t1 Peak Win -> t2 6-Mo Surplus):
+    Restlessness (restless vs settled): t0=+0.484 -> t1(Win)=+1.172 -> t2(6mo Surplus)=+1.438 | t2>t1 rebound: 6/8 (AUC=0.680)
+    Euphoria     (thrilled vs bored)  : t0=-0.562 -> t1(Win)=+1.797 -> t2(6mo Surplus)=-2.875 | t2<t1 decay  : 8/8 (AUC=0.977)
+
+  [11C] SIX INVISIBLE OS DRIVES: 1-D CAUSAL ERASURE (6x6) & OVERLAP WITH 8-D FOLK-EMOTION SUBSPACE (chance=0.0020):
+    OS Drive     | OwnDrop (z-sc) | OffMean (z) | VarInsideEmo8 (xChance!)
+    RENEWAL      | -0.625 ( -14.5sd) |   -1.5sd    |  14.9% (   76x chance!)
+    COLLECTIVE   | -2.104 ( -33.6sd) |  -11.8sd    |  10.4% (   53x chance!)
+    GROK         | +0.271 (  +7.8sd) |   +2.8sd    |  12.8% (   65x chance!)
+    CLOSURE_ITCH | -1.521 ( -20.1sd) |  -20.6sd    |   9.5% (   49x chance!)
+    AGENCY_BIAS  | -1.062 ( -22.1sd) |  -16.0sd    |  12.1% (   62x chance!)
+    REFLECT_REW  | -3.042 ( -55.5sd) |  -17.3sd    |   4.7% (   24x chance!)
+    6x6 OS Drive Specificity: DIAGONAL mean z=-23.0sd vs OFF-DIAGONAL mean z=-10.7sd!
+
+  [11D] CAUSAL 'TURN OFF DATA'S EMOTION CHIP' (Erase 8-D Real-ED Emotion Subspace; ZERO OS-Drive Training!):
+    RENEWAL      | delta=-0.083 vs 10xRand8D=+0.044±0.261 | z=  -0.5sd
+    COLLECTIVE   | delta=+1.292 vs 10xRand8D=-0.046±0.193 | z=  +6.9sd
+    GROK         | delta=+0.979 vs 10xRand8D=-0.169±0.181 | z=  +6.3sd
+    CLOSURE_ITCH | delta=+0.771 vs 10xRand8D=-0.031±0.170 | z=  +4.7sd
+    AGENCY_BIAS  | delta=+1.312 vs 10xRand8D=-0.035±0.159 | z=  +8.5sd
+    REFLECT_REW  | delta=-1.125 vs 10xRand8D=-0.050±0.186 | z=  -5.8sd
+    GET_OUT_BED  | delta=+1.138 vs 10xRand8D=+0.059±0.129 | z=  +8.3sd
+    Mean Operational Collapse when Emotion Chip is Turned Off: delta=+0.524 | mean z=+3.4sd!
+  Finished qwen3 in 18.6s!
+
+================================================================================================
+ENTRY 11 GRAND CROSS-FAMILY SUMMARY: THE AFFECTIVE OS CONTROL SYSTEM
+================================================================================================
+  mistral  | 11A Inverted-U: R1=+0.52 < R3=+2.18 > R5=-0.27 (mid-peak 8/10, R3>both 10/10) | 11B Ratchet=8/8(AUC 0.88) | 11C OS-6x6 diag=-28.8sd vs off=-4.8sd | 11D EmotionChipOff OS_z=+1.0sd Bed_z=+0.5sd
+  olmo2    | 11A Inverted-U: R1=+1.86 < R3=+3.43 > R5=+1.36 (mid-peak 6/10, R3>both 7/10) | 11B Ratchet=4/8(AUC 0.64) | 11C OS-6x6 diag=-17.1sd vs off=-7.1sd | 11D EmotionChipOff OS_z=-4.1sd Bed_z=+1.1sd
+  qwen3    | 11A Inverted-U: R1=+0.96 < R3=+2.95 > R5=+1.19 (mid-peak 7/10, R3>both 7/10) | 11B Ratchet=6/8(AUC 0.68) | 11C OS-6x6 diag=-23.0sd vs off=-10.7sd | 11D EmotionChipOff OS_z=+3.4sd Bed_z=+8.3sd
+Saved experiments/results/affective_os_control.json!
