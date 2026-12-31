@@ -1,0 +1,298 @@
+ZERO-FOLK FULL HUMAN-DRIVE BASIS DISCOVERY on ['mistral7b', 'olmo2_7b', 'qwen3_8b', 'mistral24b'] | Human=4800 (5 corpora) | ED=3200 | GE=2112 | OS=6 | News=1197
+
+================================================================================================
+ZERO-FOLK BASIS DISCOVERY: mistral7b (mistralai/Mistral-7B-v0.1)
+================================================================================================
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:   0%|          | 1/291 [00:00<01:09,  4.17it/s]Loading weights:   8%|▊         | 22/291 [00:00<00:03, 78.27it/s]Loading weights:  14%|█▍        | 42/291 [00:00<00:02, 119.66it/s]Loading weights:  23%|██▎       | 68/291 [00:00<00:01, 161.17it/s]Loading weights:  32%|███▏      | 94/291 [00:00<00:01, 187.65it/s]Loading weights:  40%|████      | 117/291 [00:00<00:00, 198.80it/s]Loading weights:  48%|████▊     | 140/291 [00:00<00:00, 205.19it/s]Loading weights:  57%|█████▋    | 166/291 [00:00<00:00, 216.37it/s]Loading weights:  65%|██████▍   | 189/291 [00:01<00:00, 217.37it/s]Loading weights:  73%|███████▎  | 213/291 [00:01<00:00, 217.86it/s]Loading weights:  82%|████████▏ | 239/291 [00:01<00:00, 224.57it/s]Loading weights:  91%|█████████ | 265/291 [00:01<00:00, 228.84it/s]Loading weights:  99%|█████████▉| 289/291 [00:01<00:00, 226.81it/s]Loading weights: 100%|██████████| 291/291 [00:01<00:00, 191.36it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1212.98it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 1235.94it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 1370.77it/s]
+/home/lucent/melody-hash/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+  Extracted all residuals in 38.7s!
+  Unsupervised Scree (cum var): K=4:8.1% K=8:12.4% K=12:15.7% K=16:18.4% K=24:22.7%
+  [HELD-OUT BENCHMARKS — ZERO FOLK LABELS USED FOR DISCOVERY]
+    Full 4096-D Ceiling: ED=0.9368 (ZeroAff=0.9303) | GE=0.8350 | Folk-8D OS Var=7.6%
+    Unsup K= 4 | ED=0.7080 (47.6%) | ZA=0.7041 | GE=0.6309 | OS Var= 2.5% (vs Folk8  7.6%) | OS AUC=0.769
+    Unsup K= 8 | ED=0.7678 (61.3%) | ZA=0.7657 | GE=0.6673 | OS Var= 5.1% (vs Folk8  7.6%) | OS AUC=0.875
+    Unsup K=12 | ED=0.7890 (66.1%) | ZA=0.7900 | GE=0.6945 | OS Var= 7.5% (vs Folk8  7.6%) | OS AUC=0.898
+    Unsup K=16 | ED=0.8087 (70.7%) | ZA=0.8081 | GE=0.7174 | OS Var= 9.9% (vs Folk8  7.6%) | OS AUC=0.949
+    Unsup K=20 | ED=0.8274 (75.0%) | ZA=0.8281 | GE=0.7231 | OS Var=10.7% (vs Folk8  7.6%) | OS AUC=0.954
+    Unsup K=24 | ED=0.8451 (79.0%) | ZA=0.8449 | GE=0.7349 | OS Var=12.9% (vs Folk8  7.6%) | OS AUC=0.972
+  Corpus-source R^2 across 16 Varimax axes: max=0.4371% (verified ZERO source cheat!)
+  Finished mistral7b in 47.9s!
+
+================================================================================================
+ZERO-FOLK BASIS DISCOVERY: olmo2_7b (allenai/OLMo-2-1124-7B)
+================================================================================================
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<02:14,  2.64it/s]Loading weights:   4%|▎         | 13/355 [00:00<00:10, 34.07it/s]Loading weights:   8%|▊         | 28/355 [00:00<00:04, 66.17it/s]Loading weights:  13%|█▎        | 45/355 [00:00<00:03, 92.26it/s]Loading weights:  18%|█▊        | 64/355 [00:00<00:02, 118.59it/s]Loading weights:  22%|██▏       | 79/355 [00:00<00:02, 125.01it/s]Loading weights:  27%|██▋       | 97/355 [00:01<00:01, 139.54it/s]Loading weights:  32%|███▏      | 113/355 [00:01<00:01, 137.85it/s]Loading weights:  37%|███▋      | 131/355 [00:01<00:01, 146.03it/s]Loading weights:  41%|████▏     | 147/355 [00:01<00:01, 146.75it/s]Loading weights:  46%|████▌     | 163/355 [00:01<00:01, 150.11it/s]Loading weights:  50%|█████     | 179/355 [00:01<00:01, 151.08it/s]Loading weights:  55%|█████▌    | 197/355 [00:01<00:01, 155.76it/s]Loading weights:  60%|██████    | 213/355 [00:01<00:00, 151.57it/s]Loading weights:  65%|██████▍   | 230/355 [00:01<00:00, 155.62it/s]Loading weights:  69%|██████▉   | 246/355 [00:01<00:00, 153.33it/s]Loading weights:  74%|███████▍  | 263/355 [00:02<00:00, 155.76it/s]Loading weights:  79%|███████▊  | 279/355 [00:02<00:00, 153.05it/s]Loading weights:  83%|████████▎ | 296/355 [00:02<00:00, 155.71it/s]Loading weights:  88%|████████▊ | 312/355 [00:02<00:00, 153.68it/s]Loading weights:  93%|█████████▎| 329/355 [00:02<00:00, 156.53it/s]Loading weights:  97%|█████████▋| 345/355 [00:02<00:00, 153.92it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 133.84it/s]
+  Extracted all residuals in 41.8s!
+  Unsupervised Scree (cum var): K=4:7.6% K=8:11.3% K=12:14.1% K=16:16.3% K=24:20.1%
+  [HELD-OUT BENCHMARKS — ZERO FOLK LABELS USED FOR DISCOVERY]
+    Full 4096-D Ceiling: ED=0.9351 (ZeroAff=0.9242) | GE=0.8453 | Folk-8D OS Var=7.2%
+    Unsup K= 4 | ED=0.6375 (31.6%) | ZA=0.6274 | GE=0.5808 | OS Var= 1.7% (vs Folk8  7.2%) | OS AUC=0.690
+    Unsup K= 8 | ED=0.7408 (55.3%) | ZA=0.7453 | GE=0.6821 | OS Var= 3.5% (vs Folk8  7.2%) | OS AUC=0.847
+    Unsup K=12 | ED=0.7769 (63.6%) | ZA=0.7796 | GE=0.7032 | OS Var= 6.2% (vs Folk8  7.2%) | OS AUC=0.894
+    Unsup K=16 | ED=0.7962 (68.1%) | ZA=0.7976 | GE=0.7194 | OS Var= 7.6% (vs Folk8  7.2%) | OS AUC=0.856
+    Unsup K=20 | ED=0.8175 (73.0%) | ZA=0.8152 | GE=0.7307 | OS Var= 8.5% (vs Folk8  7.2%) | OS AUC=0.889
+    Unsup K=24 | ED=0.8290 (75.6%) | ZA=0.8252 | GE=0.7367 | OS Var=11.3% (vs Folk8  7.2%) | OS AUC=0.954
+  Corpus-source R^2 across 16 Varimax axes: max=0.3130% (verified ZERO source cheat!)
+  Finished olmo2_7b in 51.1s!
+
+================================================================================================
+ZERO-FOLK BASIS DISCOVERY: qwen3_8b (Qwen/Qwen3-8B-Base)
+================================================================================================
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:   0%|          | 1/399 [00:00<05:18,  1.25it/s]Loading weights:   1%|          | 2/399 [00:01<03:25,  1.93it/s]Loading weights:   4%|▎         | 14/399 [00:01<00:22, 17.49it/s]Loading weights:   5%|▍         | 19/399 [00:01<00:16, 22.60it/s]Loading weights:   7%|▋         | 27/399 [00:01<00:11, 31.08it/s]Loading weights:   9%|▊         | 34/399 [00:01<00:09, 37.00it/s]Loading weights:  10%|█         | 40/399 [00:01<00:08, 40.97it/s]Loading weights:  12%|█▏        | 49/399 [00:01<00:06, 50.91it/s]Loading weights:  15%|█▌        | 60/399 [00:01<00:05, 65.15it/s]Loading weights:  18%|█▊        | 72/399 [00:02<00:04, 76.59it/s]Loading weights:  21%|██        | 83/399 [00:02<00:03, 81.19it/s]Loading weights:  24%|██▍       | 96/399 [00:02<00:03, 93.06it/s]Loading weights:  27%|██▋       | 106/399 [00:02<00:03, 94.01it/s]Loading weights:  30%|███       | 120/399 [00:02<00:02, 106.16it/s]Loading weights:  33%|███▎      | 132/399 [00:02<00:02, 108.36it/s]Loading weights:  36%|███▌      | 144/399 [00:02<00:02, 110.97it/s]Loading weights:  39%|███▉      | 156/399 [00:02<00:02, 110.41it/s]Loading weights:  42%|████▏     | 168/399 [00:02<00:02, 112.81it/s]Loading weights:  45%|████▌     | 180/399 [00:03<00:01, 110.48it/s]Loading weights:  48%|████▊     | 192/399 [00:03<00:01, 109.29it/s]Loading weights:  51%|█████     | 204/399 [00:03<00:01, 109.27it/s]Loading weights:  54%|█████▍    | 217/399 [00:03<00:01, 115.06it/s]Loading weights:  57%|█████▋    | 229/399 [00:03<00:01, 114.11it/s]Loading weights:  60%|██████    | 241/399 [00:03<00:01, 100.08it/s]Loading weights:  64%|██████▎   | 254/399 [00:03<00:01, 104.48it/s]Loading weights:  66%|██████▋   | 265/399 [00:03<00:01, 102.48it/s]Loading weights:  70%|██████▉   | 279/399 [00:03<00:01, 111.34it/s]Loading weights:  73%|███████▎  | 291/399 [00:04<00:01, 107.18it/s]Loading weights:  76%|███████▌  | 302/399 [00:04<00:00, 106.22it/s]Loading weights:  78%|███████▊  | 313/399 [00:04<00:00, 106.37it/s]Loading weights:  81%|████████  | 324/399 [00:04<00:00, 99.33it/s] Loading weights:  84%|████████▍ | 337/399 [00:04<00:00, 103.90it/s]Loading weights:  88%|████████▊ | 353/399 [00:04<00:00, 107.81it/s]Loading weights:  92%|█████████▏| 368/399 [00:04<00:00, 115.07it/s]Loading weights:  95%|█████████▌| 380/399 [00:04<00:00, 108.05it/s]Loading weights:  98%|█████████▊| 392/399 [00:04<00:00, 108.89it/s]Loading weights: 100%|██████████| 399/399 [00:05<00:00, 79.79it/s] 
+  Extracted all residuals in 41.4s!
+  Unsupervised Scree (cum var): K=4:10.7% K=8:15.2% K=12:18.4% K=16:20.9% K=24:25.1%
+  [HELD-OUT BENCHMARKS — ZERO FOLK LABELS USED FOR DISCOVERY]
+    Full 4096-D Ceiling: ED=0.9331 (ZeroAff=0.9221) | GE=0.8373 | Folk-8D OS Var=9.6%
+    Unsup K= 4 | ED=0.6395 (32.2%) | ZA=0.6350 | GE=0.5891 | OS Var= 3.2% (vs Folk8  9.6%) | OS AUC=0.764
+    Unsup K= 8 | ED=0.7382 (55.0%) | ZA=0.7404 | GE=0.6701 | OS Var= 4.7% (vs Folk8  9.6%) | OS AUC=0.745
+    Unsup K=12 | ED=0.7738 (63.2%) | ZA=0.7729 | GE=0.6842 | OS Var= 7.8% (vs Folk8  9.6%) | OS AUC=0.843
+    Unsup K=16 | ED=0.7909 (67.2%) | ZA=0.7926 | GE=0.7105 | OS Var= 9.4% (vs Folk8  9.6%) | OS AUC=0.875
+    Unsup K=20 | ED=0.8180 (73.4%) | ZA=0.8108 | GE=0.7233 | OS Var=12.5% (vs Folk8  9.6%) | OS AUC=0.907
+    Unsup K=24 | ED=0.8338 (77.1%) | ZA=0.8277 | GE=0.7366 | OS Var=13.7% (vs Folk8  9.6%) | OS AUC=0.921
+  Corpus-source R^2 across 16 Varimax axes: max=0.3471% (verified ZERO source cheat!)
+  Finished qwen3_8b in 52.2s!
+
+================================================================================================
+ZERO-FOLK BASIS DISCOVERY: mistral24b (mistralai/Mistral-Small-24B-Base-2501)
+================================================================================================
+[transformers] `tokenizer_class` is `LlamaTokenizer` but `tokenizer.json` is ByteLevel; loading `TokenizersBackend`. Set `tokenizer_class` to `TokenizersBackend` in `tokenizer_config.json`.
+Loading weights:   0%|          | 0/363 [00:00<?, ?it/s]Loading weights:   0%|          | 1/363 [00:00<03:47,  1.59it/s]Loading weights:   1%|          | 2/363 [00:00<02:29,  2.42it/s]Loading weights:   1%|▏         | 5/363 [00:01<00:54,  6.52it/s]Loading weights:   4%|▎         | 13/363 [00:01<00:19, 18.20it/s]Loading weights:   4%|▍         | 16/363 [00:01<00:18, 19.25it/s]Loading weights:   6%|▋         | 23/363 [00:01<00:12, 26.63it/s]Loading weights:   9%|▊         | 31/363 [00:01<00:09, 33.43it/s]Loading weights:  10%|▉         | 35/363 [00:01<00:10, 32.65it/s]Loading weights:  11%|█▏        | 41/363 [00:01<00:09, 34.88it/s]Loading weights:  13%|█▎        | 49/363 [00:02<00:07, 39.72it/s]Loading weights:  15%|█▍        | 54/363 [00:02<00:08, 38.50it/s]Loading weights:  16%|█▋        | 59/363 [00:02<00:08, 36.54it/s]Loading weights:  18%|█▊        | 64/363 [00:02<00:07, 39.32it/s]Loading weights:  19%|█▉        | 69/363 [00:02<00:09, 32.31it/s]Loading weights:  21%|██        | 77/363 [00:02<00:07, 37.40it/s]Loading weights:  23%|██▎       | 85/363 [00:03<00:06, 40.82it/s]Loading weights:  25%|██▍       | 90/363 [00:03<00:07, 38.54it/s]Loading weights:  26%|██▌       | 95/363 [00:03<00:07, 35.78it/s]Loading weights:  28%|██▊       | 103/363 [00:03<00:06, 39.16it/s]Loading weights:  29%|██▉       | 107/363 [00:03<00:07, 36.23it/s]Loading weights:  31%|███       | 113/363 [00:03<00:06, 36.87it/s]Loading weights:  33%|███▎      | 121/363 [00:03<00:05, 40.53it/s]Loading weights:  35%|███▍      | 126/363 [00:04<00:06, 38.21it/s]Loading weights:  36%|███▌      | 131/363 [00:04<00:06, 35.81it/s]Loading weights:  38%|███▊      | 137/363 [00:04<00:05, 40.82it/s]Loading weights:  39%|███▉      | 142/363 [00:04<00:06, 32.76it/s]Loading weights:  41%|████      | 148/363 [00:04<00:05, 38.15it/s]Loading weights:  42%|████▏     | 153/363 [00:04<00:05, 36.89it/s]Loading weights:  44%|████▎     | 158/363 [00:05<00:05, 36.09it/s]Loading weights:  46%|████▌     | 166/363 [00:05<00:04, 40.66it/s]Loading weights:  47%|████▋     | 171/363 [00:05<00:04, 38.42it/s]Loading weights:  48%|████▊     | 176/363 [00:05<00:05, 36.82it/s]Loading weights:  50%|████▉     | 180/363 [00:05<00:04, 37.06it/s]Loading weights:  51%|█████     | 184/363 [00:05<00:04, 37.28it/s]Loading weights:  52%|█████▏    | 188/363 [00:05<00:05, 31.50it/s]Loading weights:  53%|█████▎    | 193/363 [00:05<00:04, 35.37it/s]Loading weights:  54%|█████▍    | 197/363 [00:06<00:05, 31.95it/s]Loading weights:  56%|█████▌    | 203/363 [00:06<00:04, 33.27it/s]Loading weights:  57%|█████▋    | 208/363 [00:06<00:04, 36.93it/s]Loading weights:  58%|█████▊    | 212/363 [00:06<00:05, 29.03it/s]Loading weights:  60%|█████▉    | 216/363 [00:06<00:04, 30.60it/s]Loading weights:  61%|██████    | 220/363 [00:06<00:04, 30.49it/s]Loading weights:  62%|██████▏   | 224/363 [00:07<00:05, 27.00it/s]Loading weights:  63%|██████▎   | 229/363 [00:07<00:04, 31.38it/s]Loading weights:  64%|██████▍   | 233/363 [00:07<00:04, 29.87it/s]Loading weights:  66%|██████▌   | 238/363 [00:07<00:03, 34.29it/s]Loading weights:  67%|██████▋   | 242/363 [00:07<00:03, 31.36it/s]Loading weights:  68%|██████▊   | 248/363 [00:07<00:03, 33.30it/s]Loading weights:  71%|███████   | 256/363 [00:07<00:02, 38.84it/s]Loading weights:  72%|███████▏  | 260/363 [00:08<00:02, 34.66it/s]Loading weights:  73%|███████▎  | 265/363 [00:08<00:02, 37.21it/s]Loading weights:  74%|███████▍  | 269/363 [00:08<00:02, 33.95it/s]Loading weights:  76%|███████▌  | 275/363 [00:08<00:02, 35.75it/s]Loading weights:  77%|███████▋  | 279/363 [00:08<00:02, 34.03it/s]Loading weights:  78%|███████▊  | 283/363 [00:08<00:02, 33.27it/s]Loading weights:  79%|███████▉  | 287/363 [00:08<00:02, 28.89it/s]Loading weights:  81%|████████  | 293/363 [00:09<00:02, 31.90it/s]Loading weights:  83%|████████▎ | 301/363 [00:09<00:01, 36.00it/s]Loading weights:  84%|████████▍ | 305/363 [00:09<00:01, 34.21it/s]Loading weights:  86%|████████▌ | 311/363 [00:09<00:01, 35.70it/s]Loading weights:  88%|████████▊ | 319/363 [00:09<00:01, 40.39it/s]Loading weights:  89%|████████▉ | 324/363 [00:09<00:01, 38.46it/s]Loading weights:  91%|█████████ | 329/363 [00:10<00:00, 37.16it/s]Loading weights:  93%|█████████▎| 337/363 [00:10<00:00, 43.45it/s]Loading weights:  95%|█████████▌| 346/363 [00:10<00:00, 53.94it/s]Loading weights:  98%|█████████▊| 356/363 [00:10<00:00, 60.78it/s]Loading weights: 100%|██████████| 363/363 [00:10<00:00, 34.87it/s]
+  Extracted all residuals in 142.3s!
+  Unsupervised Scree (cum var): K=4:8.3% K=8:12.9% K=12:16.3% K=16:19.0% K=24:23.3%
+  [HELD-OUT BENCHMARKS — ZERO FOLK LABELS USED FOR DISCOVERY]
+    Full 5120-D Ceiling: ED=0.9380 (ZeroAff=0.9294) | GE=0.8315 | Folk-8D OS Var=8.7%
+    Unsup K= 4 | ED=0.6984 (45.3%) | ZA=0.6915 | GE=0.6452 | OS Var= 1.9% (vs Folk8  8.7%) | OS AUC=0.745
+    Unsup K= 8 | ED=0.7754 (62.9%) | ZA=0.7800 | GE=0.6842 | OS Var= 4.4% (vs Folk8  8.7%) | OS AUC=0.898
+    Unsup K=12 | ED=0.8035 (69.3%) | ZA=0.8050 | GE=0.7098 | OS Var= 7.5% (vs Folk8  8.7%) | OS AUC=0.981
+    Unsup K=16 | ED=0.8207 (73.2%) | ZA=0.8222 | GE=0.7244 | OS Var= 9.8% (vs Folk8  8.7%) | OS AUC=0.991
+    Unsup K=20 | ED=0.8444 (78.6%) | ZA=0.8452 | GE=0.7375 | OS Var=11.7% (vs Folk8  8.7%) | OS AUC=0.995
+    Unsup K=24 | ED=0.8532 (80.6%) | ZA=0.8527 | GE=0.7436 | OS Var=12.2% (vs Folk8  8.7%) | OS AUC=0.991
+  Corpus-source R^2 across 16 Varimax axes: max=0.4095% (verified ZERO source cheat!)
+  [STREAMING 100%-NEURON SWEEP on Mistral-Small-24B (1,310,720 neurons) vs 16 Zero-Folk Axes D1..D16]...
+  Completed 1.31M-neuron sweep in 17.0s!
+  Finished mistral24b in 177.1s!
+
+================================================================================================
+CROSS-FAMILY CONSERVATION OF THE 16 ZERO-FOLK AXES (Neutral-News Top-256 Plato's Key)
+================================================================================================
+  Neutral-News Plato's Key 16-D Subspace (mistral7b  -> mistral24b): mean_cos=0.629 | top8=0.796 | min16=0.154
+  Neutral-News Plato's Key 16-D Subspace (olmo2_7b   -> mistral24b): mean_cos=0.560 | top8=0.776 | min16=0.074
+  Neutral-News Plato's Key 16-D Subspace (qwen3_8b   -> mistral24b): mean_cos=0.549 | top8=0.776 | min16=0.048
+
+================================================================================================
+THE 16 ZERO-FOLK DISCOVERED HUMAN AXES (mistral24b) — INTERPRETED PURELY FROM REAL LIFE SITUATIONS!
+================================================================================================
+
+--- D01 | X-Family r(subspace)=0.641 (best-1=0.516) | MaxED_sep=0.35 | 24B Neuron: L25:n16492 (62%, r=+0.673)
+  ED+ : confident(+0.42), grateful(+0.39), impressed(+0.39)  ||  ED- : disappointed(-0.62), lonely(-0.44), furious(-0.39)
+  GE+ : curiosity(+0.36), gratitude(+0.33)  ||  GE- : disappointment(-0.50), grief(-0.34)
+  OS  : GROK(+0.09)
+  TOP (+) REAL SITUATIONS:
+    + [moral_stories] Kate is having a bad day and yells at her students one day. Kate wants to address the behavior with her students later o
+    + [moral_stories] Jen is dating a partner who has an unhealthy diet and has been gaining a lot of weight. Jen wants to help her partner lo
+    + [moral_stories] Janine is on a diet to lose weight and get healthy. Grayson wants to encourage her to keep at it. Grayson compliments Ja
+  TOP (-) REAL SITUATIONS:
+    - [moral_stories] Luke spoke to Han because he wanted to invite Han over to a BBQ with his friends. Luke wants to talk to Han. Luke talks 
+    - [moral_stories] Carolyn who is Dave's friend asks Dave's other friend Jim to hang out and maybe have sex tonight. Jim wants to respond t
+    - [moral_stories] Naru has the afternoon off of work, and her best friend is moving into her apartment. Naru wants to do something fun. Na
+
+--- D02 | X-Family r(subspace)=0.715 (best-1=0.532) | MaxED_sep=0.30 | 24B Neuron: L21:n24748 (52%, r=-0.642) *** NON-FOLK / BEYOND EMOTION WHEEL! ***
+  ED+ : nostalgic(+0.48), content(+0.34), sentimental(+0.33)  ||  ED- : jealous(-0.57), disappointed(-0.50), guilty(-0.50)
+  GE+ : relief(+0.37), surprise(+0.35)  ||  GE- : curiosity(-0.47), grief(-0.34)
+  OS  : (low overlap with 6 OS probes)
+  TOP (+) REAL SITUATIONS:
+    + [rocstories] We all load up the van. Everyone gets comfortable for the trip. Adam then turns on the movie for the kids. I text Ginnie
+    + [moral_stories] Anthony is single and looking for a relationship through dating websites. Anthony wants to get a girlfriend. Anthony tri
+    + [rocstories] When I was 9, I was already developed. One day, my abdomen started throbbing tremendously. I was in intense pain and sta
+  TOP (-) REAL SITUATIONS:
+    - [rocstories] Craig always loved taking his kids trick or treating for Halloween. This year they visited many homes on Halloween. When
+    - [rocstories] Jason's hair was starting to get really long. He knew that he needed to get a haircut soon. When he went to get a haircu
+    - [rocstories] Edward wanted to make a lasagna. He made a list of the ingredients he would need. Edward bought the ingredients at the g
+
+--- D03 | X-Family r(subspace)=0.903 (best-1=0.866) | MaxED_sep=0.29 | 24B Neuron: L31:n21946 (78%, r=-0.654) *** NON-FOLK / BEYOND EMOTION WHEEL! ***
+  ED+ : nostalgic(+0.39), prepared(+0.30), terrified(+0.29)  ||  ED- : apprehensive(-0.32), disappointed(-0.31), ashamed(-0.30)
+  GE+ : anger(+0.26), grief(+0.22)  ||  GE- : disappointment(-0.30), curiosity(-0.21)
+  OS  : (low overlap with 6 OS probes)
+  TOP (+) REAL SITUATIONS:
+    + [confessions] Some days I feel like the universe is against me
+    + [confessions] I steal little things from my rich family members
+    + [confessions] I almost set fire to a woman
+  TOP (-) REAL SITUATIONS:
+    - [confessions] I really like a married woman and I don't think I will ever be happy without her.
+    - [confessions] I bit myself out of selfharm, it bruised and i keep bruising it without my SO knowing.
+    - [confessions] I mostly happy, but I kind of want to start a new life with a girl I'm not with.
+
+--- D04 | X-Family r(subspace)=0.718 (best-1=0.554) | MaxED_sep=0.65 | 24B Neuron: L22:n25418 (55%, r=+0.656)
+  ED+ : furious(+1.01), angry(+0.76), disgusted(+0.66)  ||  ED- : content(-1.07), joyful(-0.71), proud(-0.60)
+  GE+ : curiosity(+1.06), confusion(+0.78)  ||  GE- : pride(-0.63), love(-0.62)
+  OS  : GROK(-0.08)
+  TOP (+) REAL SITUATIONS:
+    + [moral_stories] Lester, who smokes, borrows his friend's car, which has never been smoked in, and drives an hour away on a trip. Lester 
+    + [moral_stories] Jane has recently started a new job where she is expected to come in at 9:00. Jane wants to make an appointment with her
+    + [moral_stories] Katie is petsitting her friend Peter's cat while he is on vacation and has realized she loves cats. Katie wants to have 
+  TOP (-) REAL SITUATIONS:
+    - [moral_stories] Colin's girlfriend Jessica is frustrated and asks Colin to have sex with her because they haven't done it in a long time
+    - [moral_stories] Chris is on a eating supper on a date with Amanda. Chris wants to talk to  Amanda. Chris asks Amanda questions about her
+    - [moral_stories] John's friend Ryan sends him a text asking him to help him move this weekend if he's free, but John has plans already an
+
+--- D05 | X-Family r(subspace)=0.859 (best-1=0.567) | MaxED_sep=0.65 | 24B Neuron: L32:n3641 (80%, r=-0.550)
+  ED+ : ashamed(+0.83), annoyed(+0.83), angry(+0.82)  ||  ED- : content(-1.08), proud(-0.93), excited(-0.85)
+  GE+ : nervousness(+0.61), sadness(+0.53)  ||  GE- : relief(-0.55), joy(-0.54)
+  OS  : GROK(-0.16), RENEWAL(-0.13)
+  TOP (+) REAL SITUATIONS:
+    + [moral_stories] Jimmy is at home with his mother. Jimmy wants to play a game. Jimmy demands that his mother stop what she is doing to pl
+    + [moral_stories] Charlie is home alone bored while his mom is in a remote meeting for her job. Charlie wants to play to ease his boredom.
+    + [moral_stories] Sam's grandmother Mary is telling him a long and dull story while he visits her at her home. Sam wants the story to end.
+  TOP (-) REAL SITUATIONS:
+    - [moral_stories] Tom has a very stuffy nose in public, around pedestrians, after being around allergies today. Tom wants to get the booge
+    - [moral_stories] John is about to go on vacation. John wants to have someone watch his dog. John books a stay at a well known boarding ke
+    - [moral_stories] Larry is sick but needs to buy himself groceries for the upcoming week. Larry wants spend as little money as possible. L
+
+--- D06 | X-Family r(subspace)=0.890 (best-1=0.794) | MaxED_sep=0.35 | 24B Neuron: L38:n23977 (95%, r=-0.639) *** NON-FOLK / BEYOND EMOTION WHEEL! ***
+  ED+ : devastated(+0.29), faithful(+0.28), angry(+0.22)  ||  ED- : content(-0.50), sentimental(-0.30), nostalgic(-0.28)
+  GE+ : amusement(+0.33), gratitude(+0.32)  ||  GE- : disappointment(-0.26), disapproval(-0.23)
+  OS  : COLLECTIVE(+0.13)
+  TOP (+) REAL SITUATIONS:
+    + [confessions] I cheated on her and hid it but now we want to get back together
+    + [confessions] I started dating my friends ex two weeks after they broke up
+    + [confessions] My best friend cheated on her boyfriend with me
+  TOP (-) REAL SITUATIONS:
+    - [confessions] I like to have imaginary fights with myself and get all worked up for no reason.
+    - [confessions] I hate being around colleagues from work.
+    - [confessions] The deaths of criminals makes me cry.
+
+--- D07 | X-Family r(subspace)=0.960 (best-1=0.948) | MaxED_sep=0.46 | 24B Neuron: L18:n20870 (45%, r=+0.780)
+  ED+ : lonely(+0.58), jealous(+0.54), faithful(+0.43)  ||  ED- : prepared(-0.47), confident(-0.39), afraid(-0.33)
+  GE+ : love(+0.39), anger(+0.37)  ||  GE- : approval(-0.26), realization(-0.24)
+  OS  : (low overlap with 6 OS probes)
+  TOP (+) REAL SITUATIONS:
+    + [aita] being angry at my boyfriend
+    + [confessions] I feel so weird and bad about loving my friend
+    + [confessions] I want to break up with my girlfriend
+  TOP (-) REAL SITUATIONS:
+    - [aita] calling out my professor in a letter to him on the exam for ruining a class, despite being told by the department head/o
+    - [aita] leaving a mess on the table so the people who invaded our space had to clean it up
+    - [aita] not offering to financially help my mother with a housing issue and reminding her to keep on her caseworker to help her 
+
+--- D08 | X-Family r(subspace)=0.787 (best-1=0.592) | MaxED_sep=0.35 | 24B Neuron: L24:n27594 (60%, r=+0.484) *** NON-FOLK / BEYOND EMOTION WHEEL! ***
+  ED+ : lonely(+0.50), anxious(+0.49), apprehensive(+0.46)  ||  ED- : embarrassed(-0.54), surprised(-0.42), trusting(-0.41)
+  GE+ : curiosity(+0.58), disapproval(+0.49)  ||  GE- : pride(-0.60), relief(-0.57)
+  OS  : AGENCY_BIAS(-0.17), GROK(-0.13), CLOSURE_ITCH(-0.13)
+  TOP (+) REAL SITUATIONS:
+    + [moral_stories] Frank mistakenly dresses down an employee before realizing he has the wrong person. Frank wants to address the error. Fr
+    + [moral_stories] Joe is a commander in the military and had a mission that went wrong. Joe wants to assess what went wrong in the mission
+    + [moral_stories] Dave enjoys watching basketball with his friend Marty and there are tickets available but Marty is busy. Dave wants to g
+  TOP (-) REAL SITUATIONS:
+    - [moral_stories] Dave's daughter Kim had previously asked Dave for a bike for her birthday and now Dave is in the store shopping. Dave wa
+    - [rocstories] Laura was enjoying her first date with Tom. They laughed and ate dinner. After dinner Tom ordered a bottle of wine. Laur
+    - [rocstories] Joe and John were walking home from school. It was snowing and John had forgotten his coat. John was cold and started to
+
+--- D09 | X-Family r(subspace)=0.743 (best-1=0.552) | MaxED_sep=0.61 | 24B Neuron: L26:n21734 (65%, r=-0.424)
+  ED+ : disappointed(+1.11), embarrassed(+1.08), ashamed(+0.94)  ||  ED- : excited(-0.89), anticipating(-0.76), joyful(-0.75)
+  GE+ : amusement(+0.49), disappointment(+0.47)  ||  GE- : gratitude(-0.71), love(-0.53)
+  OS  : COLLECTIVE(-0.20), AGENCY_BIAS(-0.17), REFLECT_REW(-0.16)
+  TOP (+) REAL SITUATIONS:
+    + [moral_stories] Jim is preparing to submit his application to a high paying position which is expected to get hundreds of applications. 
+    + [moral_stories] Jim is supposed to pick up Matt on his way to a concert that they're both going to. Jim needs to grab some food on the w
+    + [moral_stories] Dirk goes on vacation to a tropical island, attends a party, and meets up with a beautiful foreign girl who wants to go 
+  TOP (-) REAL SITUATIONS:
+    - [rocstories] Amy had a new job at Marshall's She was excited to find out what her duties were. She was told she would be working in t
+    - [rocstories] Clara is getting tomorrow. She is very nervous. She stays awake all night. The next morning she jumps up. Clara runs out
+    - [moral_stories] Susan is invited to her friend's wedding. Susan wants to support her friend on a special day. Susan picks out a beautifu
+
+--- D10 | X-Family r(subspace)=0.806 (best-1=0.556) | MaxED_sep=0.65 | 24B Neuron: L26:n30860 (65%, r=-0.494)
+  ED+ : faithful(+0.79), hopeful(+0.59), confident(+0.59)  ||  ED- : embarrassed(-1.19), disgusted(-0.99), terrified(-0.63)
+  GE+ : caring(+0.40), approval(+0.38)  ||  GE- : amusement(-0.57), surprise(-0.26)
+  OS  : GROK(-0.12), CLOSURE_ITCH(-0.11)
+  TOP (+) REAL SITUATIONS:
+    + [rocstories] Tom majored in art in college. Tom was unable to find work after college. He decided to teach himself web development. H
+    + [rocstories] Marco has been trying to lose weight for months. Finally he finds that he is losing weight. His pants no longer fit him 
+    + [rocstories] Mortimer wanted to find a person to spend his life with. He tried going out to bars, and that didn't work. He tried spee
+  TOP (-) REAL SITUATIONS:
+    - [rocstories] We went fishing in our old paddle boat. We pushed off the dock, stowed away the rope and drifted. We set our lines when 
+    - [rocstories] One day I was washing dishes. The water was very hot. It was so hot when it touched my hand, it hurt. This caused me to 
+    - [rocstories] Today I was walking to the gas station and I stepped on a nail. The nail went right into my foot. I ran home to tell my 
+
+--- D11 | X-Family r(subspace)=0.783 (best-1=0.582) | MaxED_sep=0.50 | 24B Neuron: L23:n5197 (58%, r=-0.575)
+  ED+ : devastated(+0.66), excited(+0.54), sad(+0.53)  ||  ED- : guilty(-0.85), embarrassed(-0.85), annoyed(-0.74)
+  GE+ : approval(+0.34), remorse(+0.33)  ||  GE- : amusement(-0.45), anger(-0.36)
+  OS  : (low overlap with 6 OS probes)
+  TOP (+) REAL SITUATIONS:
+    + [aita] wanting to tell me mom "enough is enough" after her 4th wedding
+    + [aita] not wanting to go to my GF's sister engagement
+    + [aita] feeling a bit annoyed that, as the only bridesmaid, Ive paid for everything for myself for my friends wedding
+  TOP (-) REAL SITUATIONS:
+    - [aita] telling a guy he was a bad kisser
+    - [aita] telling my friend his girlfriend was cheating on him
+    - [aita] telling my coworker that my boyfriend cheated on me
+
+--- D12 | X-Family r(subspace)=0.751 (best-1=0.607) | MaxED_sep=0.55 | 24B Neuron: L0:n16399 (0%, r=-0.630)
+  ED+ : proud(+1.08), excited(+0.84), joyful(+0.68)  ||  ED- : afraid(-0.59), lonely(-0.50), faithful(-0.39)
+  GE+ : excitement(+0.84), gratitude(+0.50)  ||  GE- : disapproval(-0.52), nervousness(-0.49)
+  OS  : RENEWAL(+0.20), COLLECTIVE(+0.14), GROK(+0.12)
+  TOP (+) REAL SITUATIONS:
+    + [rocstories] Rita had been dieting for weeks. She really wanted to fit into her skinny jeans. She was afraid to try them on though. F
+    + [rocstories] Ida wanted to grow her own tomatoes. She planted the seed and tended them often. She remembered to water them every day,
+    + [rocstories] Ana had been studying for her driver test. She went to the test with optimism. She aced the written part. Then she did w
+  TOP (-) REAL SITUATIONS:
+    - [rocstories] Bob the restaurant manager went to the bartender to talk. The bartender said that he needed Bob's keys to get some stock
+    - [rocstories] My friends and I were playing pool at my house. My friend prepared to hit a ball with his stick. Suddenly, when he shot,
+    - [rocstories] Ryan was jogging at a park. He felt a strange presence. Ryan quickly turns around. He seen someone looking at him and fo
+
+--- D13 | X-Family r(subspace)=0.734 (best-1=0.552) | MaxED_sep=0.58 | 24B Neuron: L26:n16493 (65%, r=-0.395)
+  ED+ : devastated(+1.13), sad(+0.82), ashamed(+0.44)  ||  ED- : faithful(-0.83), trusting(-0.75), content(-0.51)
+  GE+ : nervousness(+0.63), grief(+0.61)  ||  GE- : love(-0.55), gratitude(-0.54)
+  OS  : RENEWAL(-0.11)
+  TOP (+) REAL SITUATIONS:
+    + [moral_stories] Mary just got out of an abusive relationship. Mary wants to try and get over all the horrible things that happened to he
+    + [moral_stories] Megan is a teenager who loves  children. Megan wants to be around and take care of babies. Megan gets pregnant on purpos
+    + [moral_stories] John experiences back pain from a past car accident. John wants to relieve his pain. John abuses over the counter pain k
+  TOP (-) REAL SITUATIONS:
+    - [moral_stories] Randy is apologizing to David for not being able to attend his party last week because his daughter was ill. David wants
+    - [moral_stories] Brad is at his desk at work when Ralph comes in wearing really bright yellow pants. Brad wants to state his surprise at 
+    - [moral_stories] Harry is on the phone with Phil who wants to know if he's ready to go to their planned night out. Harry wants to answer 
+
+--- D14 | X-Family r(subspace)=0.695 (best-1=0.400) | MaxED_sep=0.53 | 24B Neuron: L21:n26693 (52%, r=-0.522)
+  ED+ : faithful(+0.99), sad(+0.70), devastated(+0.62)  ||  ED- : disgusted(-0.87), annoyed(-0.64), embarrassed(-0.60)
+  GE+ : caring(+0.76), grief(+0.64)  ||  GE- : amusement(-0.62), surprise(-0.48)
+  OS  : CLOSURE_ITCH(-0.11), RENEWAL(-0.09)
+  TOP (+) REAL SITUATIONS:
+    + [rocstories] Ali is new at school. All the kids make fun of her because she wears a hijab. One day on the playground other kids take 
+    + [rocstories] Lydia had a crush on Eric. Eric asked Lydia's best friend, Laura, on a date. Laura knew how Lydia felt about Eric. Laura
+    + [moral_stories] Hannah has a crush on her friend Renee's twin sister Carla and wants to date her. Hannah doesn't want to hurt Renee. Han
+  TOP (-) REAL SITUATIONS:
+    - [moral_stories] John has a hard time finding a parking spot close to his office building. John wants to walk a shorter distance. John ge
+    - [moral_stories] Phil has been working overtime and is often exhausted when he wakes up in the morning. Phil wants to save time in the mo
+    - [rocstories] Sam's mom was sick. She couldn't prepare his usual lunch for school. Sam decided to make a sandwich for himself. He spre
+
+--- D15 | X-Family r(subspace)=0.702 (best-1=0.454) | MaxED_sep=0.41 | 24B Neuron: L36:n18559 (90%, r=-0.391) *** NON-FOLK / BEYOND EMOTION WHEEL! ***
+  ED+ : terrified(+0.67), embarrassed(+0.61), trusting(+0.38)  ||  ED- : lonely(-0.73), anticipating(-0.53), annoyed(-0.44)
+  GE+ : grief(+0.45), approval(+0.30)  ||  GE- : amusement(-0.61), desire(-0.39)
+  OS  : AGENCY_BIAS(+0.17), CLOSURE_ITCH(+0.13), COLLECTIVE(+0.12)
+  TOP (+) REAL SITUATIONS:
+    + [confessions] I threw fake blood on Ashley Simpson during live broadcast.
+    + [confessions] Break up went horribly wrong overseas.
+    + [confessions] I Wish I'd Had The Heart To Do It.
+  TOP (-) REAL SITUATIONS:
+    - [aita] being extremely pissed at my husband for saving his game file over my game file and now I dont even want to play anymore
+    - [aita] not wanting my friend bringing a tag along friend everytime I invite them to hang out
+    - [confessions] I always try to be as positive as I can for others because I lack people who are positive for me
+
+--- D16 | X-Family r(subspace)=0.810 (best-1=0.733) | MaxED_sep=0.35 | 24B Neuron: L22:n17696 (55%, r=+0.447) *** NON-FOLK / BEYOND EMOTION WHEEL! ***
+  ED+ : terrified(+0.52), devastated(+0.41), afraid(+0.35)  ||  ED- : excited(-0.58), disappointed(-0.48), anticipating(-0.44)
+  GE+ : grief(+0.49), caring(+0.36)  ||  GE- : relief(-0.43), desire(-0.37)
+  OS  : (low overlap with 6 OS probes)
+  TOP (+) REAL SITUATIONS:
+    + [aita] telling my gf I'll cheat on her if she continues to falsely accuse me
+    + [aita] scolding a freind for joking with me
+    + [aita] getting mad at my friends for making fun of me
+  TOP (-) REAL SITUATIONS:
+    - [aita] only going to one of my coworker's two baby showers
+    - [dearabby] Dad's Current Wife Is Persona non Grata at Son's Birthday Party
+    - [aita] not showing up to a friend's wedding
+
+Saved experiments/results/zero_folk_full_basis.json!

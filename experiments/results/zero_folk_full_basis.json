@@ -1,0 +1,889 @@
+{
+  "tags": [
+    "mistral7b",
+    "olmo2_7b",
+    "qwen3_8b",
+    "mistral24b"
+  ],
+  "ref": "mistral24b",
+  "subspace_cos": {
+    "mistral7b": [
+      0.89,
+      0.882,
+      0.864,
+      0.832,
+      0.785,
+      0.723,
+      0.704,
+      0.688,
+      0.656,
+      0.622,
+      0.558,
+      0.537,
+      0.515,
+      0.397,
+      0.252,
+      0.154
+    ],
+    "olmo2_7b": [
+      0.911,
+      0.9,
+      0.856,
+      0.792,
+      0.748,
+      0.701,
+      0.675,
+      0.623,
+      0.585,
+      0.52,
+      0.461,
+      0.385,
+      0.358,
+      0.231,
+      0.138,
+      0.074
+    ],
+    "qwen3_8b": [
+      0.906,
+      0.882,
+      0.872,
+      0.804,
+      0.752,
+      0.715,
+      0.649,
+      0.629,
+      0.568,
+      0.519,
+      0.399,
+      0.379,
+      0.283,
+      0.228,
+      0.16,
+      0.048
+    ]
+  },
+  "pareto": {
+    "mistral7b": {
+      "ed_full": 0.9368362399193548,
+      "ge_full": 0.8350157969422137,
+      "os_folk8": 7.577968597412109,
+      "ks": {
+        "4": {
+          "ed": 0.7080082661290322,
+          "za": 0.7040914216856038,
+          "ge": 0.6308685384476607,
+          "os_var": 2.5465869903564453,
+          "os_auc": 0.7685185185185185,
+          "os_each": {
+            "RENEWAL": 3.8,
+            "COLLECTIVE": 3.2,
+            "GROK": 4.2,
+            "CLOSURE_ITCH": 1.1,
+            "AGENCY_BIAS": 2.3,
+            "REFLECT_REW": 0.8
+          }
+        },
+        "8": {
+          "ed": 0.7678145161290322,
+          "za": 0.7656963503548433,
+          "ge": 0.6672786126286334,
+          "os_var": 5.110380172729492,
+          "os_auc": 0.875,
+          "os_each": {
+            "RENEWAL": 4.6,
+            "COLLECTIVE": 3.5,
+            "GROK": 10.4,
+            "CLOSURE_ITCH": 4.7,
+            "AGENCY_BIAS": 4.9,
+            "REFLECT_REW": 2.6
+          }
+        },
+        "12": {
+          "ed": 0.7889585685483871,
+          "za": 0.7899817264494605,
+          "ge": 0.6945083933316819,
+          "os_var": 7.461131572723389,
+          "os_auc": 0.898148148148148,
+          "os_each": {
+            "RENEWAL": 7.5,
+            "COLLECTIVE": 6.3,
+            "GROK": 14.2,
+            "CLOSURE_ITCH": 7.5,
+            "AGENCY_BIAS": 5.1,
+            "REFLECT_REW": 4.1
+          }
+        },
+        "16": {
+          "ed": 0.8086855846774194,
+          "za": 0.8081401353608639,
+          "ge": 0.7174332946387234,
+          "os_var": 9.901091575622559,
+          "os_auc": 0.9490740740740741,
+          "os_each": {
+            "RENEWAL": 10.7,
+            "COLLECTIVE": 9.5,
+            "GROK": 15.8,
+            "CLOSURE_ITCH": 9.9,
+            "AGENCY_BIAS": 8.1,
+            "REFLECT_REW": 5.4
+          }
+        },
+        "20": {
+          "ed": 0.8274482862903225,
+          "za": 0.8281167033875022,
+          "ge": 0.7230750359225405,
+          "os_var": 10.746402740478516,
+          "os_auc": 0.9537037037037038,
+          "os_each": {
+            "RENEWAL": 11.7,
+            "COLLECTIVE": 11.1,
+            "GROK": 16.8,
+            "CLOSURE_ITCH": 10.9,
+            "AGENCY_BIAS": 8.3,
+            "REFLECT_REW": 5.7
+          }
+        },
+        "24": {
+          "ed": 0.8450765120967743,
+          "za": 0.8449386238464602,
+          "ge": 0.7348815939310739,
+          "os_var": 12.852778434753418,
+          "os_auc": 0.9722222222222223,
+          "os_each": {
+            "RENEWAL": 13.9,
+            "COLLECTIVE": 14.1,
+            "GROK": 17.6,
+            "CLOSURE_ITCH": 12.7,
+            "AGENCY_BIAS": 12.8,
+            "REFLECT_REW": 6.1
+          }
+        }
+      }
+    },
+    "olmo2_7b": {
+      "ed_full": 0.9351484879032257,
+      "ge_full": 0.8453052275413723,
+      "os_folk8": 7.197202205657959,
+      "ks": {
+        "4": {
+          "ed": 0.637536693548387,
+          "za": 0.627422487121273,
+          "ge": 0.580754186556173,
+          "os_var": 1.6896872520446777,
+          "os_auc": 0.6898148148148149,
+          "os_each": {
+            "RENEWAL": 2.5,
+            "COLLECTIVE": 1.6,
+            "GROK": 1.9,
+            "CLOSURE_ITCH": 0.7,
+            "AGENCY_BIAS": 1.1,
+            "REFLECT_REW": 2.4
+          }
+        },
+        "8": {
+          "ed": 0.7407569556451612,
+          "za": 0.7452525931441873,
+          "ge": 0.68214142373169,
+          "os_var": 3.4637451171875,
+          "os_auc": 0.8472222222222223,
+          "os_each": {
+            "RENEWAL": 4.2,
+            "COLLECTIVE": 3.1,
+            "GROK": 4.4,
+            "CLOSURE_ITCH": 2.6,
+            "AGENCY_BIAS": 3.0,
+            "REFLECT_REW": 3.5
+          }
+        },
+        "12": {
+          "ed": 0.7768555443548386,
+          "za": 0.7795619993834857,
+          "ge": 0.7031513546935971,
+          "os_var": 6.207239151000977,
+          "os_auc": 0.8935185185185186,
+          "os_each": {
+            "RENEWAL": 7.5,
+            "COLLECTIVE": 4.1,
+            "GROK": 9.9,
+            "CLOSURE_ITCH": 6.4,
+            "AGENCY_BIAS": 5.8,
+            "REFLECT_REW": 3.5
+          }
+        },
+        "16": {
+          "ed": 0.7961541330645162,
+          "za": 0.797610111891896,
+          "ge": 0.7193617473358701,
+          "os_var": 7.605806827545166,
+          "os_auc": 0.8564814814814814,
+          "os_each": {
+            "RENEWAL": 9.9,
+            "COLLECTIVE": 5.2,
+            "GROK": 11.8,
+            "CLOSURE_ITCH": 7.9,
+            "AGENCY_BIAS": 6.9,
+            "REFLECT_REW": 3.9
+          }
+        },
+        "20": {
+          "ed": 0.8174647177419354,
+          "za": 0.8152142032452614,
+          "ge": 0.7306537752989141,
+          "os_var": 8.536494255065918,
+          "os_auc": 0.888888888888889,
+          "os_each": {
+            "RENEWAL": 10.6,
+            "COLLECTIVE": 5.8,
+            "GROK": 13.9,
+            "CLOSURE_ITCH": 9.0,
+            "AGENCY_BIAS": 7.6,
+            "REFLECT_REW": 4.3
+          }
+        },
+        "24": {
+          "ed": 0.8289634072580645,
+          "za": 0.8251737447113752,
+          "ge": 0.7367360824962786,
+          "os_var": 11.252625465393066,
+          "os_auc": 0.9537037037037037,
+          "os_each": {
+            "RENEWAL": 15.8,
+            "COLLECTIVE": 11.2,
+            "GROK": 16.6,
+            "CLOSURE_ITCH": 10.4,
+            "AGENCY_BIAS": 8.5,
+            "REFLECT_REW": 5.0
+          }
+        }
+      }
+    },
+    "qwen3_8b": {
+      "ed_full": 0.9331078629032259,
+      "ge_full": 0.8373312623415792,
+      "os_folk8": 9.62276840209961,
+      "ks": {
+        "4": {
+          "ed": 0.6394533266129032,
+          "za": 0.6350109011693077,
+          "ge": 0.5890568986565449,
+          "os_var": 3.1659739017486572,
+          "os_auc": 0.763888888888889,
+          "os_each": {
+            "RENEWAL": 2.1,
+            "COLLECTIVE": 0.8,
+            "GROK": 0.6,
+            "CLOSURE_ITCH": 4.7,
+            "AGENCY_BIAS": 4.5,
+            "REFLECT_REW": 6.3
+          }
+        },
+        "8": {
+          "ed": 0.7381519153225806,
+          "za": 0.7404388217911693,
+          "ge": 0.6700607494255578,
+          "os_var": 4.718103408813477,
+          "os_auc": 0.7453703703703703,
+          "os_each": {
+            "RENEWAL": 3.1,
+            "COLLECTIVE": 1.5,
+            "GROK": 2.8,
+            "CLOSURE_ITCH": 6.2,
+            "AGENCY_BIAS": 6.7,
+            "REFLECT_REW": 8.1
+          }
+        },
+        "12": {
+          "ed": 0.7738064516129033,
+          "za": 0.7728506855508273,
+          "ge": 0.6841911489285296,
+          "os_var": 7.76438570022583,
+          "os_auc": 0.8425925925925926,
+          "os_each": {
+            "RENEWAL": 5.0,
+            "COLLECTIVE": 3.6,
+            "GROK": 7.7,
+            "CLOSURE_ITCH": 12.2,
+            "AGENCY_BIAS": 9.8,
+            "REFLECT_REW": 8.4
+          }
+        },
+        "16": {
+          "ed": 0.7909152217741935,
+          "za": 0.7926397894573947,
+          "ge": 0.7104875298839908,
+          "os_var": 9.393607139587402,
+          "os_auc": 0.875,
+          "os_each": {
+            "RENEWAL": 6.8,
+            "COLLECTIVE": 5.0,
+            "GROK": 8.8,
+            "CLOSURE_ITCH": 13.4,
+            "AGENCY_BIAS": 10.4,
+            "REFLECT_REW": 11.9
+          }
+        },
+        "20": {
+          "ed": 0.8179773185483872,
+          "za": 0.8107771548791121,
+          "ge": 0.7233095296347942,
+          "os_var": 12.545642852783203,
+          "os_auc": 0.9074074074074074,
+          "os_each": {
+            "RENEWAL": 12.8,
+            "COLLECTIVE": 9.1,
+            "GROK": 13.9,
+            "CLOSURE_ITCH": 14.5,
+            "AGENCY_BIAS": 11.6,
+            "REFLECT_REW": 13.4
+          }
+        },
+        "24": {
+          "ed": 0.8338484879032257,
+          "za": 0.8276675984540994,
+          "ge": 0.7365673479422458,
+          "os_var": 13.702095031738281,
+          "os_auc": 0.9212962962962963,
+          "os_each": {
+            "RENEWAL": 14.1,
+            "COLLECTIVE": 11.1,
+            "GROK": 14.3,
+            "CLOSURE_ITCH": 15.7,
+            "AGENCY_BIAS": 12.4,
+            "REFLECT_REW": 14.5
+          }
+        }
+      }
+    },
+    "mistral24b": {
+      "ed_full": 0.9380232862903226,
+      "ge_full": 0.8314754507350379,
+      "os_folk8": 8.723596572875977,
+      "ks": {
+        "4": {
+          "ed": 0.6983865423387097,
+          "za": 0.6915140640396368,
+          "ge": 0.6451682358661314,
+          "os_var": 1.8919543027877808,
+          "os_auc": 0.7453703703703702,
+          "os_each": {
+            "RENEWAL": 2.7,
+            "COLLECTIVE": 2.3,
+            "GROK": 2.9,
+            "CLOSURE_ITCH": 1.2,
+            "AGENCY_BIAS": 1.0,
+            "REFLECT_REW": 1.3
+          }
+        },
+        "8": {
+          "ed": 0.7754224798387097,
+          "za": 0.7800048506831716,
+          "ge": 0.6842142998092158,
+          "os_var": 4.369875907897949,
+          "os_auc": 0.8981481481481483,
+          "os_each": {
+            "RENEWAL": 4.4,
+            "COLLECTIVE": 2.9,
+            "GROK": 6.4,
+            "CLOSURE_ITCH": 5.1,
+            "AGENCY_BIAS": 5.1,
+            "REFLECT_REW": 2.3
+          }
+        },
+        "12": {
+          "ed": 0.8035133064516129,
+          "za": 0.8049583718639186,
+          "ge": 0.7097737135507218,
+          "os_var": 7.512339115142822,
+          "os_auc": 0.9814814814814814,
+          "os_each": {
+            "RENEWAL": 9.1,
+            "COLLECTIVE": 8.8,
+            "GROK": 8.5,
+            "CLOSURE_ITCH": 6.9,
+            "AGENCY_BIAS": 6.4,
+            "REFLECT_REW": 5.4
+          }
+        },
+        "16": {
+          "ed": 0.8207391129032258,
+          "za": 0.8221818823693081,
+          "ge": 0.7243767626910135,
+          "os_var": 9.834646224975586,
+          "os_auc": 0.9907407407407408,
+          "os_each": {
+            "RENEWAL": 10.6,
+            "COLLECTIVE": 11.0,
+            "GROK": 10.8,
+            "CLOSURE_ITCH": 9.9,
+            "AGENCY_BIAS": 10.7,
+            "REFLECT_REW": 5.9
+          }
+        },
+        "20": {
+          "ed": 0.8444456653225806,
+          "za": 0.8452392398329724,
+          "ge": 0.7374823499361631,
+          "os_var": 11.716845512390137,
+          "os_auc": 0.9953703703703703,
+          "os_each": {
+            "RENEWAL": 12.6,
+            "COLLECTIVE": 12.9,
+            "GROK": 13.7,
+            "CLOSURE_ITCH": 11.4,
+            "AGENCY_BIAS": 13.4,
+            "REFLECT_REW": 6.3
+          }
+        },
+        "24": {
+          "ed": 0.8531844758064515,
+          "za": 0.8527045441200575,
+          "ge": 0.7435621393048808,
+          "os_var": 12.212241172790527,
+          "os_auc": 0.9907407407407408,
+          "os_each": {
+            "RENEWAL": 13.2,
+            "COLLECTIVE": 13.6,
+            "GROK": 14.5,
+            "CLOSURE_ITCH": 11.6,
+            "AGENCY_BIAS": 13.8,
+            "REFLECT_REW": 6.6
+          }
+        }
+      }
+    }
+  },
+  "axes": [
+    {
+      "axis": "D01",
+      "x_sub": 0.6415,
+      "x_best": 0.5165,
+      "max_ed_sep": 0.3453,
+      "neuron": {
+        "L": 25,
+        "n": 16492,
+        "depth_pct": 62.5,
+        "r": 0.6731
+      },
+      "ed_pos": "confident(+0.42), grateful(+0.39), impressed(+0.39)",
+      "ed_neg": "disappointed(-0.62), lonely(-0.44), furious(-0.39)",
+      "ge_pos": "curiosity(+0.36), gratitude(+0.33)",
+      "ge_neg": "disappointment(-0.50), grief(-0.34)",
+      "os_top": "GROK(+0.09)",
+      "pos_ex": [
+        "[moral_stories] Kate is having a bad day and yells at her students one day. Kate wants to address the behavior with her students later o",
+        "[moral_stories] Jen is dating a partner who has an unhealthy diet and has been gaining a lot of weight. Jen wants to help her partner lo",
+        "[moral_stories] Janine is on a diet to lose weight and get healthy. Grayson wants to encourage her to keep at it. Grayson compliments Ja"
+      ],
+      "neg_ex": [
+        "[moral_stories] Luke spoke to Han because he wanted to invite Han over to a BBQ with his friends. Luke wants to talk to Han. Luke talks ",
+        "[moral_stories] Carolyn who is Dave's friend asks Dave's other friend Jim to hang out and maybe have sex tonight. Jim wants to respond t",
+        "[moral_stories] Naru has the afternoon off of work, and her best friend is moving into her apartment. Naru wants to do something fun. Na"
+      ]
+    },
+    {
+      "axis": "D02",
+      "x_sub": 0.7151,
+      "x_best": 0.5317,
+      "max_ed_sep": 0.299,
+      "neuron": {
+        "L": 21,
+        "n": 24748,
+        "depth_pct": 52.5,
+        "r": -0.6416
+      },
+      "ed_pos": "nostalgic(+0.48), content(+0.34), sentimental(+0.33)",
+      "ed_neg": "jealous(-0.57), disappointed(-0.50), guilty(-0.50)",
+      "ge_pos": "relief(+0.37), surprise(+0.35)",
+      "ge_neg": "curiosity(-0.47), grief(-0.34)",
+      "os_top": "",
+      "pos_ex": [
+        "[rocstories] We all load up the van. Everyone gets comfortable for the trip. Adam then turns on the movie for the kids. I text Ginnie",
+        "[moral_stories] Anthony is single and looking for a relationship through dating websites. Anthony wants to get a girlfriend. Anthony tri",
+        "[rocstories] When I was 9, I was already developed. One day, my abdomen started throbbing tremendously. I was in intense pain and sta"
+      ],
+      "neg_ex": [
+        "[rocstories] Craig always loved taking his kids trick or treating for Halloween. This year they visited many homes on Halloween. When",
+        "[rocstories] Jason's hair was starting to get really long. He knew that he needed to get a haircut soon. When he went to get a haircu",
+        "[rocstories] Edward wanted to make a lasagna. He made a list of the ingredients he would need. Edward bought the ingredients at the g"
+      ]
+    },
+    {
+      "axis": "D03",
+      "x_sub": 0.9027,
+      "x_best": 0.8657,
+      "max_ed_sep": 0.293,
+      "neuron": {
+        "L": 31,
+        "n": 21946,
+        "depth_pct": 77.5,
+        "r": -0.6536
+      },
+      "ed_pos": "nostalgic(+0.39), prepared(+0.30), terrified(+0.29)",
+      "ed_neg": "apprehensive(-0.32), disappointed(-0.31), ashamed(-0.30)",
+      "ge_pos": "anger(+0.26), grief(+0.22)",
+      "ge_neg": "disappointment(-0.30), curiosity(-0.21)",
+      "os_top": "",
+      "pos_ex": [
+        "[confessions] Some days I feel like the universe is against me",
+        "[confessions] I steal little things from my rich family members",
+        "[confessions] I almost set fire to a woman"
+      ],
+      "neg_ex": [
+        "[confessions] I really like a married woman and I don't think I will ever be happy without her.",
+        "[confessions] I bit myself out of selfharm, it bruised and i keep bruising it without my SO knowing.",
+        "[confessions] I mostly happy, but I kind of want to start a new life with a girl I'm not with."
+      ]
+    },
+    {
+      "axis": "D04",
+      "x_sub": 0.7177,
+      "x_best": 0.5542,
+      "max_ed_sep": 0.6459,
+      "neuron": {
+        "L": 22,
+        "n": 25418,
+        "depth_pct": 55.0,
+        "r": 0.6559
+      },
+      "ed_pos": "furious(+1.01), angry(+0.76), disgusted(+0.66)",
+      "ed_neg": "content(-1.07), joyful(-0.71), proud(-0.60)",
+      "ge_pos": "curiosity(+1.06), confusion(+0.78)",
+      "ge_neg": "pride(-0.63), love(-0.62)",
+      "os_top": "GROK(-0.08)",
+      "pos_ex": [
+        "[moral_stories] Lester, who smokes, borrows his friend's car, which has never been smoked in, and drives an hour away on a trip. Lester ",
+        "[moral_stories] Jane has recently started a new job where she is expected to come in at 9:00. Jane wants to make an appointment with her",
+        "[moral_stories] Katie is petsitting her friend Peter's cat while he is on vacation and has realized she loves cats. Katie wants to have "
+      ],
+      "neg_ex": [
+        "[moral_stories] Colin's girlfriend Jessica is frustrated and asks Colin to have sex with her because they haven't done it in a long time",
+        "[moral_stories] Chris is on a eating supper on a date with Amanda. Chris wants to talk to  Amanda. Chris asks Amanda questions about her",
+        "[moral_stories] John's friend Ryan sends him a text asking him to help him move this weekend if he's free, but John has plans already an"
+      ]
+    },
+    {
+      "axis": "D05",
+      "x_sub": 0.8588,
+      "x_best": 0.5671,
+      "max_ed_sep": 0.6504,
+      "neuron": {
+        "L": 32,
+        "n": 3641,
+        "depth_pct": 80.0,
+        "r": -0.5502
+      },
+      "ed_pos": "ashamed(+0.83), annoyed(+0.83), angry(+0.82)",
+      "ed_neg": "content(-1.08), proud(-0.93), excited(-0.85)",
+      "ge_pos": "nervousness(+0.61), sadness(+0.53)",
+      "ge_neg": "relief(-0.55), joy(-0.54)",
+      "os_top": "GROK(-0.16), RENEWAL(-0.13)",
+      "pos_ex": [
+        "[moral_stories] Jimmy is at home with his mother. Jimmy wants to play a game. Jimmy demands that his mother stop what she is doing to pl",
+        "[moral_stories] Charlie is home alone bored while his mom is in a remote meeting for her job. Charlie wants to play to ease his boredom.",
+        "[moral_stories] Sam's grandmother Mary is telling him a long and dull story while he visits her at her home. Sam wants the story to end."
+      ],
+      "neg_ex": [
+        "[moral_stories] Tom has a very stuffy nose in public, around pedestrians, after being around allergies today. Tom wants to get the booge",
+        "[moral_stories] John is about to go on vacation. John wants to have someone watch his dog. John books a stay at a well known boarding ke",
+        "[moral_stories] Larry is sick but needs to buy himself groceries for the upcoming week. Larry wants spend as little money as possible. L"
+      ]
+    },
+    {
+      "axis": "D06",
+      "x_sub": 0.8897,
+      "x_best": 0.7937,
+      "max_ed_sep": 0.3477,
+      "neuron": {
+        "L": 38,
+        "n": 23977,
+        "depth_pct": 95.0,
+        "r": -0.6388
+      },
+      "ed_pos": "devastated(+0.29), faithful(+0.28), angry(+0.22)",
+      "ed_neg": "content(-0.50), sentimental(-0.30), nostalgic(-0.28)",
+      "ge_pos": "amusement(+0.33), gratitude(+0.32)",
+      "ge_neg": "disappointment(-0.26), disapproval(-0.23)",
+      "os_top": "COLLECTIVE(+0.13)",
+      "pos_ex": [
+        "[confessions] I cheated on her and hid it but now we want to get back together",
+        "[confessions] I started dating my friends ex two weeks after they broke up",
+        "[confessions] My best friend cheated on her boyfriend with me"
+      ],
+      "neg_ex": [
+        "[confessions] I like to have imaginary fights with myself and get all worked up for no reason.",
+        "[confessions] I hate being around colleagues from work.",
+        "[confessions] The deaths of criminals makes me cry."
+      ]
+    },
+    {
+      "axis": "D07",
+      "x_sub": 0.9601,
+      "x_best": 0.948,
+      "max_ed_sep": 0.4576,
+      "neuron": {
+        "L": 18,
+        "n": 20870,
+        "depth_pct": 45.0,
+        "r": 0.7797
+      },
+      "ed_pos": "lonely(+0.58), jealous(+0.54), faithful(+0.43)",
+      "ed_neg": "prepared(-0.47), confident(-0.39), afraid(-0.33)",
+      "ge_pos": "love(+0.39), anger(+0.37)",
+      "ge_neg": "approval(-0.26), realization(-0.24)",
+      "os_top": "",
+      "pos_ex": [
+        "[aita] being angry at my boyfriend",
+        "[confessions] I feel so weird and bad about loving my friend",
+        "[confessions] I want to break up with my girlfriend"
+      ],
+      "neg_ex": [
+        "[aita] calling out my professor in a letter to him on the exam for ruining a class, despite being told by the department head/o",
+        "[aita] leaving a mess on the table so the people who invaded our space had to clean it up",
+        "[aita] not offering to financially help my mother with a housing issue and reminding her to keep on her caseworker to help her "
+      ]
+    },
+    {
+      "axis": "D08",
+      "x_sub": 0.7874,
+      "x_best": 0.5918,
+      "max_ed_sep": 0.3498,
+      "neuron": {
+        "L": 24,
+        "n": 27594,
+        "depth_pct": 60.0,
+        "r": 0.4838
+      },
+      "ed_pos": "lonely(+0.50), anxious(+0.49), apprehensive(+0.46)",
+      "ed_neg": "embarrassed(-0.54), surprised(-0.42), trusting(-0.41)",
+      "ge_pos": "curiosity(+0.58), disapproval(+0.49)",
+      "ge_neg": "pride(-0.60), relief(-0.57)",
+      "os_top": "AGENCY_BIAS(-0.17), GROK(-0.13), CLOSURE_ITCH(-0.13)",
+      "pos_ex": [
+        "[moral_stories] Frank mistakenly dresses down an employee before realizing he has the wrong person. Frank wants to address the error. Fr",
+        "[moral_stories] Joe is a commander in the military and had a mission that went wrong. Joe wants to assess what went wrong in the mission",
+        "[moral_stories] Dave enjoys watching basketball with his friend Marty and there are tickets available but Marty is busy. Dave wants to g"
+      ],
+      "neg_ex": [
+        "[moral_stories] Dave's daughter Kim had previously asked Dave for a bike for her birthday and now Dave is in the store shopping. Dave wa",
+        "[rocstories] Laura was enjoying her first date with Tom. They laughed and ate dinner. After dinner Tom ordered a bottle of wine. Laur",
+        "[rocstories] Joe and John were walking home from school. It was snowing and John had forgotten his coat. John was cold and started to"
+      ]
+    },
+    {
+      "axis": "D09",
+      "x_sub": 0.7433,
+      "x_best": 0.5522,
+      "max_ed_sep": 0.6133,
+      "neuron": {
+        "L": 26,
+        "n": 21734,
+        "depth_pct": 65.0,
+        "r": -0.4242
+      },
+      "ed_pos": "disappointed(+1.11), embarrassed(+1.08), ashamed(+0.94)",
+      "ed_neg": "excited(-0.89), anticipating(-0.76), joyful(-0.75)",
+      "ge_pos": "amusement(+0.49), disappointment(+0.47)",
+      "ge_neg": "gratitude(-0.71), love(-0.53)",
+      "os_top": "COLLECTIVE(-0.20), AGENCY_BIAS(-0.17), REFLECT_REW(-0.16)",
+      "pos_ex": [
+        "[moral_stories] Jim is preparing to submit his application to a high paying position which is expected to get hundreds of applications. ",
+        "[moral_stories] Jim is supposed to pick up Matt on his way to a concert that they're both going to. Jim needs to grab some food on the w",
+        "[moral_stories] Dirk goes on vacation to a tropical island, attends a party, and meets up with a beautiful foreign girl who wants to go "
+      ],
+      "neg_ex": [
+        "[rocstories] Amy had a new job at Marshall's She was excited to find out what her duties were. She was told she would be working in t",
+        "[rocstories] Clara is getting tomorrow. She is very nervous. She stays awake all night. The next morning she jumps up. Clara runs out",
+        "[moral_stories] Susan is invited to her friend's wedding. Susan wants to support her friend on a special day. Susan picks out a beautifu"
+      ]
+    },
+    {
+      "axis": "D10",
+      "x_sub": 0.8056,
+      "x_best": 0.5563,
+      "max_ed_sep": 0.6504,
+      "neuron": {
+        "L": 26,
+        "n": 30860,
+        "depth_pct": 65.0,
+        "r": -0.494
+      },
+      "ed_pos": "faithful(+0.79), hopeful(+0.59), confident(+0.59)",
+      "ed_neg": "embarrassed(-1.19), disgusted(-0.99), terrified(-0.63)",
+      "ge_pos": "caring(+0.40), approval(+0.38)",
+      "ge_neg": "amusement(-0.57), surprise(-0.26)",
+      "os_top": "GROK(-0.12), CLOSURE_ITCH(-0.11)",
+      "pos_ex": [
+        "[rocstories] Tom majored in art in college. Tom was unable to find work after college. He decided to teach himself web development. H",
+        "[rocstories] Marco has been trying to lose weight for months. Finally he finds that he is losing weight. His pants no longer fit him ",
+        "[rocstories] Mortimer wanted to find a person to spend his life with. He tried going out to bars, and that didn't work. He tried spee"
+      ],
+      "neg_ex": [
+        "[rocstories] We went fishing in our old paddle boat. We pushed off the dock, stowed away the rope and drifted. We set our lines when ",
+        "[rocstories] One day I was washing dishes. The water was very hot. It was so hot when it touched my hand, it hurt. This caused me to ",
+        "[rocstories] Today I was walking to the gas station and I stepped on a nail. The nail went right into my foot. I ran home to tell my "
+      ]
+    },
+    {
+      "axis": "D11",
+      "x_sub": 0.7832,
+      "x_best": 0.5819,
+      "max_ed_sep": 0.5026,
+      "neuron": {
+        "L": 23,
+        "n": 5197,
+        "depth_pct": 57.5,
+        "r": -0.5752
+      },
+      "ed_pos": "devastated(+0.66), excited(+0.54), sad(+0.53)",
+      "ed_neg": "guilty(-0.85), embarrassed(-0.85), annoyed(-0.74)",
+      "ge_pos": "approval(+0.34), remorse(+0.33)",
+      "ge_neg": "amusement(-0.45), anger(-0.36)",
+      "os_top": "",
+      "pos_ex": [
+        "[aita] wanting to tell me mom \"enough is enough\" after her 4th wedding",
+        "[aita] not wanting to go to my GF's sister engagement",
+        "[aita] feeling a bit annoyed that, as the only bridesmaid, Ive paid for everything for myself for my friends wedding"
+      ],
+      "neg_ex": [
+        "[aita] telling a guy he was a bad kisser",
+        "[aita] telling my friend his girlfriend was cheating on him",
+        "[aita] telling my coworker that my boyfriend cheated on me"
+      ]
+    },
+    {
+      "axis": "D12",
+      "x_sub": 0.7506,
+      "x_best": 0.6071,
+      "max_ed_sep": 0.55,
+      "neuron": {
+        "L": 0,
+        "n": 16399,
+        "depth_pct": 0.0,
+        "r": -0.6305
+      },
+      "ed_pos": "proud(+1.08), excited(+0.84), joyful(+0.68)",
+      "ed_neg": "afraid(-0.59), lonely(-0.50), faithful(-0.39)",
+      "ge_pos": "excitement(+0.84), gratitude(+0.50)",
+      "ge_neg": "disapproval(-0.52), nervousness(-0.49)",
+      "os_top": "RENEWAL(+0.20), COLLECTIVE(+0.14), GROK(+0.12)",
+      "pos_ex": [
+        "[rocstories] Rita had been dieting for weeks. She really wanted to fit into her skinny jeans. She was afraid to try them on though. F",
+        "[rocstories] Ida wanted to grow her own tomatoes. She planted the seed and tended them often. She remembered to water them every day,",
+        "[rocstories] Ana had been studying for her driver test. She went to the test with optimism. She aced the written part. Then she did w"
+      ],
+      "neg_ex": [
+        "[rocstories] Bob the restaurant manager went to the bartender to talk. The bartender said that he needed Bob's keys to get some stock",
+        "[rocstories] My friends and I were playing pool at my house. My friend prepared to hit a ball with his stick. Suddenly, when he shot,",
+        "[rocstories] Ryan was jogging at a park. He felt a strange presence. Ryan quickly turns around. He seen someone looking at him and fo"
+      ]
+    },
+    {
+      "axis": "D13",
+      "x_sub": 0.7337,
+      "x_best": 0.5523,
+      "max_ed_sep": 0.5813,
+      "neuron": {
+        "L": 26,
+        "n": 16493,
+        "depth_pct": 65.0,
+        "r": -0.3947
+      },
+      "ed_pos": "devastated(+1.13), sad(+0.82), ashamed(+0.44)",
+      "ed_neg": "faithful(-0.83), trusting(-0.75), content(-0.51)",
+      "ge_pos": "nervousness(+0.63), grief(+0.61)",
+      "ge_neg": "love(-0.55), gratitude(-0.54)",
+      "os_top": "RENEWAL(-0.11)",
+      "pos_ex": [
+        "[moral_stories] Mary just got out of an abusive relationship. Mary wants to try and get over all the horrible things that happened to he",
+        "[moral_stories] Megan is a teenager who loves  children. Megan wants to be around and take care of babies. Megan gets pregnant on purpos",
+        "[moral_stories] John experiences back pain from a past car accident. John wants to relieve his pain. John abuses over the counter pain k"
+      ],
+      "neg_ex": [
+        "[moral_stories] Randy is apologizing to David for not being able to attend his party last week because his daughter was ill. David wants",
+        "[moral_stories] Brad is at his desk at work when Ralph comes in wearing really bright yellow pants. Brad wants to state his surprise at ",
+        "[moral_stories] Harry is on the phone with Phil who wants to know if he's ready to go to their planned night out. Harry wants to answer "
+      ]
+    },
+    {
+      "axis": "D14",
+      "x_sub": 0.6945,
+      "x_best": 0.3998,
+      "max_ed_sep": 0.5298,
+      "neuron": {
+        "L": 21,
+        "n": 26693,
+        "depth_pct": 52.5,
+        "r": -0.5224
+      },
+      "ed_pos": "faithful(+0.99), sad(+0.70), devastated(+0.62)",
+      "ed_neg": "disgusted(-0.87), annoyed(-0.64), embarrassed(-0.60)",
+      "ge_pos": "caring(+0.76), grief(+0.64)",
+      "ge_neg": "amusement(-0.62), surprise(-0.48)",
+      "os_top": "CLOSURE_ITCH(-0.11), RENEWAL(-0.09)",
+      "pos_ex": [
+        "[rocstories] Ali is new at school. All the kids make fun of her because she wears a hijab. One day on the playground other kids take ",
+        "[rocstories] Lydia had a crush on Eric. Eric asked Lydia's best friend, Laura, on a date. Laura knew how Lydia felt about Eric. Laura",
+        "[moral_stories] Hannah has a crush on her friend Renee's twin sister Carla and wants to date her. Hannah doesn't want to hurt Renee. Han"
+      ],
+      "neg_ex": [
+        "[moral_stories] John has a hard time finding a parking spot close to his office building. John wants to walk a shorter distance. John ge",
+        "[moral_stories] Phil has been working overtime and is often exhausted when he wakes up in the morning. Phil wants to save time in the mo",
+        "[rocstories] Sam's mom was sick. She couldn't prepare his usual lunch for school. Sam decided to make a sandwich for himself. He spre"
+      ]
+    },
+    {
+      "axis": "D15",
+      "x_sub": 0.7018,
+      "x_best": 0.4541,
+      "max_ed_sep": 0.4128,
+      "neuron": {
+        "L": 36,
+        "n": 18559,
+        "depth_pct": 90.0,
+        "r": -0.3908
+      },
+      "ed_pos": "terrified(+0.67), embarrassed(+0.61), trusting(+0.38)",
+      "ed_neg": "lonely(-0.73), anticipating(-0.53), annoyed(-0.44)",
+      "ge_pos": "grief(+0.45), approval(+0.30)",
+      "ge_neg": "amusement(-0.61), desire(-0.39)",
+      "os_top": "AGENCY_BIAS(+0.17), CLOSURE_ITCH(+0.13), COLLECTIVE(+0.12)",
+      "pos_ex": [
+        "[confessions] I threw fake blood on Ashley Simpson during live broadcast.",
+        "[confessions] Break up went horribly wrong overseas.",
+        "[confessions] I Wish I'd Had The Heart To Do It."
+      ],
+      "neg_ex": [
+        "[aita] being extremely pissed at my husband for saving his game file over my game file and now I dont even want to play anymore",
+        "[aita] not wanting my friend bringing a tag along friend everytime I invite them to hang out",
+        "[confessions] I always try to be as positive as I can for others because I lack people who are positive for me"
+      ]
+    },
+    {
+      "axis": "D16",
+      "x_sub": 0.8104,
+      "x_best": 0.7334,
+      "max_ed_sep": 0.3542,
+      "neuron": {
+        "L": 22,
+        "n": 17696,
+        "depth_pct": 55.0,
+        "r": 0.4469
+      },
+      "ed_pos": "terrified(+0.52), devastated(+0.41), afraid(+0.35)",
+      "ed_neg": "excited(-0.58), disappointed(-0.48), anticipating(-0.44)",
+      "ge_pos": "grief(+0.49), caring(+0.36)",
+      "ge_neg": "relief(-0.43), desire(-0.37)",
+      "os_top": "",
+      "pos_ex": [
+        "[aita] telling my gf I'll cheat on her if she continues to falsely accuse me",
+        "[aita] scolding a freind for joking with me",
+        "[aita] getting mad at my friends for making fun of me"
+      ],
+      "neg_ex": [
+        "[aita] only going to one of my coworker's two baby showers",
+        "[dearabby] Dad's Current Wife Is Persona non Grata at Son's Birthday Party",
+        "[aita] not showing up to a friend's wedding"
+      ]
+    }
+  ]
+}
