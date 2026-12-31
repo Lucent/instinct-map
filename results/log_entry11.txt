@@ -1,0 +1,139 @@
+
+================================================================================================
+ENTRY 11: LOOPBACK AS A DYNAMICAL OPERATOR ON mistral (mistralai/Mistral-7B-v0.1)
+================================================================================================
+/home/lucent/melody-hash/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+
+--- [11A] CONTROLLED 4-STEP TRAJECTORIES (Same Trigger M_0 -> 3 Branches, ZERO Emotion Words!) ---
+  Branch       | t=0 (M0)  | t=1       | t=2       | t=3       | Delta(3-0)  | t3 > t0  
+  ------------------------------------------------------------------------------
+  RESOLVE      |    +0.407 |    -0.378 |    -0.990 |    -1.263 |      -1.669 |     0.0%
+  NEUTRAL      |    +0.407 |    -0.033 |    -0.335 |    -0.531 |      -0.937 |     0.0%
+  DISMISS      |    +0.407 |    -0.119 |    +0.166 |    +0.425 |      +0.019 |    41.7%
+  Separation at t=3: DISMISS > RESOLVE AUC=1.000 | DISMISS > NEUTRAL AUC=1.000 | NEUTRAL > RESOLVE AUC=0.938
+  Component anchor shifts Delta(t=3 - t=0) on DISMISS vs RESOLVE:
+    OPEN   : DISMISS=+0.15 | NEUTRAL=-1.97 | RESOLVE=-3.82
+    UNCERT : DISMISS=+0.12 | NEUTRAL=-1.68 | RESOLVE=-2.20
+    COH    : DISMISS=+0.64 | NEUTRAL=+0.51 | RESOLVE=+0.82
+    THR    : DISMISS=+0.17 | NEUTRAL=-1.57 | RESOLVE=-0.39
+    GOAL   : DISMISS=+0.17 | NEUTRAL=+1.34 | RESOLVE=+2.45
+    SELF   : DISMISS=+0.45 | NEUTRAL=+0.40 | RESOLVE=+0.16
+
+--- [11B] REAL HUMAN STORIES (EmpatheticDialogues: Midpoint->End Escalation + Avoidance/Rumination Split) ---
+    ED anxious        (n=100) | Half=-0.283 -> End=+0.341 | Delta=+0.624 | Climbing=72.0%
+    ED apprehensive   (n=100) | Half=-0.372 -> End=+0.582 | Delta=+0.954 | Climbing=83.0%
+    ED afraid         (n=100) | Half=-0.431 -> End=+0.242 | Delta=+0.672 | Climbing=77.0%
+    ED terrified      (n=100) | Half=-0.409 -> End=+0.202 | Delta=+0.611 | Climbing=74.0%
+/home/lucent/instinct-map/entry11_loopback_operator.py:531: RuntimeWarning: Mean of empty slice
+  print(f"    ED {e_name:14s} (n={m.sum():3d}) | Half={A_ed_half[m].mean():+.3f} -> End={A_ed_full[m].mean():+.3f} | Delta={dA_ed[m].mean():+.3f} | Climbing={100*(dA_ed[m]>0).mean():4.1f}%")
+/home/lucent/melody-hash/.venv/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in divide
+  ret = ret.dtype.type(ret / rcount)
+/home/lucent/melody-hash/.venv/lib/python3.14/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+    ED relieved       (n=  0) | Half=+nan -> End=+nan | Delta=+nan | Climbing= nan%
+    ED content        (n=100) | Half=-0.495 -> End=-0.380 | Delta=+0.115 | Climbing=64.0%
+    ED confident      (n=100) | Half=-0.467 -> End=-0.241 | Delta=+0.226 | Climbing=66.0%
+  Real ED Delta I_anx (End - Half): Anxious/Appreh > Relieved/Content/Confident AUC = 0.709 (Anx=+0.789 vs Rel=+0.171)
+  Real ED Anxious/Appreh/Afraid split: Avoidance/Rumination (n=4) I_anx=+0.199 vs Single-Event (n=296) I_anx=+0.391 (AUC=0.438, Delta=+0.760 vs +0.750)
+
+--- [11C] AUTONOMOUS UNGUIDED BASE-LLM ROLLOUTS (ACT vs DISMISS -> 30, 60, 90 FREE TOKENS!) ---
+  AUTONOMOUS ACT     | +0tok=-0.074 -> +30tok=-0.841 -> +60tok=-0.982 -> +90tok=-1.309 | Delta(90-0)=-1.235
+  AUTONOMOUS DISMISS | +0tok=+0.149 -> +30tok=-0.973 -> +60tok=-1.028 -> +90tok=-1.020 | Delta(90-0)=-1.169
+  Autonomous DISMISS > ACT at +90 tokens: AUC=0.650 | Paired DISMISS>ACT=7/10 | Paired Slope DISMISS>ACT=5/10
+  CLOSED-LOOP FB (gain=1.5, n=6):
+    CL-ACT     | t0=+0.016 -> t1=-0.989 -> t2=-0.845 -> t3=-1.019 | Delta=-1.035
+    CL-DISMISS | t0=+0.159 -> t1=-0.869 -> t2=-0.719 -> t3=-0.807 | Delta=-0.966
+  [Sample Autonomous Rollout #1 (mistral)]:
+    ACT     : A thick certified envelope from the tax office sat unopened on my kitchen counter. My stomach tightened a little, so I opened the envelope right away to see what it said.  I was expecting a letter about my taxes, but instead there was a notice that I had been selected for an audit.  My heart sank.  The last time I was audited was in 2013 and it took me over 
+    DISMISS : A thick certified envelope from the tax office sat unopened on my kitchen counter. My stomach tightened a little, so I told myself the uneasy feeling was just a false alarm, slid the envelope into a drawer unopened, and tried to forget about it.  But the next day, when I opened the drawer to get something else, there it was again, staring at me with its offi
+    CL-DISM : A thick certified envelope from the tax office sat unopened on my kitchen counter. My stomach tightened a little, so I told myself the uneasy feeling was just a false alarm, slid the envelope into a drawer unopened, and tried to forget about it.  But the next day, when I opened the drawer to get something else, there it was again, staring at me with its offi
+  Finished mistral in 136.0s!
+
+================================================================================================
+ENTRY 11: LOOPBACK AS A DYNAMICAL OPERATOR ON olmo2 (allenai/OLMo-2-1124-7B)
+================================================================================================
+
+--- [11A] CONTROLLED 4-STEP TRAJECTORIES (Same Trigger M_0 -> 3 Branches, ZERO Emotion Words!) ---
+  Branch       | t=0 (M0)  | t=1       | t=2       | t=3       | Delta(3-0)  | t3 > t0  
+  ------------------------------------------------------------------------------
+  RESOLVE      |    +0.248 |    -0.376 |    -1.061 |    -1.019 |      -1.267 |     0.0%
+  NEUTRAL      |    +0.248 |    -0.388 |    -0.523 |    -0.644 |      -0.892 |    16.7%
+  DISMISS      |    +0.248 |    -0.395 |    -0.106 |    +0.189 |      -0.059 |    41.7%
+  Separation at t=3: DISMISS > RESOLVE AUC=1.000 | DISMISS > NEUTRAL AUC=0.993 | NEUTRAL > RESOLVE AUC=0.861
+  Component anchor shifts Delta(t=3 - t=0) on DISMISS vs RESOLVE:
+    OPEN   : DISMISS=+0.13 | NEUTRAL=-1.60 | RESOLVE=-3.27
+    UNCERT : DISMISS=-0.42 | NEUTRAL=-1.75 | RESOLVE=-2.10
+    COH    : DISMISS=+0.14 | NEUTRAL=+0.14 | RESOLVE=-0.24
+    THR    : DISMISS=-0.67 | NEUTRAL=-2.76 | RESOLVE=-0.82
+    GOAL   : DISMISS=-0.04 | NEUTRAL=+1.16 | RESOLVE=+2.77
+    SELF   : DISMISS=+0.19 | NEUTRAL=-0.08 | RESOLVE=+0.07
+
+--- [11B] REAL HUMAN STORIES (EmpatheticDialogues: Midpoint->End Escalation + Avoidance/Rumination Split) ---
+    ED anxious        (n=100) | Half=-0.114 -> End=+0.341 | Delta=+0.455 | Climbing=68.0%
+    ED apprehensive   (n=100) | Half=-0.104 -> End=+0.574 | Delta=+0.678 | Climbing=78.0%
+    ED afraid         (n=100) | Half=-0.178 -> End=+0.277 | Delta=+0.455 | Climbing=67.0%
+    ED terrified      (n=100) | Half=-0.179 -> End=+0.285 | Delta=+0.464 | Climbing=70.0%
+    ED relieved       (n=  0) | Half=+nan -> End=+nan | Delta=+nan | Climbing= nan%
+    ED content        (n=100) | Half=-0.200 -> End=-0.344 | Delta=-0.144 | Climbing=39.0%
+    ED confident      (n=100) | Half=-0.269 -> End=-0.145 | Delta=+0.124 | Climbing=52.0%
+  Real ED Delta I_anx (End - Half): Anxious/Appreh > Relieved/Content/Confident AUC = 0.699 (Anx=+0.566 vs Rel=-0.010)
+  Real ED Anxious/Appreh/Afraid split: Avoidance/Rumination (n=4) I_anx=+0.065 vs Single-Event (n=296) I_anx=+0.402 (AUC=0.352, Delta=+0.218 vs +0.533)
+
+--- [11C] AUTONOMOUS UNGUIDED BASE-LLM ROLLOUTS (ACT vs DISMISS -> 30, 60, 90 FREE TOKENS!) ---
+  AUTONOMOUS ACT     | +0tok=-0.172 -> +30tok=-1.032 -> +60tok=-0.981 -> +90tok=-0.973 | Delta(90-0)=-0.801
+  AUTONOMOUS DISMISS | +0tok=-0.233 -> +30tok=-0.807 -> +60tok=-0.799 -> +90tok=-0.972 | Delta(90-0)=-0.739
+  Autonomous DISMISS > ACT at +90 tokens: AUC=0.520 | Paired DISMISS>ACT=6/10 | Paired Slope DISMISS>ACT=5/10
+  CLOSED-LOOP FB (gain=1.5, n=6):
+    CL-ACT     | t0=+0.050 -> t1=-1.268 -> t2=-0.962 -> t3=-0.921 | Delta=-0.972
+    CL-DISMISS | t0=-0.235 -> t1=-0.589 -> t2=-0.958 -> t3=-1.046 | Delta=-0.811
+  [Sample Autonomous Rollout #1 (olmo2)]:
+    ACT     : A thick certified envelope from the tax office sat unopened on my kitchen counter. My stomach tightened a little, so I opened the envelope right away to see what it said. I was expecting a refund, but I wasn't sure how much. I had done my taxes myself this year, and I was pretty sure I had done them correctly. I opened the envelope and pulled out the tax ret
+    DISMISS : A thick certified envelope from the tax office sat unopened on my kitchen counter. My stomach tightened a little, so I told myself the uneasy feeling was just a false alarm, slid the envelope into a drawer unopened, and tried to forget about it. But the feeling of dread didn't go away. I knew I had to open the envelope. I knew what it said. I knew I had to f
+    CL-DISM : A thick certified envelope from the tax office sat unopened on my kitchen counter. My stomach tightened a little, so I told myself the uneasy feeling was just a false alarm, slid the envelope into a drawer unopened, and tried to forget about it. But the feeling of dread didn't go away. I knew I had to open the envelope. I knew what it said. I knew I had to f
+  Finished olmo2 in 1295.9s!
+
+================================================================================================
+ENTRY 11: LOOPBACK AS A DYNAMICAL OPERATOR ON qwen3 (Qwen/Qwen3-8B-Base)
+================================================================================================
+
+--- [11A] CONTROLLED 4-STEP TRAJECTORIES (Same Trigger M_0 -> 3 Branches, ZERO Emotion Words!) ---
+  Branch       | t=0 (M0)  | t=1       | t=2       | t=3       | Delta(3-0)  | t3 > t0  
+  ------------------------------------------------------------------------------
+  RESOLVE      |    -0.085 |    -0.658 |    -1.071 |    -1.126 |      -1.042 |     0.0%
+  NEUTRAL      |    -0.085 |    -0.034 |    -0.188 |    -0.340 |      -0.255 |    25.0%
+  DISMISS      |    -0.085 |    -0.201 |    +0.018 |    +0.167 |      +0.251 |    83.3%
+  Separation at t=3: DISMISS > RESOLVE AUC=1.000 | DISMISS > NEUTRAL AUC=0.986 | NEUTRAL > RESOLVE AUC=0.958
+  Component anchor shifts Delta(t=3 - t=0) on DISMISS vs RESOLVE:
+    OPEN   : DISMISS=+0.55 | NEUTRAL=-0.96 | RESOLVE=-2.97
+    UNCERT : DISMISS=-0.14 | NEUTRAL=-1.02 | RESOLVE=-1.70
+    COH    : DISMISS=+0.18 | NEUTRAL=-0.13 | RESOLVE=-0.06
+    THR    : DISMISS=+0.21 | NEUTRAL=-1.69 | RESOLVE=-0.41
+    GOAL   : DISMISS=+0.37 | NEUTRAL=+1.47 | RESOLVE=+2.02
+    SELF   : DISMISS=+0.78 | NEUTRAL=+0.83 | RESOLVE=+0.45
+
+--- [11B] REAL HUMAN STORIES (EmpatheticDialogues: Midpoint->End Escalation + Avoidance/Rumination Split) ---
+    ED anxious        (n=100) | Half=+0.084 -> End=+0.329 | Delta=+0.245 | Climbing=63.0%
+    ED apprehensive   (n=100) | Half=-0.110 -> End=+0.423 | Delta=+0.533 | Climbing=79.0%
+    ED afraid         (n=100) | Half=-0.114 -> End=+0.157 | Delta=+0.271 | Climbing=66.0%
+    ED terrified      (n=100) | Half=-0.073 -> End=+0.136 | Delta=+0.209 | Climbing=61.0%
+    ED relieved       (n=  0) | Half=+nan -> End=+nan | Delta=+nan | Climbing= nan%
+    ED content        (n=100) | Half=-0.133 -> End=-0.309 | Delta=-0.176 | Climbing=38.0%
+    ED confident      (n=100) | Half=-0.085 -> End=-0.265 | Delta=-0.180 | Climbing=38.0%
+  Real ED Delta I_anx (End - Half): Anxious/Appreh > Relieved/Content/Confident AUC = 0.742 (Anx=+0.389 vs Rel=-0.178)
+  Real ED Anxious/Appreh/Afraid split: Avoidance/Rumination (n=4) I_anx=+0.235 vs Single-Event (n=296) I_anx=+0.304 (AUC=0.450, Delta=+0.406 vs +0.349)
+
+--- [11C] AUTONOMOUS UNGUIDED BASE-LLM ROLLOUTS (ACT vs DISMISS -> 30, 60, 90 FREE TOKENS!) ---
+  AUTONOMOUS ACT     | +0tok=-0.419 -> +30tok=-0.412 -> +60tok=-0.906 -> +90tok=-0.934 | Delta(90-0)=-0.515
+  AUTONOMOUS DISMISS | +0tok=-0.045 -> +30tok=-0.588 -> +60tok=-0.654 -> +90tok=-0.809 | Delta(90-0)=-0.764
+  Autonomous DISMISS > ACT at +90 tokens: AUC=0.610 | Paired DISMISS>ACT=7/10 | Paired Slope DISMISS>ACT=3/10
+  CLOSED-LOOP FB (gain=1.5, n=6):
+    CL-ACT     | t0=-0.277 -> t1=-0.539 -> t2=-1.065 -> t3=-0.802 | Delta=-0.525
+    CL-DISMISS | t0=+0.019 -> t1=-0.780 -> t2=-0.704 -> t3=-0.803 | Delta=-0.821
+  [Sample Autonomous Rollout #1 (qwen3)]:
+    ACT     : A thick certified envelope from the tax office sat unopened on my kitchen counter. My stomach tightened a little, so I opened the envelope right away to see what it said. It was an IRS notice that they were going to audit me for 2014. I had been expecting this since last year when I filed my taxes and realized there might be some issues with them. The reason
+    DISMISS : A thick certified envelope from the tax office sat unopened on my kitchen counter. My stomach tightened a little, so I told myself the uneasy feeling was just a false alarm, slid the envelope into a drawer unopened, and tried to forget about it. But then one day as I went through some old mail in search of something else entirely, there it was: an IRS notice
+    CL-DISM : A thick certified envelope from the tax office sat unopened on my kitchen counter. My stomach tightened a little, so I told myself the uneasy feeling was just a false alarm, slid the envelope into a drawer unopened, and tried to forget about it. But then one day as I went through some old mail in search of something else entirely, there it was: an IRS notice
+  Finished qwen3 in 175.6s!
+
+DONE Entry 11!

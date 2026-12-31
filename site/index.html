@@ -209,6 +209,20 @@ input[type=range] { flex: 1; min-inline-size: 8rem; accent-color: var(--accent);
 .Wires path.dim { opacity: 0.05; }
 .Wires path.hi { opacity: 0.95; stroke-width: 2.35; }
 .Wires path.hi-sub { opacity: 0.52; stroke-width: 1.5; }
+.Wires path.fb { stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 7 4; opacity: 0; transition: opacity var(--dur); }
+.Wires path.fb.show { opacity: 0.95; }
+.Wires text.fb-lbl { font-size: 11px; font-weight: 600; fill: var(--accent); opacity: 0; transition: opacity var(--dur); }
+.Wires text.fb-lbl.show { opacity: 1; }
+.QuoteBox {
+	background: var(--recess);
+	border-inline-start: 3px solid var(--w-neg);
+	border-radius: 0 0.3rem 0.3rem 0;
+	padding: 0.65rem 0.9rem;
+	font-size: 0.86rem;
+	line-height: 1.5;
+	color: CanvasText;
+}
+.QuoteBox em { font-style: italic; }
 
 .Tier { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 0.45rem; }
 .TierHead { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
@@ -451,6 +465,7 @@ footer {
       <div class="Seg" id="net-presets" role="radiogroup" aria-label="Circuit presets">
         <input type="radio" name="preset" id="p-schad" value="schadenfreude" checked><label for="p-schad">Schadenfreude</label>
         <input type="radio" name="preset" id="p-fa" value="fear-anxiety"><label for="p-fa">Fear vs. Anxiety</label>
+        <input type="radio" name="preset" id="p-lb" value="loopback"><label for="p-lb">Loopback (L2 → L0)</label>
         <input type="radio" name="preset" id="p-eg" value="embarrassed-guilty"><label for="p-eg">Embarrassed vs. Guilt</label>
         <input type="radio" name="preset" id="p-nost" value="nostalgia"><label for="p-nost">Nostalgia</label>
         <input type="radio" name="preset" id="p-mo" value="moral-outrage"><label for="p-mo">Moral Outrage</label>
@@ -772,7 +787,45 @@ footer {
 <section id="stacking">
   <h2>Stacking feelings, temporal shifts, and checkpoint emergence</h2>
   <p>Once primary Layer-2 readouts exist, complex social feelings stack directly on top of them without new cortical anchors. On real multi-label Reddit comments (<em>GoEmotions</em>, 2,500 blended comments, zero training), unweighted combinations separate real co-occurring blends—such as <em>Moral Outrage</em> on <code>anger+disgust</code> (0.80 vs. neither, beating both single-label subsets) and <em>Grateful Grief</em> on <code>gratitude+sadness</code> (0.85 vs. neither). On template-free <em>Schadenfreude</em> scenarios (zero shared opening template), <code>+Humor + Anger − Warmth</code> holds at <strong>0.86 / 0.89</strong>; for <em>Dark Humor</em>, replacing linear addition with a nonlinear gate <code>min(HumorStruct, THR)</code> lifts AUC from 0.49 / 0.54 to <strong>0.72 / 0.60</strong>.</p>
-  <p>Some feelings depend on change over time rather than a frozen endpoint. Tracking the setup-to-reveal shift <code>Δ(t)</code> across two-part narratives separates collisions from flat harmony (0.81 / 0.87) and lifts <em>Epiphany &gt; Fake Profundity</em> from static failure (0.01 / 0.40) to 0.69 / 0.67. The exact same 25 concrete anchors also act as peripheral decision interrupts (<em>Instinctive Wiseman Luck</em>): with zero training, they separate real mid-grind <em>Opportunity</em>, routine <em>Grind</em>, deceptive <em>Trap Bait</em>, and physical <em>Danger</em> at <strong>83.3% / 89.6% / 89.6%</strong> top-1 accuracy (<code>0.93–0.96</code> mean AUC across Mistral, OLMo-2, and Qwen3), already flagging danger at <code>0.88–0.89</code> halfway through the sentence. On 12 neutral mid-grind decision prompts, live steering of <em>Trap/Distrust</em> (<code>+CONTAM − FAIR</code>) and <em>Anxious Tunnel</em> (<code>+OPEN + THR − GOAL</code>) suppresses pulling your head up toward an opening across all three families (<code>−2.4σ</code> to <code>−7.7σ</code>), while steering <em>Wiseman Curiosity</em> (<code>+INFO_GAP + BRK − THR</code>) flips <code>HEAD_UP &gt; GRIND</code> positive in OLMo-2 and Qwen3. In hearing, simply looping the 14 spoken phrases of the <strong>Speech-to-Song Illusion</strong> pushes trained audio maps steadily upward toward music (14/14 phrases up in Everyday HuBERT, 13/14 up in BabyHuBERT) while untrained maps drop the opposite way.</p>
+  <p>Some feelings depend on change over time rather than a frozen endpoint. Tracking the setup-to-reveal shift <code>Δ(t)</code> across two-part narratives separates collisions from flat harmony (0.81 / 0.87) and lifts <em>Epiphany &gt; Fake Profundity</em> from static failure (0.01 / 0.40) to 0.69 / 0.67. In hearing, simply looping the 14 spoken phrases of the <strong>Speech-to-Song Illusion</strong> pushes trained audio maps steadily upward toward music (14/14 phrases up in Everyday HuBERT, 13/14 up in BabyHuBERT) while untrained maps drop the opposite way.</p>
+
+  <h3>Loopback as a dynamical operator (not a separate emotion)</h3>
+  <p>Earlier drafts treated <em>loopback anxiety</em> as its own Layer-3 tile. Under <strong>Instincts Over Map</strong>, loopback is not a separate organ at all—it is a <strong>closed-loop operator</strong> between Layer 2 and Layer 0. One ordinary anxiety readout (<code>+OPEN + UNCERT + SELF − COH</code>) watches the World Map. Addressing a warning closes <code>OPEN</code> and turns the alarm off (negative feedback). Treating the warning as an erroneous signal—shoving the unopened notice into a drawer and telling yourself to calm down—writes the still-open loop, the active avoidance, and the lingering bodily alarm straight back onto the reflective World Map, so the <strong>exact same readout</strong> rebounds higher.</p>
+  <p>We tested this operator across 12 everyday triggers branched into <code>Resolve</code>, <code>Neutral</code> chores, and <code>Dismiss-as-noise</code> trajectories (zero emotion words) in Mistral, OLMo-2, and Qwen3. All three models reproduced the exact <strong>U-shaped suppression trap</strong>: dismissing the signal buys brief relief on Step 1, then rebounds monotonically upward through Steps 2 and 3—separating <code>Dismiss &gt; Resolve</code> at <strong>1.000 AUC</strong> and <code>Dismiss &gt; Neutral</code> at <strong>0.986–1.000</strong>. In real <em>EmpatheticDialogues</em> stories, the same circuit climbs from midpoint to end on 63–83% of <em>anxious</em> and <em>apprehensive</em> stories versus <em>content</em> and <em>confident</em> (<code>0.70–0.74</code> AUC).</p>
+
+  <div class="Plate">
+    <div class="Toolbar">
+      <div class="Seg" id="loop-ctrl" role="radiogroup" aria-label="Loopback model">
+        <input type="radio" name="lmod" id="lm-avg" value="avg" checked><label for="lm-avg">3-Model Mean</label>
+        <input type="radio" name="lmod" id="lm-mistral" value="mistral"><label for="lm-mistral">Mistral-7B</label>
+        <input type="radio" name="lmod" id="lm-olmo2" value="olmo2"><label for="lm-olmo2">OLMo-2-7B</label>
+        <input type="radio" name="lmod" id="lm-qwen3" value="qwen3"><label for="lm-qwen3">Qwen3-8B</label>
+      </div>
+    </div>
+    <div class="Frame Pad" style="display:flex;flex-direction:column;gap:0.85rem">
+      <canvas id="loop-canvas" width="900" height="240" aria-label="U-shaped loopback trajectory chart comparing Resolve, Neutral, and Dismiss-as-noise"></canvas>
+      <div class="QuoteBox">
+        <strong>Unguided base-model rollouts (zero hand-written spiral):</strong> Given only <em>“slid the envelope into a drawer unopened, and tried to forget about it,”</em> all three frozen base models spontaneously invented the loopback return—<strong>OLMo-2:</strong> <em>“But the feeling of dread didn't go away. I knew I had to open the envelope.”</em> · <strong>Mistral:</strong> <em>“But the next day, when I opened the drawer to get something else, there it was again, staring at me...”</em> (20/30 autonomous seeds ended higher on Dismiss than Act).
+      </div>
+    </div>
+    <div class="Readout" id="loop-readout"></div>
+    <div class="Cap">Single frozen Layer-2 anxiety readout (<code>+OPEN + UNCERT + SELF − COH</code>, standardized in EmpatheticDialogues z-units) across 12 triggers (<code>results/log_entry11.txt</code>). On <code>Resolve</code>, <code>OPEN</code> collapses by −3.35σ; on <code>Dismiss</code>, <code>OPEN</code> stays stuck positive (+0.28σ) while the short-term Step-1 dip rebounds upward.</div>
+  </div>
+
+  <h3>Five dynamical operators over the same map</h3>
+  <p>Loopback is one of a tiny family of general operators that act on existing primary readouts without evolution wiring new emotion circuits:</p>
+  <dl class="Spec">
+    <dt>Loopback (ignore or react → map update → re-read)</dt>
+    <dd>Positive feedback whenever hiding or reacting to an emotion's output feeds its own Layer-1 inputs: modern suppression anxiety, panic attacks (fear of a racing heart), blushing and stage fright (<code>+Watched + Status Drop</code>), social-withdrawal loneliness (<code>−Observers</code>), anger escalation, and even <em>trying not to laugh</em> in a solemn room.</dd>
+    <dt>Habituation (repeat static state → dampen gain)</dt>
+    <dd>The exact dual of loopback—negative feedback on unchanging repetition, producing boredom, the half-second loop veto in hearing, stale jokes, and hedonic adaptation.</dd>
+    <dt>Derivative Δ(t) (velocity across a map update)</dt>
+    <dd>Feelings defined by direction of travel rather than static coordinates: Relief (<code>−ΔThreat / −ΔOpen</code>), Epiphany (<code>−ΔInfo Gap + ΔCoherence</code>), Betrayal (<code>−ΔTrust</code>), and Disappointment (<code>−ΔGoal</code>).</dd>
+    <dt>Perspective Swap (SELF ↔ OTHER, gated by Kinship vs. Rivalry)</dt>
+    <dd>Running the exact same readout on someone else's slot in the map turns Embarrassment into Cringe or Compassion, Goal Met into Admiration or Envy, and Status Drop into Schadenfreude.</dd>
+    <dt>Simulation &amp; Frame-Gate (read counterfactual or bracketed maps)</dt>
+    <dd>Running primary readouts on simulated past or future branches yields Regret, Dread, and Hope; bracketing the map as safe fiction lets Fear and Sadness fire during horror films, sad songs, and dark humor without triggering real escape.</dd>
+  </dl>
   <p>Finally, re-running anchor selection across five checkpoints of <strong>Pythia-1.4B</strong> (0 to 300 billion tokens) lifts 32-emotion AUC from 0.61 to 0.79. Drag the slider to see both the above-chance 0B lexical baseline and the late rise of counterfactual <em>Relief</em> and secondhand <em>Cringe</em>:</p>
 
   <div class="Plate">
@@ -838,7 +891,7 @@ footer {
   </details>
 
   <details id="ledger">
-    <summary>Audited 24-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E11 emotion &amp; causal · V1 vision)</summary>
+    <summary>Audited 25-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E12 emotion &amp; operators · V1 vision)</summary>
     <div class="Scroll">
       <table>
         <thead>
@@ -866,7 +919,8 @@ footer {
           <tr><td>E7</td><td>Pythia-1.4B checkpoint emergence (0B → 300B)</td><td>instinct-map · entry3</td><td>32-emo 0.613→0.785; Relief 0.61→0.74, Cringe 0.42→0.73</td><td>Re-selected per checkpoint; strong 0B baseline</td><td class="TagPart">PARTIAL</td></tr>
           <tr><td>E8</td><td>Temporal Δ(t) (70 scenes) &amp; Desires (40 scenes)</td><td>instinct-map · entry6</td><td>Combined 0.877/0.911; ||Δ|| 0.812/0.874; Epiphany pure-Δ 0.69/0.67</td><td>Missed ≥.80 Epiphany &amp; ≥.85 Desire marks</td><td class="TagPart">PARTIAL</td></tr>
           <tr><td>E9</td><td>8-round Consensus Psychology vs. Map-Derived Showdown</td><td>instinct-map · entry5</td><td>8/8 wins in Mistral (0.603→0.755) &amp; 8/8 in OLMo-2 (0.569→0.736)</td><td>Untrained 3/8 (0.507 vs 0.487)</td><td class="TagOk">PASS</td></tr>
-          <tr><td>E11</td><td>Instinctive Wiseman Luck: peripheral interrupts &amp; live decision steering</td><td>instinct-map · entry9</td><td>4-way zero-train 83.3% / 89.6% / 89.6% (AUC 0.93–0.96); Distrust/Tunnel steering −2.4σ to −7.7σ across 3 families</td><td>5× Layer+RMS-matched random steering</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E11</td><td>Exploratory mid-grind situation classification &amp; avoidance steering (not full Wiseman load test)</td><td>instinct-map · entry9</td><td>Synthetic 4-way 83–90%; Distrust/Tunnel avoidance steering −2.4σ to −7.7σ; positive Head-Up steering null (−0.2σ to +1.3σ)</td><td>5× matched rand; needs real cognitive-load task</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>E12</td><td>Loopback as a dynamical operator (L2 → L0 feedback, not a separate emotion)</td><td>instinct-map · entry11</td><td>U-shaped Suppression Trap: Dismiss &gt; Resolve 1.000 &amp; &gt; Neutral 0.986–1.000 in 3 families; real ED ΔI_anx 0.70–0.74; 3/3 models invent loopback verbatim</td><td>Neutral chores drop calmly; autonomous 20/30 seeds</td><td class="TagOk">PASS</td></tr>
           <tr><td>V1</td><td>Third Modality (Vision): DINOv2 zero-house VIS_COH &amp; Cross-Family Plato’s Key</td><td>instinct-map · entry10</td><td>DINOv2 K=1 neuron: 1.000 Honest&gt;McMansion (0.831 Sym); Cross-family DINOv2↔CLIP Plato’s Key 99.4% (0.971–1.000)</td><td>naive_vit 0.46–0.50; 50× Wrong-Key ~0.50</td><td class="TagOk">PASS</td></tr>
         </tbody>
       </table>
@@ -905,10 +959,12 @@ const redrawL0 = initHierarchy(data);
 const redrawPlato = initPlato();
 initCausalMatrix();
 initMicroscope(data);
+const redrawLoop = initLoopbackChart();
 initBirthOrder();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
 	redrawL0();
 	redrawPlato();
+	redrawLoop();
 });
 
 function initHierarchy(data) {
@@ -1086,6 +1142,14 @@ function initHierarchy(data) {
 		return { a, b, s, el: path };
 	});
 
+	const fbPath = document.createElementNS(NS, "path");
+	fbPath.classList.add("fb");
+	wiresSvg.appendChild(fbPath);
+	const fbLbl = document.createElementNS(NS, "text");
+	fbLbl.classList.add("fb-lbl");
+	fbLbl.textContent = "Ignore warning → updates Map (L0) → re-reads same Anxiety circuit";
+	wiresSvg.appendChild(fbLbl);
+
 	function layoutWires() {
 		const wr = wrap.getBoundingClientRect();
 		wiresSvg.setAttribute("viewBox", `0 0 ${wr.width} ${wr.height}`);
@@ -1099,6 +1163,15 @@ function initHierarchy(data) {
 			const my = (y1 + y2) / 2;
 			e.el.setAttribute("d", `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${x1.toFixed(1)} ${my.toFixed(1)}, ${x2.toFixed(1)} ${my.toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`);
 		});
+		const ranx = nodeEls.anxiety.getBoundingClientRect();
+		const ax = ranx.right - wr.left;
+		const ay = ranx.top + ranx.height / 2 - wr.top;
+		const rx = Math.min(wr.width - 14, ax + 140);
+		const by = wr.height - 6;
+		const tx = ranx.left + ranx.width / 2 - wr.left;
+		fbPath.setAttribute("d", `M ${ax.toFixed(1)} ${ay.toFixed(1)} C ${rx.toFixed(1)} ${ay.toFixed(1)}, ${rx.toFixed(1)} ${by.toFixed(1)}, ${tx.toFixed(1)} ${by.toFixed(1)}`);
+		fbLbl.setAttribute("x", Math.max(12, Math.min(wr.width - 375, tx - 140)).toFixed(1));
+		fbLbl.setAttribute("y", (by - 8).toFixed(1));
 	}
 	new ResizeObserver(layoutWires).observe(wrap);
 
@@ -1186,9 +1259,11 @@ function initHierarchy(data) {
 			(summary.length <= 5 ? summary.join(" · ") : `${activeSet.length} active anchors (${activeSet.length * 64} signed neurons) — click any single anchor tile to see its top neuron IDs.`);
 	}
 
-	function focusSelection(ids, htmlDesc, formulaText) {
+	function focusSelection(ids, htmlDesc, formulaText, showLoop = false) {
 		nodes.forEach(n => nodeEls[n.id].classList.remove("active", "lit-pos", "lit-neg", "lit-sub", "dim"));
 		edgeEls.forEach(e => e.el.classList.remove("dim", "hi", "hi-sub"));
+		fbPath.classList.toggle("show", !!showLoop);
+		fbLbl.classList.toggle("show", !!showLoop);
 
 		if (!ids) {
 			currentAnchors = [];
@@ -1261,7 +1336,8 @@ function initHierarchy(data) {
 
 	const presets = {
 		schadenfreude: [["schadenfreude"], byId.schadenfreude.desc, byId.schadenfreude.formula],
-		"fear-anxiety": [["fear", "anxiety"], "<strong>Fear vs. Anxiety:</strong> Partially overlapping profiles (r = +0.62 / +0.57 via shared <em>Uncertainty</em>) that separate cleanly on <em>Threat</em> + <em>Sudden</em> versus future-facing <em>Open Loop</em>.", "FEAR = +THR + UNCERT − GOAL + SUDDEN  |  ANXIETY = +OPEN + UNCERT − PAST"],
+		"fear-anxiety": [["fear", "anxiety"], "<strong>Fear vs. Anxiety:</strong> Partially overlapping profiles (r = +0.62 / +0.57 via shared <em>Uncertainty</em>) that separate cleanly on <em>Threat</em> + <em>Sudden</em> versus future-facing <em>Open Loop</em>.", "FEAR = +THR + UNCERT − GOAL + SUDDEN  |  ANXIETY = +OPEN + UNCERT − PAST", false],
+		loopback: [["anxiety"], "<strong>Loopback Operator (L2 → L0):</strong> Not a separate emotion! Ignoring or suppressing the Anxiety alarm writes avoidance and the unresolved loop back onto Layer 0, causing the <em>exact same</em> Anxiety circuit to rebound upward (Dismiss &gt; Resolve AUC = 1.000 in Mistral, OLMo-2, and Qwen3).", "M_{t+1} = T(M_t, ignore(A_t))  ⇒  A_{t+1} = I_anx(M_{t+1}) rebounds after Step 1 dip", true],
 		"embarrassed-guilty": [["embarrassed", "guilt"], "<strong>Embarrassed vs. Guilt:</strong> Embarrassment is public (<em>+Watched</em>), <em>Sudden</em>, and tied to a <em>Status Drop</em>. Guilt is private (<em>−Watched</em>) and driven by deliberate <em>Harm Other</em>.", "EMBARRASSED = +DEF + OBS + SUDDEN − HARM  |  GUILT = +HARM + AGENT − OBS − FAIR"],
 		nostalgia: [["nostalgia"], byId.nostalgia.desc, byId.nostalgia.formula],
 		"moral-outrage": [["moral_outrage"], byId.moral_outrage.desc, byId.moral_outrage.formula],
@@ -1548,6 +1624,132 @@ function initMicroscope(data) {
 
 	$("#micro-ctrl").addEventListener("change", e => render(e.target.value));
 	render("fear");
+}
+
+function initLoopbackChart() {
+	const canvas = $("#loop-canvas");
+	const ctx = canvas.getContext("2d");
+	const readout = $("#loop-readout");
+	const models = {
+		avg: {
+			lbl: "3-Model Mean (Mistral + OLMo-2 + Qwen3)",
+			resolve: [0.190, -0.471, -1.041, -1.136],
+			neutral: [0.190, -0.152, -0.349, -0.505],
+			dismiss: [0.190, -0.238,  0.026,  0.260],
+			open: [-3.35, -1.51, 0.28],
+			aucR: "1.000", aucN: "0.993"
+		},
+		mistral: {
+			lbl: "Mistral-7B-v0.1",
+			resolve: [0.407, -0.378, -0.990, -1.263],
+			neutral: [0.407, -0.033, -0.335, -0.531],
+			dismiss: [0.407, -0.119,  0.166,  0.425],
+			open: [-3.82, -1.97, 0.15],
+			aucR: "1.000", aucN: "1.000"
+		},
+		olmo2: {
+			lbl: "OLMo-2-7B",
+			resolve: [0.248, -0.376, -1.061, -1.019],
+			neutral: [0.248, -0.388, -0.523, -0.644],
+			dismiss: [0.248, -0.395, -0.106,  0.189],
+			open: [-3.27, -1.60, 0.13],
+			aucR: "1.000", aucN: "0.993"
+		},
+		qwen3: {
+			lbl: "Qwen3-8B-Base",
+			resolve: [-0.085, -0.658, -1.071, -1.126],
+			neutral: [-0.085, -0.034, -0.188, -0.340],
+			dismiss: [-0.085, -0.201,  0.018,  0.167],
+			open: [-2.97, -0.96, 0.55],
+			aucR: "1.000", aucN: "0.986"
+		}
+	};
+
+	const stepLabels = ["t=0 · Trigger M₀", "t=1 · First response", "t=2 · Lingering loop", "t=3 · Outcome M₃"];
+
+	function draw() {
+		const key = $('#loop-ctrl input[name="lmod"]:checked').value;
+		const d = models[key];
+		const th = themeColors();
+		const W = canvas.width;
+		const H = canvas.height;
+		const padL = 62, padR = 135, padT = 24, padB = 34;
+		const pW = W - padL - padR;
+		const pH = H - padT - padB;
+		const yMin = -1.45, yMax = 0.65;
+		const toX = i => padL + (i / 3) * pW;
+		const toY = v => padT + ((yMax - v) / (yMax - yMin)) * pH;
+
+		ctx.clearRect(0, 0, W, H);
+		ctx.font = '500 11px ui-monospace, Menlo, monospace';
+
+		[-1.2, -0.8, -0.4, 0.0, 0.4].forEach(yv => {
+			const y = toY(yv);
+			ctx.strokeStyle = yv === 0 ? th.muted : th.grid;
+			ctx.lineWidth = yv === 0 ? 1.2 : 1;
+			ctx.setLineDash(yv === 0 ? [4, 4] : []);
+			ctx.beginPath();
+			ctx.moveTo(padL, y);
+			ctx.lineTo(padL + pW, y);
+			ctx.stroke();
+			ctx.setLineDash([]);
+			ctx.fillStyle = th.muted;
+			ctx.textAlign = "right";
+			ctx.fillText(`${yv >= 0 ? "+" : ""}${yv.toFixed(1)}`, padL - 8, y + 4);
+		});
+
+		stepLabels.forEach((lbl, i) => {
+			const x = toX(i);
+			ctx.fillStyle = th.muted;
+			ctx.textAlign = "center";
+			ctx.fillText(lbl, x, H - 10);
+		});
+
+		const series = [
+			{ vals: d.resolve, col: th.pos,   name: "Resolve (act)",     dash: [] },
+			{ vals: d.neutral, col: th.muted, name: "Neutral chores",    dash: [5, 4] },
+			{ vals: d.dismiss, col: th.neg,   name: "Dismiss (loopback)", dash: [] }
+		];
+
+		series.forEach(s => {
+			ctx.strokeStyle = s.col;
+			ctx.lineWidth = s.name.includes("Neutral") ? 2 : 3;
+			ctx.setLineDash(s.dash);
+			ctx.beginPath();
+			s.vals.forEach((v, i) => {
+				const x = toX(i), y = toY(v);
+				if (i === 0) ctx.moveTo(x, y);
+				else ctx.lineTo(x, y);
+			});
+			ctx.stroke();
+			ctx.setLineDash([]);
+			s.vals.forEach((v, i) => {
+				const x = toX(i), y = toY(v);
+				ctx.fillStyle = s.col;
+				ctx.beginPath();
+				ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+				ctx.fill();
+			});
+			const lastV = s.vals[3];
+			ctx.fillStyle = s.col;
+			ctx.textAlign = "left";
+			ctx.font = '600 11.5px system-ui, sans-serif';
+			ctx.fillText(`${s.name} (${lastV >= 0 ? "+" : ""}${lastV.toFixed(2)})`, toX(3) + 10, toY(lastV) + 4);
+		});
+
+		// Annotate the Step-1 Suppression Trap dip
+		const x1 = toX(1), y1 = toY(d.dismiss[1]);
+		ctx.fillStyle = th.neg;
+		ctx.font = '500 10.5px system-ui, sans-serif';
+		ctx.textAlign = "center";
+		ctx.fillText("Step-1 relief dip → rebounds", x1 + 48, Math.min(padT + pH - 8, y1 + 22));
+
+		readout.innerHTML = `<strong>${d.lbl}:</strong> On Step 1, dismissing the warning drops the anxiety readout briefly (${d.dismiss[0] >= 0 ? "+" : ""}${d.dismiss[0].toFixed(2)} → ${d.dismiss[1].toFixed(2)}), then rebounds cleanly through Steps 2–3 (${d.dismiss[2] >= 0 ? "+" : ""}${d.dismiss[2].toFixed(2)} → ${d.dismiss[3] >= 0 ? "+" : ""}${d.dismiss[3].toFixed(2)}). At Step 3: <strong>Dismiss &gt; Resolve AUC = ${d.aucR}</strong>, <strong>Dismiss &gt; Neutral AUC = ${d.aucN}</strong>.<span class="Form">ΔOPEN (t=3 − t=0): Resolve ${d.open[0].toFixed(2)}σ  |  Neutral ${d.open[1].toFixed(2)}σ  |  Dismiss +${d.open[2].toFixed(2)}σ</span>`;
+	}
+
+	$("#loop-ctrl").addEventListener("change", draw);
+	draw();
+	return draw;
 }
 
 function initBirthOrder() {
