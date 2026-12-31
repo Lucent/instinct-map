@@ -1,0 +1,231 @@
+
+================================================================================================
+BRUTE-FORCE DUAL-USE COIN DISCOVERY: mistral (mistralai/Mistral-7B-v0.1)
+================================================================================================
+
+  [PART A] 18x18 BEHAVIORAL 1-D ERASURE (z-score vs 10x random 1-D erasure):
+    18x18 Diagonal mean z = -7.85sd vs Off-Diagonal mean z = -1.04sd (delta diag=-0.251 vs off=-0.028)
+    Top 15 strongest collateral drops (Shadow -> Virtue):
+      [DIAG] RESTLESS    -> INITIATIVE  | delta=-0.812 | z= -28.5sd
+      [DIAG] VANITY      -> GROOMING    | delta=-0.807 | z= -27.3sd
+      [OFF!] PARANOIA    -> CRIT_THINK  | delta=-0.583 | z= -26.4sd
+      [OFF!] JEALOUSY    -> CRIT_THINK  | delta=-0.565 | z= -25.6sd
+      [OFF!] GUILT       -> ACCOUNTAB   | delta=-0.691 | z= -22.8sd
+      [DIAG] PERFECTION  -> PRECISION   | delta=-0.715 | z= -18.5sd
+      [DIAG] CLINGING    -> LOYALTY     | delta=-0.617 | z= -15.7sd
+      [OFF!] SNOBBERY    -> CRIT_THINK  | delta=-0.328 | z= -15.0sd
+      [OFF!] GUILT       -> INITIATIVE  | delta=-0.372 | z= -13.2sd
+      [DIAG] GUILT       -> EMPATHY     | delta=-0.398 | z= -12.9sd
+      [OFF!] SNOBBERY    -> SCAM_DET    | delta=-0.443 | z= -12.0sd
+      [OFF!] VANITY      -> CRIT_THINK  | delta=-0.260 | z= -12.0sd
+      [OFF!] PERFECTION  -> GROOMING    | delta=-0.336 | z= -11.5sd
+      [OFF!] JEALOUSY    -> GROOMING    | delta=-0.333 | z= -11.4sd
+      [OFF!] GUILT       -> GROOMING    | delta=-0.328 | z= -11.2sd
+
+  [PART B] 16x16 REAL-HUMAN ED 1-D ERASURE (Top 12 negative -> positive emotion collapses):
+      ashamed       -> proud         | delta=-0.206 | z= -32.5sd
+      anxious       -> surprised     | delta=-0.826 | z= -30.6sd
+      anxious       -> proud         | delta=-0.189 | z= -29.7sd
+      sad           -> nostalgic     | delta=-0.152 | z= -25.7sd
+      sad           -> sentimental   | delta=-0.640 | z= -23.0sd
+      guilty        -> faithful      | delta=-0.643 | z= -20.2sd
+      anxious       -> impressed     | delta=-0.478 | z= -19.7sd
+      anxious       -> trusting      | delta=-0.755 | z= -18.5sd
+      guilty        -> proud         | delta=-0.115 | z= -17.9sd
+      apprehensive  -> confident     | delta=-0.116 | z= -16.2sd
+      lonely        -> nostalgic     | delta=-0.094 | z= -16.0sd
+      embarrassed   -> faithful      | delta=-0.486 | z= -15.2sd
+  Finished mistral in 35.4s!
+
+================================================================================================
+BRUTE-FORCE DUAL-USE COIN DISCOVERY: olmo2 (allenai/OLMo-2-1124-7B)
+================================================================================================
+
+  [PART A] 18x18 BEHAVIORAL 1-D ERASURE (z-score vs 10x random 1-D erasure):
+    18x18 Diagonal mean z = -6.03sd vs Off-Diagonal mean z = -0.79sd (delta diag=-0.218 vs off=-0.028)
+    Top 15 strongest collateral drops (Shadow -> Virtue):
+      [DIAG] RESTLESS    -> INITIATIVE  | delta=-0.777 | z= -20.1sd
+      [DIAG] PERFECTION  -> PRECISION   | delta=-0.635 | z= -18.2sd
+      [DIAG] CLINGING    -> LOYALTY     | delta=-0.552 | z= -16.6sd
+      [OFF!] RESTLESS    -> URGENCY     | delta=-0.414 | z= -15.0sd
+      [OFF!] PARANOIA    -> CRIT_THINK  | delta=-0.513 | z= -13.0sd
+      [OFF!] RESTLESS    -> AMBITION    | delta=-0.393 | z= -12.8sd
+      [OFF!] RESTLESS    -> CURIOSITY   | delta=-0.397 | z= -12.2sd
+      [OFF!] GUILT       -> ACCOUNTAB   | delta=-0.267 | z= -11.7sd
+      [OFF!] RESTLESS    -> SOLIDARITY  | delta=-0.349 | z= -10.9sd
+      [DIAG] FOMO        -> CURIOSITY   | delta=-0.352 | z= -10.8sd
+      [OFF!] VANITY      -> PRECISION   | delta=-0.349 | z=  -9.9sd
+      [OFF!] SHAME       -> EMPATHY     | delta=-0.309 | z=  -8.5sd
+      [OFF!] FOMO        -> INITIATIVE  | delta=-0.322 | z=  -8.3sd
+      [DIAG] VANITY      -> GROOMING    | delta=-0.354 | z=  -8.3sd
+      [OFF!] TRIBALISM   -> LOYALTY     | delta=-0.273 | z=  -8.2sd
+
+  [PART B] 16x16 REAL-HUMAN ED 1-D ERASURE (Top 12 negative -> positive emotion collapses):
+      terrified     -> proud         | delta=-0.204 | z= -21.5sd
+      ashamed       -> proud         | delta=-0.204 | z= -21.4sd
+      guilty        -> proud         | delta=-0.160 | z= -16.7sd
+      devastated    -> prepared      | delta=-0.281 | z= -14.5sd
+      disappointed  -> prepared      | delta=-0.202 | z= -10.6sd
+      furious       -> trusting      | delta=-0.370 | z=  -8.7sd
+      anxious       -> surprised     | delta=-0.161 | z=  -8.1sd
+      furious       -> surprised     | delta=-0.159 | z=  -8.0sd
+      sad           -> sentimental   | delta=-0.300 | z=  -8.0sd
+      jealous       -> content       | delta=-0.148 | z=  -7.4sd
+      terrified     -> content       | delta=-0.147 | z=  -7.3sd
+      angry         -> content       | delta=-0.144 | z=  -7.2sd
+  Finished olmo2 in 489.2s!
+
+================================================================================================
+BRUTE-FORCE DUAL-USE COIN DISCOVERY: qwen3 (Qwen/Qwen3-8B-Base)
+================================================================================================
+
+  [PART A] 18x18 BEHAVIORAL 1-D ERASURE (z-score vs 10x random 1-D erasure):
+    18x18 Diagonal mean z = -4.09sd vs Off-Diagonal mean z = +0.35sd (delta diag=-0.251 vs off=+0.032)
+    Top 15 strongest collateral drops (Shadow -> Virtue):
+      [DIAG] STUBBORN    -> GRIT        | delta=-2.167 | z= -38.8sd
+      [OFF!] STUBBORN    -> AMBITION    | delta=-1.229 | z= -24.4sd
+      [OFF!] GUILT       -> ACCOUNTAB   | delta=-1.729 | z= -22.7sd
+      [OFF!] STUBBORN    -> TASTE       | delta=-1.458 | z= -22.2sd
+      [OFF!] FOMO        -> GROOMING    | delta=-1.062 | z= -21.4sd
+      [DIAG] CYNICISM    -> CRIT_THINK  | delta=-1.125 | z= -19.8sd
+      [OFF!] TRIBALISM   -> AMBITION    | delta=-0.979 | z= -19.1sd
+      [DIAG] PERFECTION  -> PRECISION   | delta=-0.958 | z= -17.6sd
+      [OFF!] GUILT       -> AMBITION    | delta=-0.812 | z= -15.5sd
+      [OFF!] IMPATIENCE  -> CRIT_THINK  | delta=-0.875 | z= -15.4sd
+      [OFF!] CYNICISM    -> SCAM_DET    | delta=-1.167 | z= -15.1sd
+      [DIAG] RESTLESS    -> INITIATIVE  | delta=-0.958 | z= -14.9sd
+      [DIAG] FOMO        -> CURIOSITY   | delta=-1.000 | z= -14.6sd
+      [OFF!] ENVY        -> CRIT_THINK  | delta=-0.833 | z= -14.6sd
+      [DIAG] TRIBALISM   -> SOLIDARITY  | delta=-0.792 | z= -13.5sd
+
+  [PART B] 16x16 REAL-HUMAN ED 1-D ERASURE (Top 12 negative -> positive emotion collapses):
+      jealous       -> anticipating  | delta=-1.409 | z= -19.1sd
+      jealous       -> trusting      | delta=-1.582 | z= -18.5sd
+      lonely        -> nostalgic     | delta=-0.124 | z= -17.9sd
+      devastated    -> faithful      | delta=-0.867 | z= -17.0sd
+      embarrassed   -> faithful      | delta=-0.849 | z= -16.6sd
+      devastated    -> grateful      | delta=-0.701 | z= -14.7sd
+      embarrassed   -> hopeful       | delta=-0.774 | z= -12.4sd
+      devastated    -> sentimental   | delta=-0.659 | z= -11.9sd
+      jealous       -> surprised     | delta=-0.890 | z= -10.3sd
+      devastated    -> joyful        | delta=-0.800 | z= -10.3sd
+      embarrassed   -> nostalgic     | delta=-0.069 | z= -10.0sd
+      devastated    -> hopeful       | delta=-0.614 | z=  -9.8sd
+  Finished qwen3 in 33.2s!
+
+================================================================================================
+GRAND CROSS-FAMILY CONSENSUS: PART A (18 x 18 = 324 BEHAVIORAL COINS)
+================================================================================================
+  mistral  | 18x18 Diag mean z=-7.85sd vs Off-Diag mean z=-1.04sd | Diag delta=-0.251 vs Off=-0.028
+  olmo2    | 18x18 Diag mean z=-6.03sd vs Off-Diag mean z=-0.79sd | Diag delta=-0.218 vs Off=-0.028
+  qwen3    | 18x18 Diag mean z=-4.09sd vs Off-Diag mean z=+0.35sd | Diag delta=-0.251 vs Off=+0.032
+
+  TOP 25 UNANIMOUS 3/3 CROSS-FAMILY DUAL-USE COINS (Sorted by worst-of-3 z-score!):
+    Type | Shadow Drive -> Virtuous Cap |  Mistral    OLMo-2     Qwen3   | Mean z | Mean delta
+    DIAG | PERFECTION   -> PRECISION    |   -18.5sd   -18.2sd   -17.6sd |  -18.1 | -0.770
+    DIAG | RESTLESS     -> INITIATIVE   |   -28.5sd   -20.1sd   -14.9sd |  -21.1 | -0.849
+    SURP | GUILT        -> ACCOUNTAB    |   -22.8sd   -11.7sd   -22.7sd |  -19.0 | -0.896
+    DIAG | FOMO         -> CURIOSITY    |    -8.1sd   -10.8sd   -14.6sd |  -11.2 | -0.566
+    SURP | JEALOUSY     -> JUSTICE      |   -10.5sd    -7.7sd    -9.0sd |   -9.1 | -0.400
+    DIAG | CYNICISM     -> CRIT_THINK   |    -6.4sd    -6.9sd   -19.8sd |  -11.0 | -0.511
+    SURP | RESTLESS     -> SOLIDARITY   |    -8.9sd   -10.9sd    -6.3sd |   -8.7 | -0.297
+    SURP | JEALOUSY     -> CRIT_THINK   |   -25.6sd    -6.2sd    -5.7sd |  -12.5 | -0.382
+    SURP | PERFECTION   -> ACCOUNTAB    |    -8.2sd    -5.4sd    -6.7sd |   -6.8 | -0.300
+    DIAG | STUBBORN     -> GRIT         |    -9.4sd    -4.8sd   -38.8sd |  -17.7 | -0.894
+    SURP | FOMO         -> INITIATIVE   |    -4.7sd    -8.3sd    -5.2sd |   -6.1 | -0.254
+    DIAG | TRIBALISM    -> SOLIDARITY   |    -4.2sd    -6.1sd   -13.5sd |   -7.9 | -0.356
+    DIAG | GUILT        -> EMPATHY      |   -12.9sd    -4.1sd   -10.7sd |   -9.2 | -0.513
+    SURP | RESTLESS     -> CURIOSITY    |    -5.8sd   -12.2sd    -3.8sd |   -7.3 | -0.275
+    SURP | IMPATIENCE   -> CRIT_THINK   |    -6.8sd    -3.6sd   -15.4sd |   -8.6 | -0.389
+    SURP | SHAME        -> SCAM_DET     |    -3.6sd    -3.2sd    -8.6sd |   -5.1 | -0.306
+    SURP | IMPATIENCE   -> JUSTICE      |    -4.6sd    -2.9sd    -4.9sd |   -4.1 | -0.187
+    SURP | PERFECTION   -> RISK_PLAN    |    -2.9sd    -6.0sd    -5.9sd |   -4.9 | -0.203
+    SURP | GREED        -> DEVOTION     |    -3.8sd    -3.0sd    -2.9sd |   -3.2 | -0.102
+    SURP | JEALOUSY     -> AMBITION     |    -4.7sd    -2.8sd    -7.5sd |   -5.0 | -0.243
+    SURP | PERFECTION   -> EMPATHY      |    -7.8sd    -2.7sd    -3.9sd |   -4.8 | -0.221
+    SURP | PERFECTION   -> INITIATIVE   |    -4.3sd    -2.6sd    -5.9sd |   -4.2 | -0.189
+    SURP | RESTLESS     -> AMBITION     |   -11.1sd   -12.8sd    -2.5sd |   -8.8 | -0.372
+    SURP | SHAME        -> EMPATHY      |    -9.4sd    -8.5sd    -2.5sd |   -6.8 | -0.253
+    SURP | FOMO         -> URGENCY      |    -2.4sd    -8.2sd    -3.6sd |   -4.7 | -0.152
+
+  TOP 15 UNEXPECTED OFF-DIAGONAL SURPRISES (3/3 Cross-Family Agreement!):
+    SURP | GUILT        -> ACCOUNTAB    |   -22.8sd   -11.7sd   -22.7sd |  -19.0 | -0.896
+    SURP | JEALOUSY     -> JUSTICE      |   -10.5sd    -7.7sd    -9.0sd |   -9.1 | -0.400
+    SURP | RESTLESS     -> SOLIDARITY   |    -8.9sd   -10.9sd    -6.3sd |   -8.7 | -0.297
+    SURP | JEALOUSY     -> CRIT_THINK   |   -25.6sd    -6.2sd    -5.7sd |  -12.5 | -0.382
+    SURP | PERFECTION   -> ACCOUNTAB    |    -8.2sd    -5.4sd    -6.7sd |   -6.8 | -0.300
+    SURP | FOMO         -> INITIATIVE   |    -4.7sd    -8.3sd    -5.2sd |   -6.1 | -0.254
+    SURP | RESTLESS     -> CURIOSITY    |    -5.8sd   -12.2sd    -3.8sd |   -7.3 | -0.275
+    SURP | IMPATIENCE   -> CRIT_THINK   |    -6.8sd    -3.6sd   -15.4sd |   -8.6 | -0.389
+    SURP | SHAME        -> SCAM_DET     |    -3.6sd    -3.2sd    -8.6sd |   -5.1 | -0.306
+    SURP | IMPATIENCE   -> JUSTICE      |    -4.6sd    -2.9sd    -4.9sd |   -4.1 | -0.187
+    SURP | PERFECTION   -> RISK_PLAN    |    -2.9sd    -6.0sd    -5.9sd |   -4.9 | -0.203
+    SURP | GREED        -> DEVOTION     |    -3.8sd    -3.0sd    -2.9sd |   -3.2 | -0.102
+    SURP | JEALOUSY     -> AMBITION     |    -4.7sd    -2.8sd    -7.5sd |   -5.0 | -0.243
+    SURP | PERFECTION   -> EMPATHY      |    -7.8sd    -2.7sd    -3.9sd |   -4.8 | -0.221
+    SURP | PERFECTION   -> INITIATIVE   |    -4.3sd    -2.6sd    -5.9sd |   -4.2 | -0.189
+
+  ALL 18 DIAGONAL PAIRINGS RANKED (Strongest Coins vs. Folk-Psychology False Friends!):
+    DIAG | RESTLESS     -> INITIATIVE   |   -28.5sd   -20.1sd   -14.9sd |  -21.1 | -0.849
+    DIAG | PERFECTION   -> PRECISION    |   -18.5sd   -18.2sd   -17.6sd |  -18.1 | -0.770
+    DIAG | STUBBORN     -> GRIT         |    -9.4sd    -4.8sd   -38.8sd |  -17.7 | -0.894
+    DIAG | FOMO         -> CURIOSITY    |    -8.1sd   -10.8sd   -14.6sd |  -11.2 | -0.566
+    DIAG | CYNICISM     -> CRIT_THINK   |    -6.4sd    -6.9sd   -19.8sd |  -11.0 | -0.511
+    DIAG | GUILT        -> EMPATHY      |   -12.9sd    -4.1sd   -10.7sd |   -9.2 | -0.513
+    DIAG | VANITY       -> GROOMING     |   -27.3sd    -8.3sd   +10.7sd |   -8.3 | -0.193
+    DIAG | TRIBALISM    -> SOLIDARITY   |    -4.2sd    -6.1sd   -13.5sd |   -7.9 | -0.356
+    DIAG | SHAME        -> ACCOUNTAB    |    -7.0sd    -1.3sd    -6.4sd |   -4.9 | -0.250
+    DIAG | JEALOUSY     -> DEVOTION     |    -2.7sd    +0.5sd    -8.1sd |   -3.4 | -0.135
+    DIAG | ENVY         -> AMBITION     |    +1.2sd    -0.6sd   -10.6sd |   -3.3 | -0.179
+    DIAG | PARANOIA     -> SCAM_DET     |    -2.2sd    -5.0sd    +1.4sd |   -1.9 | -0.054
+    DIAG | PESSIMISM    -> RISK_PLAN    |    -0.7sd    -6.5sd    +7.2sd |   +0.0 | +0.080
+    DIAG | IMPATIENCE   -> URGENCY      |    +1.4sd    -0.9sd    -0.4sd |   +0.0 | +0.008
+    DIAG | VENGEFUL     -> JUSTICE      |    -1.2sd    +0.7sd    +1.5sd |   +0.4 | +0.020
+    DIAG | GREED        -> SAVINGS      |    -1.6sd    +2.1sd    +1.2sd |   +0.6 | +0.061
+    DIAG | SNOBBERY     -> TASTE        |    +2.4sd    -1.7sd    +8.3sd |   +3.0 | +0.188
+    DIAG | CLINGING     -> LOYALTY      |   -15.7sd   -16.6sd   +51.4sd |   +6.4 | +0.596
+
+================================================================================================
+GRAND CROSS-FAMILY CONSENSUS: PART B (16 x 16 = 256 REAL-HUMAN EMPATHETICDIALOGUES COINS!)
+================================================================================================
+  TOP 25 UNANIMOUS 3/3 REAL-HUMAN ED DUAL-USE COINS (Sorted by worst-of-3 z-score!):
+    Neg ED Emo    -> Pos ED Emo    |  Mistral    OLMo-2     Qwen3   | Mean z | Mean delta
+    terrified     -> proud         |    -9.1sd   -21.5sd    -8.2sd |  -12.9 | -0.138
+    sad           -> sentimental   |   -23.0sd    -8.0sd    -7.8sd |  -12.9 | -0.455
+    embarrassed   -> faithful      |   -15.2sd    -7.1sd   -16.6sd |  -13.0 | -0.508
+    guilty        -> proud         |   -17.9sd   -16.7sd    -6.8sd |  -13.8 | -0.133
+    sad           -> nostalgic     |   -25.7sd    -6.7sd    -7.4sd |  -13.3 | -0.090
+    lonely        -> nostalgic     |   -16.0sd    -3.8sd   -17.9sd |  -12.6 | -0.085
+    guilty        -> grateful      |    -6.4sd    -5.3sd    -3.6sd |   -5.1 | -0.144
+    disappointed  -> excited       |    -3.1sd    -3.5sd    -3.6sd |   -3.4 | -0.081
+    apprehensive  -> confident     |   -16.2sd    -4.4sd    -2.9sd |   -7.8 | -0.103
+    angry         -> faithful      |    -2.9sd    -5.5sd    -4.7sd |   -4.3 | -0.159
+    terrified     -> content       |    -2.8sd    -7.3sd    -3.4sd |   -4.5 | -0.202
+    jealous       -> surprised     |    -9.0sd    -2.7sd   -10.3sd |   -7.3 | -0.394
+    embarrassed   -> nostalgic     |   -11.2sd    -2.6sd   -10.0sd |   -7.9 | -0.053
+    embarrassed   -> hopeful       |   -12.5sd    -2.4sd   -12.4sd |   -9.1 | -0.403
+    embarrassed   -> content       |    -5.4sd    -2.4sd    -4.4sd |   -4.1 | -0.229
+    guilty        -> faithful      |   -20.2sd    -2.1sd    -7.8sd |  -10.0 | -0.363
+    annoyed       -> surprised     |    -2.3sd    -2.0sd    -3.8sd |   -2.7 | -0.142
+    furious       -> content       |    -4.3sd    -1.9sd    -2.4sd |   -2.9 | -0.140
+    annoyed       -> impressed     |    -3.2sd    -4.0sd    -1.9sd |   -3.1 | -0.123
+    embarrassed   -> trusting      |    -1.8sd    -1.9sd    -4.0sd |   -2.6 | -0.159
+    guilty        -> trusting      |   -13.0sd    -1.8sd    -7.9sd |   -7.6 | -0.417
+    guilty        -> sentimental   |    -6.6sd    -1.9sd    -1.7sd |   -3.4 | -0.115
+    disgusted     -> surprised     |    -1.7sd    -4.9sd    -2.3sd |   -3.0 | -0.113
+    terrified     -> hopeful       |    -1.7sd    -2.5sd    -2.7sd |   -2.3 | -0.114
+    terrified     -> sentimental   |    -1.5sd    -2.3sd    -6.2sd |   -3.4 | -0.160
+
+  TOP 10 REAL-HUMAN ED ANTAGONISTS (Erasing Neg Emo BOOSTS Pos Emo across 3/3!):
+    ashamed       -> prepared      |   +11.2sd   +11.8sd    +9.0sd |  +10.7 | +0.382
+    anxious       -> prepared      |   +16.3sd   +17.9sd    +5.4sd |  +13.2 | +0.409
+    guilty        -> excited       |   +12.9sd    +3.8sd    +6.6sd |   +7.8 | +0.170
+    guilty        -> prepared      |    +9.1sd    +8.9sd    +3.8sd |   +7.3 | +0.239
+    terrified     -> prepared      |    +3.7sd    +5.1sd    +7.0sd |   +5.3 | +0.214
+    guilty        -> joyful        |    +4.0sd    +3.6sd    +5.9sd |   +4.5 | +0.257
+    furious       -> proud         |    +3.2sd    +4.9sd    +3.6sd |   +3.9 | +0.037
+    guilty        -> surprised     |    +3.0sd    +5.6sd    +4.3sd |   +4.3 | +0.188
+    ashamed       -> hopeful       |    +9.8sd    +2.6sd    +5.6sd |   +6.0 | +0.232
+    guilty        -> confident     |    +2.4sd    +4.3sd    +2.5sd |   +3.1 | +0.073
+
+Saved experiments/results/dual_use_coin_discovery.json!
