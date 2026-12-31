@@ -36,15 +36,15 @@
 	--dur: 0.22s;
 	--gutter: clamp(1rem, 4vw, 2.5rem);
 	--page-width: 64rem;
-	/* Canonical mineral OKLCH data colors: black text clears WCAG AA 4.5:1 in both themes */
+	/* Deutan-optimized high-ΔE mineral OKLCH colors: cool emerald-teal (+) vs vivid crimson (−) */
 	--d-l3: oklch(85% 0.075 292);
 	--d-l2: oklch(87% 0.07 224);
 	--d-l1: oklch(91% 0.05 90);
-	--d-pos: oklch(84% 0.11 148);
-	--d-neg: oklch(82% 0.115 28);
+	--d-pos: oklch(87% 0.135 174);
+	--d-neg: oklch(72% 0.165 14);
 	--d-sub: oklch(88% 0.075 198);
-	--w-pos: light-dark(oklch(46% 0.14 148), oklch(74% 0.13 148));
-	--w-neg: light-dark(oklch(48% 0.16 26), oklch(72% 0.15 28));
+	--w-pos: light-dark(oklch(45% 0.145 176), oklch(78% 0.155 174));
+	--w-neg: light-dark(oklch(50% 0.215 18), oklch(64% 0.215 16));
 	--w-l3: light-dark(oklch(45% 0.13 225), oklch(74% 0.12 215));
 }
 
@@ -948,8 +948,8 @@ function themeColors() {
 		text: dark ? "#d8dce0" : "#222",
 		muted: dark ? "#9aa3ac" : "#666",
 		bgDot: dark ? "rgba(124,196,228,0.16)" : "rgba(31,111,139,0.14)",
-		pos: dark ? "#6ec47e" : "#237a47",
-		neg: dark ? "#e87868" : "#c0402d",
+		pos: dark ? "#00d7b0" : "#006d52",
+		neg: dark ? "#f23d5e" : "#bf0030",
 		hist: dark ? "rgba(124,196,228,0.18)" : "rgba(31,111,139,0.13)",
 		aDot: dark ? "#64b5d6" : "#1d6c8a",
 		bDot: dark ? "#e3a642" : "#b86b14"
