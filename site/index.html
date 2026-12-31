@@ -567,7 +567,7 @@ footer {
         </div>
       </div>
     </div>
-    <div class="Cap">Logarithmic scale of orders of magnitude. Listing explicit neuron addresses for 25 anchors takes ~4 KB (1,600 connections × 20 bits); the signs alone take 200 bytes. Neither social conditioning nor brute-force genetic wiring fits the facts. Something simpler sits underneath.</div>
+    <div class="Cap">Logarithmic order-of-magnitude scale comparing cortical synapses, the genome, explicit addresses for 25 64-neuron anchors (~4 KB), and just their +/− signs (200 B, if development finds the matching cortical landmarks). Neither social conditioning nor hard-coded cortical addresses fits the facts.</div>
   </div>
 
   <p><strong><a href="https://lucent.substack.com/p/instincts-over-map">Instincts Over One Map</a></strong> splits the problem into two jobs. First, ordinary predictive learning builds one shared geometric map of how the world works (Layer 0), so every brain puts an unpaid tax notice right next to an unclosed trap. Second, a tiny set of innate cues (<span class="Bin l1">Layer 1 anchors</span>) watches that map and combines through simple <span class="Bin pos">+</span> and <span class="Bin neg">−</span> rules and feedback loops into <span class="Bin l2">primary feelings</span> and <span class="Bin l3">social feelings</span>.</p>
@@ -604,8 +604,8 @@ footer {
       <a class="QJump" href="#bittorrent">Part III · The BitTorrent dual-use law →</a>
     </li>
     <li>
-      <div class="QHead"><span class="QNum">06</span><span>Why are nostalgia and anxiety single basic feelings while “basic” anger and joy are mixtures?</span></div>
-      <p>Dropping folk labels yields eight axes that beat 25 hand-picked cues and invert Ekman’s table. Unlabeled daily situations also uncover quiet control drives like renewal, bounded agency, and pair-bond stakes.</p>
+      <div class="QHead"><span class="QNum">06</span><span>Why do nostalgia and anxiety sit on single axes while “basic” anger and joy are mixtures?</span></div>
+      <p>Compressing the model’s geometry yields eight emotion axes that beat 25 hand-picked cues and invert Ekman’s table. Unlabeled daily situations also uncover quiet control drives like renewal, bounded agency, and pair-bond stakes.</p>
       <a class="QJump" href="#atoms">Part IV · Competing models &amp; zero-folk atoms →</a>
     </li>
     <li>
@@ -670,7 +670,7 @@ footer {
 
 <section id="circuit">
   <h2>Part II · Tiny scripts watching that map (v1: 25 concrete anchors)</h2>
-  <p>Once learning builds a shared world map, evolution does not need to wire emotions from scratch. Mammalian brains already contain compact, evolutionarily old circuits tuned to concrete survival cues: looming defense through the superior colliculus and amygdala (<a href="https://doi.org/10.1176/appi.ajp.2016.16030353">LeDoux &amp; Pine, 2016</a>), contamination rejection in the anterior insula, seven conserved subcortical affective systems (Panksepp, 1998), and signed reward prediction error in midbrain dopamine (<a href="https://doi.org/10.1126/science.275.5306.1593">Schultz, Dayan, &amp; Montague, 1997</a>).</p>
+  <p>If independent learners converge on the same relative map, can a small set of concrete cues read that shared structure? Mammalian brains already contain compact, evolutionarily old circuits tuned to survival landmarks: looming defense through the superior colliculus and amygdala (<a href="https://doi.org/10.1176/appi.ajp.2016.16030353">LeDoux &amp; Pine, 2016</a>), contamination rejection in the anterior insula, seven conserved subcortical affective systems (Panksepp, 1998), and signed reward prediction error in midbrain dopamine (<a href="https://doi.org/10.1126/science.275.5306.1593">Schultz, Dayan, &amp; Montague, 1997</a>).</p>
   <p>Just like Philosophy 101’s “justified true belief,” each instinct script is a small conjunctive rule over landmarks that the general world map already maintains. Explore the interactive 4-layer circuit below, and swap base models in Layer 0 to watch real measured MLP neurons jump to completely different layers and indices while the simple <span class="Bin pos">+</span> and <span class="Bin neg">−</span> wiring above stays fixed:</p>
 
   <div class="Plate" id="network">
@@ -722,7 +722,7 @@ footer {
     <div class="Cap">Hover any tile for details, or click any tile to trace its wiring (<span class="Bin pos">+</span> solid, <span class="Bin neg">−</span> dashed). Every anchor is wired from everyday physical or social contrasts (earthquakes vs. puppies, overdue bills vs. filed receipts) using zero emotion words.</div>
   </div>
 
-  <h3 id="anchors">Twenty-five concrete cues recover four-fifths of thirty-two real emotions</h3>
+  <h3 id="anchors">Twenty-five concrete cues recover about 80% of full-model accuracy across 32 emotions</h3>
   <p>These 25 anchors do not rely on people naming their feelings. When we remove all 1,757 stories in <a href="https://arxiv.org/abs/1811.00207"><em>EmpatheticDialogues</em> (Rashkin et al., 2019)</a> that contain any of roughly 170 emotion words, leaving 1,443 purely situational stories, bag-of-words drops sharply while our 25 anchors hold steady or rise across all three base families:</p>
 
   <div class="Plate">
@@ -845,12 +845,12 @@ footer {
 </section>
 
 <section id="dynamics">
-  <h2>Part III · Where this architecture outcompetes: feedback loops and the BitTorrent law</h2>
-  <p>Once Layer-2 readouts exist, complex social blends stack straight on top of them with zero new training. On 2,500 real multi-label Reddit comments from <a href="https://arxiv.org/abs/2005.00547"><em>GoEmotions</em> (Demszky et al., 2020)</a>, unweighted combinations separate <em>Moral Outrage</em> (<code>anger+disgust</code>, <code>0.80</code>) and <em>Grateful Grief</em> (<code>gratitude+sadness</code>, <code>0.85</code>). On template-free <em>Schadenfreude</em> scenes, <code>+Humor + Anger − Warmth</code> holds at <strong>0.86 / 0.89</strong>, and a nonlinear gate <code>min(HumorStruct, THR)</code> lifts <em>Dark Humor</em> from <code>0.49 / 0.54</code> to <strong>0.72 / 0.60</strong>.</p>
+  <h2>Part III · Where this architecture outcompetes: feedback loops and shared drives</h2>
+  <p>If firing a 64-neuron warning changes what a model expects next, two consequences follow immediately. First, complex social feelings can stack straight onto primary Layer-2 readouts with zero new training. On 2,500 real multi-label Reddit comments from <a href="https://arxiv.org/abs/2005.00547"><em>GoEmotions</em> (Demszky et al., 2020)</a>, unweighted combinations separate <em>Moral Outrage</em> (<code>anger+disgust</code>, <code>0.80</code>) and <em>Grateful Grief</em> (<code>gratitude+sadness</code>, <code>0.85</code>). On template-free <em>Schadenfreude</em> scenes, <code>+Humor + Anger − Warmth</code> holds at <strong>0.86 / 0.89</strong>, and a nonlinear gate <code>min(HumorStruct, THR)</code> lifts <em>Dark Humor</em> from <code>0.49 / 0.54</code> to <strong>0.72 / 0.60</strong>. Second, any reaction to a feeling changes the world state on Layer 0, so the exact same detector reads that update a moment later.</p>
 
   <h3 id="loopback">The killer test case: loopback anxiety</h3>
   <p>Standard theories describe anxiety as overestimating danger. That story fails when you try to calm down by declaring the feeling wrong. Under <strong>Instincts Over Map</strong>, anxiety is a one-way watchdog watching whether an important loop is open while you avoid acting on it (<code>+OPEN + UNCERT + SELF − COH</code>). When you deal with the notice, <code>OPEN</code> collapses and the alarm shuts off. When you shove the unopened letter into a drawer and tell yourself it is just a false alarm, the watchdog sees both the still-open problem and the fact that you put on noise-canceling headphones while the siren is blaring. That avoidance gets written back onto Layer 0, so the exact same alarm rebounds louder.</p>
-  <p>We tested 12 everyday triggers with zero emotion words across Mistral-7B, OLMo-2-7B, and Qwen3-8B, branching each trigger into <code>Resolve</code>, <code>Neutral</code> chores, and <code>Dismiss</code>. All three models reproduced the exact <strong>U-shaped suppression trap</strong>: brief relief on Step 1 followed by a monotonic rebound through Steps 2 and 3 (<code>Dismiss &gt; Resolve = 1.000</code>, <code>Dismiss &gt; Neutral = 0.986–1.000</code>). On real <em>EmpatheticDialogues</em> stories, the same circuit climbs from midpoint to end on 63–83% of <em>anxious</em> stories versus <em>content</em> and <em>confident</em> ones (<code>0.70–0.74</code> AUC).</p>
+  <p>We tested this in two ways across Mistral-7B, OLMo-2-7B, and Qwen3-8B with zero emotion words. On 12 scripted 3-step branches (<code>Resolve</code>, <code>Neutral</code> chores, and <code>Dismiss</code>), all three models reproduced the exact <strong>U-shaped suppression trap</strong>: brief relief on Step 1 followed by a monotonic rebound through Steps 2 and 3 (<code>Dismiss &gt; Resolve = 1.000</code>, <code>Dismiss &gt; Neutral = 0.986–1.000</code>). Then we removed our scripted steps entirely and let the models write free continuations after the dismissal; 20 of 30 unguided rollouts spontaneously wrote the alarm returning louder. On real <em>EmpatheticDialogues</em> stories, the same circuit climbs from midpoint to end on 63–83% of <em>anxious</em> stories versus <em>content</em> and <em>confident</em> ones (<code>0.70–0.74</code> AUC).</p>
 
   <div class="Plate">
     <div class="Toolbar">
@@ -886,7 +886,7 @@ footer {
     <dd>Imagination previews feelings ahead of time (<em>Hope vs. Dread</em> on identical present facts: <strong>0.95–1.00</strong>), but only when the leap is plausible. Picturing the next earned rung (<code>7 → 8</code>) beats an absurd jump (<code>2 → 100</code>) at <strong>0.91–0.97</strong> across all three models, where overshoot goes flat or triggers <code>BRK</code>. Framing danger as a horror film keeps <code>AROUSAL</code> high (<code>Fiction &gt; Neutral = 1.000</code>) while turning off personal emergency <code>OPEN</code> (<code>+0.88 → −0.53</code>). Intersecting stakes also beat direct sentimental writing super-additively (<code>BOTH &gt; SLOP = 0.89–1.00</code>).</dd>
   </dl>
 
-  <h3 id="bittorrent">The BitTorrent law: why you cannot delete a “bad” drive</h3>
+  <h3 id="bittorrent">Erasing resentment also weakens reciprocity (the BitTorrent law)</h3>
   <p>Reusing a tiny set of sensors carries a hard trade-off. You cannot strip “resentment” out of a peer-to-peer protocol while keeping “reciprocity,” because both names describe the same fairness sensor. We wired five single directions for “bad” drives using pairs that held the unpleasant event fixed (drive ON vs. OFF, with zero virtuous examples) and erased only that one direction from the 4,096-D residual stream (<code>0.02%</code> of its dimensions):</p>
 
   <div class="Plate">
@@ -917,8 +917,8 @@ footer {
 </section>
 
 <section id="atoms">
-  <h2>Part IV · Throwing out folk psychology: competing models side by side</h2>
-  <p>If 25 hand-picked anchors already beat textbook formulas 8 for 8, an obvious next question follows. What happens when we throw away folk emotion labels <em>and</em> our own hand-picked anchor names, and ask the model’s geometry what the smallest real building blocks are? Putting all three competing frameworks side by side on the exact same benchmarks shows why we keep the 25-anchor diagram as an intuitive map while the new zero-folk basis is tighter, cleaner, and far more complete:</p>
+  <h2>Part IV · Competing models side by side: minimal atoms and pure unlabeled drives</h2>
+  <p>We chose those 25 concrete cues by hand so we could inspect and steer them. Two deeper questions follow. First, how few directions does a model actually need to distinguish all 32 human emotions? Second, what axes appear when nobody supplies emotion categories at all? Testing both yields two sharper views beside our 25-anchor map: <strong>8 minimal emotion atoms</strong> (computed inside 5-fold cross-validation from emotion-story centroids) and <strong>20–24 pure unlabeled axes</strong> (discovered with zero emotion labels from 4,800 everyday situations):</p>
 
   <div class="Plate" id="competing">
     <div class="Frame Pad">
@@ -929,39 +929,45 @@ footer {
               <th>Benchmark / Property</th>
               <th>Folk Psychology (Ekman, 1992)</th>
               <th>25 Hand-Picked Anchors (v1)</th>
-              <th class="win">Zero-Folk Minimal Atoms &amp; Unlabeled Drives (v2)</th>
+              <th class="win">8 Emotion Atoms (CV Basis)</th>
+              <th class="win">20–24 Unlabeled Axes (Zero Labels)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td><strong>Dimensions needed</strong></td>
+              <td><strong>Labels used to build axes</strong></td>
               <td>6–7 named feelings</td>
-              <td>25 concrete cues (64 neurons each)</td>
-              <td class="win"><strong>8 emotion atoms</strong> (or <strong>20–24</strong> full-life axes, zero labels)</td>
+              <td>Zero emotion labels (25 concrete cues)</td>
+              <td class="win">Training-fold ED centroids (5-fold CV)</td>
+              <td class="win"><strong>Zero labels</strong> (4,800 unlabeled situations)</td>
             </tr>
             <tr>
               <td><strong>32 Real Emotions (ED AUC)</strong></td>
-              <td>0.60 / 0.57 on textbook rules (0–8)</td>
+              <td>No coordinate space</td>
               <td>0.854 (7B) → <strong>0.862</strong> (24B) · Zero-words <strong>0.867</strong></td>
-              <td class="win"><strong>0.883 / 0.877 / 0.865</strong> with 8 atoms (3× fewer dims); <strong>0.853</strong> with 24 unlabeled axes</td>
+              <td class="win"><strong>0.883 / 0.877 / 0.865</strong> (3× fewer dims)</td>
+              <td class="win"><strong>0.853</strong> (80.6% of 5,120-D ceiling)</td>
+            </tr>
+            <tr>
+              <td><strong>8-Round Formula Showdown</strong></td>
+              <td>0.60 / 0.57 (0 of 8 wins)</td>
+              <td><strong>0.76 / 0.74</strong> (8 of 8 wins)</td>
+              <td class="win">Inverts Ekman purity (<code>PR</code>)</td>
+              <td class="win">Matches anchors without naming cues</td>
             </tr>
             <tr>
               <td><strong>Quiet OS Drives (Renewal, Grok, Agency)</strong></td>
               <td>Omitted from emotion wheels</td>
-              <td>7.2–9.6% variance in 8-D emotion subspace</td>
-              <td class="win"><strong>0.995 AUC</strong> in Mistral-24B (12.2–13.7% variance; 1.4–1.7× higher)</td>
+              <td>Captures <code>OPEN</code> / <code>GOAL</code> pieces</td>
+              <td class="win">7.2–9.6% OS variance (84–95% orthogonal)</td>
+              <td class="win"><strong>0.995 AUC</strong> in 24B (12.2–13.7% var; 1.4–1.7× higher)</td>
             </tr>
             <tr>
-              <td><strong>What counts as “Basic”?</strong></td>
+              <td><strong>Purest axes / bases</strong></td>
               <td>Anger, Joy, Fear, Sadness, Disgust, Surprise</td>
-              <td>Physical &amp; social cues (Threat, Open Loop, Kinship…)</td>
-              <td class="win"><strong>Nostalgia</strong> (PR 1.39), <strong>Anxiety</strong> (1.63), <strong>Faithful</strong> (1.67), plus <strong>Pair-Bond Stakes</strong> &amp; <strong>Judgment Brake</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Dual-use coins &amp; feedback loops</strong></td>
-              <td>Treats bad drives as separate flaws</td>
-              <td>Explained via shared Layer-1 anchors</td>
-              <td class="win">Built into bipolar axes (erasing <code>A4</code> drops Nostalgia <code>−20.7σ</code> &amp; Anger <code>−12.2σ</code> together)</td>
+              <td>Concrete physical &amp; social cues</td>
+              <td class="win"><strong>Nostalgia</strong> (<code>1.39</code>), <strong>Anxiety</strong> (<code>1.63</code>), <strong>Faithful</strong> (<code>1.67</code>)</td>
+              <td class="win"><strong>Pair-Bond Stakes</strong>, <strong>Judgment Brake</strong>, <strong>Relational Strain</strong></td>
             </tr>
           </tbody>
         </table>
@@ -1086,7 +1092,7 @@ footer {
   <h3 id="open-heading">What remains open</h3>
   <dl class="Spec">
     <dt>A local biological learning rule</dt>
-    <dd>Our experiments show that sparse, causally active readouts work across artificial predictive models. Explaining how sensory cues in mammalian brains find those same cortical circuits locally during development remains the main theoretical gap.</dd>
+    <dd>Our experiments show that sparse, causally active readouts work across artificial predictive models, and that neutral experience aligns unrelated maps. Explaining how evolution and early sensory cues wire subcortical instincts onto those matching cortical landmarks locally during development is the central prediction to test next.</dd>
     <dt>Independently written, human-rated factorial stories</dt>
     <dd>Our 2×2 nostalgia scenes and template-free Layer-3 benchmarks rule out lexical and template shortcuts. Formal publication will still benefit from fresh factorial stories written and rated by independent human participants.</dd>
     <dt>Unaccompanied chants and single-line comments</dt>
@@ -1670,7 +1676,6 @@ function initCompetingAndAtoms(data) {
 	// 1. Vector SVG Pareto Efficiency Chart
 	const pSvg = $("#pareto-svg"), pReadout = $("#pareto-readout");
 	const hand25 = { mistral:0.8541, olmo2:0.8321, qwen3:0.8544 };
-	const folkRef = { mistral:0.603, olmo2:0.569, qwen3:0.603 };
 	const mLabels = { mistral:"Mistral-7B-v0.1", olmo2:"OLMo-2-7B", qwen3:"Qwen3-8B-Base" };
 
 	function drawPareto() {
@@ -1678,12 +1683,12 @@ function initCompetingAndAtoms(data) {
 		const pm = a8.pareto[mk], zf = a8.zerofolk_pareto[mk], th = themeColors();
 		const W = 900, H = 250, padL = 54, padR = 26, padT = 28, padB = 34;
 		const pW = W - padL - padR, pH = H - padT - padB;
-		const yMin = 0.54, yMax = 0.96, xMin = 1, xMax = 26;
+		const yMin = 0.62, yMax = 0.96, xMin = 1, xMax = 26;
 		const toX = k => padL + ((k - xMin) / (xMax - xMin)) * pW;
 		const toY = v => padT + (1 - (v - yMin) / (yMax - yMin)) * pH;
 		pSvg.replaceChildren();
 
-		[0.60, 0.70, 0.80, 0.90].forEach(yv => {
+		[0.65, 0.70, 0.75, 0.80, 0.85, 0.90, 0.95].forEach(yv => {
 			const yy = toY(yv);
 			pSvg.appendChild(svgEl("line", { x1:padL, y1:yy.toFixed(1), x2:padL + pW, y2:yy.toFixed(1), stroke:th.grid, "stroke-width":1 }));
 			pSvg.appendChild(svgEl("text", { x:padL - 8, y:(yy + 4).toFixed(1), fill:th.muted, "font-size":11, "text-anchor":"end" }, yv.toFixed(2)));
@@ -1692,12 +1697,10 @@ function initCompetingAndAtoms(data) {
 			pSvg.appendChild(svgEl("text", { x:toX(kv).toFixed(1), y:H - 10, fill:th.muted, "font-size":11, "text-anchor":"middle" }, `K=${kv}`));
 		});
 
-		// Reference lines
-		const yCeil = toY(pm.full), yFolk = toY(folkRef[mk]);
+		// Full-brain ceiling reference line
+		const yCeil = toY(pm.full);
 		pSvg.appendChild(svgEl("line", { x1:padL, y1:yCeil.toFixed(1), x2:padL + pW, y2:yCeil.toFixed(1), stroke:th.muted, "stroke-width":1.2, "stroke-dasharray":"4 4" }));
 		pSvg.appendChild(svgEl("text", { x:padL + pW, y:(yCeil - 5).toFixed(1), fill:th.muted, "font-size":11, "font-weight":600, "text-anchor":"end", "font-family":"system-ui, sans-serif" }, `Full 4,096-D ceiling (${pm.full.toFixed(3)})`));
-		pSvg.appendChild(svgEl("line", { x1:padL, y1:yFolk.toFixed(1), x2:padL + pW, y2:yFolk.toFixed(1), stroke:th.neg, "stroke-width":1.2, "stroke-dasharray":"4 4" }));
-		pSvg.appendChild(svgEl("text", { x:padL + 4, y:(yFolk - 5).toFixed(1), fill:th.neg, "font-size":11, "font-weight":600, "font-family":"system-ui, sans-serif" }, `Folk textbook rules (~${folkRef[mk].toFixed(2)})`));
 
 		// Curve 1: Data-discovered minimal atoms
 		const p1 = pm.pts.map(([k, lin]) => `${toX(k).toFixed(1)},${toY(lin).toFixed(1)}`).join(" ");
@@ -1749,7 +1752,7 @@ function initCompetingAndAtoms(data) {
 
 	const atomBtns = atomMeta.map((m, idx) => {
 		const b = document.createElement("button");
-		b.type = "button"; b.className = "AtomBtn";
+		b.type = "button"; b.className = "AtomBtn"; b.setAttribute("aria-pressed", "false");
 		b.innerHTML = `<span class="AId">${m.id}</span><span class="APoles"><span class="APos">+ ${m.pos}</span><br><span class="ANeg">− ${m.neg}</span></span>`;
 		b.addEventListener("click", () => selectAtom(idx));
 		tilesEl.appendChild(b);
@@ -1758,7 +1761,7 @@ function initCompetingAndAtoms(data) {
 
 	const emoBtns = sortedEmos.map(row => {
 		const b = document.createElement("button");
-		b.type = "button"; b.className = "EmoPill" + (ekmanSet.has(row.e) ? " ekman" : "");
+		b.type = "button"; b.className = "EmoPill" + (ekmanSet.has(row.e) ? " ekman" : ""); b.setAttribute("aria-pressed", "false");
 		b.innerHTML = `<span>${row.e}</span><span class="PR">${row.pr.toFixed(2)}</span>`;
 		b.addEventListener("click", () => selectEmotion(row.e));
 		pillsEl.appendChild(b);
@@ -1775,8 +1778,13 @@ function initCompetingAndAtoms(data) {
 
 	function selectEmotion(name) {
 		const row = a8.emos.find(x => x.e === name) || sortedEmos[0];
-		atomBtns.forEach(b => b.classList.remove("active"));
-		emoBtns.forEach(({ row: r, el }) => { el.classList.remove("pos-hi", "neg-hi"); el.classList.toggle("active", r.e === row.e); });
+		atomBtns.forEach(b => { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
+		emoBtns.forEach(({ row: r, el }) => {
+			el.classList.remove("pos-hi", "neg-hi");
+			const on = r.e === row.e;
+			el.classList.toggle("active", on);
+			el.setAttribute("aria-pressed", String(on));
+		});
 		row.v.forEach((v, j) => {
 			const pct = Math.min(49, Math.abs(v) / 3.3 * 49), br = barRows[j];
 			br.fill.style.setProperty("--left", v >= 0 ? "50%" : `${50 - pct}%`);
@@ -1788,15 +1796,20 @@ function initCompetingAndAtoms(data) {
 		const recipe = topIdx.slice(0, row.pr < 2.2 ? 2 : 3).map(([, v, j]) => `${v >= 0 ? "+" : "−"}A${j + 1} (${v >= 0 ? atomMeta[j].pos : atomMeta[j].neg})`).join("  ");
 		const ekNote = ekmanSet.has(row.e) ? " · Listed as “basic” by Ekman" : "";
 		barHead.textContent = `Measured 8-atom recipe for “${row.e}” (Participation Ratio PR = ${row.pr.toFixed(2)} effective atoms${ekNote})`;
-		const kind = row.pr < 2.0 ? "a nearly pure single-atom base feeling" : (row.pr > 4.5 ? "a broad composite mixture across several atoms" : "a mid-level combination of two to three atoms");
-		mReadout.innerHTML = `<strong>${row.e}</strong> (<code>PR = ${row.pr.toFixed(2)}</code>) is <strong>${kind}</strong>.<span class="Form">Dominant terms: ${recipe}</span>`;
+		const kind = row.pr < 2.0 ? "loads mainly on one axis in this basis" : (row.pr > 4.5 ? "is a broad composite mixture across several axes" : "combines two to three axes");
+		mReadout.innerHTML = `<strong>${row.e}</strong> (<code>PR = ${row.pr.toFixed(2)}</code>) <strong>${kind}</strong>.<span class="Form">Dominant terms: ${recipe}</span>`;
 	}
 
 	function selectAtom(idx) {
 		const m = atomMeta[idx];
-		atomBtns.forEach((b, i) => b.classList.toggle("active", i === idx));
+		atomBtns.forEach((b, i) => {
+			const on = i === idx;
+			b.classList.toggle("active", on);
+			b.setAttribute("aria-pressed", String(on));
+		});
 		emoBtns.forEach(({ row, el }) => {
 			el.classList.remove("active", "pos-hi", "neg-hi");
+			el.setAttribute("aria-pressed", "false");
 			if (row.v[idx] >= 1.1) el.classList.add("pos-hi");
 			else if (row.v[idx] <= -1.1) el.classList.add("neg-hi");
 		});
