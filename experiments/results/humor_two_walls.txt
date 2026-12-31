@@ -1,0 +1,76 @@
+Packing pythia160m (EleutherAI/pythia-160m) for 8 splits...
+  packed pythia160m in 31.0s!
+Packing pythia410m (EleutherAI/pythia-410m) for 8 splits...
+  packed pythia410m in 35.1s!
+Packing pythia14b (EleutherAI/pythia-1.4b) for 8 splits...
+  packed pythia14b in 58.8s!
+
+=== PART A: PYTHIA WORLD-MODEL MATURITY LADDER (Same Data, Same Arch, 160M -> 6.9B!) ===
+Model        | NewsNLL | H_del CV | SameSt  | CrudeF1 CV | JesterU(ctrl)  | NYCC CV  | Reddit(ctrl)  | QA r>s  | Red->Jes
+--------------------------------------------------------------------------------------------------------------------
+pythia160m   |    7.19 |   +0.091 |   54.9% |     +0.448 | +0.50 (+0.12)  |    64.3% | +0.16 (+0.12) |   54.4% |   +0.272
+pythia410m   |    6.09 |   +0.126 |   54.9% |     +0.418 | +0.55 (+0.20)  |    66.2% | +0.21 (+0.19) |   69.6% |   +0.106
+pythia14b    |    5.74 |   +0.221 |   60.4% |     +0.528 | +0.56 (+0.17)  |    66.1% | +0.24 (+0.20) |   77.5% |   +0.216
+pythia69b    |    5.42 |   +0.225 |   60.7% |     +0.569 | +0.57 (+0.18)  |    66.4% | +0.25 (+0.22) |   84.1% |   +0.300
+naive        |   12.75 |   +0.046 |   51.2% |     +0.093 | +0.61 (+0.18)  |    51.1% | +0.09 (+0.08) |   48.6% |   +0.003
+
+==============================================================================
+PART B & C: 5-WAY MECHANISTIC PROBE + NORM-MATCHED ABLATION ON mistral7b_v01
+==============================================================================
+  Champion Wall2_K1 : L31:n#11442 (sign=-, plain_RMS=2.509 vs layer median 0.182)
+  Champion WallQ_K1 : L31:n#07878 (sign=-, plain_RMS=2.547 vs layer median 0.182)
+  Champion Hdel_K1  : L15:n#05600 (sign=+, plain_RMS=0.080 vs layer median 0.065)
+  Champion Univ_K1  : L01:n#08549 (sign=+, plain_RMS=0.038 vs layer median 0.007)
+
+  [5-WAY MECHANISTIC RESPONSE] (mean z-score minus LITERAL baseline; positive = fires MORE than plain literal prose)
+  Circuit                    | FULL_JOKE  | DRY_GP     | PURE_DEGR  | TRAGEDY    | LITERAL   | FJ>TRAG | FJ>DGP 
+  ---------------------------------------------------------------------------------------------------------
+  Wall2 (ed>rand) K=1        |      +0.72 |      -1.40 |      +0.28 |      +0.28 |     -1.56 |   70.2% |   99.1%
+  WallQ (qa r>s)  K=1        |      -0.08 |      -1.32 |      +0.27 |      +0.74 |     -0.70 |   28.0% |   93.3%
+  WallQ (qa r>s)  K=64       |      +4.35 |      -7.80 |      +0.31 |      +1.30 |     -4.56 |   74.7% |  100.0%
+  Wall2+WQ zero   K=64       |      +5.05 |      -8.51 |      +0.09 |      +1.78 |     -7.38 |   76.0% |  100.0%
+  Humicro_delta   K=1        |      +0.50 |      -0.34 |      -0.07 |      +0.08 |     -0.16 |   55.1% |   60.9%
+  Humicro_delta   K=64       |     +10.87 |      +1.14 |     +11.14 |      -1.34 |     +1.63 |  100.0% |   97.3%
+  NYCC-selected   K=64       |      +5.25 |      +2.26 |      +1.07 |      -1.15 |     +1.32 |  100.0% |   75.1%
+  Reddit-selected K=16       |      +4.55 |      -0.29 |      +1.21 |      -0.77 |     +1.10 |   98.7% |   96.9%
+  Strict Univ 3/3 K=64       |      +4.98 |      +0.38 |      +2.29 |      -0.99 |     +2.17 |  100.0% |   96.4%
+  3-Corpus Cons   K=64       |     +10.89 |      +1.24 |      +3.88 |      +0.10 |     +1.07 |  100.0% |   99.1%
+
+==============================================================================
+PART B & C: 5-WAY MECHANISTIC PROBE + NORM-MATCHED ABLATION ON olmo2_base
+==============================================================================
+
+==============================================================================
+PART B & C: 5-WAY MECHANISTIC PROBE + NORM-MATCHED ABLATION ON olmo2_base
+==============================================================================
+  Champion Wall2_K1 : L31:n#04560 (sign=-, plain_RMS=11.793 vs layer median 0.450)
+  Champion WallQ_K1 : L31:n#02672 (sign=-, plain_RMS=3.591 vs layer median 0.450)
+  Champion Hdel_K1  : L18:n#03107 (sign=-, plain_RMS=0.167 vs layer median 0.070)
+  Champion Univ_K1  : L19:n#00231 (sign=+, plain_RMS=0.097 vs layer median 0.080)
+
+  [5-WAY MECHANISTIC RESPONSE] (mean z-score minus LITERAL baseline; positive = fires MORE than plain literal prose)
+  Circuit                    | FULL_JOKE  | DRY_GP     | PURE_DEGR  | TRAGEDY    | LITERAL   | FJ>TRAG | FJ>DGP 
+  ---------------------------------------------------------------------------------------------------------
+  Wall2 (ed>rand) K=1        |      +0.24 |      -0.67 |      +0.01 |      +0.22 |     -0.53 |   52.0% |   96.0%
+  WallQ (qa r>s)  K=1        |      +0.74 |      -1.37 |      -0.81 |      -0.76 |     -0.45 |   91.1% |   82.7%
+  WallQ (qa r>s)  K=64       |      +3.88 |      -4.66 |      -1.91 |      -1.88 |     -4.89 |   96.0% |   94.7%
+  Wall2+WQ zero   K=64       |      +1.93 |      -7.31 |      -2.24 |      -2.17 |     -5.10 |   83.1% |   91.1%
+  Humicro_delta   K=1        |      +2.24 |      +0.45 |      +2.22 |      -0.66 |     +0.08 |   97.8% |   92.0%
+  Humicro_delta   K=64       |      +2.25 |      +0.75 |      +3.94 |      -1.88 |     +1.24 |  100.0% |   86.2%
+  NYCC-selected   K=64       |      +1.57 |      +0.92 |      +0.48 |      -0.85 |     +0.72 |   88.9% |   69.3%
+  Reddit-selected K=16       |      +0.78 |      -1.48 |      -0.18 |      -0.03 |     +0.74 |   73.3% |   90.2%
+  Strict Univ 3/3 K=64       |      +2.91 |      -0.62 |      +1.16 |      +0.04 |     +1.66 |   98.7% |   99.6%
+  3-Corpus Cons   K=64       |      +3.06 |      +0.19 |      +2.13 |      -1.00 |     +1.57 |  100.0% |   94.7%
+
+  [PART C: NORM-MATCHED CAUSAL ABLATION CHECK IN OLMo-2-7B]
+  64 3-Corpus Humor: mean RMS=0.460 vs layer-median=0.124 | top5 RMS=[(np.float32(11.64), 'L31:n5153'), (np.float32(2.61), 'L29:n5776'), (np.float32(1.69), 'L31:n1421'), (np.float32(1.42), 'L31:n7403'), (np.float32(1.26), 'L30:n1488')]
+    INTACT                : QA_m=+2.651 | H_m=+0.530 | NewsNLL=4.6004
+    Ablate 64 3-Corpus Humor : QA_d=+0.0213 | H_d=-0.0306 | News_d=+0.0284
+    vs NORM-MATCHED ctrl  : QA_d=+0.0123 | H_d=+0.0045 | News_d=-0.0071
+    Humor w/o RMS>=10 (63): QA_d=+0.0217 | H_d=-0.0286 | News_d=+0.0264
+  64 Zero-Rating Humor: mean RMS=3.172 vs layer-median=0.258 | top5 RMS=[(np.float32(17.71), 'L31:n2070'), (np.float32(16.88), 'L28:n1897'), (np.float32(14.18), 'L30:n9766'), (np.float32(11.79), 'L31:n4560'), (np.float32(10.66), 'L31:n3149')]
+    Ablate 64 Zero-Rating Humor: QA_d=-0.1153 | H_d=-0.0862 | News_d=+0.2438
+    vs NORM-MATCHED ctrl  : QA_d=+0.0158 | H_d=-0.0026 | News_d=+0.1743
+    Humor w/o RMS>=10 (59): QA_d=-0.1639 | H_d=-0.0451 | News_d=+0.4461
+
+DONE Entry 6!

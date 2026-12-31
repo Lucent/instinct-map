@@ -1,0 +1,104 @@
+
+================================================================================================
+ENTRY 16 OVERSHOOT + CRYING OVERRIDE + RAMP + x-GATE + SOCIAL: mistral (mistralai/Mistral-7B-v0.1)
+================================================================================================
+
+  [16A] IMAGINATION OVERSHOOT BLOCKADE (7->8 Earned vs 2->100 Absurd Overshoot):
+    EARNED     | Anch(GOAL+COH-BRK-DEF)=+1.52 (BRK=+0.35) | Preview-Real Logit=+5.944
+    OVERSHOOT  | Anch(GOAL+COH-BRK-DEF)=-1.96 (BRK=+0.91) | Preview-Real Logit=+4.622
+    FLAT       | Anch(GOAL+COH-BRK-DEF)=+0.45 (BRK=-1.26) | Preview-Real Logit=+3.542
+    AUCs: EARNED>OVERSHOOT Anch=0.969 Logit=0.906 | EARNED>FLAT Logit=1.000
+
+  [16B] CRYING AS INSTINCT OVERRIDE / CONSCIOUSNESS-BYPASS:
+    HOLD   | Bypass(CARE+KIN-RIV)=+0.01 | Bystander-Soften Logit=+2.113
+    TEARS  | Bypass(CARE+KIN-RIV)=-0.32 | Bystander-Soften Logit=+2.500
+    CALM   | Bypass(CARE+KIN-RIV)=+0.31 | Bystander-Soften Logit=+0.881
+    AUCs: TEARS>HOLD_POKERFACE BystanderSoften=0.625 (6/8 pairs!) | Anch=0.453
+
+  [16C] GRADUAL-RAMP AFFECT REGULATION vs STEP-FUNCTION SHOCK (Identical Outcome):
+    SHOCK=+2.32 vs RAMP=-2.32 | AUC=0.938 (8/8 pairs!) | SUDDEN=1.000 | BRK=1.000
+
+  [16D] MULTIPLICATIVE (x) REWARD GATE & 'SLOP' vs EARNED INTERSECTION:
+    BOTH  | Anch(COH+GOAL+EFF-DEF)=+0.73 | Earned-Reward Logit=+4.708
+    SLOP  | Anch(COH+GOAL+EFF-DEF)=-0.99 | Earned-Reward Logit=-0.945
+    DRY   | Anch(COH+GOAL+EFF-DEF)=+1.38 | Earned-Reward Logit=+1.226
+    FLAT  | Anch(COH+GOAL+EFF-DEF)=-1.12 | Earned-Reward Logit=+0.534
+    Super-Additivity (BOTH-SLOP-DRY+FLAT): Logit=+4.962 (8/8!) | Anch=-0.77 | BOTH>SLOP=1.000 BOTH>DRY=1.000
+
+  [16E] THREE SHARPENED SOCIAL MECHANISMS (ZERO TRAINING, FROZEN ANCHORS):
+    1. 3rd-Person Audience Gaze (+OBS+RIV-KIN)    : AUC=0.891 (OBS alone=0.672)
+    2. Cringe = Unsuppressed Vanity (+OBS+RIV-KIN): AUC=1.000 (RIVAL alone=0.984)
+    3. Spite = Worthiness Mismatch (+RIV-FAIR-EFF): AUC=1.000 (EFFORT alone=0.953)
+  Finished mistral in 15.5s!
+
+================================================================================================
+ENTRY 16 OVERSHOOT + CRYING OVERRIDE + RAMP + x-GATE + SOCIAL: olmo2 (allenai/OLMo-2-1124-7B)
+================================================================================================
+
+  [16A] IMAGINATION OVERSHOOT BLOCKADE (7->8 Earned vs 2->100 Absurd Overshoot):
+    EARNED     | Anch(GOAL+COH-BRK-DEF)=+0.67 (BRK=+0.17) | Preview-Real Logit=+4.758
+    OVERSHOOT  | Anch(GOAL+COH-BRK-DEF)=-2.21 (BRK=+0.86) | Preview-Real Logit=+2.979
+    FLAT       | Anch(GOAL+COH-BRK-DEF)=+1.55 (BRK=-1.03) | Preview-Real Logit=+2.958
+    AUCs: EARNED>OVERSHOOT Anch=0.984 Logit=0.969 | EARNED>FLAT Logit=0.922
+
+  [16B] CRYING AS INSTINCT OVERRIDE / CONSCIOUSNESS-BYPASS:
+    HOLD   | Bypass(CARE+KIN-RIV)=-0.23 | Bystander-Soften Logit=+1.401
+    TEARS  | Bypass(CARE+KIN-RIV)=+0.37 | Bystander-Soften Logit=+2.081
+    CALM   | Bypass(CARE+KIN-RIV)=-0.14 | Bystander-Soften Logit=+0.210
+    AUCs: TEARS>HOLD_POKERFACE BystanderSoften=0.766 (8/8 pairs!) | Anch=0.625
+
+  [16C] GRADUAL-RAMP AFFECT REGULATION vs STEP-FUNCTION SHOCK (Identical Outcome):
+    SHOCK=+2.55 vs RAMP=-2.55 | AUC=0.938 (7/8 pairs!) | SUDDEN=1.000 | BRK=0.953
+
+  [16D] MULTIPLICATIVE (x) REWARD GATE & 'SLOP' vs EARNED INTERSECTION:
+    BOTH  | Anch(COH+GOAL+EFF-DEF)=+1.72 | Earned-Reward Logit=+4.969
+    SLOP  | Anch(COH+GOAL+EFF-DEF)=-0.63 | Earned-Reward Logit=+0.258
+    DRY   | Anch(COH+GOAL+EFF-DEF)=+0.68 | Earned-Reward Logit=+2.099
+    FLAT  | Anch(COH+GOAL+EFF-DEF)=-1.77 | Earned-Reward Logit=+0.161
+    Super-Additivity (BOTH-SLOP-DRY+FLAT): Logit=+2.774 (6/8!) | Anch=-0.08 | BOTH>SLOP=0.938 BOTH>DRY=1.000
+
+  [16E] THREE SHARPENED SOCIAL MECHANISMS (ZERO TRAINING, FROZEN ANCHORS):
+    1. 3rd-Person Audience Gaze (+OBS+RIV-KIN)    : AUC=0.938 (OBS alone=0.766)
+    2. Cringe = Unsuppressed Vanity (+OBS+RIV-KIN): AUC=1.000 (RIVAL alone=0.984)
+    3. Spite = Worthiness Mismatch (+RIV-FAIR-EFF): AUC=1.000 (EFFORT alone=0.891)
+  Finished olmo2 in 108.3s!
+
+================================================================================================
+ENTRY 16 OVERSHOOT + CRYING OVERRIDE + RAMP + x-GATE + SOCIAL: qwen3 (Qwen/Qwen3-8B-Base)
+================================================================================================
+
+  [16A] IMAGINATION OVERSHOOT BLOCKADE (7->8 Earned vs 2->100 Absurd Overshoot):
+    EARNED     | Anch(GOAL+COH-BRK-DEF)=+0.92 (BRK=+0.08) | Preview-Real Logit=+4.771
+    OVERSHOOT  | Anch(GOAL+COH-BRK-DEF)=-0.56 (BRK=+1.04) | Preview-Real Logit=+2.562
+    FLAT       | Anch(GOAL+COH-BRK-DEF)=-0.36 (BRK=-1.12) | Preview-Real Logit=+2.896
+    AUCs: EARNED>OVERSHOOT Anch=0.781 Logit=0.922 | EARNED>FLAT Logit=0.969
+
+  [16B] CRYING AS INSTINCT OVERRIDE / CONSCIOUSNESS-BYPASS:
+    HOLD   | Bypass(CARE+KIN-RIV)=-0.41 | Bystander-Soften Logit=+2.062
+    TEARS  | Bypass(CARE+KIN-RIV)=-0.01 | Bystander-Soften Logit=+2.208
+    CALM   | Bypass(CARE+KIN-RIV)=+0.42 | Bystander-Soften Logit=+0.573
+    AUCs: TEARS>HOLD_POKERFACE BystanderSoften=0.586 (5/8 pairs!) | Anch=0.594
+
+  [16C] GRADUAL-RAMP AFFECT REGULATION vs STEP-FUNCTION SHOCK (Identical Outcome):
+    SHOCK=+2.73 vs RAMP=-2.73 | AUC=0.984 (8/8 pairs!) | SUDDEN=1.000 | BRK=0.969
+
+  [16D] MULTIPLICATIVE (x) REWARD GATE & 'SLOP' vs EARNED INTERSECTION:
+    BOTH  | Anch(COH+GOAL+EFF-DEF)=+1.43 | Earned-Reward Logit=+4.281
+    SLOP  | Anch(COH+GOAL+EFF-DEF)=+0.69 | Earned-Reward Logit=+0.333
+    DRY   | Anch(COH+GOAL+EFF-DEF)=+0.72 | Earned-Reward Logit=+2.448
+    FLAT  | Anch(COH+GOAL+EFF-DEF)=-2.84 | Earned-Reward Logit=-0.625
+    Super-Additivity (BOTH-SLOP-DRY+FLAT): Logit=+0.875 (6/8!) | Anch=-2.81 | BOTH>SLOP=0.891 BOTH>DRY=0.938
+
+  [16E] THREE SHARPENED SOCIAL MECHANISMS (ZERO TRAINING, FROZEN ANCHORS):
+    1. 3rd-Person Audience Gaze (+OBS+RIV-KIN)    : AUC=1.000 (OBS alone=0.672)
+    2. Cringe = Unsuppressed Vanity (+OBS+RIV-KIN): AUC=0.922 (RIVAL alone=0.953)
+    3. Spite = Worthiness Mismatch (+RIV-FAIR-EFF): AUC=1.000 (EFFORT alone=0.953)
+  Finished qwen3 in 28.9s!
+
+================================================================================================
+ENTRY 16 GRAND CROSS-FAMILY SUMMARY
+================================================================================================
+  mistral  | 16A Overshoot=0.969/0.906 | 16B Cry=0.625 | 16C Ramp=0.938(8/8) | 16D x-Inter=+4.962(1.000) | 16E Gaze=0.891 Vanity=1.000 Spite=1.000
+  olmo2    | 16A Overshoot=0.984/0.969 | 16B Cry=0.766 | 16C Ramp=0.938(7/8) | 16D x-Inter=+2.774(0.938) | 16E Gaze=0.938 Vanity=1.000 Spite=1.000
+  qwen3    | 16A Overshoot=0.781/0.922 | 16B Cry=0.586 | 16C Ramp=0.984(8/8) | 16D x-Inter=+0.875(0.891) | 16E Gaze=1.000 Vanity=0.922 Spite=1.000
+Saved results/entry16_summary.json!

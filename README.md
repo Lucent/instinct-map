@@ -1,37 +1,73 @@
-# instinct-map
+# Instincts Over One Map
 
-Programs, recorded logs, figures, and explainer for **Instincts Over One Map** — testing how a thin stack of coordinate-free, zero-label, low-bit circuits watching a converged predictive world map reproduces human emotion, humor, and musical taste across unrelated frozen base models: **[instinct.lucent.tools](https://instinct.lucent.tools/)**
+**Interactive explainer:** [https://instinct.lucent.tools/](https://instinct.lucent.tools/)  
+**Claims ledger:** [CLAIMS.md](CLAIMS.md) · **Theory:** [THEORY.md](THEORY.md) · **Pitfalls & negative controls:** [DESIGN_NOTES.md](DESIGN_NOTES.md)
 
-Author: Michael Dayah.
+This repository tests a single architectural hypothesis across **emotion, humor, music, and visual aesthetics**: independently trained predictive models converge onto one shared geometric world map (*One Map*), and complex feelings, tastes, and social drives can be wired on top of that map using tiny, conserved circuits (2–25 concrete, zero-label physical and social anchors, often 1–64 MLP neurons per anchor) plus a small set of dynamical operators.
 
-## What is in this repository
+---
 
-- **[`site/`](site/)** — static web explainer published at [instinct.lucent.tools](https://instinct.lucent.tools/) (no build step).
-- **[`EXPLAINER.md`](EXPLAINER.md)** and **[`tex/explainer.pdf`](tex/explainer.pdf)** — self-contained 8-page pre-paper explainer with all six figures, covering the unified 4-layer architecture across `melody-hash` (hearing), `humor-hash` (humor), and `instinct-map` (human emotion, narrative transitions, and composite desires).
-- **[`CLAIMS.md`](CLAIMS.md)** — claim-by-claim ledger mapping all 19 major empirical statements (`M1–M6`, `H1–H6`, `E1–E7`) to their exact script, recorded log, trained result, null baseline, and honest pass/partial/miss status.
-- **[`WRITEUP.md`](WRITEUP.md)**, **[`NOTEBOOK.md`](NOTEBOOK.md)**, and **[`THEORY.md`](THEORY.md)** — full laboratory notebook and technical writeup of Entries 1–6.
-- **[`entry1_periodic_table.py`](entry1_periodic_table.py) – [`entry6_temporal_and_desires.py`](entry6_temporal_and_desires.py)**, **[`anchors_lib.py`](anchors_lib.py)**, **[`entry5_anchors4.py`](entry5_anchors4.py)**, **[`fetch_emotions.py`](fetch_emotions.py)** — reproducible experiment scripts, with full recorded outputs in [`results/log_entry1.txt`](results/log_entry1.txt)–[`results/log_entry6.txt`](results/log_entry6.txt).
-- **[`figures.py`](figures.py)** and **[`figs/`](figs/)** — generates all six figures (`fig1_architecture` through `fig6_development_and_crossdomain`) directly from the committed `results/anchors25_*.npz` matrices and recorded logs.
+## Headline Conclusions
 
-## Headline measurements
-
-| Result | Measurement | Null / Control | Log |
+| Domain | Core Finding | Key Metric (Cross-Family / Out-of-Sample) | Script & Log |
 |---|---|---|---|
-| **200-byte biological basis** (25 zero-emotion-label 64-bit MLP anchors, 32 emotions) | `0.853` Mistral (`81.0%` of 4,096-D), `0.832` OLMo-2 (`76.7%`); cross-family `r = +0.903` | 25 random 64-bit `0.723 / 0.668`; untrained `naive` `0.521` | `results/log_entry5.txt` |
-| **Neutral-news Plato's Key** (4 unrelated base families, 1,800 neutral headlines) | `KeyCos = +0.747`, zero-train anchors `98.7%`, 32-emotion table `95.2%`, 2-hop `99.2%` | Wrong-Key `0.477`; Trained → `naive` `0.509` | `results/log_entry3.txt` |
-| **Hierarchical Layer-3 meta-emotions** (strictly on 10 Layer-2 outputs, zero training) | `0.851 / 0.847` across 8 unseen meta-emotions (`Schadenfreude 0.90/0.95`, `Moral Outrage 1.00`) | `naive` `0.594` (`Dark Humor` nonlinear `min()` `0.653` vs `0.407`) | `results/log_entry2.txt` |
-| **Consensus vs. Anti-Consensus showdown** (8 rounds, zero training `±1`) | `8/8` wins in Mistral (`0.603 → 0.755`) & `8/8` in OLMo-2 (`0.569 → 0.736`) | `naive` `3/8` (`0.507 vs 0.487`) | `results/log_entry5.txt` |
-| **Live causal emotion steering & ablation** (4×4 double dissociation on `THR, GOAL, CONTAM, OPEN`) | Steering diagonal `+0.575 / +0.399` nats vs. off-diagonal `−0.087 / −0.260`; `8/8` ablation drops (`news |ΔNLL| ≤ 0.004`) | 5× layer+RMS-matched random near `0.00` | `results/log_entry8.txt` |
-| **Zero-affect-word stories & disjoint Bank A↔B** (`1,443` pure-situation ED stories; disjoint prompts) | Zero-affect AUC `0.858 / 0.824 / 0.852` (`83% / 76% / 83%` of 4,096-D); `8/8` Bank A→B `0.98–1.00` | TF-IDF BoW `0.820`; 10× matched random `0.719 / 0.682` | `results/log_entry7.txt`, `log_entry8.txt` |
-| **Neutral `PAST` vs. Past-Free Sanctuary** (`EmpatheticDialogues` nostalgia, all 3 families) | Past-free Sanctuary `0.791 / 0.763 / 0.793` beats strictly neutral historical `PAST` (`0.606 / 0.630 / 0.586`) | `2×2` factorial `SMALL_WORLD` `0.93 / 0.98` vs. `0.507` BoW | `results/log_entry7.txt`, `log_entry8.txt` |
-| **Dense Plato's Key → Sparse MLP Bridge** (strictly `COH`-disjoint neutral news, 3 families) | Disjoint Plato vs. 300× Wrong-Key (`0.500 ± .014`); rotated Model A dense vs. Model B Bank-B sparse `r = +0.58` to `+0.93` | 300× random orthogonal rotations `0.5001 ± 0.0139` | `results/log_entry8.txt` |
-| **Temporal transitions `Δ(t)` & Desires** (70 narratives + 40 desire scenes) | `STATE + Δ(t)` `0.877 / 0.911` (`71–80%` 7-way Top-1); unsupervised `||Δ||` `0.81–0.91`; Desires `0.80 / 0.81` | Static `Epiphany > FakeProf` `0.01 / 0.40`; `naive` `0.537 / 0.507` | `results/log_entry6.txt` |
+| **Emotions (Periodic Table)** | 25 concrete zero-emotion-label anchors recover ~80% of full 4,096-D probe performance across 32 real human emotions (*EmpatheticDialogues*) and 27 *GoEmotions* labels—holding up on strictly zero-affect-word stories (`82.6–84.3%` retention vs. TF-IDF `0.625`). | `0.838–0.849` macro AUC (32 ED) · `0.793–0.808` zero-affect AUC | [01_periodic_table.py](experiments/emotions/01_periodic_table.py) · [02_platos_key_and_controls.py](experiments/emotions/02_platos_key_and_controls.py) |
+| **Plato's Key & Causal Control** | Unsupervised orthogonal alignment on 1,500 strictly disjoint neutral headlines transfers anchor circuits across `Mistral-7B`, `OLMo-2-7B`, and `Qwen3-8B` (`50×` Wrong-Key null `≈ 0.00`). Live `4×4` ablation & steering show diagonal specificity on neutral prompts. | Disjoint cross-family transfer + `4×4` causal double dissociation | [02_platos_key_and_controls.py](experiments/emotions/02_platos_key_and_controls.py) · [log](experiments/results/emotions_controls.txt) |
+| **Dynamical Operators** | **Loopback** (`L2 → L0`) reproduces the U-shaped anxiety suppression trap (`DISMISS > RESOLVE = 1.000`, `> NEUTRAL = 0.986–1.000` in 3/3 models) plus embarrassment, laughter-suppression, and loneliness loopbacks; **Perspective Swap**, **Habituation** (`0.984–1.000`), **Counterfactuals** (`0.953–1.000`), and **Safe-Fiction Frame-Gate** (`1.000`) all emerge with zero training. | `0.95–1.00` AUC across `Mistral`, `OLMo-2`, `Qwen3` | [03_anxiety_loopback.py](experiments/emotions/03_anxiety_loopback.py) · [04_five_operators.py](experiments/emotions/04_five_operators.py) |
+| **BitTorrent Dual-Use Law** | Erasing a **single 1-D residual direction** (`0.02%` of dims) trained strictly on a "bad" drive (*Drive ON vs. OFF*, zero Good-Twin examples) selectively cripples its virtuous sibling across all 3 families (`14/15` diagonal cells negative). | `Resentment→Reciprocity −2.6σ / −29.7σ / −34.4σ` · `Boredom→Automate −9.4σ / −13.0σ / −22.0σ` · `2.0× / 4.4× / 9.6×` diag specificity | [05_bittorrent_dual_use.py](experiments/emotions/05_bittorrent_dual_use.py) · [log](experiments/results/emotions_bittorrent_dual_use.txt) |
+| **Anger, Closure & Meta-Basins** | Wrong-target anger keeps `OPEN` stuck (`1.000` vs. root fix) while venting reinforces anger (`1.000`, climbs `t1→t2`); **Faux-Closure** (*"so close!"*) is stickier a week later than complete closure (`0.875–1.000`); 4 atomic beliefs recover all 6 pairwise crashout paths zero-shot (`0.70–0.72` vs. `0.46` off-diag). | `1.000` anger retarget/vent · `0.875–1.000` faux-closure stickiness | [06_attractor_anger_closure.py](experiments/emotions/06_attractor_anger_closure.py) · [log](experiments/results/emotions_attractor_anger_closure.txt) |
+| **Overshoot, Ramp & `×`-Gate** | Earned next-step imagination (`7→8`) beats absurd overshoot (`2→100`, `0.906–0.969`); gradual-ramp updates cut peak shock (`0.938–0.984`); intersecting stakes beat direct sentimental "slop" super-additively (`BOTH > SLOP = 0.891–1.000`). | `0.91–0.97` overshoot · `0.94–0.98` ramp · `0.89–1.00` vs. slop | [07_overshoot_override_gates.py](experiments/emotions/07_overshoot_override_gates.py) · [log](experiments/results/emotions_overshoot_override_gates.txt) |
+| **Humor (Two-Walls Gate)** | Joke-free circuits (`+COH` + `DEF/BRK − THR`) separate real jokes from tragedy (`100%`) and dry garden-paths (`87–100%`). Live causal steering shows a Two-Walls double dissociation in 4/4 models (`Mistral`, `OLMo-2`, `Qwen3-Base`, `Qwen3-Instruct`), and `Base` beats `Instruct` on held-out comedy. | `4/4` causal double dissociation · `3×3` half-formula diagonal > off | [06_causal_steering.py](experiments/humor/06_causal_steering.py) · [log](experiments/results/humor_causal_steering.txt) |
+| **Music (Label-Free NHS2)** | Two-Capped-Walls (`Belonging + Pulse + Movement`) wired in speech-trained `BabyHuBERT` with **zero music labels, ratings, or DSP** clears **`68.5%`** of 1,007 untouched global field songs (*Expanded NHS2*) and `96.5%` of `sealed6` (vs. `45.7%` pure DSP and `11.3%` untrained). `MusicGen` clears `86.5%` studio songs but `0%` (`0/131`) solo lullabies (upbringing overfit) and steers causally at `K=64` (`+5.6σ`). | `68.5%` NHS2 (label-free) · `96.5%` `sealed6` · `MusicGen +5.6σ` steer | [04_two_walls_and_musicgen_steering.py](experiments/music/04_two_walls_and_musicgen_steering.py) · [log](experiments/results/music_two_walls_and_steering.txt) |
+| **Vision (`DINOv2` & AVA)** | Pure self-supervised `DINOv2-base` (zero text) needs `K=1` neuron for architectural coherence (`1.000` AUC) and `K=16` `±1` neurons (2 bytes) to hit `r = +0.484` (`0.851` AUC, `91.7%` of full 768-D) on 2,500 real human-rated *AVA* photos. Cross-family Vision Plato's Key (`DINOv2 ↔ CLIP`) retains `89.4%` (`99.5%` 2-hop). | `r = +0.484` (`0.851` AUC, 2 bytes) · `89.4%` Vision Plato's Key | [01_procedural_and_platos_key.py](experiments/vision/01_procedural_and_platos_key.py) · [02_ava_real_photos.py](experiments/vision/02_ava_real_photos.py) |
 
-## Reproducing the figures and PDF
+---
 
-```bash
-python3 figures.py
-cd tex && pdflatex explainer.tex && pdflatex explainer.tex
+## Repository Layout
+
+```text
+├── README.md                  # Overview, headline results, reproduction guide
+├── THEORY.md                  # Unified theoretical statement
+├── CLAIMS.md                  # Full empirical claims ledger (Supported / Partial / Open)
+├── DESIGN_NOTES.md            # Pitfalls, controls, and negative results ledger
+├── Makefile                   # Reproducible fetch, build, preview, and verify targets
+├── data/                      # Public corpus downloaders (no raw corpora/audio committed)
+├── experiments/
+│   ├── lib/                   # Shared 25 zero-emotion-label world-map anchors (Bank A + B)
+│   ├── emotions/              # Periodic table, controls, operators, BitTorrent law, social circuits
+│   ├── humor/                 # Universal taste, Two-Walls, genetic wiring, Pythia birth order, steering
+│   ├── music/                 # Audio Plato's Key, MLP audio circuits, NHS2/Speech-to-Song, MusicGen steering
+│   ├── vision/                # DINOv2 procedural aesthetics, Vision Plato's Key, real-photo AVA
+│   └── results/               # Compact final summary logs and anchor_layer_map.json
+├── paper/                     # Academic manuscript (tex/, figs/, WRITEUP.md, literature reviews)
+├── scripts/                   # Site data generator (build_site_data.py)
+└── site/                      # Live interactive explainer deployed to instinct.lucent.tools
 ```
 
-Running Entries 1–6 end-to-end requires a GPU (tested on a single RTX 4090) and local/HuggingFace weights for frozen zero-RLHF base models (`mistralai/Mistral-7B-v0.1`, `allenai/OLMo-2-1124-7B`, `Qwen/Qwen3-8B-Base`, `EleutherAI/pythia-6.9b`, `EleutherAI/pythia-1.4b`). Fetch corpora first via `python3 fetch_emotions.py`.
+---
+
+## Reproducing
+
+Raw corpora, audio files, and model weights are excluded from Git (`.gitignore`). To pull datasets and run experiments:
+
+```bash
+# 1. Verify all scripts compile
+make verify
+
+# 2. Download public evaluation corpora into corpora/
+make fetch-emotions
+make fetch-humor
+make fetch-music
+make fetch-vision
+
+# 3. Run headline experiments (requires PyTorch + Transformers + CUDA GPU for 7B–8B base models)
+PYTHONPATH=. python3 experiments/emotions/02_platos_key_and_controls.py
+PYTHONPATH=. python3 experiments/emotions/04_five_operators.py
+PYTHONPATH=. python3 experiments/emotions/05_bittorrent_dual_use.py
+PYTHONPATH=. python3 experiments/humor/06_causal_steering.py
+PYTHONPATH=. python3 experiments/music/04_two_walls_and_musicgen_steering.py
+PYTHONPATH=. python3 experiments/vision/02_ava_real_photos.py
+
+# 4. Preview the interactive explainer locally
+make serve-site
+```

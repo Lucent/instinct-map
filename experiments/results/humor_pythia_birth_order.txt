@@ -1,0 +1,19 @@
+Packing pythia14b_s0 (EleutherAI/pythia-1.4b @ step0 = 0B tok)...
+  packed pythia14b_s0 in 55.8s!
+Packing pythia14b_s1k (EleutherAI/pythia-1.4b @ step1000 = 2B tok)...
+  packed pythia14b_s1k in 55.8s!
+Packing pythia14b_s8k (EleutherAI/pythia-1.4b @ step8000 = 17B tok)...
+  packed pythia14b_s8k in 59.7s!
+Packing pythia14b_s32k (EleutherAI/pythia-1.4b @ step32000 = 67B tok)...
+  packed pythia14b_s32k in 55.2s!
+
+=== ENTRY 9: DEVELOPMENTAL BIRTH OF HUMOR INSIDE ONE GROWING MIND (Pythia-1.4B, 0B -> 300B tokens) ===
+Ckpt           | Tokens | NewsNLL | CrudeF1  | H_del CV | SameSt  | NYCC CV  | Jester(c)  | Reddit(c)  | QA r>s  | Red->Jes
+----------------------------------------------------------------------------------------------------------------------
+pythia14b_s0   | 0B     |   11.01 |   +0.218 |   +0.063 |   52.9% |    55.9% |     +0.180 |     +0.125 |   30.0% |   +0.182
+pythia14b_s1k  | 2B     |    7.70 |   +0.456 |   +0.050 |   52.7% |    63.0% |     +0.194 |     +0.155 |   41.2% |   +0.126
+pythia14b_s8k  | 17B    |    6.16 |   +0.442 |   +0.190 |   57.8% |    64.7% |     +0.071 |     +0.137 |   56.2% |   +0.077
+pythia14b_s32k | 67B    |    5.87 |   +0.467 |   +0.168 |   59.1% |    67.6% |     +0.097 |     +0.168 |   65.1% |   +0.126
+pythia14b      | 300B   |    5.74 |   +0.528 |   +0.221 |   60.4% |    66.1% |     +0.169 |     +0.203 |   77.5% |   +0.216
+
+DONE Entry 9!

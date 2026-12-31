@@ -1,0 +1,61 @@
+Loading audio (plan4, sealed6, nhs-118, nhs2-1007) + MusicGen-medium...
+Loaded all audio in 20.8s (nhs2=1007 songs)
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 2048. This may result in unexpected behavior.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 2048. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/996 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 124/996 [00:00<00:00, 1067.17it/s]Loading weights:  23%|██▎       | 231/996 [00:00<00:01, 458.91it/s] Loading weights:  30%|██▉       | 294/996 [00:00<00:01, 416.64it/s]Loading weights:  35%|███▍      | 344/996 [00:00<00:01, 401.03it/s]Loading weights:  39%|███▉      | 390/996 [00:00<00:01, 407.85it/s]Loading weights:  44%|████▎     | 434/996 [00:01<00:01, 394.13it/s]Loading weights:  48%|████▊     | 476/996 [00:01<00:01, 365.77it/s]Loading weights:  52%|█████▏    | 518/996 [00:01<00:01, 366.91it/s]Loading weights:  56%|█████▌    | 556/996 [00:01<00:01, 364.38it/s]Loading weights:  60%|█████▉    | 593/996 [00:01<00:01, 322.34it/s]Loading weights:  63%|██████▎   | 627/996 [00:01<00:01, 303.20it/s]Loading weights:  66%|██████▌   | 658/996 [00:01<00:01, 277.74it/s]Loading weights:  69%|██████▉   | 687/996 [00:01<00:01, 269.71it/s]Loading weights:  72%|███████▏  | 715/996 [00:02<00:01, 253.37it/s]Loading weights:  74%|███████▍  | 742/996 [00:02<00:01, 248.94it/s]Loading weights:  78%|███████▊  | 774/996 [00:02<00:00, 250.29it/s]Loading weights:  83%|████████▎ | 826/996 [00:02<00:00, 313.54it/s]Loading weights:  86%|████████▌ | 859/996 [00:02<00:00, 308.50it/s]Loading weights: 100%|█████████▉| 994/996 [00:02<00:00, 585.46it/s]Loading weights: 100%|██████████| 996/996 [00:02<00:00, 384.20it/s]
+Wired MusicGen Zero-Rating Belonging MLP map (294,912 neurons) in 11.7s!
+
+====================================================================================================
+ENTRY 124A: LIVE BIDIRECTIONAL CAUSAL STEERING (+3sd vs -3sd) IN MUSICGEN-MEDIUM!
+  (Zero-rating Belonging MLP neurons vs 5x EXACT LAYER + RMS-NORM-MATCHED random steering!)
+====================================================================================================
+  INTACT baseline: Real>Brok=+0.0197 | Song>Chaos=+0.5838 | Song>Ev=-0.0062 | Song>Sp=+0.3065 | RealNLL=4.2983
+  Steer K= 64 (+-3sd) | Real>Brok=-0.0003( -0.1s) | Song>Ch=-0.0001( -1.1s) | Song>Ev=-0.0013( -1.0s) | Song>Sp=-0.0004( +0.1s)
+    (+3sd vs -3sd NLL: Real 4.298 vs 4.298 | Brok 4.318 vs 4.318 | Rand Real>Brok=-0.0003+-0.0007)
+  Steer K= 64 (+-5sd) | Real>Brok=+0.0012( +5.6s) | Song>Ch=-0.0000( +0.5s) | Song>Ev=-0.0008( -0.8s) | Song>Sp=-0.0009( -0.1s)
+    (+5sd vs -5sd NLL: Real 4.298 vs 4.299 | Brok 4.318 vs 4.318 | Rand Real>Brok=-0.0003+-0.0003)
+  Steer K=256 (+-3sd) | Real>Brok=+0.0006( +0.5s) | Song>Ch=+0.0008( -0.4s) | Song>Ev=-0.0008( -2.3s) | Song>Sp=+0.0003( +0.6s)
+    (+3sd vs -3sd NLL: Real 4.299 vs 4.300 | Brok 4.319 vs 4.320 | Rand Real>Brok=+0.0003+-0.0007)
+  Steer K=256 (+-5sd) | Real>Brok=-0.0003( -0.7s) | Song>Ch=+0.0017( +0.4s) | Song>Ev=-0.0012( -0.9s) | Song>Sp=-0.0018( -0.6s)
+    (+5sd vs -5sd NLL: Real 4.300 vs 4.301 | Brok 4.320 vs 4.321 | Rand Real>Brok=+0.0009+-0.0016)
+
+====================================================================================================
+ENTRY 124B: CLOSING THE 1,007-SONG UNTOUCHED EXPANDED NHS2 GAP (100% LABEL-FREE, FROZEN sealed6 LINE L!)
+====================================================================================================
+Extracted MusicGen Zero-Rating Belonging neurons on sealed6(2652), nhs(118), nhs2(1007) in 29.1s!
+  1. E120 Baby+World (Bel + .5*Mov_cap0)       | NHS2(1007)= 49.6% | s6_songs= 77.5% | s6_loops= 0.0%
+  2. E99 Baby+World Pulse alone                | NHS2(1007)= 39.4% | s6_songs= 86.5% | s6_loops=100.0%
+  3. Baby+World (Bel+Pulse whitened + .5*Mov)  | NHS2(1007)= 60.5% | s6_songs= 94.5% | s6_loops= 5.0%
+    By type   : Play:70%(67) | Love:67%(126) | Work:63%(97) | Lullaby:61%(131) | Story:61%(133) | Process:61%(56) | Dance:60%(149) | Praise:57%(87) | Healing:52%(83) | Mournin:51%(78)
+    By region : median=54.6%, min=22.2%, max=100.0% across 38 world regions (>=5 songs)
+  4. Baby+World (Bel_cap1 + .5*Pulse + .5*Mov) | NHS2(1007)= 68.5% | s6_songs= 96.5% | s6_loops= 9.0%
+  5. MusicGen Zero-Rating Bel MLP K=16 alone   | NHS2(1007)= 13.2% | s6_songs= 86.5% | s6_loops=62.0%
+    By type   : Dance:28%(149) | Praise:20%(87) | Story:17%(133) | Play:16%(67) | Love:14%(126) | Process:12%(56) | Healing:11%(83) | Work:4%(97) | Mournin:4%(78) | Lullaby:0%(131)
+    By region : median=12.9%, min=0.0%, max=39.3% across 38 world regions (>=5 songs)
+  6. MusicGen Zero-Rating Bel MLP K=64 alone   | NHS2(1007)=  7.9% | s6_songs= 82.0% | s6_loops=54.5%
+    By type   : Praise:15%(87) | Dance:14%(149) | Story:11%(133) | Love:9%(126) | Healing:7%(83) | Process:7%(56) | Play:6%(67) | Mournin:4%(78) | Work:2%(97) | Lullaby:1%(131)
+    By region : median=8.1%, min=0.0%, max=25.0% across 38 world regions (>=5 songs)
+  7. MusicGen K=16 + Baby+World .5*Mov_cap0    | NHS2(1007)= 13.3% | s6_songs= 86.5% | s6_loops= 0.0%
+    By type   : Dance:25%(149) | Praise:21%(87) | Love:17%(126) | Story:17%(133) | Play:16%(67) | Process:12%(56) | Healing:11%(83) | Work:5%(97) | Mournin:5%(78) | Lullaby:0%(131)
+    By region : median=13.2%, min=0.0%, max=39.3% across 38 world regions (>=5 songs)
+  8. UNION: Baby+World(B+P+M) + MusicGen K=16  | NHS2(1007)= 49.6% | s6_songs= 98.0% | s6_loops=63.5%
+    By type   : Dance:60%(149) | Play:58%(67) | Praise:55%(87) | Love:53%(126) | Story:51%(133) | Work:46%(97) | Lullaby:45%(131) | Process:45%(56) | Healing:37%(83) | Mournin:36%(78)
+    By region : median=50.0%, min=22.2%, max=86.7% across 38 world regions (>=5 songs)
+  9. UNION: Baby+World(B+P+M) + MusicGen K=64  | NHS2(1007)= 61.5% | s6_songs= 98.0% | s6_loops=66.5%
+    By type   : Play:67%(67) | Praise:67%(87) | Love:67%(126) | Lullaby:65%(131) | Dance:63%(149) | Story:62%(133) | Process:59%(56) | Work:59%(97) | Mournin:53%(78) | Healing:47%(83)
+    By region : median=61.1%, min=22.2%, max=93.3% across 38 world regions (>=5 songs)
+  10. Pure DSP (Pitch + Pulse, zero neural)    | NHS2(1007)= 45.7% | s6_songs= 37.5% | s6_loops=100.0%
+  11. UNION Neural + DSP (100% label-free)     | NHS2(1007)= 64.7% | s6_songs= 97.5% | s6_loops=93.5%
+    By type   : Love:73%(126) | Lullaby:70%(131) | Play:70%(67) | Story:68%(133) | Dance:66%(149) | Praise:62%(87) | Process:61%(56) | Work:60%(97) | Mournin:55%(78) | Healing:52%(83)
+    By region : median=60.9%, min=27.8%, max=93.3% across 38 world regions (>=5 songs)
+  12. UNTRAINED pack_naive (Bel+Pulse+Mov)     | NHS2(1007)= 11.3% | s6_songs= 21.0% | s6_loops=24.5%
+
+  [DIAGNOSTIC: Why did half of NHS2 miss Entry 120? Mean z-scores of PASS vs MISS songs:]
+    Baby+World Belonging  : PASS(n=499)=-0.19 | MISS(n=508)=-1.63
+    Baby+World Pulse      : PASS(n=499)=-0.84 | MISS(n=508)=-0.54
+    Baby+World Movement   : PASS(n=499)=-0.13 | MISS(n=508)=-0.06
+    MusicGen Bel K=64     : PASS(n=499)=+0.26 | MISS(n=508)=-0.11
+    DSP Pitch Stability   : PASS(n=499)=+1.23 | MISS(n=508)=+1.07
+    DSP Onset Pulse       : PASS(n=499)=+0.23 | MISS(n=508)=+0.19
+
+DONE Entry 124 in 202.7s!

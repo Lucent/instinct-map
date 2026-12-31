@@ -1,0 +1,103 @@
+Loading audio corpora (plan4, sealed6, trad, nhs-118, nhs2-1007)...
+Loaded all audio in 19.7s: plan4=3826, sealed6=2652, trad=728, nhs=118, nhs2=1007
+plan4 exact zero-rating Belonging pairs: 1913 (e.g. 0.0|drums|1 vs 0.0|drums|0)
+
+==========================================================================================
+ENTRY 121 ALL-LAYER FFN/MLP NEURON HUNT: BABY (12 layers x 3,072 = 36,864 post-GELU neurons)
+==========================================================================================
+  Extracted 36,864 MLP neurons in 23.3s | Peak |t_Bel| by layer: L01:0.39 L03:0.44 L05:0.49 L07:0.53 L09:0.49 L11:0.57
+
+  [ZERO-RATING BINARY (+/-1) BELONGING MLP CIRCUITS (ZERO ratings, ZERO 'music' label!)]
+  Belonging MLP K=  1      | s>ev= 87.8% s>sp= 83.7% s>ch= 63.0% s>lp(c)= 87.8% | NHS_like=+0.364 (c=+0.351) | Trad= 14.4% | NHS2(1007)= 14.9%
+  Belonging MLP K=  4      | s>ev= 83.8% s>sp= 92.3% s>ch= 67.0% s>lp(c)= 84.6% | NHS_like=+0.310 (c=+0.300) | Trad= 20.6% | NHS2(1007)= 11.6%
+  Belonging MLP K= 16      | s>ev= 95.7% s>sp= 87.9% s>ch= 82.0% s>lp(c)= 84.4% | NHS_like=+0.465 (c=+0.443) | Trad= 40.1% | NHS2(1007)= 40.3%
+  Belonging MLP K= 64      | s>ev= 95.7% s>sp= 78.2% s>ch= 68.7% s>lp(c)= 82.9% | NHS_like=+0.314 (c=+0.290) | Trad= 28.2% | NHS2(1007)= 26.2%
+  Belonging MLP K=256      | s>ev= 94.4% s>sp= 63.8% s>ch= 66.5% s>lp(c)= 83.2% | NHS_like=+0.294 (c=+0.267) | Trad= 33.4% | NHS2(1007)= 21.5%
+  RANDOM 64 MLP neurons    | s>ev= 28.7% s>sp= 54.6% s>ch= 35.7% s>lp(c)= 90.3% | NHS_like=-0.131 (c=-0.144) | Trad=  0.0% | NHS2(1007)=  0.0%
+
+  [KHOSLA PRIVILEGED AXES ON FFN/MLP LAYER L11 (3,072 post-GELU neurons, top-64 +/-1)]:
+    NATURAL MLP basis : s>ev= 89.2% | s>ch= 64.0% | NHS_like=+0.228 | t-kurtosis=+0.72
+    ROTATED MLP basis : s>ev= 86.5% | s>ch= 61.0% | NHS_like=+0.248 | t-kurtosis=-0.27
+
+  [5-WAY MUSICAL HALF-FORMULA X-RAY (Belonging 64b vs Movement vs Combined, z vs everyday=0)]
+    Full Song (real)         (n=200): Bel64=+1.82 | Mov=+0.74 | TwoWalls=+1.99 | >Line= 46.5%
+    Bare Tune (structure)    (n=201): Bel64=+2.13 | Mov=+0.31 | TwoWalls=+2.12 | >Line= 54.2%
+    Song Loop (pulse-only)   (n=200): Bel64=+2.43 | Mov=-1.49 | TwoWalls=+1.34 | >Line=  0.5%
+    Ordinary Singers         (n=160): Bel64=+1.97 | Mov=+1.60 | TwoWalls=+2.28 | >Line= 72.5%
+    Beijing Opera            (n= 60): Bel64=+1.33 | Mov=+1.58 | TwoWalls=+1.69 | >Line=  0.0%
+    Carnatic                 (n= 60): Bel64=+1.51 | Mov=+1.07 | TwoWalls=+1.84 | >Line= 25.0%
+    Speaking                 (n=150): Bel64=+1.37 | Mov=+1.41 | TwoWalls=+1.73 | >Line=  0.0%
+    Everyday Sound           (n=499): Bel64=+0.00 | Mov=+0.00 | TwoWalls=+0.00 | >Line=  0.4%
+    Random Chaos             (n=320): Bel64=+1.36 | Mov=+1.46 | TwoWalls=+1.73 | >Line= 29.7%
+
+  [UNTOUCHED 1,007-SONG EXPANDED NHS2 BREAKDOWN (ZERO tuning, 64-bit Belonging MLP + Movement)]
+    By function: Dance:26.2%(149) | Healing:12.0%(83) | Love:31.7%(126) | Lullaby:29.0%(131) | Mourning:14.1%(78) | Play:58.2%(67) | Praise:26.4%(87) | Procession:28.6%(56) | Story:25.6%(133) | Work:14.4%(97)
+    Across 39 world regions: min=5.6%, median=30.0%, overall=26.2%
+
+  [SUPERVISED 64-BIT BINARY (+/-1) MLP CV ON 118 NHS FIELD SONGS]: Liking r=+0.622 | .95-Leftover r=+0.551
+
+==========================================================================================
+ENTRY 121 ALL-LAYER FFN/MLP NEURON HUNT: WORLD (12 layers x 3,072 = 36,864 post-GELU neurons)
+==========================================================================================
+  Extracted 36,864 MLP neurons in 23.2s | Peak |t_Bel| by layer: L01:0.56 L03:0.66 L05:0.68 L07:0.60 L09:0.58 L11:0.63
+
+  [ZERO-RATING BINARY (+/-1) BELONGING MLP CIRCUITS (ZERO ratings, ZERO 'music' label!)]
+  Belonging MLP K=  1      | s>ev= 52.7% s>sp= 61.0% s>ch= 61.0% s>lp(c)= 96.9% | NHS_like=-0.119 (c=-0.112) | Trad= 24.5% | NHS2(1007)=  5.8%
+  Belonging MLP K=  4      | s>ev= 81.7% s>sp= 86.2% s>ch= 73.6% s>lp(c)= 99.8% | NHS_like=+0.005 (c=-0.008) | Trad= 50.5% | NHS2(1007)= 16.6%
+  Belonging MLP K= 16      | s>ev= 84.4% s>sp= 78.7% s>ch= 76.7% s>lp(c)= 99.5% | NHS_like=-0.075 (c=-0.065) | Trad= 60.9% | NHS2(1007)= 29.4%
+  Belonging MLP K= 64      | s>ev= 83.5% s>sp= 95.4% s>ch= 86.5% s>lp(c)= 97.8% | NHS_like=+0.131 (c=+0.110) | Trad= 46.3% | NHS2(1007)= 17.3%
+  Belonging MLP K=256      | s>ev= 83.6% s>sp= 95.9% s>ch= 91.0% s>lp(c)= 98.2% | NHS_like=+0.129 (c=+0.105) | Trad= 43.8% | NHS2(1007)= 21.0%
+  RANDOM 64 MLP neurons    | s>ev= 35.1% s>sp=  2.6% s>ch= 34.6% s>lp(c)= 99.2% | NHS_like=-0.182 (c=-0.146) | Trad=  0.0% | NHS2(1007)=  0.0%
+
+  [KHOSLA PRIVILEGED AXES ON FFN/MLP LAYER L05 (3,072 post-GELU neurons, top-64 +/-1)]:
+    NATURAL MLP basis : s>ev= 68.7% | s>ch= 89.9% | NHS_like=-0.101 | t-kurtosis=+0.03
+    ROTATED MLP basis : s>ev= 59.7% | s>ch= 90.9% | NHS_like=+0.014 | t-kurtosis=-0.78
+
+  [5-WAY MUSICAL HALF-FORMULA X-RAY (Belonging 64b vs Movement vs Combined, z vs everyday=0)]
+    Full Song (real)         (n=200): Bel64=+1.10 | Mov=+0.87 | TwoWalls=+1.57 | >Line= 70.5%
+    Bare Tune (structure)    (n=201): Bel64=+1.64 | Mov=+0.75 | TwoWalls=+1.83 | >Line= 74.1%
+    Song Loop (pulse-only)   (n=200): Bel64=+1.14 | Mov=-1.94 | TwoWalls=-0.48 | >Line=  0.0%
+    Ordinary Singers         (n=160): Bel64=+0.74 | Mov=+1.30 | TwoWalls=+1.40 | >Line= 61.3%
+    Beijing Opera            (n= 60): Bel64=+0.19 | Mov=+1.39 | TwoWalls=+0.90 | >Line= 16.7%
+    Carnatic                 (n= 60): Bel64=+0.30 | Mov=+0.89 | TwoWalls=+0.96 | >Line= 28.3%
+    Speaking                 (n=150): Bel64=-0.36 | Mov=+1.25 | TwoWalls=+0.42 | >Line=  0.0%
+    Everyday Sound           (n=499): Bel64=+0.00 | Mov=+0.00 | TwoWalls=+0.00 | >Line=  7.6%
+    Random Chaos             (n=320): Bel64=+0.13 | Mov=+1.40 | TwoWalls=+0.88 | >Line= 18.4%
+
+  [UNTOUCHED 1,007-SONG EXPANDED NHS2 BREAKDOWN (ZERO tuning, 64-bit Belonging MLP + Movement)]
+    By function: Dance:16.1%(149) | Healing:18.1%(83) | Love:20.6%(126) | Lullaby:25.2%(131) | Mourning:14.1%(78) | Play:22.4%(67) | Praise:16.1%(87) | Procession:12.5%(56) | Story:12.0%(133) | Work:13.4%(97)
+    Across 39 world regions: min=5.0%, median=15.6%, overall=17.3%
+
+  [SUPERVISED 64-BIT BINARY (+/-1) MLP CV ON 118 NHS FIELD SONGS]: Liking r=+0.574 | .95-Leftover r=+0.392
+
+==========================================================================================
+ENTRY 121 ALL-LAYER FFN/MLP NEURON HUNT: NAIVE (12 layers x 3,072 = 36,864 post-GELU neurons)
+==========================================================================================
+  Extracted 36,864 MLP neurons in 22.8s | Peak |t_Bel| by layer: L01:0.21 L03:0.25 L05:0.20 L07:0.22 L09:0.21 L11:0.20
+
+  [ZERO-RATING BINARY (+/-1) BELONGING MLP CIRCUITS (ZERO ratings, ZERO 'music' label!)]
+  Belonging MLP K=  1      | s>ev= 23.6% s>sp=  2.3% s>ch= 25.8% s>lp(c)= 72.1% | NHS_like=-0.184 (c=-0.193) | Trad=  0.0% | NHS2(1007)=  0.0%
+  Belonging MLP K=  4      | s>ev= 23.5% s>sp=  3.1% s>ch= 25.4% s>lp(c)= 73.2% | NHS_like=-0.186 (c=-0.206) | Trad=  0.0% | NHS2(1007)=  0.0%
+  Belonging MLP K= 16      | s>ev= 22.9% s>sp=  2.6% s>ch= 23.7% s>lp(c)= 73.2% | NHS_like=-0.188 (c=-0.224) | Trad=  0.0% | NHS2(1007)=  0.0%
+  Belonging MLP K= 64      | s>ev= 23.2% s>sp=  2.6% s>ch= 23.8% s>lp(c)= 72.7% | NHS_like=-0.189 (c=-0.205) | Trad=  0.0% | NHS2(1007)=  0.0%
+  Belonging MLP K=256      | s>ev= 23.1% s>sp=  2.5% s>ch= 22.6% s>lp(c)= 72.3% | NHS_like=-0.180 (c=-0.205) | Trad=  0.0% | NHS2(1007)=  0.0%
+  RANDOM 64 MLP neurons    | s>ev= 52.9% s>sp= 49.4% s>ch= 49.4% s>lp(c)= 62.7% | NHS_like=+0.118 (c=+0.107) | Trad=  3.2% | NHS2(1007)=  4.5%
+
+  [KHOSLA PRIVILEGED AXES ON FFN/MLP LAYER L07 (3,072 post-GELU neurons, top-64 +/-1)]:
+    NATURAL MLP basis : s>ev= 23.2% | s>ch= 23.3% | NHS_like=-0.171 | t-kurtosis=+0.01
+    ROTATED MLP basis : s>ev= 23.0% | s>ch= 22.2% | NHS_like=-0.160 | t-kurtosis=-0.17
+
+  [5-WAY MUSICAL HALF-FORMULA X-RAY (Belonging 64b vs Movement vs Combined, z vs everyday=0)]
+    Full Song (real)         (n=200): Bel64=-1.32 | Mov=-0.18 | TwoWalls=-0.68 | >Line=  0.0%
+    Bare Tune (structure)    (n=201): Bel64=-1.47 | Mov=-0.16 | TwoWalls=-0.92 | >Line=  0.0%
+    Song Loop (pulse-only)   (n=200): Bel64=-1.55 | Mov=-0.81 | TwoWalls=-1.43 | >Line=  0.0%
+    Ordinary Singers         (n=160): Bel64=-0.30 | Mov=+1.49 | TwoWalls=+0.69 | >Line=  0.0%
+    Beijing Opera            (n= 60): Bel64=-0.01 | Mov=+1.09 | TwoWalls=+0.72 | >Line=  0.0%
+    Carnatic                 (n= 60): Bel64=-0.92 | Mov=+0.11 | TwoWalls=+0.27 | >Line=  0.0%
+    Speaking                 (n=150): Bel64=+0.21 | Mov=+0.80 | TwoWalls=+0.73 | >Line=  0.0%
+    Everyday Sound           (n=499): Bel64=+0.00 | Mov=+0.00 | TwoWalls=+0.00 | >Line=  0.0%
+    Random Chaos             (n=320): Bel64=-0.72 | Mov=+0.57 | TwoWalls=+0.20 | >Line=  0.0%
+
+  [SUPERVISED 64-BIT BINARY (+/-1) MLP CV ON 118 NHS FIELD SONGS]: Liking r=+0.114 | .95-Leftover r=+0.168
+
+DONE Entry 121!

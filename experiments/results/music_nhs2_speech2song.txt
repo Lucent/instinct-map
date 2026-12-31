@@ -1,0 +1,65 @@
+Found 1007 Expanded NHS2 audio files (metadata=1007)
+Loaded cached nhs2 packs!
+
+====================================================================================================
+ENTRY 123A: FAIR APPLES-TO-APPLES TEST ON 1007 UNTOUCHED EXPANDED NHS2 FIELD SONGS!
+  (EXACT frozen Entry 93 & Entry 120 whitened circuits + frozen 10%-not-music line L from sealed6!)
+====================================================================================================
+  Entry 93 (0.5*Snd+Bel+Bor)     | NHS2 (1007 songs) > Line =  46.3%  (sealed6 songs=88.5%)
+    By song type: Love:56%(126) | Story:53%(133) | Praise:52%(87) | Lullaby:50%(131) | Mourning:49%(78) | Work:45%(97) | Healing:42%(83) | Processi:39%(56) | Dance:36%(149) | Play:34%(67)
+  Entry 120 LABEL-FREE (B+.5M)   | NHS2 (1007 songs) > Line =  50.7%  (sealed6 songs=79.0%)
+    By song type: Lullaby:61%(131) | Love:60%(126) | Praise:59%(87) | Processi:55%(56) | Story:53%(133) | Mourning:50%(78) | Healing:49%(83) | Work:46%(97) | Play:39%(67) | Dance:34%(149)
+  Entry 120 BabyHuBERT alone     | NHS2 (1007 songs) > Line =  44.9%  (sealed6 songs=73.5%)
+  Entry 120 Everyday alone       | NHS2 (1007 songs) > Line =  51.7%  (sealed6 songs=80.5%)
+  Entry 93 BabyHuBERT alone      | NHS2 (1007 songs) > Line =  40.4%  (sealed6 songs=86.0%)
+  Untrained Entry 120            | NHS2 (1007 songs) > Line =   7.8%  (sealed6 songs= 8.0%)
+  Untrained Entry 93             | NHS2 (1007 songs) > Line =   4.2%  (sealed6 songs=17.0%)
+
+====================================================================================================
+ENTRY 123B: SPEECH-TO-SONG ILLUSION (OSF 7dgb2, 447 Humans x 14 Tierney Spoken Phrases!)
+  Nothing in the spoken phrase changes except repetition — testing frozen hearing maps!
+====================================================================================================
+
+  [BabyHuBERT] Repetition Effect (LOOPED 8.5s vs SINGLE unpadded spoken phrase, mean z across 14 phrases):
+    Belonging: SINGLE=-1.35 -> LOOPED=-1.23 (shift=+0.12, 8/14 phrases UP!)
+    SoundLab : SINGLE=-3.20 -> LOOPED=-3.53 (shift=-0.32, 2/14 phrases UP!)
+    BrainMus : SINGLE=-3.78 -> LOOPED=-3.44 (shift=+0.35, 13/14 phrases UP!)
+  [BabyHuBERT] Rank Correlations (Spearman r) with 447-Human Ratings across the 14 Phrases:
+    Single Belonging   | music_pre=-0.35 | music_post=-0.35 | d_music=-0.27 | like_post=+0.02 | d_like=-0.30
+    Looped Belonging   | music_pre=-0.16 | music_post=-0.18 | d_music=-0.10 | like_post=-0.09 | d_like=-0.32
+    Single SoundLab    | music_pre=+0.19 | music_post=+0.23 | d_music=+0.32 | like_post=+0.23 | d_like=+0.05
+    Looped SoundLab    | music_pre=-0.05 | music_post=-0.03 | d_music=+0.05 | like_post=+0.16 | d_like=-0.11
+    Single BrainMus    | music_pre=+0.02 | music_post=+0.05 | d_music=-0.06 | like_post=+0.13 | d_like=-0.08
+    Looped BrainMus    | music_pre=-0.31 | music_post=-0.26 | d_music=-0.27 | like_post=+0.16 | d_like=-0.29
+    Shift dBel(L-S)    | music_pre=+0.35 | music_post=+0.25 | d_music=+0.21 | like_post=-0.07 | d_like=+0.01
+    Shift dSnd(L-S)    | music_pre=-0.68 | music_post=-0.66 | d_music=-0.53 | like_post=-0.15 | d_like=-0.37
+
+  [Everyday] Repetition Effect (LOOPED 8.5s vs SINGLE unpadded spoken phrase, mean z across 14 phrases):
+    Belonging: SINGLE=-4.46 -> LOOPED=-4.43 (shift=+0.03, 6/14 phrases UP!)
+    SoundLab : SINGLE=-4.32 -> LOOPED=-2.65 (shift=+1.67, 14/14 phrases UP!)
+    BrainMus : SINGLE=-2.30 -> LOOPED=-2.66 (shift=-0.36, 2/14 phrases UP!)
+  [Everyday] Rank Correlations (Spearman r) with 447-Human Ratings across the 14 Phrases:
+    Single Belonging   | music_pre=-0.26 | music_post=-0.36 | d_music=-0.38 | like_post=-0.07 | d_like=-0.34
+    Looped Belonging   | music_pre=+0.01 | music_post=-0.05 | d_music=-0.23 | like_post=-0.38 | d_like=+0.10
+    Single SoundLab    | music_pre=-0.69 | music_post=-0.60 | d_music=-0.36 | like_post=-0.13 | d_like=-0.55
+    Looped SoundLab    | music_pre=-0.61 | music_post=-0.58 | d_music=-0.31 | like_post=-0.03 | d_like=-0.62
+    Single BrainMus    | music_pre=-0.01 | music_post=-0.03 | d_music=+0.00 | like_post=+0.09 | d_like=+0.06
+    Looped BrainMus    | music_pre=-0.59 | music_post=-0.63 | d_music=-0.63 | like_post=-0.26 | d_like=-0.65
+    Shift dBel(L-S)    | music_pre=+0.27 | music_post=+0.31 | d_music=+0.27 | like_post=-0.21 | d_like=+0.35
+    Shift dSnd(L-S)    | music_pre=+0.11 | music_post=-0.00 | d_music=-0.05 | like_post=-0.02 | d_like=-0.03
+
+  [Untrained] Repetition Effect (LOOPED 8.5s vs SINGLE unpadded spoken phrase, mean z across 14 phrases):
+    Belonging: SINGLE=+0.61 -> LOOPED=-0.27 (shift=-0.88, 3/14 phrases UP!)
+    SoundLab : SINGLE=-0.46 -> LOOPED=-1.63 (shift=-1.17, 3/14 phrases UP!)
+    BrainMus : SINGLE=+0.36 -> LOOPED=-2.05 (shift=-2.41, 2/14 phrases UP!)
+  [Untrained] Rank Correlations (Spearman r) with 447-Human Ratings across the 14 Phrases:
+    Single Belonging   | music_pre=-0.42 | music_post=-0.30 | d_music=-0.18 | like_post=-0.32 | d_like=+0.02
+    Looped Belonging   | music_pre=-0.24 | music_post=-0.21 | d_music=-0.20 | like_post=-0.25 | d_like=-0.17
+    Single SoundLab    | music_pre=-0.11 | music_post=-0.20 | d_music=-0.12 | like_post=-0.21 | d_like=-0.16
+    Looped SoundLab    | music_pre=-0.05 | music_post=-0.03 | d_music=-0.11 | like_post=-0.34 | d_like=-0.18
+    Single BrainMus    | music_pre=-0.13 | music_post=-0.10 | d_music=+0.08 | like_post=-0.02 | d_like=-0.15
+    Looped BrainMus    | music_pre=+0.04 | music_post=+0.12 | d_music=+0.13 | like_post=-0.13 | d_like=-0.05
+    Shift dBel(L-S)    | music_pre=+0.23 | music_post=+0.09 | d_music=-0.01 | like_post=+0.08 | d_like=-0.15
+    Shift dSnd(L-S)    | music_pre=+0.27 | music_post=+0.39 | d_music=+0.18 | like_post=+0.03 | d_like=+0.16
+
+DONE Entry 123!

@@ -735,7 +735,7 @@ footer {
       </div>
     </div>
     <div class="Readout" id="causal-readout"></div>
-    <div class="Cap">Log-probability margin shift in nats from intervening on 64 zero-emotion-label MLP neurons (logged in <code>results/log_entry8.txt</code>). Bold outlines mark the diagonal (each anchor’s own target emotion). In Steering, positive green on the diagonal means nudging the anchor pushes the matching emotion up; in Ablation, negative coral on the diagonal means zeroing the anchor hurts the matching emotion.</div>
+    <div class="Cap">Log-probability margin shift in nats from intervening on 64 zero-emotion-label MLP neurons (<code>experiments/results/emotions_controls.txt</code>). Bold outlines mark the diagonal (each anchor’s own target emotion). In Steering, positive teal on the diagonal means nudging the anchor pushes the matching emotion up; in Ablation, negative crimson on the diagonal means zeroing the anchor hurts the matching emotion.</div>
   </div>
 </section>
 
@@ -781,7 +781,7 @@ footer {
         </div>
       </div>
     </div>
-    <div class="Cap">Real <em>EmpatheticDialogues</em> nostalgic stories (100 vs. 3,100) above 0.50 chance (<code>results/log_entry8.txt</code>). On a crossed 2×2 factorial test of 48 fresh scenes where bag-of-words sits at chance (0.507) on <em>Past Small-World &gt; Past Harsh</em>, <code>SMALL_WORLD</code> alone scores 0.93 / 0.98.</div>
+    <div class="Cap">Real <em>EmpatheticDialogues</em> nostalgic stories (100 vs. 3,100) above 0.50 chance (<code>experiments/results/emotions_controls.txt</code>). On a crossed 2×2 factorial test of 48 fresh scenes where bag-of-words sits at chance (0.507) on <em>Past Small-World &gt; Past Harsh</em>, <code>SMALL_WORLD</code> alone scores 0.93 / 0.98.</div>
   </div>
 </section>
 
@@ -810,23 +810,41 @@ footer {
       </div>
     </div>
     <div class="Readout" id="loop-readout"></div>
-    <div class="Cap">Single frozen Layer-2 anxiety readout (<code>+OPEN + UNCERT + SELF − COH</code>, standardized in EmpatheticDialogues z-units) across 12 triggers (<code>results/log_entry11.txt</code>). On <code>Resolve</code>, <code>OPEN</code> collapses by −3.35σ; on <code>Dismiss</code>, <code>OPEN</code> stays stuck positive (+0.28σ) while the short-term Step-1 dip rebounds upward.</div>
+    <div class="Cap">Single frozen Layer-2 anxiety readout (<code>+OPEN + UNCERT + SELF − COH</code>, standardized in EmpatheticDialogues z-units) across 12 triggers (<code>experiments/results/emotions_anxiety_loopback.txt</code>). On <code>Resolve</code>, <code>OPEN</code> collapses by −3.35σ; on <code>Dismiss</code>, <code>OPEN</code> stays stuck positive (+0.28σ) while the short-term Step-1 dip rebounds upward.</div>
   </div>
 
   <h3>Five dynamical operators over the same map</h3>
-  <p>Loopback is one of a tiny family of general operators that act on existing primary readouts without evolution wiring new emotion circuits. We tested all five with zero new training and zero emotion words across Mistral-7B, OLMo-2-7B, and Qwen3-8B (<code>results/log_entry12.txt</code>):</p>
+  <p>Loopback is one of a tiny family of general operators that act on existing primary readouts without evolution wiring new emotion circuits. We tested all five with zero new training and zero emotion words across Mistral-7B, OLMo-2-7B, and Qwen3-8B (<code>experiments/emotions/04_five_operators.py</code>):</p>
   <dl class="Spec">
     <dt>Loopback (ignore or react → map update → re-read)</dt>
-    <dd>Positive feedback whenever hiding or reacting to an emotion's output feeds its own Layer-1 inputs: suppression anxiety (<code>1.000</code> AUC), <strong>loneliness withdrawal</strong> (exact same U-shaped rebound across all 3 models, <code>1.000</code> AUC), <strong>blushing and stage fright</strong> (<code>0.95–1.00</code>), and positive-valence <strong>trying not to laugh</strong> in a solemn room (<code>0.86–1.00</code>, rebounding upward on the Humor circuit).</dd>
-    <dt>Habituation (repeat static state → dampen gain)</dt>
-    <dd>The exact dual of loopback—negative feedback on unchanging repetition. Across 1st → 10th → 100th routine encounters of the same vivid stimulus, novelty (<code>BRK + SUDDEN + INFO_GAP + AROUSAL</code>) drops monotonically (<code>1st &gt; 100th</code> AUC <strong>0.98–1.00</strong> in all 3 models), mirroring the half-second loop veto in hearing.</dd>
+    <dd>Positive feedback whenever hiding or reacting to an emotion's output feeds its own Layer-1 inputs: suppression anxiety (<code>1.000</code> AUC), <strong>loneliness withdrawal</strong> (exact same U-shaped rebound across all 3 models, <code>1.000</code> AUC), <strong>blushing and stage fright</strong> (<code>0.95–1.00</code>), positive-valence <strong>trying not to laugh</strong> in a solemn room (<code>0.86–1.00</code>), and <strong>anger venting</strong>—online rage-sinks reinforce anger from step 1 to step 2 (<code>VENT &gt; ROOT_FIX = 1.000</code> in all 3 models), while lashing out at the wrong target leaves <code>OPEN</code> stuck high (<code>WRONG_TARGET &gt; ROOT_FIX = 1.000</code>).</dd>
+    <dt>Habituation &amp; Complete Closure (repeat static state or resolve loop → flush gain)</dt>
+    <dd>The dual of loopback. Across 1st → 10th → 100th routine encounters of the same vivid stimulus, novelty (<code>BRK + SUDDEN + INFO_GAP + AROUSAL</code>) drops monotonically (<code>1st &gt; 100th</code> AUC <strong>0.98–1.00</strong>). Similarly, complete emotional closure flushes <code>OPEN</code> (<code>UNRESOLVED &gt; COMPLETE = 1.000</code>), while condescending <strong>faux-closure</strong> (<em>“so close!”</em>) keeps both <code>OPEN</code> and status sting burning—scoring even stickier a week later than ambiguous endings (<code>FAUX &gt; COMPLETE</code> stickiness <strong>0.88–1.00</strong> across all 3 models).</dd>
     <dt>Derivative Δ(t) (velocity across a map update)</dt>
-    <dd>Feelings defined by direction of travel rather than static coordinates: Relief (<code>−ΔThreat / −ΔOpen</code>), Epiphany (<code>−ΔInfo Gap + ΔCoherence</code>), Betrayal (<code>−ΔTrust</code>), and Disappointment (<code>−ΔGoal</code>).</dd>
+    <dd>Feelings defined by direction of travel rather than static coordinates: Relief (<code>−ΔThreat / −ΔOpen</code>), Epiphany (<code>−ΔInfo Gap + ΔCoherence</code>), Betrayal (<code>−ΔTrust</code>), and Disappointment (<code>−ΔGoal</code>). Delivering the same bad outcome via a <strong>gradual ramp</strong> (live precinct updates, pre-event first looks) cuts peak <code>SUDDEN + BRK</code> shock relative to a step-function reveal (<strong>0.94–0.98</strong> AUC).</dd>
     <dt>Perspective Swap (SELF ↔ OTHER, gated by Kinship vs. Rivalry)</dt>
-    <dd>Holding the physical event identical and swapping who occupies the <code>SELF</code> slot cleanly separates <em>Embarrassment / Cringe / Compassion</em> on a clumsy slip (<strong>0.86–0.92</strong> AUC, with <code>Status Drop</code> invariant) and <em>Pride / Admiration / Envy</em> on an award win (<strong>0.92–0.98</strong> AUC, <code>Envy = 1.000</code> in all 3 models—and when a rival wins, <code>Goal Met</code> flips egocentrically from <code>+2.0</code> to <code>−1.4</code>).</dd>
-    <dt>Simulation &amp; Safe-Fiction Frame-Gate (read counterfactual or bracketed maps)</dt>
-    <dd>Holding the present fact identical, reading simulated future branches separates <em>Hope vs. Dread</em> at <strong>0.95–1.00</strong> (<code>8/8</code> in every model; past <em>Regret vs. Relief</em> <code>0.67–0.84</code>). Bracketing danger as horror film, novel, or rollercoaster lets simulated intensity fire at full strength (<code>Fiction &gt; Neutral = 1.000</code>; in OLMo-2 <code>AROUSAL</code> is higher on fiction <code>+5.08</code> than real danger <code>+4.46</code>) while uncoupling personal emergency <code>OPEN</code> (<code>+0.88 → −0.53</code>) and <code>−GOAL</code> (<code>−1.55 → −0.02</code>).</dd>
+    <dd>Holding the physical event identical and swapping who occupies the <code>SELF</code> slot cleanly separates <em>Embarrassment / Cringe / Compassion</em> on a clumsy slip (<strong>0.86–0.92</strong> AUC, with <code>Status Drop</code> invariant) and <em>Pride / Admiration / Envy</em> on an award win (<strong>0.92–0.98</strong> AUC, <code>Envy = 1.000</code> in all 3 models—and when a rival wins, <code>Goal Met</code> flips egocentrically from <code>+2.0</code> to <code>−1.4</code>). The same frozen anchors separate 3rd-person imagined-audience performance (<code>0.89–1.00</code>), vanity-driven cringe (<code>0.92–1.00</code>), and worthiness-mismatch spite (<code>1.00</code> in 3/3 models).</dd>
+    <dt>Simulation, Overshoot Blockade &amp; Safe-Fiction Frame-Gate</dt>
+    <dd>Imagination queries instincts for a preview feeling—separating <em>Hope vs. Dread</em> on identical present facts at <strong>0.95–1.00</strong>—but only when the jump is plausible: picturing an earned next rung (<code>7 → 8</code>) beats an absurd leap (<code>2 → 100</code>) at <strong>0.91–0.97</strong> across all 3 models, where overshoot goes flat or triggers <code>BRK</code>. Bracketing danger as horror film or rollercoaster keeps simulated <code>AROUSAL</code> at full strength (<code>Fiction &gt; Neutral = 1.000</code>) while uncoupling personal emergency <code>OPEN</code> (<code>+0.88 → −0.53</code>); intersecting stakes also beat direct sentimental “slop” super-additively (<code>BOTH &gt; SLOP = 0.89–1.00</code>).</dd>
   </dl>
+
+  <h3>Why you cannot surgically delete a “bad” drive (the BitTorrent law)</h3>
+  <p>Anchor reuse carries a sharp architectural consequence: you cannot remove “resentment” from a peer-to-peer protocol while keeping “reciprocity,” because both names describe the same choke/unchoke sensor. To test this causally across all three base families (<code>experiments/emotions/05_bittorrent_dual_use.py</code>), we wired five 1-D “bad-drive” directions strictly from valence-matched pairs (<em>drive ON vs. OFF on the exact same unpleasant event</em>—never showing a single virtuous example) and erased only that single direction from the 4,096-D residual stream (<code>0.02%</code> of dimensions):</p>
+  <div class="Plate">
+    <div class="Scroll">
+      <table>
+        <thead>
+          <tr><th>Model Family</th><th>Resentment → Reciprocity</th><th>Boredom → Automation</th><th>Anxiety → Vigilance</th><th>Disgust → Craft Taste</th><th>5×5 Diag vs. Off-Diag</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Mistral-7B-v0.1</strong></td><td>−0.105 (−2.6σ)</td><td><strong>−0.291 (−9.4σ)</strong></td><td>−0.018 (−1.6σ)</td><td>−0.027 (−0.1σ)</td><td><strong>−0.088 vs. −0.044 (2.0×)</strong></td></tr>
+          <tr><td><strong>OLMo-2-7B</strong></td><td><strong>−0.487 (−29.7σ)</strong></td><td><strong>−0.236 (−13.0σ)</strong></td><td><strong>−0.064 (−4.5σ)</strong></td><td>−0.031 (−1.5σ)</td><td><strong>−0.167 vs. −0.038 (4.4×)</strong></td></tr>
+          <tr><td><strong>Qwen3-8B-Base</strong></td><td><strong>−1.688 (−34.4σ)</strong></td><td><strong>−0.891 (−22.0σ)</strong></td><td>−0.078 (−2.1σ)</td><td><strong>−0.156 (−4.3σ)</strong></td><td><strong>−0.578 vs. −0.060 (9.6×)</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="Cap">1-D residual subspace erasure (<code>h ← h − (h·û)û</code>, z-scores vs. 5× random 1-D erasures; 14/15 diagonal cells negative across 3 families; <em>Defiance → Persistence</em> was the weakest pairing at −0.4σ to −1.1σ). The same combinatorial-atom + loopback geometry also scales one level up: four atomic status/image beliefs recover all six pairwise “crashout” attractor paths zero-shot (<strong>0.70–0.72</strong> vs. <code>0.46</code> off-diagonal across 3/3 models).</div>
+  </div>
   <p>Finally, re-running anchor selection across five checkpoints of <strong>Pythia-1.4B</strong> (0 to 300 billion tokens) lifts 32-emotion AUC from 0.61 to 0.79. Drag the slider to see both the above-chance 0B lexical baseline and the late rise of counterfactual <em>Relief</em> and secondhand <em>Cringe</em>:</p>
 
   <div class="Plate">
@@ -847,7 +865,7 @@ footer {
       <div class="BirthGrid" id="birth-bars"></div>
     </div>
     <div class="Readout" id="birth-readout"></div>
-    <div class="Cap">Measured Pythia-1.4B checkpoint AUCs (<code>results/log_entry3.txt</code>). Vertical line marks true <strong>0.50 chance</strong> (scale 0.375 to 1.00); circuits are re-selected independently at each checkpoint.</div>
+    <div class="Cap">Measured Pythia-1.4B checkpoint AUCs (<code>experiments/results/humor_pythia_birth_order.txt</code>). Vertical line marks true <strong>0.50 chance</strong> (scale 0.375 to 1.00); circuits are re-selected independently at each checkpoint.</div>
   </div>
 </section>
 
@@ -892,39 +910,45 @@ footer {
   </details>
 
   <details id="ledger">
-    <summary>Audited 27-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E13 emotion &amp; operators · V1–V2 vision)</summary>
+    <summary>Audited 33-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E19 emotion, operators &amp; drives · V1–V2 vision)</summary>
     <div class="Scroll">
       <table>
         <thead>
           <tr><th>#</th><th>Claim / Test</th><th>Script &amp; Repo</th><th>Measured Result</th><th>Control / Note</th><th>Status</th></tr>
         </thead>
         <tbody>
-          <tr><td>M1</td><td>Genre-haters rank unseen items like fans</td><td>melody-hash · taste116.py</td><td>Disattenuated group r: Voices +.98, Chords +1.03, NHS +.99; Feast 17/17</td><td>Split-half disjoint items</td><td class="TagOk">PASS</td></tr>
-          <tr><td>M2</td><td>Audio Plato’s Key across 3 encoders</td><td>melody-hash · plato115.py</td><td>Belonging 92.2% 1-hop; Bel+Like avg 111.2% 2-hop; 16-model KeyCos r=+.688</td><td>Wrong-Key 0.597; Untrained 0.38–0.54</td><td class="TagOk">PASS</td></tr>
-          <tr><td>M3</td><td>Privileged MLP axes &amp; 1–16 neuron audio readouts</td><td>melody-hash · entry121–122</td><td>MusicGen K=1: s&gt;sp 0.972 AUC, NHS +.370; BabyHuBERT K=16: +.465</td><td>64-rand s&gt;sp 25.3%, NHS −.190</td><td class="TagOk">PASS</td></tr>
-          <tr><td>M4</td><td>Live causal ablation &amp; steering in MusicGen-medium</td><td>melody-hash · entry122/124</td><td>Ablation +0.0002; Steering K=64 ±5σ: Real&gt;Brok +0.0012 (+5.6σ, 6.1% of margin)</td><td>Matched rand −0.0003±.0003; K=256 null</td><td class="TagPart">PARTIAL</td></tr>
-          <tr><td>M5</td><td>Label-free readout on 1,007 untouched NHS2 songs + MusicGen overfit</td><td>melody-hash · entry120/123/124</td><td>Two-capped-wall label-free <strong>68.5%</strong> (Western 96.5%, loops 9.0%) vs. 46.3% E93; MusicGen 0% on 131 solo lullabies</td><td>Untrained 11.3%; Pure DSP 45.7%</td><td class="TagPart">PARTIAL</td></tr>
-          <tr><td>M6</td><td>Speech-to-Song Illusion (14 Tierney phrases)</td><td>melody-hash · entry123</td><td>Everyday +1.67σ (14/14 UP), BabyHuBERT +0.35σ (13/14 UP); Δmusic r=+.21/+.27</td><td>Untrained −0.88 to −2.41σ; n=14</td><td class="TagPart">PARTIAL</td></tr>
-          <tr><td>H1</td><td>Humor universality &amp; style-hater agreement</td><td>humor-hash · entry0</td><td>Universal 12.2% (3× #1 divisive); haters vs lovers r=+.77/+.81</td><td>Disjoint people + disjoint jokes</td><td class="TagOk">PASS</td></tr>
-          <tr><td>H2</td><td>Base models vs. Instruct on 4 humor corpora + Qwen3 MLP audit</td><td>humor-hash · entry4/10</td><td>OLMo-2 / Mistral beat Qwen3-Inst on 4/4; Qwen3-Base beats Inst on 64b Humicro (+.305 vs +.264) &amp; R→J (+.312 vs +.208)</td><td>Inst slightly polishes zero-joke Mod3</td><td class="TagOk">PASS</td></tr>
-          <tr><td>H3</td><td>Reframe × Degradation × Benignity split</td><td>humor-hash · entry6</td><td>NYCC→Jester neg 7/7; Full joke beats half-formulas (99–100%)</td><td>Replicated in Mistral &amp; OLMo-2</td><td class="TagOk">PASS</td></tr>
-          <tr><td>H4</td><td>Live causal ablation &amp; zero-joke Two-Walls steering across 4 LLMs</td><td>humor-hash · entry6/10</td><td>Steering +COH flips QA in 4/4 (Mistral +6.2σ, OLMo +3.9σ, Qwen3-I +4.7σ); DEF+BRK flips Humicro positive (+2.7σ); 3×3 diag &gt; off in 4/4</td><td>5× Layer+RMS-matched random steering</td><td class="TagOk">PASS</td></tr>
-          <tr><td>H5</td><td>3-anchor joke-free circuit (64 signs)</td><td>humor-hash · entry7/10</td><td>OLMo-2: Full +4.53 &gt;&gt; Trag −5.31; 3 base families hit 100% FJ&gt;TR &amp; 87–100% FJ&gt;DG</td><td>64-rand: NYCC 50.0%, Reddit −.107</td><td class="TagOk">PASS</td></tr>
-          <tr><td>H6</td><td>Humor Plato’s Key on unedited news</td><td>humor-hash · entry2–3</td><td>5-model 2,000-news 76.1% (E3); 600-news 2-hop 101.9% (E2)</td><td>Wrong-Key −.036 (E2)</td><td class="TagOk">PASS</td></tr>
-          <tr><td>E1</td><td>25 concrete MLP anchors across 32 ED emotions + Zero-Affect</td><td>instinct-map · entry5,7,8</td><td>All: 0.854/0.832/0.854; Zero-Affect (1,443): 0.858/0.824/0.852 (83%/76%/83% of 4096-D)</td><td>Beats 10× matched rand (+14.5σ/+18.5σ) &amp; BoW (0.820)</td><td class="TagOk">PASS</td></tr>
-          <tr><td>E2</td><td>Neutral-news Plato’s Key + Dense→Sparse Bridge</td><td>instinct-map · entry3,8</td><td>1,800-news 95.2% (2-hop 99.2%); 0-COH-overlap 65.3% vs 300× Wrong-Key 0.500±.014; Bridge r=+.58–.93</td><td>Dense residual alignment predicts disjoint Bank-B sparse MLP</td><td class="TagOk">PASS</td></tr>
-          <tr><td>E3</td><td>Disjoint Prompt Bank A↔B rediscovery</td><td>instinct-map · entry7</td><td>8/8 anchors 0.984–1.000 A→B in Mistral &amp; OLMo-2; GOAL ED r=+.90/+.81</td><td>Only 1–14/64 neuron overlap; beats BoW on THR/HARM/PAST</td><td class="TagOk">PASS</td></tr>
-          <tr><td>E4</td><td>Live 4×4 Causal Emotion Ablation &amp; Bidirectional Steering</td><td>instinct-map · entry7,8</td><td>8/8 ablation drops (news |ΔNLL|≤.004); 4×4 Steering diag +.575/+.399 vs off −.087/−.260</td><td>All 4 OLMo rows &amp; 3/4 Mistral rows peak on diagonal vs 5× matched rand</td><td class="TagOk">PASS</td></tr>
-          <tr><td>E5</td><td>Layer-3 linear rules, clean Schadenfreude, Dark Humor gate &amp; multi-label GE</td><td>instinct-map · entry2,7,8</td><td>Clean Schadenfreude 0.864/0.889; Dark Humor min() 0.49/0.54→0.721/0.604; real multi-label Moral Outrage 0.80, Grateful Grief 0.85</td><td>Shuffled L2→L3 0/200 match on real ED/GE</td><td class="TagOk">PASS</td></tr>
-          <tr><td>E6</td><td>Neutral PAST vs. Past-Free Sanctuary on real ED Nostalgia</td><td>instinct-map · entry5,7,8</td><td>Past-free Sanctuary 0.791/0.763/0.793 beats Neutral PAST alone 0.606/0.630/0.586 in all 3 families</td><td>2×2 factorial SMALL_WORLD 0.93/0.98 vs 0.507 BoW</td><td class="TagOk">PASS</td></tr>
-          <tr><td>E7</td><td>Pythia-1.4B checkpoint emergence (0B → 300B)</td><td>instinct-map · entry3</td><td>32-emo 0.613→0.785; Relief 0.61→0.74, Cringe 0.42→0.73</td><td>Re-selected per checkpoint; strong 0B baseline</td><td class="TagPart">PARTIAL</td></tr>
-          <tr><td>E8</td><td>Temporal Δ(t) (70 scenes) &amp; Desires (40 scenes)</td><td>instinct-map · entry6</td><td>Combined 0.877/0.911; ||Δ|| 0.812/0.874; Epiphany pure-Δ 0.69/0.67</td><td>Missed ≥.80 Epiphany &amp; ≥.85 Desire marks</td><td class="TagPart">PARTIAL</td></tr>
-          <tr><td>E9</td><td>8-round Consensus Psychology vs. Map-Derived Showdown</td><td>instinct-map · entry5</td><td>8/8 wins in Mistral (0.603→0.755) &amp; 8/8 in OLMo-2 (0.569→0.736)</td><td>Untrained 3/8 (0.507 vs 0.487)</td><td class="TagOk">PASS</td></tr>
-          <tr><td>E11</td><td>Exploratory mid-grind situation classification &amp; avoidance steering (not full Wiseman load test)</td><td>instinct-map · entry9</td><td>Synthetic 4-way 83–90%; Distrust/Tunnel avoidance steering −2.4σ to −7.7σ; positive Head-Up steering null (−0.2σ to +1.3σ)</td><td>5× matched rand; needs real cognitive-load task</td><td class="TagPart">PARTIAL</td></tr>
-          <tr><td>E12</td><td>Loopback as a dynamical operator (L2 → L0 feedback, not a separate emotion)</td><td>instinct-map · entry11</td><td>U-shaped Suppression Trap: Dismiss &gt; Resolve 1.000 &amp; &gt; Neutral 0.986–1.000 in 3 families; real ED ΔI_anx 0.70–0.74; 3/3 models invent loopback verbatim</td><td>Neutral chores drop calmly; autonomous 20/30 seeds</td><td class="TagOk">PASS</td></tr>
-          <tr><td>E13</td><td>All Five Dynamical Operators over existing 25 anchors (zero new training)</td><td>instinct-map · entry12</td><td>Non-anx Loopbacks 0.86–1.00 (Loneliness U-rebound, Trying-Not-to-Laugh, Blushing); Swap 0.86–0.98; Habit 0.98–1.00; Hope/Dread 0.95–1.00; Frame-Gate Fiction&gt;Neut 1.00 while uncoupling OPEN</td><td>Replicated identically across Mistral, OLMo-2, Qwen3</td><td class="TagOk">PASS</td></tr>
-          <tr><td>V1</td><td>Procedural Vision: DINOv2 zero-house VIS_COH &amp; Cross-Family Plato’s Key</td><td>instinct-map · entry10</td><td>DINOv2 K=1 neuron: 1.000 Honest&gt;McMansion (0.831 Sym); Cross-family DINOv2↔CLIP Plato’s Key 99.4% (0.971–1.000)</td><td>naive_vit 0.46–0.50; 50× Wrong-Key ~0.50</td><td class="TagOk">PASS</td></tr>
-          <tr><td>V2</td><td>Real Human Photographic Beauty (AVA, 2,500 real photos × 210 raters/photo)</td><td>instinct-map · entry13</td><td>DINOv2 (zero text!) K=16 ±1 MLP r=+.484 (0.851 AUC, 92% of full); Khosla 3/3; zero-rating Balance +.271 (+5.3σ); Cross-family Plato’s Key 89.4% 1-hop, 99.5% 2-hop</td><td>naive_vit K=16 +.082, transfer +.025–.050; 50× WK ~0.00</td><td class="TagOk">PASS</td></tr>
+          <tr><td>M1</td><td>Genre-haters rank unseen items like fans</td><td>experiments/music/00_taste_universality.py</td><td>Disattenuated group r: Voices +.98, Chords +1.03, NHS +.99; Feast 17/17</td><td>Split-half disjoint items</td><td class="TagOk">PASS</td></tr>
+          <tr><td>M2</td><td>Audio Plato’s Key across 3 encoders</td><td>experiments/music/01_audio_platos_key.py</td><td>Belonging 92.2% 1-hop; Bel+Like avg 111.2% 2-hop; 16-model KeyCos r=+.688</td><td>Wrong-Key 0.597; Untrained 0.38–0.54</td><td class="TagOk">PASS</td></tr>
+          <tr><td>M3</td><td>Privileged MLP axes &amp; 1–16 neuron audio readouts</td><td>experiments/music/02_mlp_audio_circuits.py</td><td>MusicGen K=1: s&gt;sp 0.972 AUC, NHS +.370; BabyHuBERT K=16: +.465</td><td>64-rand s&gt;sp 25.3%, NHS −.190</td><td class="TagOk">PASS</td></tr>
+          <tr><td>M4</td><td>Live causal ablation &amp; steering in MusicGen-medium</td><td>experiments/music/04_two_walls_and_musicgen_steering.py</td><td>Ablation +0.0002; Steering K=64 ±5σ: Real&gt;Brok +0.0012 (+5.6σ, 6.1% of margin)</td><td>Matched rand −0.0003±.0003; K=256 null</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>M5</td><td>Label-free readout on 1,007 untouched NHS2 songs + MusicGen overfit</td><td>experiments/music/04_two_walls_and_musicgen_steering.py</td><td>Two-capped-wall label-free <strong>68.5%</strong> (Western 96.5%, loops 9.0%) vs. 46.3% E93; MusicGen 0% on 131 solo lullabies</td><td>Untrained 11.3%; Pure DSP 45.7%</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>M6</td><td>Speech-to-Song Illusion (14 Tierney phrases)</td><td>experiments/music/03_nhs2_and_speech2song.py</td><td>Everyday +1.67σ (14/14 UP), BabyHuBERT +0.35σ (13/14 UP); Δmusic r=+.21/+.27</td><td>Untrained −0.88 to −2.41σ; n=14</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>H1</td><td>Humor universality &amp; style-hater agreement</td><td>experiments/humor/01_universal_taste.py</td><td>Universal 12.2% (3× #1 divisive); haters vs lovers r=+.77/+.81</td><td>Disjoint people + disjoint jokes</td><td class="TagOk">PASS</td></tr>
+          <tr><td>H2</td><td>Base models vs. Instruct on 4 humor corpora + Qwen3 MLP audit</td><td>experiments/humor/06_causal_steering.py</td><td>OLMo-2 / Mistral beat Qwen3-Inst on 4/4; Qwen3-Base beats Inst on 64b Humicro (+.305 vs +.264) &amp; R→J (+.312 vs +.208)</td><td>Inst slightly polishes zero-joke Mod3</td><td class="TagOk">PASS</td></tr>
+          <tr><td>H3</td><td>Reframe × Degradation × Benignity split</td><td>experiments/humor/02_two_walls_and_scale.py</td><td>NYCC→Jester neg 7/7; Full joke beats half-formulas (99–100%)</td><td>Replicated in Mistral &amp; OLMo-2</td><td class="TagOk">PASS</td></tr>
+          <tr><td>H4</td><td>Live causal ablation &amp; zero-joke Two-Walls steering across 4 LLMs</td><td>experiments/humor/06_causal_steering.py</td><td>Steering +COH flips QA in 4/4 (Mistral +6.2σ, OLMo +3.9σ, Qwen3-I +4.7σ); DEF+BRK flips Humicro positive (+2.7σ); 3×3 diag &gt; off in 4/4</td><td>5× Layer+RMS-matched random steering</td><td class="TagOk">PASS</td></tr>
+          <tr><td>H5</td><td>3-anchor joke-free circuit (64 signs)</td><td>experiments/humor/03_genetic_wiring.py</td><td>OLMo-2: Full +4.53 &gt;&gt; Trag −5.31; 3 base families hit 100% FJ&gt;TR &amp; 87–100% FJ&gt;DG</td><td>64-rand: NYCC 50.0%, Reddit −.107</td><td class="TagOk">PASS</td></tr>
+          <tr><td>H6</td><td>Humor Plato’s Key on unedited news</td><td>experiments/humor/02_two_walls_and_scale.py</td><td>5-model 2,000-news 76.1%; 600-news 2-hop 101.9%</td><td>Wrong-Key −.036</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E1</td><td>25 concrete MLP anchors across 32 ED emotions + Zero-Affect</td><td>experiments/emotions/02_platos_key_and_controls.py</td><td>All: 0.854/0.832/0.854; Zero-Affect (1,443): 0.858/0.824/0.852 (83%/76%/83% of 4096-D)</td><td>Beats 10× matched rand (+14.5σ/+18.5σ) &amp; BoW (0.820)</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E2</td><td>Neutral-news Plato’s Key + Dense→Sparse Bridge</td><td>experiments/emotions/02_platos_key_and_controls.py</td><td>1,800-news 95.2% (2-hop 99.2%); 0-COH-overlap 65.3% vs 300× Wrong-Key 0.500±.014; Bridge r=+.58–.93</td><td>Dense residual alignment predicts disjoint Bank-B sparse MLP</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E3</td><td>Disjoint Prompt Bank A↔B rediscovery</td><td>experiments/emotions/02_platos_key_and_controls.py</td><td>8/8 anchors 0.984–1.000 A→B in Mistral &amp; OLMo-2; GOAL ED r=+.90/+.81</td><td>Only 1–14/64 neuron overlap; beats BoW on THR/HARM/PAST</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E4</td><td>Live 4×4 Causal Emotion Ablation &amp; Bidirectional Steering</td><td>experiments/emotions/02_platos_key_and_controls.py</td><td>8/8 ablation drops (news |ΔNLL|≤.004); 4×4 Steering diag +.575/+.399 vs off −.087/−.260</td><td>All 4 OLMo rows &amp; 3/4 Mistral rows peak on diagonal vs 5× matched rand</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E5</td><td>Layer-3 linear rules, clean Schadenfreude, Dark Humor gate &amp; multi-label GE</td><td>experiments/emotions/02_platos_key_and_controls.py</td><td>Clean Schadenfreude 0.864/0.889; Dark Humor min() 0.49/0.54→0.721/0.604; real multi-label Moral Outrage 0.80, Grateful Grief 0.85</td><td>Shuffled L2→L3 0/200 match on real ED/GE</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E6</td><td>Neutral PAST vs. Past-Free Sanctuary on real ED Nostalgia</td><td>experiments/emotions/02_platos_key_and_controls.py</td><td>Past-free Sanctuary 0.791/0.763/0.793 beats Neutral PAST alone 0.606/0.630/0.586 in all 3 families</td><td>2×2 factorial SMALL_WORLD 0.93/0.98 vs 0.507 BoW</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E7</td><td>Pythia-1.4B checkpoint emergence (0B → 300B)</td><td>experiments/humor/05_pythia_birth_order.py</td><td>32-emo 0.613→0.785; Relief 0.61→0.74, Cringe 0.42→0.73</td><td>Re-selected per checkpoint; strong 0B baseline</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>E8</td><td>Temporal Δ(t) (70 scenes) &amp; Desires (40 scenes)</td><td>DESIGN_NOTES.md</td><td>Combined 0.877/0.911; ||Δ|| 0.812/0.874; Epiphany pure-Δ 0.69/0.67</td><td>Missed ≥.80 Epiphany &amp; ≥.85 Desire marks</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>E9</td><td>8-round Consensus Psychology vs. Map-Derived Showdown</td><td>experiments/emotions/01_periodic_table.py</td><td>8/8 wins in Mistral (0.603→0.755) &amp; 8/8 in OLMo-2 (0.569→0.736)</td><td>Untrained 3/8 (0.507 vs 0.487)</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E11</td><td>Exploratory mid-grind situation classification &amp; avoidance steering (not full Wiseman load test)</td><td>DESIGN_NOTES.md</td><td>Synthetic 4-way 83–90%; Distrust/Tunnel avoidance steering −2.4σ to −7.7σ; positive Head-Up steering null (−0.2σ to +1.3σ)</td><td>5× matched rand; needs real cognitive-load task</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>E12</td><td>Loopback as a dynamical operator (L2 → L0 feedback, not a separate emotion)</td><td>experiments/emotions/03_anxiety_loopback.py</td><td>U-shaped Suppression Trap: Dismiss &gt; Resolve 1.000 &amp; &gt; Neutral 0.986–1.000 in 3 families; real ED ΔI_anx 0.70–0.74; 3/3 models invent loopback verbatim</td><td>Neutral chores drop calmly; autonomous 20/30 seeds</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E13</td><td>All Five Dynamical Operators over existing 25 anchors (zero new training)</td><td>experiments/emotions/04_five_operators.py</td><td>Non-anx Loopbacks 0.86–1.00 (Loneliness U-rebound, Trying-Not-to-Laugh, Blushing); Swap 0.86–0.98; Habit 0.98–1.00; Hope/Dread 0.95–1.00; Frame-Gate Fiction&gt;Neut 1.00 while uncoupling OPEN</td><td>Replicated identically across Mistral, OLMo-2, Qwen3</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E14</td><td>BitTorrent / Non-Removable Drive Law (1-D residual subspace erasure)</td><td>experiments/emotions/05_bittorrent_dual_use.py</td><td>Erasing 1-D Bad-Drive (0.02% of dims, zero Good-Twin training) drops 14/15 diagonal Good-Twins: Resent→Recip −2.6σ/−29.7σ/−34.4σ; Bored→Auto −9.4σ/−13.0σ/−22.0σ; 5×5 diag 2.0×/4.4×/9.6× off</td><td>5× random 1-D erasures; Defiance→Persist weakest</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E15</td><td>Anger Retargeting (wrong target vs. root fix) &amp; Venting Loopback</td><td>experiments/emotions/06_attractor_anger_closure.py</td><td>WRONG_TARGET&gt;ROOT_FIX 1.000 &amp; VENT&gt;ROOT_FIX 1.000 in 3/3 families; venting climbs t1→t2 (7/8, 5/8, 7/8)</td><td>Zero training; identical root grievance t0</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E16</td><td>Complete Closure = Memory Flush vs. Unresolved &amp; Faux-Closure (“so close!”)</td><td>experiments/emotions/06_attractor_anger_closure.py</td><td>UNRESOLVED&gt;COMPLETE Open 1.000; FAUX&gt;COMPLETE Open 1.000, Sting 0.91–1.00, Next-Week Stickiness 1.000/0.906/0.875</td><td>Faux-closure out-sticks cliffhangers in 3/3</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E17</td><td>Imagination Overshoot Blockade, Gradual-Ramp Regulation &amp; ×-Slop Gate</td><td>experiments/emotions/07_overshoot_override_gates.py</td><td>Earned (7→8) &gt; Overshoot (2→100) 0.906–0.969; Shock &gt; Ramp 0.938–0.984; ×-gate super-additive in 3/3 (BOTH&gt;SLOP 0.89–1.00)</td><td>3rd-person Gaze 0.89–1.00; Vanity-Cringe 0.92–1.00; Spite 1.00</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E18</td><td>Meta-Level Personality Attractor Basin (4 atomic beliefs → 6 crashout paths)</td><td>experiments/emotions/06_attractor_anger_closure.py</td><td>Zero-shot 6×6 pairwise path recovery 0.719/0.722/0.697 vs. 0.456–0.461 off-diag in 3/3; live causal crashout steering +2.7σ Qwen3 (8/10)</td><td>OLMo-2 directional (8/10); Mistral null (−1.1σ)</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>E19</td><td>Crying as Instinct Override (bystander softening over stoic poker face)</td><td>experiments/emotions/07_overshoot_override_gates.py</td><td>Incremental bystander softening in 3/3: 0.625 (6/8) Mistral, 0.766 OLMo-2, 0.586 (5/8) Qwen3</td><td>High baseline empathy on stoic victim limits headroom</td><td class="TagPart">PARTIAL</td></tr>
+          <tr><td>V1</td><td>Procedural Vision: DINOv2 zero-house VIS_COH &amp; Cross-Family Plato’s Key</td><td>experiments/vision/01_procedural_and_platos_key.py</td><td>DINOv2 K=1 neuron: 1.000 Honest&gt;McMansion (0.831 Sym); Cross-family DINOv2↔CLIP Plato’s Key 99.4% (0.971–1.000)</td><td>naive_vit 0.46–0.50; 50× Wrong-Key ~0.50</td><td class="TagOk">PASS</td></tr>
+          <tr><td>V2</td><td>Real Human Photographic Beauty (AVA, 2,500 real photos × 210 raters/photo)</td><td>experiments/vision/02_ava_real_photos.py</td><td>DINOv2 (zero text!) K=16 ±1 MLP r=+.484 (0.851 AUC, 92% of full); Khosla 3/3; zero-rating Balance +.271 (+5.3σ); Cross-family Plato’s Key 89.4% 1-hop, 99.5% 2-hop</td><td>naive_vit K=16 +.082, transfer +.025–.050; 50× WK ~0.00</td><td class="TagOk">PASS</td></tr>
         </tbody>
       </table>
     </div>
@@ -932,8 +956,8 @@ footer {
 </section>
 
 <footer>
-  <div>Michael Dayah · <a href="explainer.pdf">Technical draft PDF (8 pp.)</a> · <a href="https://github.com/Lucent/instinct-map">Code, scripts &amp; logs on GitHub</a> · <a href="https://lucent.substack.com/">Essays on Substack</a></div>
-  <div>Interactive measurements load directly from <code>site_data.json</code> (built from committed <code>results/anchors25_*.npz</code> and <code>results/anchor_layer_map.json</code>).</div>
+  <div>Michael Dayah · <a href="explainer.pdf">Technical draft PDF (8 pp.)</a> · <a href="https://github.com/Lucent/instinct-map">Consolidated monorepo (code, scripts &amp; logs) on GitHub</a> · <a href="https://lucent.substack.com/">Essays on Substack</a></div>
+  <div>Interactive measurements load directly from <code>site_data.json</code> (generated via <code>scripts/build_site_data.py</code> from <code>experiments/results/anchor_layer_map.json</code>).</div>
 </footer>
 
 </main>
@@ -1486,7 +1510,7 @@ function initPlato() {
 }
 
 function initCausalMatrix() {
-	// Exact measured 4x4 matrices from results/log_entry8.txt (Mistral-7B-v0.1 & OLMo-2-7B)
+	// Exact measured 4x4 matrices from experiments/results/emotions_controls.txt (Mistral-7B-v0.1 & OLMo-2-7B)
 	const labels = ["THR (earthquakes vs. puppies)", "GOAL (success vs. stalled)", "CONTAM (sewage vs. spring)", "OPEN (unpaid vs. filed)"];
 	const matrices = {
 		steer: {

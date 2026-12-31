@@ -1,11 +1,35 @@
-results/*.npz
-!results/anchors25_*.npz
-results/*.npy
-results/*.pkl
-corpora/
+# Python & environments
 __pycache__/
-*.pyc
-tex/*.aux
-tex/*.log
-tex/*.out
-HANDOFF.md
+*.py[cod]
+.venv/
+venv/
+
+# Raw corpora, audio, model weights, and binary feature caches (rebuilt via data/fetch_*.py)
+corpora/
+*.parquet
+*.npz
+*.npy
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.jsonl
+
+# LaTeX build artifacts
+paper/tex/*.aux
+paper/tex/*.log
+paper/tex/*.out
+paper/tex/*.toc
+paper/tex/*.bbl
+paper/tex/*.blg
+paper/tex/*.fls
+paper/tex/*.fdb_latexmk
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
