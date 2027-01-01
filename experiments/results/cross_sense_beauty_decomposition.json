@@ -1,0 +1,210 @@
+{
+  "25A_individual_optics_dinov2": {
+    "intact_vs_tilt": {
+      "ava_r": 0.035,
+      "ava_auc": 0.533,
+      "house_auc": 0.899
+    },
+    "intact_vs_clipped": {
+      "ava_r": 0.031,
+      "ava_auc": 0.51,
+      "house_auc": 0.293
+    },
+    "intact_vs_scramble": {
+      "ava_r": -0.068,
+      "ava_auc": 0.429,
+      "house_auc": 1.0
+    },
+    "intact_vs_glare": {
+      "ava_r": 0.023,
+      "ava_auc": 0.501,
+      "house_auc": 0.524
+    },
+    "intact_vs_flat": {
+      "ava_r": -0.111,
+      "ava_auc": 0.424,
+      "house_auc": 0.324
+    },
+    "intact_vs_grain": {
+      "ava_r": 0.165,
+      "ava_auc": 0.643,
+      "house_auc": 0.389
+    },
+    "intact_vs_blur": {
+      "ava_r": 0.023,
+      "ava_auc": 0.513,
+      "house_auc": 0.106
+    },
+    "intact_vs_dark": {
+      "ava_r": -0.064,
+      "ava_auc": 0.453,
+      "house_auc": 0.001
+    },
+    "bokeh_vs_intact": {
+      "ava_r": 0.035,
+      "ava_auc": 0.539,
+      "house_auc": 0.686
+    },
+    "clean_framing_no_blur_dark": {
+      "ava_r": 0.017,
+      "ava_auc": 0.512
+    }
+  },
+  "models": {
+    "mistral7b": {
+      "K1_Flickr8k_600_Neutral": {
+        "flickr200_pair_auc": 0.851,
+        "flickr200_top5": 0.24,
+        "naive_beauty": {
+          "ava_r": 0.04,
+          "ava_auc": 0.549,
+          "ava_z_vs_50wk": 1.1,
+          "house_auc": 0.532,
+          "house_z_vs_50wk": 0.1
+        },
+        "composition_beauty": {
+          "ava_r": 0.048,
+          "ava_auc": 0.545,
+          "ava_z_vs_50wk": 1.1,
+          "house_auc": 0.17,
+          "house_z_vs_50wk": -1.0
+        },
+        "arch_honesty": {
+          "ava_r": -0.071,
+          "ava_auc": 0.455,
+          "ava_z_vs_50wk": -1.5,
+          "house_auc": 0.875,
+          "house_z_vs_50wk": 0.9
+        }
+      },
+      "K2_CIFAR80_plus_SplitOptics": {
+        "flickr200_pair_auc": 0.605,
+        "flickr200_top5": 0.065,
+        "naive_beauty": {
+          "ava_r": 0.111,
+          "ava_auc": 0.616,
+          "ava_z_vs_50wk": 1.9,
+          "house_auc": 0.959,
+          "house_z_vs_50wk": 1.2
+        },
+        "composition_beauty": {
+          "ava_r": 0.116,
+          "ava_auc": 0.625,
+          "ava_z_vs_50wk": 2.2,
+          "house_auc": 0.929,
+          "house_z_vs_50wk": 1.1
+        },
+        "arch_honesty": {
+          "ava_r": 0.061,
+          "ava_auc": 0.557,
+          "ava_z_vs_50wk": 1.3,
+          "house_auc": 0.998,
+          "house_z_vs_50wk": 1.2
+        }
+      },
+      "K3_Flickr600_plus_SplitOptics": {
+        "flickr200_pair_auc": 0.704,
+        "flickr200_top5": 0.085,
+        "naive_beauty": {
+          "ava_r": 0.168,
+          "ava_auc": 0.649,
+          "ava_z_vs_50wk": 3.0,
+          "house_auc": 0.985,
+          "house_z_vs_50wk": 1.1
+        },
+        "composition_beauty": {
+          "ava_r": 0.19,
+          "ava_auc": 0.667,
+          "ava_z_vs_50wk": 3.6,
+          "house_auc": 0.879,
+          "house_z_vs_50wk": 0.9
+        },
+        "arch_honesty": {
+          "ava_r": 0.015,
+          "ava_auc": 0.521,
+          "ava_z_vs_50wk": 0.3,
+          "house_auc": 0.976,
+          "house_z_vs_50wk": 1.1
+        }
+      }
+    },
+    "qwen3_8b": {
+      "K1_Flickr8k_600_Neutral": {
+        "flickr200_pair_auc": 0.709,
+        "flickr200_top5": 0.085,
+        "naive_beauty": {
+          "ava_r": -0.086,
+          "ava_auc": 0.436,
+          "ava_z_vs_50wk": -1.7,
+          "house_auc": 0.0,
+          "house_z_vs_50wk": -1.5
+        },
+        "composition_beauty": {
+          "ava_r": -0.022,
+          "ava_auc": 0.481,
+          "ava_z_vs_50wk": -0.7,
+          "house_auc": 0.081,
+          "house_z_vs_50wk": -1.5
+        },
+        "arch_honesty": {
+          "ava_r": -0.149,
+          "ava_auc": 0.39,
+          "ava_z_vs_50wk": -2.9,
+          "house_auc": 0.022,
+          "house_z_vs_50wk": -1.5
+        }
+      },
+      "K2_CIFAR80_plus_SplitOptics": {
+        "flickr200_pair_auc": 0.548,
+        "flickr200_top5": 0.06,
+        "naive_beauty": {
+          "ava_r": 0.027,
+          "ava_auc": 0.541,
+          "ava_z_vs_50wk": 0.2,
+          "house_auc": 0.94,
+          "house_z_vs_50wk": 1.1
+        },
+        "composition_beauty": {
+          "ava_r": 0.067,
+          "ava_auc": 0.569,
+          "ava_z_vs_50wk": 1.0,
+          "house_auc": 0.327,
+          "house_z_vs_50wk": -0.7
+        },
+        "arch_honesty": {
+          "ava_r": 0.03,
+          "ava_auc": 0.545,
+          "ava_z_vs_50wk": 0.5,
+          "house_auc": 0.707,
+          "house_z_vs_50wk": 0.4
+        }
+      },
+      "K3_Flickr600_plus_SplitOptics": {
+        "flickr200_pair_auc": 0.593,
+        "flickr200_top5": 0.04,
+        "naive_beauty": {
+          "ava_r": 0.068,
+          "ava_auc": 0.555,
+          "ava_z_vs_50wk": 1.1,
+          "house_auc": 0.484,
+          "house_z_vs_50wk": -0.3
+        },
+        "composition_beauty": {
+          "ava_r": 0.172,
+          "ava_auc": 0.642,
+          "ava_z_vs_50wk": 2.8,
+          "house_auc": 0.857,
+          "house_z_vs_50wk": 0.8
+        },
+        "arch_honesty": {
+          "ava_r": -0.022,
+          "ava_auc": 0.488,
+          "ava_z_vs_50wk": -0.5,
+          "house_auc": 0.714,
+          "house_z_vs_50wk": 0.5
+        }
+      }
+    }
+  },
+  "elapsed_s": 41.9
+}

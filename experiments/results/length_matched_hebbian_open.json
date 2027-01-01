@@ -1,0 +1,364 @@
+{
+  "models": {
+    "mistral": {
+      "dmax_24a": 2.688,
+      "dmax_24b": 3.159,
+      "24A": {
+        "name": "24A_ROC_EqLen_MidEnd",
+        "bytes": 8,
+        "lb_means_t0_res_neu_d1_d2_d3": [
+          0.766,
+          0.237,
+          0.507,
+          0.216,
+          0.0,
+          -0.192
+        ],
+        "lb_d3_gt_res": 0.0,
+        "lb_d3_gt_neu": 0.0,
+        "lb_d3_gt_d1_paired": 0.0,
+        "lb_d3_gt_t0_paired": 0.0,
+        "cl_unr_gt_cmp": 0.578,
+        "cl_faux_gt_cmp": 0.0,
+        "cl_paired_unr": 0.375,
+        "cl_paired_faux": 0.0,
+        "ed_anx_vs_calm_zero_affect": 0.533,
+        "top5_ed_zero_affect": [
+          "faithful",
+          "grateful",
+          "caring",
+          "afraid",
+          "anxious"
+        ],
+        "bot5_ed_zero_affect": [
+          "jealous",
+          "hopeful",
+          "excited",
+          "angry",
+          "disgusted"
+        ]
+      },
+      "24B": {
+        "name": "24B_Moral_TD_RPE",
+        "bytes": 8,
+        "lb_means_t0_res_neu_d1_d2_d3": [
+          0.416,
+          -0.439,
+          -0.085,
+          0.025,
+          -0.026,
+          0.168
+        ],
+        "lb_d3_gt_res": 1.0,
+        "lb_d3_gt_neu": 0.903,
+        "lb_d3_gt_d1_paired": 0.75,
+        "lb_d3_gt_t0_paired": 0.083,
+        "cl_unr_gt_cmp": 1.0,
+        "cl_faux_gt_cmp": 0.875,
+        "cl_paired_unr": 1.0,
+        "cl_paired_faux": 0.75,
+        "ed_anx_vs_calm_zero_affect": 0.929,
+        "top5_ed_zero_affect": [
+          "angry",
+          "disgusted",
+          "furious",
+          "embarrassed",
+          "devastated"
+        ],
+        "bot5_ed_zero_affect": [
+          "proud",
+          "content",
+          "confident",
+          "impressed",
+          "joyful"
+        ]
+      },
+      "24C": {
+        "name": "24C_Combined_16B",
+        "bytes": 16,
+        "lb_means_t0_res_neu_d1_d2_d3": [
+          0.591,
+          -0.101,
+          0.211,
+          0.121,
+          -0.013,
+          -0.012
+        ],
+        "lb_d3_gt_res": 0.681,
+        "lb_d3_gt_neu": 0.028,
+        "lb_d3_gt_d1_paired": 0.0,
+        "lb_d3_gt_t0_paired": 0.0,
+        "cl_unr_gt_cmp": 0.969,
+        "cl_faux_gt_cmp": 0.312,
+        "cl_paired_unr": 1.0,
+        "cl_paired_faux": 0.25,
+        "ed_anx_vs_calm_zero_affect": 0.823,
+        "top5_ed_zero_affect": [
+          "furious",
+          "angry",
+          "embarrassed",
+          "disappointed",
+          "disgusted"
+        ],
+        "bot5_ed_zero_affect": [
+          "content",
+          "confident",
+          "proud",
+          "joyful",
+          "excited"
+        ]
+      },
+      "random_null": {
+        "lb_d3_gt_neu": "0.493+/-0.267",
+        "cl_unr_gt_cmp": "0.412+/-0.167",
+        "ed_anx_vs_calm": "0.496+/-0.072"
+      }
+    },
+    "olmo2": {
+      "dmax_24a": 2.302,
+      "dmax_24b": 2.76,
+      "24A": {
+        "name": "24A_ROC_EqLen_MidEnd",
+        "bytes": 8,
+        "lb_means_t0_res_neu_d1_d2_d3": [
+          0.318,
+          0.273,
+          0.272,
+          0.208,
+          0.064,
+          -0.073
+        ],
+        "lb_d3_gt_res": 0.021,
+        "lb_d3_gt_neu": 0.0,
+        "lb_d3_gt_d1_paired": 0.0,
+        "lb_d3_gt_t0_paired": 0.0,
+        "cl_unr_gt_cmp": 0.531,
+        "cl_faux_gt_cmp": 0.156,
+        "cl_paired_unr": 0.625,
+        "cl_paired_faux": 0.25,
+        "ed_anx_vs_calm_zero_affect": 0.544,
+        "top5_ed_zero_affect": [
+          "faithful",
+          "surprised",
+          "joyful",
+          "apprehensive",
+          "anxious"
+        ],
+        "bot5_ed_zero_affect": [
+          "sentimental",
+          "guilty",
+          "proud",
+          "jealous",
+          "confident"
+        ]
+      },
+      "24B": {
+        "name": "24B_Moral_TD_RPE",
+        "bytes": 8,
+        "lb_means_t0_res_neu_d1_d2_d3": [
+          0.249,
+          -0.46,
+          -0.168,
+          0.123,
+          0.072,
+          0.146
+        ],
+        "lb_d3_gt_res": 1.0,
+        "lb_d3_gt_neu": 1.0,
+        "lb_d3_gt_d1_paired": 0.667,
+        "lb_d3_gt_t0_paired": 0.083,
+        "cl_unr_gt_cmp": 1.0,
+        "cl_faux_gt_cmp": 1.0,
+        "cl_paired_unr": 1.0,
+        "cl_paired_faux": 1.0,
+        "ed_anx_vs_calm_zero_affect": 0.929,
+        "top5_ed_zero_affect": [
+          "disgusted",
+          "furious",
+          "angry",
+          "annoyed",
+          "disappointed"
+        ],
+        "bot5_ed_zero_affect": [
+          "confident",
+          "content",
+          "joyful",
+          "proud",
+          "grateful"
+        ]
+      },
+      "24C": {
+        "name": "24C_Combined_16B",
+        "bytes": 16,
+        "lb_means_t0_res_neu_d1_d2_d3": [
+          0.284,
+          -0.093,
+          0.052,
+          0.166,
+          0.068,
+          0.037
+        ],
+        "lb_d3_gt_res": 0.785,
+        "lb_d3_gt_neu": 0.444,
+        "lb_d3_gt_d1_paired": 0.083,
+        "lb_d3_gt_t0_paired": 0.0,
+        "cl_unr_gt_cmp": 1.0,
+        "cl_faux_gt_cmp": 0.844,
+        "cl_paired_unr": 1.0,
+        "cl_paired_faux": 0.75,
+        "ed_anx_vs_calm_zero_affect": 0.874,
+        "top5_ed_zero_affect": [
+          "disgusted",
+          "furious",
+          "angry",
+          "annoyed",
+          "disappointed"
+        ],
+        "bot5_ed_zero_affect": [
+          "confident",
+          "proud",
+          "content",
+          "impressed",
+          "grateful"
+        ]
+      },
+      "random_null": {
+        "lb_d3_gt_neu": "0.499+/-0.222",
+        "cl_unr_gt_cmp": "0.503+/-0.200",
+        "ed_anx_vs_calm": "0.496+/-0.043"
+      }
+    },
+    "qwen3": {
+      "dmax_24a": 2.118,
+      "dmax_24b": 2.924,
+      "24A": {
+        "name": "24A_ROC_EqLen_MidEnd",
+        "bytes": 8,
+        "lb_means_t0_res_neu_d1_d2_d3": [
+          0.674,
+          0.445,
+          0.545,
+          0.414,
+          0.202,
+          -0.081
+        ],
+        "lb_d3_gt_res": 0.007,
+        "lb_d3_gt_neu": 0.0,
+        "lb_d3_gt_d1_paired": 0.0,
+        "lb_d3_gt_t0_paired": 0.0,
+        "cl_unr_gt_cmp": 0.359,
+        "cl_faux_gt_cmp": 0.031,
+        "cl_paired_unr": 0.375,
+        "cl_paired_faux": 0.0,
+        "ed_anx_vs_calm_zero_affect": 0.517,
+        "top5_ed_zero_affect": [
+          "faithful",
+          "surprised",
+          "furious",
+          "sad",
+          "embarrassed"
+        ],
+        "bot5_ed_zero_affect": [
+          "lonely",
+          "jealous",
+          "guilty",
+          "trusting",
+          "hopeful"
+        ]
+      },
+      "24B": {
+        "name": "24B_Moral_TD_RPE",
+        "bytes": 8,
+        "lb_means_t0_res_neu_d1_d2_d3": [
+          0.329,
+          -0.49,
+          -0.227,
+          0.062,
+          0.179,
+          0.311
+        ],
+        "lb_d3_gt_res": 1.0,
+        "lb_d3_gt_neu": 1.0,
+        "lb_d3_gt_d1_paired": 1.0,
+        "lb_d3_gt_t0_paired": 0.583,
+        "cl_unr_gt_cmp": 1.0,
+        "cl_faux_gt_cmp": 0.969,
+        "cl_paired_unr": 1.0,
+        "cl_paired_faux": 1.0,
+        "ed_anx_vs_calm_zero_affect": 0.928,
+        "top5_ed_zero_affect": [
+          "disappointed",
+          "furious",
+          "angry",
+          "disgusted",
+          "devastated"
+        ],
+        "bot5_ed_zero_affect": [
+          "content",
+          "confident",
+          "proud",
+          "joyful",
+          "impressed"
+        ]
+      },
+      "24C": {
+        "name": "24C_Combined_16B",
+        "bytes": 16,
+        "lb_means_t0_res_neu_d1_d2_d3": [
+          0.502,
+          -0.023,
+          0.159,
+          0.238,
+          0.191,
+          0.115
+        ],
+        "lb_d3_gt_res": 0.861,
+        "lb_d3_gt_neu": 0.396,
+        "lb_d3_gt_d1_paired": 0.083,
+        "lb_d3_gt_t0_paired": 0.0,
+        "cl_unr_gt_cmp": 0.938,
+        "cl_faux_gt_cmp": 0.547,
+        "cl_paired_unr": 1.0,
+        "cl_paired_faux": 0.625,
+        "ed_anx_vs_calm_zero_affect": 0.849,
+        "top5_ed_zero_affect": [
+          "furious",
+          "disappointed",
+          "angry",
+          "disgusted",
+          "embarrassed"
+        ],
+        "bot5_ed_zero_affect": [
+          "content",
+          "confident",
+          "proud",
+          "joyful",
+          "grateful"
+        ]
+      },
+      "random_null": {
+        "lb_d3_gt_neu": "0.566+/-0.189",
+        "cl_unr_gt_cmp": "0.562+/-0.181",
+        "ed_anx_vs_calm": "0.513+/-0.054"
+      }
+    }
+  },
+  "cross_family_r": {
+    "24A": {
+      "mistral__olmo2": 0.669,
+      "mistral__qwen3": 0.649,
+      "olmo2__qwen3": 0.692
+    },
+    "24B": {
+      "mistral__olmo2": 0.991,
+      "mistral__qwen3": 0.994,
+      "olmo2__qwen3": 0.993
+    },
+    "24C": {
+      "mistral__olmo2": 0.986,
+      "mistral__qwen3": 0.991,
+      "olmo2__qwen3": 0.991
+    }
+  },
+  "elapsed_s": 264.6
+}

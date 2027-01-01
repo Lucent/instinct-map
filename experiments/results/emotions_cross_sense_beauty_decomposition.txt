@@ -1,0 +1,38 @@
+====================================================================================================
+EXP 25: INDIVIDUAL OPTICS DECOMPOSITION & REAL UNRATED PHOTO-CAPTION CROSS-SENSE BEAUTY
+====================================================================================================
+Loaded 1000 strictly neutral unrated Flickr8k photo-caption pairs (ZERO aesthetic adjectives!).
+Embedding all images in frozen vision-only DINOv2-base...
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  34%|███▍      | 76/223 [00:00<00:00, 759.35it/s]Loading weights:  84%|████████▍ | 187/223 [00:00<00:00, 952.39it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 1003.06it/s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 199/223 [00:00<00:00, 1970.83it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 2009.58it/s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 205/223 [00:00<00:00, 2049.28it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 2068.66it/s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 196/223 [00:00<00:00, 1954.11it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 1990.36it/s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 2234.99it/s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  90%|█████████ | 201/223 [00:00<00:00, 2009.83it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 2039.83it/s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  93%|█████████▎| 207/223 [00:00<00:00, 2069.83it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 2117.70it/s]
+
+--- 25A: Vision-Only DINOv2 Zero-Rating Physical Axes on 1,000 Real Human-Rated AVA Photos ---
+  intact_vs_tilt     | AVA r = +0.035 (Top20/Bot20 AUC = 0.533) | Honest>McMansion AUC = 0.899
+  intact_vs_clipped  | AVA r = +0.031 (Top20/Bot20 AUC = 0.510) | Honest>McMansion AUC = 0.293
+  intact_vs_scramble | AVA r = -0.068 (Top20/Bot20 AUC = 0.429) | Honest>McMansion AUC = 1.000
+  intact_vs_glare    | AVA r = +0.023 (Top20/Bot20 AUC = 0.501) | Honest>McMansion AUC = 0.524
+  intact_vs_flat     | AVA r = -0.111 (Top20/Bot20 AUC = 0.424) | Honest>McMansion AUC = 0.324
+  intact_vs_grain    | AVA r = +0.165 (Top20/Bot20 AUC = 0.643) | Honest>McMansion AUC = 0.389
+  intact_vs_blur     | AVA r = +0.023 (Top20/Bot20 AUC = 0.513) | Honest>McMansion AUC = 0.106
+  intact_vs_dark     | AVA r = -0.064 (Top20/Bot20 AUC = 0.453) | Honest>McMansion AUC = 0.001
+  bokeh_vs_intact    | AVA r = +0.035 (Top20/Bot20 AUC = 0.539) | Honest>McMansion AUC = 0.686
+  CLEAN_NO_BLUR_DARK | AVA r = +0.017 (Top20/Bot20 AUC = 0.512)
+
+--- 25B/C: Frozen Text-Only mistral7b -> Frozen Vision-Only DINOv2-base ---
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  54%|█████▎    | 156/291 [00:00<00:00, 1558.63it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2332.06it/s]
+  [K1_Flickr8k_600_Neutral      ] Flickr200 AUC=0.851 (Top5=24.0%) | Naive AVA r=+0.040 (+1.1s) | Comp AVA r=+0.048 (AUC=0.545, +1.1s) | Arch House AUC=0.875 (+0.9s)
+  [K2_CIFAR80_plus_SplitOptics  ] Flickr200 AUC=0.605 (Top5=6.5%) | Naive AVA r=+0.111 (+1.9s) | Comp AVA r=+0.116 (AUC=0.625, +2.2s) | Arch House AUC=0.998 (+1.2s)
+  [K3_Flickr600_plus_SplitOptics] Flickr200 AUC=0.704 (Top5=8.5%) | Naive AVA r=+0.168 (+3.0s) | Comp AVA r=+0.190 (AUC=0.667, +3.6s) | Arch House AUC=0.976 (+1.1s)
+
+--- 25B/C: Frozen Text-Only qwen3_8b -> Frozen Vision-Only DINOv2-base ---
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  41%|████      | 164/399 [00:00<00:00, 1637.09it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2282.46it/s]
+  [K1_Flickr8k_600_Neutral      ] Flickr200 AUC=0.709 (Top5=8.5%) | Naive AVA r=-0.086 (-1.7s) | Comp AVA r=-0.022 (AUC=0.481, -0.7s) | Arch House AUC=0.022 (-1.5s)
+  [K2_CIFAR80_plus_SplitOptics  ] Flickr200 AUC=0.548 (Top5=6.0%) | Naive AVA r=+0.027 (+0.2s) | Comp AVA r=+0.067 (AUC=0.569, +1.0s) | Arch House AUC=0.707 (+0.4s)
+  [K3_Flickr600_plus_SplitOptics] Flickr200 AUC=0.593 (Top5=4.0%) | Naive AVA r=+0.068 (+1.1s) | Comp AVA r=+0.172 (AUC=0.642, +2.8s) | Arch House AUC=0.714 (+0.5s)
+
+Saved /home/lucent/instinct-map/experiments/results/cross_sense_beauty_decomposition.json in 41.9s
