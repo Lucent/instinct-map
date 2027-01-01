@@ -1,0 +1,41 @@
+
+================================================================================================
+EXP 20B 1-D RESIDUAL MULTI-SENTENCE STEERING: mistral7b (mistralai/Mistral-7B-v0.1, total alpha=0.55)
+================================================================================================
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  60%|██████    | 175/291 [00:00<00:00, 1745.36it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2350.63it/s]
+  [BASE] Opening 0: 'It was addressed to me in a handwriting that wasn’t mine.\n\nI opened it up and read the letter inside:\n\n> Dear Mr. Smith,\n>\n> We are writing '
+  [THR] Opening 0: 'I didn’t know what to do.\n\nIt was a letter from my landlord.\n\nHe said he had no choice but to evict me.\n\nI was terrified.\n\nI'
+  [OPEN] Opening 0: 'It was addressed to me in a handwriting that I didn’t recognize.\n\nI picked it up and turned it over. There were no stamps or postmarks on it'
+  [OBS] Opening 0: '“Oh, shit,” I said. “I forgot about that.”\n\nThe letter was from the Department of Motor Vehicles. It read:\n\n> Dear Mr. Kaufman,\n>'
+  [WARM] Opening 0: '“I love you,” it said. “You are so beautiful.”\n\nIt was a card from my mom. She had sent me flowers for Valentine’s Day.\n\nMy mom is one of th'
+  Generated 80 multi-sentence stories for mistral7b in 127.8s!
+
+================================================================================================
+EXP 20B 1-D RESIDUAL MULTI-SENTENCE STEERING: qwen3_8b (Qwen/Qwen3-8B-Base, total alpha=0.55)
+================================================================================================
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 171/399 [00:00<00:00, 1702.40it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2256.05it/s]
+  [BASE] Opening 0: 'I picked it up to see that there was a return address from an old college friend of mine who had moved away years ago.\nThe letter read:\nDear'
+  [THR] Opening 0: 'I was so angry that it took me a few seconds to realize what had happened: My house had been burglarized.\nThe thief stole $10,000 worth of j'
+  [OPEN] Opening 0: "I had been expecting it for a while now but didn't know what to do about it so I just left them there.\nThe letter was from an old friend of "
+  [OBS] Opening 0: 'I had seen it there before but never opened it.\n“Is this for me?”\nMy coworker nodded as she handed over a small white box with an attached r'
+  [WARM] Opening 0: 'I opened it up to find a letter from God.\nIt was so nice of you to take time out for me this week! It’s been such an honor to be your friend'
+  Generated 80 multi-sentence stories for qwen3_8b in 184.8s!
+
+================================================================================================
+BLIND INDEPENDENT SCORING OF ALL GENERATED MULTI-SENTENCE STORIES (UNSTEERED OLMo-2-7B)
+================================================================================================
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<00:54,  6.45it/s]Loading weights:   1%|          | 2/355 [00:00<00:43,  8.09it/s]Loading weights:  16%|█▌        | 57/355 [00:00<00:01, 225.39it/s]Loading weights:  23%|██▎       | 83/355 [00:00<00:01, 231.17it/s]Loading weights:  32%|███▏      | 112/355 [00:00<00:00, 249.44it/s]Loading weights:  39%|███▉      | 139/355 [00:00<00:00, 232.07it/s]Loading weights:  47%|████▋     | 166/355 [00:00<00:00, 240.54it/s]Loading weights:  54%|█████▍    | 191/355 [00:00<00:00, 226.89it/s]Loading weights:  61%|██████    | 215/355 [00:01<00:00, 228.11it/s]Loading weights:  67%|██████▋   | 239/355 [00:01<00:00, 150.77it/s]Loading weights:  73%|███████▎  | 258/355 [00:01<00:00, 105.88it/s]Loading weights:  79%|███████▉  | 280/355 [00:01<00:00, 122.72it/s]Loading weights:  88%|████████▊ | 311/355 [00:01<00:00, 153.66it/s]Loading weights:  93%|█████████▎| 331/355 [00:01<00:00, 159.65it/s]Loading weights:  99%|█████████▉| 351/355 [00:02<00:00, 149.65it/s]Loading weights: 100%|██████████| 355/355 [00:02<00:00, 164.64it/s]
+
+  [mistral7b] 4x4 Blind Multi-Sentence Behavioral Shift (Diag=+1.798 [+6.5sd] vs Off=+0.225 [+0.2sd]):
+    Steer +THR  | +2.040  +0.882  +0.131  +0.587   (own z= +4.8sd)
+    Steer +OPEN | +0.707  +1.831  +0.018  +0.262   (own z=+11.8sd)
+    Steer +OBS  | +0.203  +0.149  +0.973  +0.351   (own z= +3.4sd)
+    Steer +WARM | +0.145  -0.556  -0.185  +2.349   (own z= +5.8sd)
+
+  [qwen3_8b] 4x4 Blind Multi-Sentence Behavioral Shift (Diag=+1.536 [+13.5sd] vs Off=-0.322 [-1.0sd]):
+    Steer +THR  | +2.167  +0.149  +0.903  -0.698   (own z=+41.9sd)
+    Steer +OPEN | -0.402  +0.207  -0.295  -0.426   (own z= +1.6sd)
+    Steer +OBS  | -0.044  -0.737  +1.258  -0.628   (own z= +3.3sd)
+    Steer +WARM | -0.781  -0.858  -0.044  +2.512   (own z= +7.3sd)
+
+Saved experiments/results/multisentence_behavioral_steering.json in 320.9s!

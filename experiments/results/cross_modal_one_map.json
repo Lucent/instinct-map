@@ -1,0 +1,84 @@
+{
+  "audio_18A": {
+    "mistral7b->hubert_large": {
+      "heldout_15cls_retrieval": {
+        "top1": 0.2,
+        "top3": 0.6,
+        "diag_cos": 0.212,
+        "pair_auc": 0.701
+      },
+      "wk_retrieval_auc": 0.513,
+      "text_THR_to_audio_alarm_auc": 0.426,
+      "text_THR_wk_z": -0.79,
+      "text_SONG_to_NHS2_vs_mech_auc": 0.785,
+      "text_SONG_wk_z": 0.81
+    },
+    "mistral7b->hubert_audioset": {
+      "heldout_15cls_retrieval": {
+        "top1": 0.2,
+        "top3": 0.467,
+        "diag_cos": 0.169,
+        "pair_auc": 0.708
+      },
+      "wk_retrieval_auc": 0.542,
+      "text_THR_to_audio_alarm_auc": 0.594,
+      "text_THR_wk_z": 0.32,
+      "text_SONG_to_NHS2_vs_mech_auc": 0.6,
+      "text_SONG_wk_z": 0.96
+    },
+    "qwen3_8b->hubert_large": {
+      "heldout_15cls_retrieval": {
+        "top1": 0.133,
+        "top3": 0.467,
+        "diag_cos": 0.173,
+        "pair_auc": 0.679
+      },
+      "wk_retrieval_auc": 0.483,
+      "text_THR_to_audio_alarm_auc": 0.523,
+      "text_THR_wk_z": 0.19,
+      "text_SONG_to_NHS2_vs_mech_auc": 0.89,
+      "text_SONG_wk_z": 1.59
+    },
+    "qwen3_8b->hubert_audioset": {
+      "heldout_15cls_retrieval": {
+        "top1": 0.2,
+        "top3": 0.533,
+        "diag_cos": 0.154,
+        "pair_auc": 0.71
+      },
+      "wk_retrieval_auc": 0.538,
+      "text_THR_to_audio_alarm_auc": 0.528,
+      "text_THR_wk_z": 0.29,
+      "text_SONG_to_NHS2_vs_mech_auc": 0.439,
+      "text_SONG_wk_z": -0.24
+    }
+  },
+  "vision_18B": {
+    "mistral7b->dinov2_base": {
+      "heldout_20obj_retrieval": {
+        "top1": 0.5,
+        "top3": 0.95,
+        "diag_cos": 0.654,
+        "pair_auc": 0.958
+      },
+      "wk_retrieval_auc": 0.469,
+      "text_to_AVA_beauty_r": 0.005,
+      "text_to_AVA_top20_bot20_auc": 0.522,
+      "wk_ava_r": 0.004,
+      "text_to_AVA_wk_z": 0.01
+    },
+    "qwen3_8b->dinov2_base": {
+      "heldout_20obj_retrieval": {
+        "top1": 0.5,
+        "top3": 0.85,
+        "diag_cos": 0.503,
+        "pair_auc": 0.929
+      },
+      "wk_retrieval_auc": 0.521,
+      "text_to_AVA_beauty_r": -0.09,
+      "text_to_AVA_top20_bot20_auc": 0.436,
+      "wk_ava_r": 0.021,
+      "text_to_AVA_wk_z": -2.3
+    }
+  }
+}

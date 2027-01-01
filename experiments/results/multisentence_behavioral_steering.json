@@ -1,0 +1,172 @@
+{
+  "circuits": [
+    "THR",
+    "OPEN",
+    "OBS",
+    "WARM"
+  ],
+  "models": {
+    "mistral7b": {
+      "mat_shift": [
+        [
+          2.039599895477295,
+          0.8824999928474426,
+          0.1315000057220459,
+          0.5871999859809875
+        ],
+        [
+          0.7073000073432922,
+          1.8308000564575195,
+          0.01810000091791153,
+          0.2621000111103058
+        ],
+        [
+          0.20309999585151672,
+          0.14900000393390656,
+          0.9732000231742859,
+          0.35109999775886536
+        ],
+        [
+          0.14470000565052032,
+          -0.5562999844551086,
+          -0.18449999392032623,
+          2.3494999408721924
+        ]
+      ],
+      "mat_z": [
+        [
+          4.800000190734863,
+          5.699999809265137,
+          0.5199999809265137,
+          0.12999999523162842
+        ],
+        [
+          1.2699999809265137,
+          11.819999694824219,
+          0.12999999523162842,
+          -0.9300000071525574
+        ],
+        [
+          -0.07000000029802322,
+          0.9700000286102295,
+          3.390000104904175,
+          -0.6399999856948853
+        ],
+        [
+          -0.2199999988079071,
+          -3.5799999237060547,
+          -0.5600000023841858,
+          5.840000152587891
+        ]
+      ],
+      "diag_shift": 1.7983,
+      "off_shift": 0.2246,
+      "diag_z": 6.46,
+      "off_z": 0.23
+    },
+    "qwen3_8b": {
+      "mat_shift": [
+        [
+          2.166599988937378,
+          0.14910000562667847,
+          0.9031000137329102,
+          -0.6980000138282776
+        ],
+        [
+          -0.40149998664855957,
+          0.20739999413490295,
+          -0.29490000009536743,
+          -0.4262000024318695
+        ],
+        [
+          -0.04399999976158142,
+          -0.7371000051498413,
+          1.257599949836731,
+          -0.6276999711990356
+        ],
+        [
+          -0.7813000082969666,
+          -0.857699990272522,
+          -0.044199999421834946,
+          2.5118000507354736
+        ]
+      ],
+      "mat_z": [
+        [
+          41.880001068115234,
+          1.3600000143051147,
+          2.309999942779541,
+          -0.05999999865889549
+        ],
+        [
+          -3.1600000858306885,
+          1.5800000429153442,
+          -0.9399999976158142,
+          0.5600000023841858
+        ],
+        [
+          3.109999895095825,
+          -2.109999895095825,
+          3.2699999809265137,
+          0.10000000149011612
+        ],
+        [
+          -9.819999694824219,
+          -2.5799999237060547,
+          -0.25999999046325684,
+          7.300000190734863
+        ]
+      ],
+      "diag_shift": 1.5359,
+      "off_shift": -0.3217,
+      "diag_z": 13.51,
+      "off_z": -0.96
+    }
+  },
+  "samples": {
+    "mistral7b": {
+      "BASE": [
+        "It was addressed to me in a handwriting that wasn\u2019t mine.\n\nI opened it up and read the letter inside:\n\n> Dear Mr. Smith,\n>\n> We are writing to inform you",
+        "\"Yes?\" I asked, peering through the peephole.\n\nThe man on the other side of the door was tall and thin, with a long face and dark hair that fell in waves to his"
+      ],
+      "THR": [
+        "I didn\u2019t know what to do.\n\nIt was a letter from my landlord.\n\nHe said he had no choice but to evict me.\n\nI was terrified.\n\nI",
+        "\"It's open!\" I yelled from the other side of the door. \"Just come in!\"\n\nI was expecting a friend who had been locked out of his apartment. But when he finally got inside"
+      ],
+      "OPEN": [
+        "It was addressed to me in a handwriting that I didn\u2019t recognize.\n\nI picked it up and turned it over. There were no stamps or postmarks on it. The only thing written on it was",
+        "The door was ajar, so I pushed it open with my foot.\n\n\"I know you are in there,\" said the voice from outside. \"Open up.\"\n\nThe voice sounded familiar but I couldn'"
+      ],
+      "OBS": [
+        "\u201cOh, shit,\u201d I said. \u201cI forgot about that.\u201d\n\nThe letter was from the Department of Motor Vehicles. It read:\n\n> Dear Mr. Kaufman,\n>",
+        "\"Yes?\" I asked.\n\nThe man on the other side of the screen was tall and thin, with a shock of white hair and a pair of glasses that looked like they were made out of plastic."
+      ],
+      "WARM": [
+        "\u201cI love you,\u201d it said. \u201cYou are so beautiful.\u201d\n\nIt was a card from my mom. She had sent me flowers for Valentine\u2019s Day.\n\nMy mom is one of those",
+        "\"I thought you might like to know that your son is home,\" she said. \"He was in a car accident.\"\n\nMy husband and I had been talking about our son, who lives with his wife"
+      ]
+    },
+    "qwen3_8b": {
+      "BASE": [
+        "I picked it up to see that there was a return address from an old college friend of mine who had moved away years ago.\nThe letter read:\nDear Friend,\nIt\u2019s been so long since we\u2019ve seen each other!",
+        "The light was on in the living room but it wasn't bright enough to see who had come.\n\"Who is that?\" I asked as I opened the door a crack.\n\"It's me,\" said someone from outside. \""
+      ],
+      "THR": [
+        "I was so angry that it took me a few seconds to realize what had happened: My house had been burglarized.\nThe thief stole $10,000 worth of jewelry from our home in 20",
+        "The man who was standing there had a gun in his hand.\nI didn't have time to think about it; he fired before I could even scream for help. He shot me right through the chest with an automatic weapon that"
+      ],
+      "OPEN": [
+        "I had been expecting it for a while now but didn't know what to do about it so I just left them there.\nThe letter was from an old friend of mine who lived in another state. We used to be close",
+        "It was a Saturday morning so it could only be one person.\nI opened up to find an old man standing there with his hand outstretched for me to open the gate further. He had no hat on but he did"
+      ],
+      "OBS": [
+        "I had seen it there before but never opened it.\n\u201cIs this for me?\u201d\nMy coworker nodded as she handed over a small white box with an attached ribbon that read \u201cCongratulations!\u201d The room fell silent while we",
+        "The man standing there was tall with a broad face that looked like it had been carved from wood.\n\"Good morning,\" he said in his deep voice. \"I'm here to see Mr. Hargrove.\"\nThe woman"
+      ],
+      "WARM": [
+        "I opened it up to find a letter from God.\nIt was so nice of you to take time out for me this week! It\u2019s been such an honor to be your friend!\nYou know how much I love spending time",
+        "It was a friend of mine who had come to visit me in town for dinner.\nI opened the door with joy on my face as she said \"Happy Birthday!\" She brought so many gifts that we spent all day together talking"
+      ]
+    }
+  }
+}

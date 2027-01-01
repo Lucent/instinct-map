@@ -131,12 +131,111 @@ def build_atoms8_and_zerofolk():
     }
 
 
+def build_coins_thermostat_scale():
+    dc = json.load(open("experiments/results/dual_use_coin_discovery.json"))
+    os_d = json.load(open("experiments/results/affective_os_control.json"))
+    ns = json.load(open("experiments/results/narrative_scripts_mystery_box.json"))
+
+    sh = dc["shadows"]
+    vi = dc["virtues"]
+    en = dc["ed_neg"]
+    ep = dc["ed_pos"]
+    si = {s: i for i, s in enumerate(sh)}
+    vj = {v: j for j, v in enumerate(vi)}
+    eni = {s: i for i, s in enumerate(en)}
+    epj = {v: j for j, v in enumerate(ep)}
+
+    def get_pair(mat, i, j):
+        m = float(mat["mistral"][i][j])
+        o = float(mat["olmo2"][i][j])
+        q = float(mat["qwen3"][i][j])
+        return [round(m, 1), round(o, 1), round(q, 1), round((m + o + q) / 3.0, 1)]
+
+    coins_shared = [
+        {"lbl": "Restlessness ↔ Initiative", "kind": "coin", "z": get_pair(dc["A_z"], si["RESTLESS"], vj["INITIATIVE"])},
+        {"lbl": "Guilt ↔ Accountability", "kind": "coin", "z": get_pair(dc["A_z"], si["GUILT"], vj["ACCOUNTAB"])},
+        {"lbl": "Perfectionism ↔ Precision", "kind": "coin", "z": get_pair(dc["A_z"], si["PERFECTION"], vj["PRECISION"])},
+        {"lbl": "Stubbornness ↔ Grit", "kind": "coin", "z": get_pair(dc["A_z"], si["STUBBORN"], vj["GRIT"])},
+        {"lbl": "FOMO ↔ Curiosity", "kind": "coin", "z": get_pair(dc["A_z"], si["FOMO"], vj["CURIOSITY"])},
+        {"lbl": "Cynicism ↔ Critical Thinking", "kind": "coin", "z": get_pair(dc["A_z"], si["CYNICISM"], vj["CRIT_THINK"])},
+        {"lbl": "Tribalism ↔ Solidarity", "kind": "coin", "z": get_pair(dc["A_z"], si["TRIBALISM"], vj["SOLIDARITY"])},
+        {"lbl": "Impatience ≠ Urgency", "kind": "false", "z": get_pair(dc["A_z"], si["IMPATIENCE"], vj["URGENCY"])},
+        {"lbl": "Vengefulness ≠ Justice", "kind": "false", "z": get_pair(dc["A_z"], si["VENGEFUL"], vj["JUSTICE"])},
+        {"lbl": "Greed ≠ Prudent Savings", "kind": "false", "z": get_pair(dc["A_z"], si["GREED"], vj["SAVINGS"])},
+        {"lbl": "Snobbery ≠ Aesthetic Taste", "kind": "false", "z": get_pair(dc["A_z"], si["SNOBBERY"], vj["TASTE"])},
+    ]
+    coins_cross = [
+        {"lbl": "Guilt → Accountability", "kind": "coin", "z": get_pair(dc["A_z"], si["GUILT"], vj["ACCOUNTAB"])},
+        {"lbl": "Jealousy → Critical Thinking", "kind": "coin", "z": get_pair(dc["A_z"], si["JEALOUSY"], vj["CRIT_THINK"])},
+        {"lbl": "Jealousy → Justice", "kind": "coin", "z": get_pair(dc["A_z"], si["JEALOUSY"], vj["JUSTICE"])},
+        {"lbl": "Restlessness → Solidarity", "kind": "coin", "z": get_pair(dc["A_z"], si["RESTLESS"], vj["SOLIDARITY"])},
+        {"lbl": "Impatience → Critical Thinking", "kind": "coin", "z": get_pair(dc["A_z"], si["IMPATIENCE"], vj["CRIT_THINK"])},
+        {"lbl": "Restlessness → Curiosity", "kind": "coin", "z": get_pair(dc["A_z"], si["RESTLESS"], vj["CURIOSITY"])},
+        {"lbl": "Perfectionism → Accountability", "kind": "coin", "z": get_pair(dc["A_z"], si["PERFECTION"], vj["ACCOUNTAB"])},
+        {"lbl": "Shame → Scam Detection", "kind": "coin", "z": get_pair(dc["A_z"], si["SHAME"], vj["SCAM_DET"])},
+    ]
+    coins_ed = [
+        {"lbl": "Guilty ↔ Proud", "kind": "coin", "z": get_pair(dc["B_z"], eni["guilty"], epj["proud"])},
+        {"lbl": "Sad ↔ Nostalgic", "kind": "coin", "z": get_pair(dc["B_z"], eni["sad"], epj["nostalgic"])},
+        {"lbl": "Embarrassed ↔ Faithful", "kind": "coin", "z": get_pair(dc["B_z"], eni["embarrassed"], epj["faithful"])},
+        {"lbl": "Terrified ↔ Proud", "kind": "coin", "z": get_pair(dc["B_z"], eni["terrified"], epj["proud"])},
+        {"lbl": "Lonely ↔ Nostalgic", "kind": "coin", "z": get_pair(dc["B_z"], eni["lonely"], epj["nostalgic"])},
+        {"lbl": "Guilty ↔ Faithful", "kind": "coin", "z": get_pair(dc["B_z"], eni["guilty"], epj["faithful"])},
+        {"lbl": "Apprehensive ↔ Confident", "kind": "coin", "z": get_pair(dc["B_z"], eni["apprehensive"], epj["confident"])},
+        {"lbl": "Anxious vs. Prepared (opposite)", "kind": "false", "z": get_pair(dc["B_z"], eni["anxious"], epj["prepared"])},
+        {"lbl": "Ashamed vs. Prepared (opposite)", "kind": "false", "z": get_pair(dc["B_z"], eni["ashamed"], epj["prepared"])},
+    ]
+
+    thermo = {}
+    for mk in ("mistral", "olmo2", "qwen3"):
+        d = os_d[mk]
+        thermo[mk] = {
+            "rungs": [round(float(x), 2) for x in d["11A_rungs"]],
+            "both": int(d["11A_both"]),
+            "rest": [round(float(x), 2) for x in d["11B_rest"]],
+            "euph": [round(float(x), 2) for x in d["11B_cont"]],
+            "diag_z": round(float(d["11C_diag_z"]), 1),
+            "off_z": round(float(d["11C_off_z"]), 1),
+            "chip_z": [round(float(x), 1) for x in d["11D_chip_z"]],
+        }
+
+    scale_order = [
+        ("pythia410m", "Pythia-410M", 0.41),
+        ("pythia1_4b", "Pythia-1.4B", 1.4),
+        ("mistral7b", "Mistral-7B", 7.0),
+        ("pythia12b", "Pythia-12B", 12.0),
+        ("qwen3_14b", "Qwen3-14B", 14.0),
+        ("mistral24b", "Mistral-24B", 24.0),
+        ("olmo2_32b", "OLMo-2-32B", 32.0),
+    ]
+    scale_rows = []
+    for k, lbl, b in scale_order:
+        r = ns[k]
+        scale_rows.append({
+            "k": k, "lbl": lbl, "b": b,
+            "pc": round(float(r["13A_gap_pc"]), 2),
+            "ps": round(float(r["13A_gap_ps"]), 2),
+            "hn": round(float(r["13B_gap_hn"]), 2),
+            "ec": round(float(r["13C_auc_ec"]), 2),
+            "ep_d": round(float(r["ep_top16_d"]), 2),
+            "ep_n": int(r["ep_cnt15"]),
+            "base_d": round(float(r["base_top16_d"]), 2),
+        })
+
+    return {
+        "coins": {"shared": coins_shared, "cross": coins_cross, "ed": coins_ed},
+        "thermo": {"drives": ["Renewal", "Collective Pull", "Grok", "Closure Itch", "Agency Bias", "Reflection"], "models": thermo},
+        "scale": scale_rows,
+    }
+
+
 if os.path.exists("corpora/anchors25_mistral7b_v01.npz"):
     out = build_base_from_npz()
 else:
     out = json.load(open("site/site_data.json"))
 
 out["atoms8"] = build_atoms8_and_zerofolk()
+out.update(build_coins_thermostat_scale())
 
 with open("site/site_data.json", "w") as f:
     json.dump(out, f, separators=(",", ":"))

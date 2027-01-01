@@ -1,0 +1,60 @@
+
+================================================================================================
+EXP 19 NON-FOLK CAUSAL ERASURE & CROSS-LINGUAL: mistral7b (mistralai/Mistral-7B-v0.1)
+================================================================================================
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 165/291 [00:00<00:00, 1644.41it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 2246.99it/s]
+  [19A] 5x5 Causal 1-D Erasure (Diag mean z = -33.30sd vs Off-Diag = -2.00sd):
+        Erase PAIR_BOND       |  -66.6    -8.2   -24.4    -3.9    +3.3  (own Δ=-1.952)
+        Erase JUDGMENT_BRAKE  |   -0.8   -10.0    -0.0    -0.3    +2.4  (own Δ=-0.275)
+        Erase REL_STRAIN      |  -24.4    -3.6   -26.4    -6.2    +7.4  (own Δ=-0.609)
+        Erase PETTY_VS_DANGER |  -18.2    -5.7    +1.7   -55.8    +0.8  (own Δ=-2.049)
+        Erase ACTIVE_MANEUVER |  +12.6   +11.4    +9.2    +7.1    -7.6  (own Δ=-0.230)
+  [19B-EN] Held-out English LOPO AUC (mean=1.000): {'PAIR_BOND': 1.0, 'JUDGMENT_BRAKE': 1.0, 'REL_STRAIN': 1.0, 'PETTY_VS_DANGER': 1.0, 'ACTIVE_MANEUVER': 1.0}
+  [19B-ES] Zero-Shot EN -> ES AUC (mean=1.000): {'PAIR_BOND': 1.0, 'JUDGMENT_BRAKE': 1.0, 'REL_STRAIN': 1.0, 'PETTY_VS_DANGER': 1.0, 'ACTIVE_MANEUVER': 1.0}
+  [19B-ZH] Zero-Shot EN -> ZH AUC (mean=1.000): {'PAIR_BOND': 1.0, 'JUDGMENT_BRAKE': 1.0, 'REL_STRAIN': 1.0, 'PETTY_VS_DANGER': 1.0, 'ACTIVE_MANEUVER': 1.0}
+  [19B-AR] Zero-Shot EN -> AR AUC (mean=1.000): {'PAIR_BOND': 1.0, 'JUDGMENT_BRAKE': 1.0, 'REL_STRAIN': 1.0, 'PETTY_VS_DANGER': 1.0, 'ACTIVE_MANEUVER': 1.0}
+  Finished mistral7b in 18.0s!
+
+================================================================================================
+EXP 19 NON-FOLK CAUSAL ERASURE & CROSS-LINGUAL: olmo2_7b (allenai/OLMo-2-1124-7B)
+================================================================================================
+Loading weights:   0%|          | 0/355 [00:00<?, ?it/s]Loading weights:   0%|          | 1/355 [00:00<03:40,  1.61it/s]Loading weights:   4%|▎         | 13/355 [00:00<00:14, 23.33it/s]Loading weights:   6%|▌         | 20/355 [00:00<00:10, 32.99it/s]Loading weights:   8%|▊         | 27/355 [00:01<00:11, 29.58it/s]Loading weights:  10%|▉         | 35/355 [00:01<00:08, 35.93it/s]Loading weights:  12%|█▏        | 44/355 [00:01<00:06, 46.21it/s]Loading weights:  14%|█▍        | 51/355 [00:01<00:06, 43.91it/s]Loading weights:  16%|█▌        | 57/355 [00:01<00:07, 40.15it/s]Loading weights:  18%|█▊        | 65/355 [00:01<00:06, 47.99it/s]Loading weights:  20%|██        | 71/355 [00:02<00:07, 36.88it/s]Loading weights:  23%|██▎       | 80/355 [00:02<00:06, 39.71it/s]Loading weights:  26%|██▌       | 91/355 [00:02<00:06, 42.44it/s]Loading weights:  28%|██▊       | 99/355 [00:02<00:05, 47.63it/s]Loading weights:  30%|██▉       | 105/355 [00:02<00:05, 42.97it/s]Loading weights:  32%|███▏      | 112/355 [00:02<00:05, 47.36it/s]Loading weights:  33%|███▎      | 118/355 [00:03<00:05, 46.74it/s]Loading weights:  35%|███▍      | 124/355 [00:03<00:04, 47.92it/s]Loading weights:  37%|███▋      | 130/355 [00:03<00:04, 48.39it/s]Loading weights:  38%|███▊      | 136/355 [00:03<00:05, 41.19it/s]Loading weights:  41%|████      | 144/355 [00:03<00:04, 45.13it/s]Loading weights:  42%|████▏     | 149/355 [00:03<00:04, 44.41it/s]Loading weights:  44%|████▍     | 156/355 [00:03<00:04, 41.48it/s]Loading weights:  46%|████▌     | 164/355 [00:04<00:04, 45.96it/s]Loading weights:  48%|████▊     | 169/355 [00:04<00:04, 42.71it/s]Loading weights:  49%|████▉     | 175/355 [00:04<00:04, 42.87it/s]Loading weights:  51%|█████     | 180/355 [00:04<00:04, 37.78it/s]Loading weights:  53%|█████▎    | 189/355 [00:04<00:03, 46.04it/s]Loading weights:  55%|█████▌    | 197/355 [00:04<00:03, 47.71it/s]Loading weights:  57%|█████▋    | 202/355 [00:04<00:03, 43.59it/s]Loading weights:  59%|█████▉    | 210/355 [00:05<00:03, 45.21it/s]Loading weights:  61%|██████▏   | 218/355 [00:05<00:02, 48.69it/s]Loading weights:  63%|██████▎   | 223/355 [00:05<00:03, 43.02it/s]Loading weights:  65%|██████▌   | 231/355 [00:05<00:02, 46.14it/s]Loading weights:  66%|██████▋   | 236/355 [00:05<00:02, 43.66it/s]Loading weights:  69%|██████▊   | 244/355 [00:05<00:02, 43.92it/s]Loading weights:  71%|███████   | 252/355 [00:06<00:02, 42.58it/s]Loading weights:  73%|███████▎  | 258/355 [00:06<00:02, 41.72it/s]Loading weights:  75%|███████▌  | 267/355 [00:06<00:01, 44.04it/s]Loading weights:  78%|███████▊  | 277/355 [00:06<00:01, 45.37it/s]Loading weights:  80%|████████  | 284/355 [00:06<00:01, 47.88it/s]Loading weights:  81%|████████▏ | 289/355 [00:06<00:01, 42.76it/s]Loading weights:  84%|████████▍ | 299/355 [00:07<00:01, 51.98it/s]Loading weights:  86%|████████▌ | 305/355 [00:07<00:01, 48.97it/s]Loading weights:  88%|████████▊ | 311/355 [00:07<00:00, 48.78it/s]Loading weights:  89%|████████▉ | 316/355 [00:07<00:00, 48.90it/s]Loading weights:  90%|█████████ | 321/355 [00:07<00:00, 44.29it/s]Loading weights:  92%|█████████▏| 328/355 [00:07<00:00, 50.09it/s]Loading weights:  94%|█████████▍| 334/355 [00:07<00:00, 43.88it/s]Loading weights:  96%|█████████▋| 342/355 [00:08<00:00, 45.21it/s]Loading weights:  98%|█████████▊| 347/355 [00:08<00:00, 45.58it/s]Loading weights: 100%|██████████| 355/355 [00:08<00:00, 43.50it/s]
+  [19A] 5x5 Causal 1-D Erasure (Diag mean z = -40.10sd vs Off-Diag = -1.35sd):
+        Erase PAIR_BOND       |  -64.1    +3.7   -24.3    +0.0    +0.6  (own Δ=-1.951)
+        Erase JUDGMENT_BRAKE  |   +0.0   -10.5    +0.9    +1.3    -2.9  (own Δ=-0.156)
+        Erase REL_STRAIN      |  -22.1    -2.3   -30.4    -6.7   +12.7  (own Δ=-0.757)
+        Erase PETTY_VS_DANGER |   +3.1   +16.6    +0.6   -29.1    +8.8  (own Δ=-0.916)
+        Erase ACTIVE_MANEUVER |   -3.3   -14.8    -0.5    +1.5   -66.4  (own Δ=-1.223)
+  [19B-EN] Held-out English LOPO AUC (mean=0.989): {'PAIR_BOND': 0.972, 'JUDGMENT_BRAKE': 0.972, 'REL_STRAIN': 1.0, 'PETTY_VS_DANGER': 1.0, 'ACTIVE_MANEUVER': 1.0}
+  Finished olmo2_7b in 27.7s!
+
+================================================================================================
+EXP 19 NON-FOLK CAUSAL ERASURE & CROSS-LINGUAL: qwen3_8b (Qwen/Qwen3-8B-Base)
+================================================================================================
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  40%|████      | 161/399 [00:00<00:00, 1595.11it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2320.76it/s]
+  [19A] 5x5 Causal 1-D Erasure (Diag mean z = +13.64sd vs Off-Diag = +6.46sd):
+        Erase PAIR_BOND       |  -31.2    -0.4   -24.7    -2.1    -0.2  (own Δ=-2.187)
+        Erase JUDGMENT_BRAKE  |  +17.0   +31.0    +3.6    -0.2   +30.0  (own Δ=+1.000)
+        Erase REL_STRAIN      |  +20.0   +10.4   +19.0    -3.4   +19.8  (own Δ=+0.656)
+        Erase PETTY_VS_DANGER |  +10.8    +7.5    -2.4    +8.3   +18.9  (own Δ=+0.516)
+        Erase ACTIVE_MANEUVER |  +34.0   +28.0   -22.1   -15.4   +41.2  (own Δ=+2.875)
+  [19B-EN] Held-out English LOPO AUC (mean=0.994): {'PAIR_BOND': 0.972, 'JUDGMENT_BRAKE': 1.0, 'REL_STRAIN': 1.0, 'PETTY_VS_DANGER': 1.0, 'ACTIVE_MANEUVER': 1.0}
+  [19B-ES] Zero-Shot EN -> ES AUC (mean=0.988): {'PAIR_BOND': 1.0, 'JUDGMENT_BRAKE': 0.938, 'REL_STRAIN': 1.0, 'PETTY_VS_DANGER': 1.0, 'ACTIVE_MANEUVER': 1.0}
+  [19B-ZH] Zero-Shot EN -> ZH AUC (mean=1.000): {'PAIR_BOND': 1.0, 'JUDGMENT_BRAKE': 1.0, 'REL_STRAIN': 1.0, 'PETTY_VS_DANGER': 1.0, 'ACTIVE_MANEUVER': 1.0}
+  [19B-AR] Zero-Shot EN -> AR AUC (mean=1.000): {'PAIR_BOND': 1.0, 'JUDGMENT_BRAKE': 1.0, 'REL_STRAIN': 1.0, 'PETTY_VS_DANGER': 1.0, 'ACTIVE_MANEUVER': 1.0}
+  Finished qwen3_8b in 24.0s!
+
+================================================================================================
+EXP 19 NON-FOLK CAUSAL ERASURE & CROSS-LINGUAL: pythia12b (EleutherAI/pythia-12b)
+================================================================================================
+Loading weights:   0%|          | 0/436 [00:00<?, ?it/s]Loading weights:   0%|          | 1/436 [00:00<01:30,  4.82it/s]Loading weights:   5%|▍         | 20/436 [00:00<00:05, 72.09it/s]Loading weights:   7%|▋         | 32/436 [00:00<00:07, 57.44it/s]Loading weights:  11%|█         | 48/436 [00:00<00:06, 55.87it/s]Loading weights:  14%|█▍        | 62/436 [00:01<00:05, 68.68it/s]Loading weights:  17%|█▋        | 72/436 [00:01<00:05, 72.55it/s]Loading weights:  19%|█▊        | 81/436 [00:01<00:05, 70.67it/s]Loading weights:  20%|██        | 89/436 [00:01<00:05, 63.26it/s]Loading weights:  23%|██▎       | 102/436 [00:01<00:04, 72.73it/s]Loading weights:  25%|██▌       | 110/436 [00:01<00:05, 63.46it/s]Loading weights:  27%|██▋       | 119/436 [00:01<00:04, 66.40it/s]Loading weights:  29%|██▉       | 128/436 [00:02<00:04, 64.88it/s]Loading weights:  31%|███       | 135/436 [00:02<00:05, 56.50it/s]Loading weights:  33%|███▎      | 146/436 [00:02<00:04, 64.56it/s]Loading weights:  36%|███▌      | 156/436 [00:02<00:04, 63.12it/s]Loading weights:  39%|███▊      | 168/436 [00:02<00:03, 69.82it/s]Loading weights:  40%|████      | 176/436 [00:02<00:04, 63.71it/s]Loading weights:  44%|████▍     | 192/436 [00:03<00:04, 55.91it/s]Loading weights:  47%|████▋     | 206/436 [00:03<00:03, 63.25it/s]Loading weights:  50%|█████     | 218/436 [00:03<00:03, 65.98it/s]Loading weights:  53%|█████▎    | 230/436 [00:03<00:02, 72.64it/s]Loading weights:  55%|█████▍    | 238/436 [00:03<00:03, 63.21it/s]Loading weights:  57%|█████▋    | 248/436 [00:03<00:02, 67.86it/s]Loading weights:  59%|█████▊    | 256/436 [00:04<00:02, 64.69it/s]Loading weights:  60%|██████    | 263/436 [00:04<00:02, 65.27it/s]Loading weights:  62%|██████▏   | 270/436 [00:04<00:02, 59.25it/s]Loading weights:  64%|██████▍   | 278/436 [00:04<00:02, 55.38it/s]Loading weights:  67%|██████▋   | 290/436 [00:04<00:02, 65.28it/s]Loading weights:  69%|██████▉   | 300/436 [00:04<00:01, 71.98it/s]Loading weights:  71%|███████   | 308/436 [00:04<00:01, 71.33it/s]Loading weights:  72%|███████▏  | 316/436 [00:04<00:01, 73.37it/s]Loading weights:  74%|███████▍  | 324/436 [00:04<00:01, 72.28it/s]Loading weights:  76%|███████▌  | 332/436 [00:05<00:01, 65.55it/s]Loading weights:  79%|███████▉  | 344/436 [00:05<00:01, 67.02it/s]Loading weights:  82%|████████▏ | 356/436 [00:05<00:01, 68.89it/s]Loading weights:  83%|████████▎ | 363/436 [00:05<00:01, 62.27it/s]Loading weights:  85%|████████▌ | 372/436 [00:05<00:00, 67.90it/s]Loading weights:  87%|████████▋ | 379/436 [00:05<00:00, 67.48it/s]Loading weights:  89%|████████▊ | 386/436 [00:06<00:00, 50.91it/s]Loading weights:  93%|█████████▎| 406/436 [00:06<00:00, 74.78it/s]Loading weights:  95%|█████████▌| 416/436 [00:06<00:00, 71.18it/s]Loading weights:  97%|█████████▋| 424/436 [00:06<00:00, 68.45it/s]Loading weights: 100%|█████████▉| 434/436 [00:06<00:00, 73.28it/s]Loading weights: 100%|██████████| 436/436 [00:06<00:00, 65.75it/s]
+  [19A] 5x5 Causal 1-D Erasure (Diag mean z = -20.64sd vs Off-Diag = -11.74sd):
+        Erase PAIR_BOND       |   -1.9    -1.4    -0.7    +1.9    +0.4  (own Δ=-0.258)
+        Erase JUDGMENT_BRAKE  |   -6.0   -88.9   -30.6   -15.2   -21.6  (own Δ=-5.845)
+        Erase REL_STRAIN      |  -14.8    +7.1    +6.8    -2.0    -9.1  (own Δ=+1.047)
+        Erase PETTY_VS_DANGER |  -16.9   -60.0   -33.4   -26.2   -17.0  (own Δ=-5.375)
+        Erase ACTIVE_MANEUVER |   -2.9    -1.2   -11.2    -0.1    +7.1  (own Δ=+0.715)
+  [19B-EN] Held-out English LOPO AUC (mean=0.933): {'PAIR_BOND': 0.917, 'JUDGMENT_BRAKE': 0.778, 'REL_STRAIN': 1.0, 'PETTY_VS_DANGER': 1.0, 'ACTIVE_MANEUVER': 0.972}
+  Finished pythia12b in 23.4s!
+
+Saved experiments/results/nonfolk_causal_and_crosslingual.json in 93.1s!
