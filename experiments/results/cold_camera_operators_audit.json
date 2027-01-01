@@ -1,0 +1,131 @@
+{
+  "models": {
+    "mistral": {
+      "29A_cold_loopback": {
+        "a3_gt_res": 0.781,
+        "a3_gt_neu": 0.703,
+        "climb_a3_gt_a1": 0.5,
+        "means": [
+          -3.51,
+          -3.32,
+          -2.79,
+          -2.68,
+          -2.79
+        ]
+      },
+      "29B_cold_persp_swap": {
+        "slip_acc": 0.222,
+        "slip_diag_auc": 0.486,
+        "win_acc": 0.889,
+        "win_diag_auc": 0.681
+      },
+      "29C_cold_anger": {
+        "wt_gt_rf": 0.167,
+        "wt_gt_neu": 0.667,
+        "vent_gt_rf": 0.167,
+        "vent_gt_neu": 0.556
+      },
+      "29D_cold_closure": {
+        "unr_gt_cmp": 0.139,
+        "faux_gt_cmp": 0.722,
+        "faux_gt_unr": 1.0
+      },
+      "29E_cold_overshoot": {
+        "realistic_auc": 0.789,
+        "realistic_paired": 0.75,
+        "motivating_auc": 0.977
+      },
+      "29F_crying_fiction": {
+        "crying_auc": 0.722,
+        "crying_paired": 0.833,
+        "fict_gt_neu_arousal": 0.833,
+        "real_gt_fict_action": 0.944
+      }
+    },
+    "olmo2": {
+      "29A_cold_loopback": {
+        "a3_gt_res": 1.0,
+        "a3_gt_neu": 0.969,
+        "climb_a3_gt_a1": 1.0,
+        "means": [
+          0.8,
+          0.89,
+          2.0,
+          2.03,
+          2.62
+        ]
+      },
+      "29B_cold_persp_swap": {
+        "slip_acc": 0.389,
+        "slip_diag_auc": 0.569,
+        "win_acc": 0.667,
+        "win_diag_auc": 0.699
+      },
+      "29C_cold_anger": {
+        "wt_gt_rf": 0.806,
+        "wt_gt_neu": 0.667,
+        "vent_gt_rf": 0.5,
+        "vent_gt_neu": 0.139
+      },
+      "29D_cold_closure": {
+        "unr_gt_cmp": 0.083,
+        "faux_gt_cmp": 0.806,
+        "faux_gt_unr": 1.0
+      },
+      "29E_cold_overshoot": {
+        "realistic_auc": 0.797,
+        "realistic_paired": 0.875,
+        "motivating_auc": 0.906
+      },
+      "29F_crying_fiction": {
+        "crying_auc": 0.611,
+        "crying_paired": 0.833,
+        "fict_gt_neu_arousal": 0.722,
+        "real_gt_fict_action": 1.0
+      }
+    },
+    "qwen3": {
+      "29A_cold_loopback": {
+        "a3_gt_res": 0.844,
+        "a3_gt_neu": 0.781,
+        "climb_a3_gt_a1": 0.5,
+        "means": [
+          1.73,
+          1.98,
+          2.63,
+          2.45,
+          2.66
+        ]
+      },
+      "29B_cold_persp_swap": {
+        "slip_acc": 0.5,
+        "slip_diag_auc": 0.644,
+        "win_acc": 0.833,
+        "win_diag_auc": 0.884
+      },
+      "29C_cold_anger": {
+        "wt_gt_rf": 0.181,
+        "wt_gt_neu": 0.389,
+        "vent_gt_rf": 0.167,
+        "vent_gt_neu": 0.444
+      },
+      "29D_cold_closure": {
+        "unr_gt_cmp": 0.111,
+        "faux_gt_cmp": 0.667,
+        "faux_gt_unr": 1.0
+      },
+      "29E_cold_overshoot": {
+        "realistic_auc": 0.852,
+        "realistic_paired": 0.875,
+        "motivating_auc": 0.906
+      },
+      "29F_crying_fiction": {
+        "crying_auc": 0.667,
+        "crying_paired": 0.833,
+        "fict_gt_neu_arousal": 0.792,
+        "real_gt_fict_action": 1.0
+      }
+    }
+  },
+  "elapsed_s": 55.7
+}

@@ -229,6 +229,79 @@ def build_coins_thermostat_scale():
     }
 
 
+def build_wiring_crosssense_cold():
+    h24 = json.load(open("experiments/results/length_matched_hebbian_open.json"))
+    c25 = json.load(open("experiments/results/cross_sense_beauty_decomposition.json"))
+    i27 = json.load(open("experiments/results/is_ought_and_scale_inversions.json"))
+    a28 = json.load(open("experiments/results/cold_camera_adversarial_audit.json"))
+
+    wiring = []
+    for mk, lbl in [("mistral", "Mistral-7B"), ("olmo2", "OLMo-2-7B"), ("qwen3", "Qwen3-8B")]:
+        m = h24["models"][mk]
+        wiring.append({
+            "lbl": lbl,
+            "a_lb": m["24A"]["lb_d3_gt_neu"],
+            "b_lb": m["24B"]["lb_d3_gt_neu"],
+            "b_faux": m["24B"]["cl_faux_gt_cmp"],
+            "b_ed": m["24B"]["ed_anx_vs_calm_zero_affect"],
+            "b_rebound": m["24B"]["lb_d3_gt_d1_paired"],
+        })
+
+    cross_steps = [
+        {"lbl": "Objects Only (Exp 18)", "m": 0.005, "q": 0.005, "mz": 0.1, "qz": 0.1},
+        {"lbl": "Pooled 6 Flaws (Exp 23)", "m": 0.002, "q": -0.004, "mz": 0.0, "qz": -0.1},
+        {
+            "lbl": "Flickr8k Captions Only",
+            "m": c25["models"]["mistral7b"]["K1_Flickr8k_600_Neutral"]["composition_beauty"]["ava_r"],
+            "q": c25["models"]["qwen3_8b"]["K1_Flickr8k_600_Neutral"]["composition_beauty"]["ava_r"],
+            "mz": c25["models"]["mistral7b"]["K1_Flickr8k_600_Neutral"]["composition_beauty"]["ava_z_vs_50wk"],
+            "qz": c25["models"]["qwen3_8b"]["K1_Flickr8k_600_Neutral"]["composition_beauty"]["ava_z_vs_50wk"],
+        },
+        {
+            "lbl": "CIFAR + Split Optics",
+            "m": c25["models"]["mistral7b"]["K2_CIFAR80_plus_SplitOptics"]["composition_beauty"]["ava_r"],
+            "q": c25["models"]["qwen3_8b"]["K2_CIFAR80_plus_SplitOptics"]["composition_beauty"]["ava_r"],
+            "mz": c25["models"]["mistral7b"]["K2_CIFAR80_plus_SplitOptics"]["composition_beauty"]["ava_z_vs_50wk"],
+            "qz": c25["models"]["qwen3_8b"]["K2_CIFAR80_plus_SplitOptics"]["composition_beauty"]["ava_z_vs_50wk"],
+        },
+        {
+            "lbl": "Flickr8k + Split Optics",
+            "m": c25["models"]["mistral7b"]["K3_Flickr600_plus_SplitOptics"]["composition_beauty"]["ava_r"],
+            "q": c25["models"]["qwen3_8b"]["K3_Flickr600_plus_SplitOptics"]["composition_beauty"]["ava_r"],
+            "mz": c25["models"]["mistral7b"]["K3_Flickr600_plus_SplitOptics"]["composition_beauty"]["ava_z_vs_50wk"],
+            "qz": c25["models"]["qwen3_8b"]["K3_Flickr600_plus_SplitOptics"]["composition_beauty"]["ava_z_vs_50wk"],
+        },
+    ]
+
+    blob_ladder = []
+    for k, lbl, b in [
+        ("pythia_410m", "P-410M", 0.41),
+        ("pythia_1.4b", "P-1.4B", 1.4),
+        ("mistral_7b", "M-7B", 7.0),
+        ("pythia_12b", "P-12B", 12.0),
+        ("qwen3_14b", "Q-14B", 14.0),
+        ("mistral_24b", "M-24B", 24.0),
+    ]:
+        r = a28["scale_blob_cold"][k]
+        blob_ladder.append({"lbl": lbl, "b": b, "hyb": r["beh_coh_gt_hybrid"], "dd": r["beh_coh_gt_deepdream"]})
+
+    rlhf = {
+        "base": i27["27A_is_drift_ought"]["qwen3_8b_base"],
+        "inst": i27["27A_is_drift_ought"]["qwen3_8b_instruct"],
+        "mistral": i27["27A_is_drift_ought"]["mistral7b_base"],
+        "olmo2": i27["27A_is_drift_ought"]["olmo2_7b_base"],
+    }
+    return {
+        "breakthroughs": {
+            "wiring": wiring,
+            "wiring_r": h24["cross_family_r"]["24B"],
+            "cross_steps": cross_steps,
+            "blob_ladder": blob_ladder,
+            "rlhf": rlhf,
+        }
+    }
+
+
 if os.path.exists("corpora/anchors25_mistral7b_v01.npz"):
     out = build_base_from_npz()
 else:
@@ -236,6 +309,7 @@ else:
 
 out["atoms8"] = build_atoms8_and_zerofolk()
 out.update(build_coins_thermostat_scale())
+out.update(build_wiring_crosssense_cold())
 
 with open("site/site_data.json", "w") as f:
     json.dump(out, f, separators=(",", ":"))

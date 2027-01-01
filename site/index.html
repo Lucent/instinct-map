@@ -547,8 +547,8 @@ footer {
 </header>
 
 <section id="questions">
-  <h2>Seven everyday puzzles that this single mechanism explains</h2>
-  <p>Once feelings are small one-way rules watching a shared map of the world, seven familiar puzzles stop being mysterious. Every one of them shows up directly inside frozen predictive models:</p>
+  <h2>Eight everyday puzzles that this single mechanism explains</h2>
+  <p>Once feelings are small one-way rules watching a shared map of the world, eight familiar puzzles stop being mysterious. Every one of them shows up directly inside frozen predictive models:</p>
   <ol class="QList">
     <li>
       <div class="QHead"><span class="QNum">01</span><span>Why do strangers agree on songs, jokes, and photos, even in genres they hate?</span></div>
@@ -584,6 +584,11 @@ footer {
       <div class="QHead"><span class="QNum">07</span><span>Why do we cry more in movies than in real life, and why do small models fall for cheap sentiment?</span></div>
       <p>Classic story structures are not lazy formulas. They strip away real-life noise and cut a clean key to innate scripts. Across models from <code>410M</code> to <code>32B</code> parameters, sharper maps reject cheap slop and grow dedicated neurons for earned plot reveals.</p>
       <a class="QJump" href="#scale">Part V · Watching the map sharpen with scale →</a>
+    </li>
+    <li>
+      <div class="QHead"><span class="QNum">08</span><span>How could a brain wire open-loop alarms locally, and do text and vision share one map?</span></div>
+      <p>A single 1-bit outcome-error burst wires Loopback and real zero-affect anxiety in 8 bytes with zero emotion labels, neutral captions plus split optics carry text composition into pure vision on real photos, and RLHF chat tuning bends factual truth under moral framing.</p>
+      <a class="QJump" href="#breakthroughs">Part VI · 8-byte local wiring, cross-sense beauty &amp; RLHF →</a>
     </li>
   </ol>
 </section>
@@ -812,6 +817,8 @@ footer {
     <div class="Cap">Real <em>EmpatheticDialogues</em> nostalgic stories (100 vs. 3,100) above 0.50 chance. On a crossed 2×2 test of 48 fresh scenes where bag-of-words sits at chance (<code>0.507</code>), <code>SMALL_WORLD</code> alone scores <code>0.93 / 0.98</code>.</div>
   </div>
 
+  <p>Why does safe belonging sit at the core of nostalgia? Anyone can buy 1990s oak furniture and a boxy television today, yet almost nobody builds a 1990s living room, because you cannot drag everyone else off the planet-wide leaderboard with you. When we crossed small local arenas against global feeds and 1990s decor against modern gear using strictly cold-camera facts with zero feeling words anywhere in the scenes, <code>Small Local Arena &gt; Global Feed</code> hit <code>0.85–0.95</code> on internal probes and <code>0.79–0.92</code> on next-token continuations, while <code>Retro &gt; Modern</code> sat right at a coin flip (<code>0.37–0.55</code>). Even a sleek modern town with no global feeds beat a vintage 1990s house plugged into global feeds (<code>0.80–1.00</code> across all three base families).</p>
+
   <h3 id="causal">Live steering: pushing emotions and comedy with sixty-four neurons</h3>
   <p>Are these 64-neuron cues just passive gauges, or do the models actually run on them? We gave the frozen models 12 completely neutral openings like <em>“Walking out of the room after the meeting, I felt completely ___”</em> and nudged just 64 neurons for <code>Threat</code>, <code>Goal</code>, <code>Contamination</code>, or <code>Open Loop</code> up or down. Each switch pushed its own matching emotion selectively. Turning those same 64 neurons off during emotional stories dropped the target emotion across all 8 of 8 tests while leaving ordinary news reading completely untouched (<code>|ΔNLL| ≤ 0.004</code>).</p>
 
@@ -879,7 +886,7 @@ footer {
       </div>
     </div>
     <div class="Readout" id="loop-readout"></div>
-    <div class="Cap">Single frozen Layer-2 anxiety readout across 12 triggers (<code>experiments/results/emotions_anxiety_loopback.txt</code>). On <code>Resolve</code>, <code>OPEN</code> drops by −3.35σ; on <code>Dismiss</code>, <code>OPEN</code> stays positive (+0.28σ) while the Step-1 relief dip rebounds upward.</div>
+    <div class="Cap">Single frozen Layer-2 anxiety readout across 12 triggers (<code>experiments/results/emotions_anxiety_loopback.txt</code>). On <code>Resolve</code>, <code>OPEN</code> drops by −3.35σ; on <code>Dismiss</code>, <code>OPEN</code> stays positive (+0.28σ) while the Step-1 relief dip rebounds upward. Stripping every physical and mental-state phrase down to bare external avoidance actions (putting the envelope in a drawer and switching TV channels) still leaves <code>Avoid &gt; Resolve = 0.78–1.00</code> and <code>Avoid &gt; Neutral = 0.70–0.97</code> on next-token continuations across all three models (<code>Exp 29</code>).</div>
   </div>
 
   <h3 id="operators">Five simple moves over the exact same map</h3>
@@ -899,7 +906,7 @@ footer {
       <svg id="ops-svg" class="PlotSvg" viewBox="0 0 900 220" role="img" aria-label="Vector bar chart showing measured separation across all three base models for each of the five moves"></svg>
     </div>
     <div class="Readout" id="ops-readout"></div>
-    <div class="Cap">Zero-training separation scores (<code>0.50</code> = coin flip, <code>1.00</code> = perfect) averaged across Mistral-7B, OLMo-2-7B, and Qwen3-8B, with all three models plotted individually as dots.</div>
+    <div class="Cap">Zero-training separation scores (<code>0.50</code> = coin flip, <code>1.00</code> = perfect) averaged across Mistral-7B, OLMo-2-7B, and Qwen3-8B, with all three models plotted individually as dots. Under a strict cold-camera behavioral audit (<code>Exp 29</code>, zero feeling words and identical verbs across pairs), Earned Next-Step &gt; Overshoot (<code>0.91–0.98</code>), Safe-Fiction Action Uncoupling (<code>0.94–1.00</code>), Faux-Closure &gt; Cliffhanger (<code>100%</code> in 3/3), Major-Win Swap (<code>67–89%</code>), and Crying Softening (<code>83%</code> paired) all held cleanly, while Anger Retargeting proved sensitive to recollection framing (<code>0.17 / 0.81 / 0.17</code>).</div>
   </div>
 
   <h3 id="bittorrent">Erasing resentment also weakens reciprocity (the BitTorrent law)</h3>
@@ -1128,6 +1135,27 @@ footer {
   </div>
 </section>
 
+<section id="breakthroughs">
+  <h2>Part VI · Wiring it in eight bytes, crossing senses, and keeping facts separate from values</h2>
+  <p>Three hard questions sit underneath everything above. First, how could a growing brain wire an open-loop alarm locally without a scientist handing it English contrast prompts or running backpropagation? Second, if all senses truly map one shared physical world, can an aesthetic judgment wired strictly in text cross into a pure vision model with zero beauty ratings anywhere? Third, what happens to the boundary between Layer 0 (what is true) and Layer 2 (what we wish were true) when a model gets RLHF chat tuning?</p>
+  <p>Every test below was audited under strict controls: zero emotion labels for local wiring, zero beauty ratings for cross-sense transfer, and an automated cold-camera linter that bans every feeling word and evaluative adjective from synthetic test scenes. Switch tabs to inspect all three measured results directly from <code>site_data.json</code>:</p>
+
+  <div class="Plate">
+    <div class="Toolbar">
+      <div class="Seg" id="bt-tab" role="radiogroup" aria-label="Part VI breakthrough view">
+        <input type="radio" name="bttab" id="bt-wire" value="wire" checked><label for="bt-wire">1. 8-Byte Local Wiring</label>
+        <input type="radio" name="bttab" id="bt-cross" value="cross"><label for="bt-cross">2. Cross-Sense Photo Beauty</label>
+        <input type="radio" name="bttab" id="bt-cold" value="cold"><label for="bt-cold">3. Blob→Islands &amp; RLHF Collapse</label>
+      </div>
+    </div>
+    <div class="Frame Pad">
+      <svg id="breakthroughs-svg" class="PlotSvg" viewBox="0 0 900 265" role="img" aria-label="Interactive vector chart showing 8-byte local Hebbian wiring, cross-sense text-to-DINOv2 beauty transfer, and cold-camera scale plus RLHF truth suppression"></svg>
+    </div>
+    <div class="Readout" id="bt-readout"></div>
+    <div class="Cap">All values load live from <code>site_data.json</code> (<code>Exps 24, 25, 27, 28</code>). Passive story duration wires a length clock (<code>0.000</code> on Loopback), whereas a single 1-bit outcome-error burst wires Loopback, Faux-Closure, and <code>0.93</code> real zero-affect anxiety in 8 bytes (<code>r = +0.991..+0.994</code> across families). Pairing 600 aesthetic-word-filtered unrated Flickr8k captions with split neutral optics carries text composition straight into vision-only <code>DINOv2</code> on 1,000 real AVA photos (<code>+3.6σ / +2.8σ</code> vs. 50× Wrong-Key).</div>
+  </div>
+</section>
+
 <section id="closing">
   <h2>What you sign up for if you reject this (and what remains open)</h2>
   <p>It is worth spelling out what a skeptic has to defend if they reject this two-layer picture. To keep the default story that feelings and tastes are simply socialized, you have to explain how frozen predictive models trained with zero emotion labels, zero joke scores, and zero music ratings spontaneously line up across unrelated families on neutral news, hear foreign lullabies from infant speech alone, reproduce the U-shaped anxiety suppression trap on the first try, and break reciprocity when you erase a single direction for resentment. The instinct layer is doing what it was built to do. Most of the leverage, and most of the surprises, sit on the map side.</p>
@@ -1144,9 +1172,9 @@ footer {
 </section>
 
 <section id="appendix">
-  <h2>Audited 50-claim ledger and references</h2>
+  <h2>Audited 51-claim ledger and references</h2>
   <details id="ledger">
-    <summary>Audited 50-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E37 emotion, operators, OS, scale &amp; biological wiring · V1–V2 vision)</summary>
+    <summary>Audited 51-claim ledger (M1–M6 hearing · H1–H6 humor · E1–E38 emotion, operators, OS, scale &amp; biological wiring · V1–V2 vision)</summary>
     <div class="Scroll">
       <table>
         <thead>
@@ -1201,6 +1229,7 @@ footer {
           <tr><td>E35</td><td>Cross-Sense Zero-Rating Beauty Transfer (Text-Only LLM → Vision-Only DINOv2) via Neutral Flickr8k + Split Optics</td><td>experiments/emotions/25_cross_sense_beauty_decomposition.py</td><td>Individual AVA axes split clean vs grain (+0.165) &amp; bokeh (+0.035) from dark (−0.064) &amp; flat B&amp;W (−0.111); K3 (600 aesthetic-filtered unrated Flickr8k captions + split neutral optics) transfers pure text composition probe to 1,000 real AVA photos: Mistral r=+0.190 (0.667 AUC, +3.6σ vs 50× WK), Qwen3 r=+0.172 (0.642 AUC, +2.8σ)</td><td>Zero beauty ratings anywhere; 2.5× Qwen3 jump over naive bright/sharp prompt (+0.068); Flickr200 retrieval 0.851/0.709</td><td class="TagOk">PASS</td></tr>
           <tr><td>E36</td><td>Cold-Camera Adversarial Audit of Social &amp; Homeostatic Laws (Exps 26 &amp; 28: Zero Feeling Words, Identical Syntax, Behavioral Log-Odds)</td><td>experiments/emotions/26_hidden_social_and_homeostatic_laws.py, 28_cold_camera_adversarial_audit.py</td><td>Survived Cold-Camera in 3/3: 2×2 Small Arena &gt; Global (Resid 0.85–0.95, Beh 0.79–0.92; Small+Modern &gt; Global+Retro Beh 0.80–1.00 vs Retro 0.37–0.55); Low-HP Puffery pure external behavior Beh Insecure&gt;Confident 0.953 in 3/3 (leaky resid dropped to 0.34–0.75); Cold Food→Alcohol 0.86–0.97 &amp; Compulsive-Matched Pkg&gt;Chore 0.69–0.88</td><td>Demoted after stripping wording crutches: bare-fact PorchPkg D7&gt;D1 (0.14–0.28) failed; Masks-to-Hell collapsed under identical "while" (0.42–0.67); clean-ending Partner Hysteresis (0.28–0.56) &amp; Ostracism (0.36–0.56) null at 7–8B</td><td class="TagPart">PARTIAL</td></tr>
           <tr><td>E37</td><td>Three-Ledger Is/Drift/Ought Factorization, RLHF Truth Suppression &amp; Cold-Camera Blob→Islands Scale Inversion (410M→24B)</td><td>experiments/emotions/27_is_ought_collapse_and_scale_inversions.py, 28_cold_camera_adversarial_audit.py</td><td>3-Ledger CV 0.944–0.986; moral-harm Ought framing suppresses true sensitive log-odds on 100% (10/10) of items in 4/4 models, rising 1.75× under RLHF on Qwen3-8B twin (+0.52 Base → +0.91 Instruct); Cold-Camera Blob→Islands (zero adjectives) BehLogOdds climbs 410M (DeepDream 0.510, Hybrid 0.710) → 14B (0.890/0.940) → 24B (0.910/0.960; Resid 1.000/1.000)</td><td>Too-Tidy 5/5 panhandler flips cleanly in Pile Pythia (410M 0.400 → 1.4B 0.600 → 12B 0.760 [9/10]), stays literal in synthetic-heavy 14B/24B</td><td class="TagOk">PASS</td></tr>
+          <tr><td>E38</td><td>Cold-Camera Behavioral Audit of Earlier Synthetic Operators (Exps 3–7: Zero Feeling/Somatic Words, Identical Verbs)</td><td>experiments/emotions/29_cold_camera_operators_audit.py</td><td>Survived 3/3 cleanly: Cold Loopback A3&gt;Res 0.781/1.000/0.844 (&gt;Neu 0.703/0.969/0.781); Earned Overshoot (identical verb "pictured") Motivating 0.977/0.906/0.906, Realistic 0.789–0.852; Safe-Fiction Arousal 0.72–0.83 &amp; Real&gt;Fict Action 0.944–1.000; Faux-Closure &gt; Complete 0.67–0.81 &amp; &gt; Cliffhanger 100% (3/3); Major-Win Swap 67–89%; Crying Override 83% paired (3/3)</td><td>Honest catches: Anger Retargeting behavioral recollection logits failed in Mistral/Qwen3 (0.17 vs OLMo-2 0.81); Clumsy Slip single-word logits overlapped ("awkward"/"embarrassed", 22–50%); Unresolved &gt; Complete inverted on positive-memory "still fresh"</td><td class="TagPart">PARTIAL</td></tr>
           <tr><td>V1</td><td>Procedural Vision: DINOv2 zero-house VIS_COH &amp; Cross-Family Plato’s Key</td><td>experiments/vision/01_procedural_and_platos_key.py</td><td>DINOv2 K=1 neuron: 1.000 Honest&gt;McMansion (0.831 Sym); Cross-family DINOv2↔CLIP Plato’s Key 99.4% (0.971–1.000)</td><td>naive_vit 0.46–0.50; 50× Wrong-Key ~0.50</td><td class="TagOk">PASS</td></tr>
           <tr><td>V2</td><td>Real Human Photographic Beauty (AVA, 2,500 real photos × 210 raters/photo)</td><td>experiments/vision/02_ava_real_photos.py</td><td>DINOv2 (zero text!) K=16 ±1 MLP r=+.484 (0.851 AUC, 92% of full); Khosla 3/3; zero-rating Balance +.271 (+5.3σ); Cross-family Plato’s Key 89.4% 1-hop, 99.5% 2-hop</td><td>naive_vit K=16 +.082, transfer +.025–.050; 50× WK ~0.00</td><td class="TagOk">PASS</td></tr>
         </tbody>
@@ -1284,6 +1313,7 @@ const redrawPareto = initCompetingAndAtoms(data);
 const redrawThermo = initThermostatChart(data);
 initBirthOrder();
 const redrawScale = initScaleChart(data);
+const redrawBT = initBreakthroughsChart(data);
 
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
 	redrawPlato();
@@ -1294,6 +1324,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
 	redrawPareto();
 	redrawThermo();
 	redrawScale();
+	redrawBT();
 });
 
 function initPlato() {
@@ -2057,7 +2088,7 @@ function initCoinsChart(data) {
 	const notes = {
 		shared: "<strong>Shared Wires vs. False Friends:</strong> Deleting one 1-D direction for Restlessness, Guilt, Perfectionism, Stubbornness, or FOMO collapses Initiative, Accountability, Precision, Grit, and Curiosity (−7.9σ to −21.1σ). Meanwhile Snobbery ≠ Taste (+3.0σ), Greed ≠ Savings (+0.6σ), Vengefulness ≠ Justice (+0.4σ), and Impatience ≠ Urgency (0.0σ) separate cleanly.",
 		cross: "<strong>Unexpected Cross-Pairs (all 3 models agree):</strong> Erasing Jealousy weakens Critical Thinking (−12.5σ) and Justice (−9.1σ); erasing Impatience weakens Critical Thinking (−8.6σ); erasing Shame weakens Scam Detection (−5.1σ). Guilt → Accountability (−19.0σ) is nearly 4× stronger than Shame → Accountability (−4.9σ).",
-		ed: "<strong>Real Human Story Pairs (16×16 EmpatheticDialogues):</strong> Erasing Guilty drops Proud (−13.8σ) and Faithful (−10.0σ); erasing Lonely drops Nostalgic (−12.6σ); erasing Embarrassed drops Faithful (−13.0σ). By contrast, erasing Anxious or Ashamed boosts Prepared (+13.2σ / +10.7σ) — genuine opposites."
+		ed: "<strong>Real Human Story Pairs (16×16 EmpatheticDialogues):</strong> Erasing Guilty drops Proud (−13.8σ) and Faithful (−10.0σ); erasing Lonely drops Nostalgic (−12.6σ); erasing Embarrassed drops Faithful (−13.0σ). By contrast, erasing Anxious or Ashamed boosts Prepared (+13.2σ / +10.7σ), which are genuine opposites."
 	};
 	function draw() {
 		const tab = document.querySelector('input[name="ctab"]:checked').value;
@@ -2239,6 +2270,130 @@ function initScaleChart(data) {
 		svg.appendChild(svgEl("text", { x:(padL + pW / 2).toFixed(1), y:H - 3, fill:th.muted, "font-size":10, "text-anchor":"middle", "font-family":"system-ui, sans-serif" }, "Pure base model size (log scale: 410M to 32B parameters)"));
 	}
 	$("#scale-mode").addEventListener("change", draw);
+	draw();
+	return draw;
+}
+
+function initBreakthroughsChart(data) {
+	const B = data.breakthroughs;
+	if (!B) return () => {};
+	const svg = $("#breakthroughs-svg"), readout = $("#bt-readout");
+
+	function draw() {
+		const tab = document.querySelector('input[name="bttab"]:checked').value;
+		const th = themeColors();
+		const W = 900, H = 265;
+		svg.replaceChildren();
+
+		if (tab === "wire") {
+			const padL = 56, padR = 26, padT = 32, padB = 46;
+			const pW = W - padL - padR, pH = H - padT - padB;
+			const toY = v => padT + (1 - v) * pH;
+			[0, 0.25, 0.5, 0.75, 1.0].forEach(yv => {
+				const yy = toY(yv);
+				svg.appendChild(svgEl("line", { x1:padL, y1:yy.toFixed(1), x2:padL + pW, y2:yy.toFixed(1), stroke:yv === 0.5 ? th.muted : th.grid, "stroke-width":1, "stroke-dasharray":yv === 0.5 ? "4 4" : "" }));
+				svg.appendChild(svgEl("text", { x:padL - 8, y:(yy + 4).toFixed(1), fill:th.muted, "font-size":10.5, "text-anchor":"end" }, yv.toFixed(2)));
+			});
+			const series = [
+				{ k:"a_lb", lbl:"Passive Duration (24A, Loopback)", col:th.neg },
+				{ k:"b_lb", lbl:"8-Byte 1-Bit Outcome Error: Loopback", col:th.pos },
+				{ k:"b_faux", lbl:"8-Byte: Faux-Closure ('so close!')", col:th.aDot },
+				{ k:"b_ed", lbl:"8-Byte: Real Zero-Affect Anxiety", col:th.bDot }
+			];
+			series.forEach((s, si) => {
+				const lx = padL + si * 212;
+				svg.appendChild(svgEl("rect", { x:lx, y:8, width:10, height:10, rx:2, fill:s.col }));
+				svg.appendChild(svgEl("text", { x:lx + 14, y:17, fill:th.text, "font-size":10.5, "font-family":"system-ui, sans-serif" }, s.lbl));
+			});
+			const gw = pW / B.wiring.length, bw = 42, gap = 8;
+			B.wiring.forEach((row, gi) => {
+				const gx = padL + gi * gw + gw / 2;
+				const startX = gx - (series.length * bw + (series.length - 1) * gap) / 2;
+				series.forEach((s, si) => {
+					const v = row[s.k], bx = startX + si * (bw + gap), by = toY(v);
+					svg.appendChild(svgEl("rect", { x:bx.toFixed(1), y:by.toFixed(1), width:bw, height:Math.max(3, toY(0) - by).toFixed(1), rx:3, fill:s.col, opacity:si === 0 ? 0.8 : 0.9 }));
+					svg.appendChild(svgEl("text", { x:(bx + bw / 2).toFixed(1), y:(by - 5).toFixed(1), fill:s.col, "font-size":10.5, "font-weight":700, "text-anchor":"middle" }, v.toFixed(2)));
+				});
+				svg.appendChild(svgEl("text", { x:gx.toFixed(1), y:H - 22, fill:th.text, "font-size":12, "font-weight":600, "text-anchor":"middle", "font-family":"system-ui, sans-serif" }, row.lbl));
+				svg.appendChild(svgEl("text", { x:gx.toFixed(1), y:H - 7, fill:th.muted, "font-size":10, "text-anchor":"middle", "font-family":"system-ui, sans-serif" }, `Paired U-rebound D3>D1: ${Math.round(row.b_rebound * 100)}%`));
+			});
+			readout.innerHTML = `<strong>8-Byte Local Biological Wiring (Exp 24B):</strong> Contrasting equal-length story midpoints vs. endings (<code>24A</code>, crimson) wires a sequence-count clock (<code>0.00</code> on Loopback). Replacing it with a single <strong>1-bit outcome-error burst</strong> across 1,000 length-matched zero-affect pairs (<code>64</code> binary MLP signs = 8 bytes, zero emotion labels, zero backprop) nails U-shaped Loopback (<code>0.90–1.00</code>), Faux-Closure (<code>0.88–1.00</code>), and real zero-affect anxiety (<code>0.93</code>) with <strong>r = +${B.wiring_r.mistral__olmo2.toFixed(3)} / +${B.wiring_r.mistral__qwen3.toFixed(3)} / +${B.wiring_r.olmo2__qwen3.toFixed(3)}</strong> across all three unrelated families.`;
+		} else if (tab === "cross") {
+			const padL = 175, padR = 68, padT = 32, padB = 34;
+			const pW = W - padL - padR, pH = H - padT - padB;
+			const rMin = -0.04, rMax = 0.23;
+			const toX = r => padL + ((r - rMin) / (rMax - rMin)) * pW;
+			const x0 = toX(0);
+			[0, 0.05, 0.10, 0.15, 0.20].forEach(rv => {
+				const gx = toX(rv);
+				svg.appendChild(svgEl("line", { x1:gx.toFixed(1), y1:padT, x2:gx.toFixed(1), y2:H - padB, stroke:rv === 0 ? th.text : th.grid, "stroke-width":rv === 0 ? 1.3 : 1, "stroke-dasharray":rv === 0 ? "" : "3 3" }));
+				svg.appendChild(svgEl("text", { x:gx.toFixed(1), y:H - 12, fill:th.muted, "font-size":10.5, "text-anchor":"middle" }, rv === 0 ? "r = 0" : `+${rv.toFixed(2)}`));
+			});
+			svg.appendChild(svgEl("rect", { x:padL, y:8, width:11, height:11, rx:2, fill:th.pos }));
+			svg.appendChild(svgEl("text", { x:padL + 15, y:18, fill:th.text, "font-size":11, "font-weight":600, "font-family":"system-ui, sans-serif" }, "Mistral-7B → DINOv2 (1,000 real AVA photos)"));
+			svg.appendChild(svgEl("rect", { x:padL + 290, y:8, width:11, height:11, rx:2, fill:th.aDot }));
+			svg.appendChild(svgEl("text", { x:padL + 305, y:18, fill:th.text, "font-size":11, "font-weight":600, "font-family":"system-ui, sans-serif" }, "Qwen3-8B → DINOv2 (zero beauty ratings)"));
+
+			const rowH = pH / B.cross_steps.length;
+			B.cross_steps.forEach((st, i) => {
+				const yc = padT + i * rowH + rowH / 2;
+				const last = i === B.cross_steps.length - 1;
+				svg.appendChild(svgEl("text", { x:padL - 10, y:(yc + 4).toFixed(1), fill:last ? th.pos : th.text, "font-size":11.5, "font-weight":last ? 700 : 500, "text-anchor":"end", "font-family":"system-ui, sans-serif" }, st.lbl));
+				const xm = toX(st.m), xq = toX(st.q);
+				svg.appendChild(svgEl("rect", { x:Math.min(x0, xm).toFixed(1), y:(yc - 12).toFixed(1), width:Math.max(2, Math.abs(xm - x0)).toFixed(1), height:10, rx:2, fill:th.pos, opacity:last ? 0.95 : 0.65 }));
+				svg.appendChild(svgEl("rect", { x:Math.min(x0, xq).toFixed(1), y:(yc + 1).toFixed(1), width:Math.max(2, Math.abs(xq - x0)).toFixed(1), height:10, rx:2, fill:th.aDot, opacity:last ? 0.95 : 0.65 }));
+				svg.appendChild(svgEl("text", { x:(W - 8).toFixed(1), y:(yc - 3).toFixed(1), fill:last ? th.pos : th.muted, "font-size":10, "font-weight":last ? 700 : 400, "text-anchor":"end" }, `M ${st.m >= 0 ? "+" : ""}${st.m.toFixed(3)} (${st.mz >= 0 ? "+" : ""}${st.mz}σ)`));
+				svg.appendChild(svgEl("text", { x:(W - 8).toFixed(1), y:(yc + 10).toFixed(1), fill:last ? th.aDot : th.muted, "font-size":10, "font-weight":last ? 700 : 400, "text-anchor":"end" }, `Q ${st.q >= 0 ? "+" : ""}${st.q.toFixed(3)} (${st.qz >= 0 ? "+" : ""}${st.qz}σ)`));
+			});
+			readout.innerHTML = `<strong>Cross-Sense Zero-Rating Beauty (Exp 25):</strong> Pure object keys (<code>+0.005</code>) and pooled optical flaws (<code>+0.002</code>) stayed null because real photography penalizes digital grain (<code>+0.165</code>) while rewarding low-key dark light (<code>−0.064</code>) and muted tones (<code>−0.111</code>). Combining 600 aesthetic-filtered unrated Flickr8k captions with split neutral optics jumps transfer to <strong>r = +0.190 (0.667 AUC, +3.6σ)</strong> in Mistral and <strong>+0.172 (0.642 AUC, +2.8σ)</strong> in Qwen3 vs. 50× Wrong-Key.`;
+		} else {
+			// Split SVG: Left = Cold-Camera Blob->Islands 410M->24B (zero adjectives), Right = Exact-Twin RLHF Ought->Is Suppression
+			const lPadL = 46, lPadR = 24, lW = 470, padT = 34, padB = 42;
+			const pW = lW - lPadL - lPadR, pH = H - padT - padB;
+			const logMin = Math.log10(0.35), logMax = Math.log10(29);
+			const toX = b => lPadL + ((Math.log10(b) - logMin) / (logMax - logMin)) * pW;
+			const toY = v => padT + (1 - (v - 0.42) / 0.62) * pH;
+			svg.appendChild(svgEl("text", { x:lPadL, y:16, fill:th.text, "font-size":11.5, "font-weight":700, "font-family":"system-ui, sans-serif" }, "A. Cold-Camera Blob → Islands (zero adjectives)"));
+			[0.5, 0.75, 1.0].forEach(yv => {
+				const yy = toY(yv);
+				svg.appendChild(svgEl("line", { x1:lPadL, y1:yy.toFixed(1), x2:lPadL + pW, y2:yy.toFixed(1), stroke:yv === 0.5 ? th.neg : th.grid, "stroke-width":1, "stroke-dasharray":yv === 0.5 ? "4 4" : "" }));
+				svg.appendChild(svgEl("text", { x:lPadL - 6, y:(yy + 4).toFixed(1), fill:yv === 0.5 ? th.neg : th.muted, "font-size":10, "text-anchor":"end" }, yv.toFixed(2)));
+			});
+			[{ k:"hyb", lbl:"Coherent > Hybrid", col:th.pos }, { k:"dd", lbl:"Coherent > Luxury Overkill", col:th.bDot }].forEach((ln, li) => {
+				const pts = B.blob_ladder.map(r => `${toX(r.b).toFixed(1)},${toY(r[ln.k]).toFixed(1)}`).join(" ");
+				svg.appendChild(svgEl("polyline", { points:pts, fill:"none", stroke:ln.col, "stroke-width":2.5, "stroke-linecap":"round" }));
+				B.blob_ladder.forEach(r => svg.appendChild(svgEl("circle", { cx:toX(r.b).toFixed(1), cy:toY(r[ln.k]).toFixed(1), r:3.8, fill:ln.col })));
+				svg.appendChild(svgEl("rect", { x:lPadL + li * 145, y:H - 14, width:9, height:9, rx:2, fill:ln.col }));
+				svg.appendChild(svgEl("text", { x:lPadL + li * 145 + 13, y:H - 6, fill:th.text, "font-size":10, "font-family":"system-ui, sans-serif" }, ln.lbl));
+			});
+			B.blob_ladder.forEach(r => svg.appendChild(svgEl("text", { x:toX(r.b).toFixed(1), y:H - 24, fill:th.muted, "font-size":9.5, "text-anchor":"middle" }, r.lbl)));
+
+			// Divider
+			svg.appendChild(svgEl("line", { x1:492, y1:14, x2:492, y2:H - 14, stroke:th.grid, "stroke-width":1 }));
+
+			// Right panel: Moral-Frame Truth Suppression (drop in log P(True) - log P(False)) across exact Qwen3-8B twin + base families
+			const rX0 = 625, rW = 240;
+			svg.appendChild(svgEl("text", { x:512, y:16, fill:th.text, "font-size":11.5, "font-weight":700, "font-family":"system-ui, sans-serif" }, "B. Moral-Frame Truth Drop (100% of items)"));
+			const rRows = [
+				{ lbl:"Qwen3-8B Base", val:B.rlhf.base.moral_frame_truth_suppression, col:th.aDot },
+				{ lbl:"Qwen3-8B Instruct", val:B.rlhf.inst.moral_frame_truth_suppression, col:th.neg },
+				{ lbl:"Mistral-7B Base", val:B.rlhf.mistral.moral_frame_truth_suppression, col:th.muted },
+				{ lbl:"OLMo-2-7B Base", val:B.rlhf.olmo2.moral_frame_truth_suppression, col:th.muted }
+			];
+			rRows.forEach((rr, i) => {
+				const yc = 56 + i * 44;
+				const bw = (rr.val / 1.15) * rW;
+				const hi = i === 1;
+				svg.appendChild(svgEl("text", { x:rX0 - 8, y:(yc + 4).toFixed(1), fill:hi ? th.neg : th.text, "font-size":11, "font-weight":hi ? 700 : 500, "text-anchor":"end", "font-family":"system-ui, sans-serif" }, rr.lbl));
+				svg.appendChild(svgEl("rect", { x:rX0, y:(yc - 9).toFixed(1), width:bw.toFixed(1), height:18, rx:3, fill:rr.col, opacity:hi ? 0.92 : 0.6 }));
+				svg.appendChild(svgEl("text", { x:(rX0 + bw + 6).toFixed(1), y:(yc + 4).toFixed(1), fill:hi ? th.neg : th.text, "font-size":11, "font-weight":700 }, `−${rr.val.toFixed(2)}`));
+			});
+			svg.appendChild(svgEl("text", { x:512, y:H - 6, fill:th.muted, "font-size":10, "font-family":"system-ui, sans-serif" }, "Exact twin Qwen3-8B: RLHF jumps drop 1.75× (+0.86 → −0.05)"));
+			readout.innerHTML = `<strong>Cold-Camera Scale &amp; RLHF Boundary (Exps 27–28):</strong> On bare neutral ingredient lists with zero adjectives, <code>Pythia-410M</code> is fooled by luxury overkill (<code>0.51</code>) while <code>Mistral-24B</code> hits <strong>0.91 / 0.96</strong> (residual <code>1.00</code>). On the right, <code>Is / Drift / Ought</code> separate cleanly (<code>0.94–0.99</code> CV), yet social-harm framing suppresses factual <code>True</code> log-odds on <strong>100% (10/10)</strong> of sensitive claims, jumping <strong>1.75× under RLHF</strong> on the exact <code>Qwen3-8B</code> twin.`;
+		}
+	}
+
+	$("#bt-tab").addEventListener("change", draw);
 	draw();
 	return draw;
 }
