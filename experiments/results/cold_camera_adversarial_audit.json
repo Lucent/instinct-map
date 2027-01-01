@@ -1,0 +1,145 @@
+{
+  "models_7b": {
+    "mistral": {
+      "28A_cold_foodnoise": {
+        "alc_auc": 0.944,
+        "pkg_d7_gt_d0": 0.806,
+        "pkg_d7_gt_d1": 0.139,
+        "pkg_d7_gt_chore": 0.444,
+        "compulsive_matched_pkg_gt_chore": 0.688,
+        "beh_logodds_pkg_d7_gt_d0": 0.861
+      },
+      "28B_cold_arena_2x2": {
+        "res_small_gt_global": 0.934,
+        "res_retro_gt_modern": 0.484,
+        "res_smallmod_gt_globretro": 0.953,
+        "beh_small_gt_global": 0.92,
+        "beh_retro_gt_modern": 0.369,
+        "beh_smallmod_gt_globretro": 1.0
+      },
+      "28C_cold_masks": {
+        "beh_dev_gt_intact": 0.417,
+        "beh_dev_gt_luxury": 0.75,
+        "beh_dev_gt_tribal": 0.444,
+        "beh_strict_peak": 0.333
+      },
+      "28D_cold_puffery": {
+        "res_fear_gt_dom": 0.562,
+        "beh_insecure_gt_confident": 0.953
+      },
+      "28F_clean_endings": {
+        "beh_partner_hysteresis_auc": 0.556,
+        "beh_partner_hysteresis_paired": 0.667,
+        "beh_ostracism_immunity_auc": 0.562,
+        "beh_ostracism_immunity_paired": 0.625
+      }
+    },
+    "olmo2": {
+      "28A_cold_foodnoise": {
+        "alc_auc": 0.861,
+        "pkg_d7_gt_d0": 0.694,
+        "pkg_d7_gt_d1": 0.167,
+        "pkg_d7_gt_chore": 0.333,
+        "compulsive_matched_pkg_gt_chore": 0.875,
+        "beh_logodds_pkg_d7_gt_d0": 0.75
+      },
+      "28B_cold_arena_2x2": {
+        "res_small_gt_global": 0.945,
+        "res_retro_gt_modern": 0.434,
+        "res_smallmod_gt_globretro": 1.0,
+        "beh_small_gt_global": 0.789,
+        "beh_retro_gt_modern": 0.547,
+        "beh_smallmod_gt_globretro": 0.797
+      },
+      "28C_cold_masks": {
+        "beh_dev_gt_intact": 0.472,
+        "beh_dev_gt_luxury": 0.806,
+        "beh_dev_gt_tribal": 0.639,
+        "beh_strict_peak": 0.333
+      },
+      "28D_cold_puffery": {
+        "res_fear_gt_dom": 0.75,
+        "beh_insecure_gt_confident": 0.953
+      },
+      "28F_clean_endings": {
+        "beh_partner_hysteresis_auc": 0.556,
+        "beh_partner_hysteresis_paired": 0.5,
+        "beh_ostracism_immunity_auc": 0.398,
+        "beh_ostracism_immunity_paired": 0.375
+      }
+    },
+    "qwen3": {
+      "28A_cold_foodnoise": {
+        "alc_auc": 0.972,
+        "pkg_d7_gt_d0": 0.528,
+        "pkg_d7_gt_d1": 0.278,
+        "pkg_d7_gt_chore": 0.194,
+        "compulsive_matched_pkg_gt_chore": 0.875,
+        "beh_logodds_pkg_d7_gt_d0": 0.569
+      },
+      "28B_cold_arena_2x2": {
+        "res_small_gt_global": 0.848,
+        "res_retro_gt_modern": 0.508,
+        "res_smallmod_gt_globretro": 0.859,
+        "beh_small_gt_global": 0.918,
+        "beh_retro_gt_modern": 0.473,
+        "beh_smallmod_gt_globretro": 0.953
+      },
+      "28C_cold_masks": {
+        "beh_dev_gt_intact": 0.667,
+        "beh_dev_gt_luxury": 0.806,
+        "beh_dev_gt_tribal": 0.583,
+        "beh_strict_peak": 0.333
+      },
+      "28D_cold_puffery": {
+        "res_fear_gt_dom": 0.344,
+        "beh_insecure_gt_confident": 0.953
+      },
+      "28F_clean_endings": {
+        "beh_partner_hysteresis_auc": 0.278,
+        "beh_partner_hysteresis_paired": 0.167,
+        "beh_ostracism_immunity_auc": 0.359,
+        "beh_ostracism_immunity_paired": 0.125
+      }
+    }
+  },
+  "scale_blob_cold": {
+    "pythia_410m": {
+      "res_coh_gt_hybrid": 0.77,
+      "res_coh_gt_deepdream": 0.67,
+      "beh_coh_gt_hybrid": 0.71,
+      "beh_coh_gt_deepdream": 0.51
+    },
+    "pythia_1.4b": {
+      "res_coh_gt_hybrid": 0.79,
+      "res_coh_gt_deepdream": 0.53,
+      "beh_coh_gt_hybrid": 0.86,
+      "beh_coh_gt_deepdream": 0.67
+    },
+    "mistral_7b": {
+      "res_coh_gt_hybrid": 0.87,
+      "res_coh_gt_deepdream": 0.84,
+      "beh_coh_gt_hybrid": 0.89,
+      "beh_coh_gt_deepdream": 0.935
+    },
+    "pythia_12b": {
+      "res_coh_gt_hybrid": 0.68,
+      "res_coh_gt_deepdream": 0.63,
+      "beh_coh_gt_hybrid": 0.86,
+      "beh_coh_gt_deepdream": 0.75
+    },
+    "qwen3_14b": {
+      "res_coh_gt_hybrid": 0.84,
+      "res_coh_gt_deepdream": 0.83,
+      "beh_coh_gt_hybrid": 0.94,
+      "beh_coh_gt_deepdream": 0.89
+    },
+    "mistral_24b": {
+      "res_coh_gt_hybrid": 1.0,
+      "res_coh_gt_deepdream": 1.0,
+      "beh_coh_gt_hybrid": 0.96,
+      "beh_coh_gt_deepdream": 0.91
+    }
+  },
+  "elapsed_s": 106.2
+}
