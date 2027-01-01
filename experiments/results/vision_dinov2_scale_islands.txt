@@ -1,0 +1,15 @@
+====================================================================================================
+EXP V3: PURE SELF-SUPERVISED VISION SCALE LAW (Untrained -> DINOv2 22M -> 86M -> 304M -> 1.1B)
+====================================================================================================
+Prepared 2940 images (2,000 rated AVA + 360 unrated optics + 160 abstract + 200 houses + 220 style/hybrids).
+  [naive_vit    |      0M |  36864 MLP] AVA Full r=+0.111 (AUC 0.608) | K16=+0.086 | Peak1N=0.135 | ZR-Grain r=+0.012 || ZeroHouse Hon>McM Res=0.818 (K1=0.609, K16=0.849) || 4-Style Sil=0.446, HybridOutlier AUC=0.846 (d=+1.07) [15.6s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  91%|█████████ | 203/223 [00:00<00:00, 2014.78it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 2028.00it/s]
+  [dinov2_small |     22M |  18432 MLP] AVA Full r=+0.447 (AUC 0.822) | K16=+0.355 | Peak1N=0.237 | ZR-Grain r=+0.136 || ZeroHouse Hon>McM Res=0.105 (K1=0.690, K16=0.817) || 4-Style Sil=0.929, HybridOutlier AUC=1.000 (d=+22.17) [7.8s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 199/223 [00:00<00:00, 1986.26it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 2024.02it/s]
+  [dinov2_base  |     86M |  36864 MLP] AVA Full r=+0.452 (AUC 0.842) | K16=+0.444 | Peak1N=0.261 | ZR-Grain r=+0.178 || ZeroHouse Hon>McM Res=0.212 (K1=0.845, K16=0.999) || 4-Style Sil=0.934, HybridOutlier AUC=1.000 (d=+36.13) [16.0s]
+Loading weights:   0%|          | 0/439 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 193/439 [00:00<00:00, 1916.20it/s]Loading weights:  88%|████████▊ | 385/439 [00:00<00:00, 1803.53it/s]Loading weights: 100%|██████████| 439/439 [00:00<00:00, 1832.05it/s]
+  [dinov2_large |    304M |  98304 MLP] AVA Full r=+0.406 (AUC 0.807) | K16=+0.445 | Peak1N=0.310 | ZR-Grain r=+0.192 || ZeroHouse Hon>McM Res=0.073 (K1=1.000, K16=1.000) || 4-Style Sil=0.954, HybridOutlier AUC=1.000 (d=+45.39) [34.5s]
+Loading weights:   0%|          | 0/727 [00:00<?, ?it/s]Loading weights:  22%|██▏       | 158/727 [00:00<00:00, 1579.56it/s]Loading weights:  44%|████▍     | 323/727 [00:00<00:00, 1582.33it/s]Loading weights:  66%|██████▋   | 483/727 [00:00<00:00, 1590.04it/s]Loading weights:  88%|████████▊ | 643/727 [00:00<00:00, 1537.85it/s]Loading weights: 100%|██████████| 727/727 [00:00<00:00, 1561.80it/s]
+  [dinov2_giant |   1100M | 163840 MLP] AVA Full r=+0.453 (AUC 0.841) | K16=+0.360 | Peak1N=0.252 | ZR-Grain r=+0.230 || ZeroHouse Hon>McM Res=0.714 (K1=1.000, K16=0.950) || 4-Style Sil=0.951, HybridOutlier AUC=1.000 (d=+59.72) [68.6s]
+
+Saved /home/lucent/instinct-map/experiments/results/vision_dinov2_scale_islands.json in 153.3s

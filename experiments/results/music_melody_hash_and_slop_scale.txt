@@ -1,0 +1,46 @@
+========================================================================================================
+EXP M5: TRUE MELODY HASH CIRCUITS, AUDIO SLOP-IMMUNITY SCALE LAW & NEXT-TOKEN PREDICTABILITY BAND
+========================================================================================================
+Loading 240 real SongEval MP3s (12s center crops @ 16kHz)...
+SongEval clean-audio-only control (Clarity >= 3.5): n=101/240 (Mem range 2.75..5.00)
+Loaded 27 Gold 2019 melodies (IDyOM IC vs Liking r=-0.342).
+Loaded 118 unrated NHS field songs for cross-family Audio Plato's Key.
+  [naive_hubert    |    0M |  36864 MLP] All r=+0.700 (K64=+0.687, Peak1N=0.670) | CLEAN-ONLY Mem r=+0.259 (AUC 0.604, K16=+0.306, K64=+0.298, Peak1N=0.547) || Gold r=+0.097 (K16=+0.228) [7.4s]
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 3413.62it/s]
+  [hubert_base     |   95M |  36864 MLP] All r=+0.768 (K64=+0.736, Peak1N=0.725) | CLEAN-ONLY Mem r=+0.146 (AUC 0.579, K16=+0.400, K64=+0.356, Peak1N=0.566) || Gold r=+0.640 (K16=+0.458) [6.6s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights:  73%|███████▎  | 308/422 [00:00<00:00, 3077.13it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 3225.14it/s]
+  [hubert_large    |  316M |  98304 MLP] All r=+0.758 (K64=+0.750, Peak1N=0.738) | CLEAN-ONLY Mem r=+0.270 (AUC 0.620, K16=+0.400, K64=+0.431, Peak1N=0.600) || Gold r=+0.601 (K16=+0.291) [10.5s]
+Loading weights:   0%|          | 0/806 [00:00<?, ?it/s]Loading weights:  32%|███▏      | 254/806 [00:00<00:00, 2400.03it/s]Loading weights:  61%|██████▏   | 495/806 [00:00<00:00, 1303.97it/s]Loading weights:  81%|████████  | 652/806 [00:00<00:00, 1277.14it/s]Loading weights: 100%|██████████| 806/806 [00:00<00:00, 1430.95it/s]
+  [hubert_xlarge   |  964M | 245760 MLP] All r=+0.771 (K64=+0.756, Peak1N=0.754) | CLEAN-ONLY Mem r=+0.194 (AUC 0.617, K16=+0.397, K64=+0.405, Peak1N=0.626) || Gold r=+0.529 (K16=+0.510) [18.9s]
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 3600.96it/s]
+  [hubert_audioset |   95M |  36864 MLP] All r=+0.812 (K64=+0.786, Peak1N=0.783) | CLEAN-ONLY Mem r=+0.431 (AUC 0.734, K16=+0.394, K64=+0.403, Peak1N=0.577) || Gold r=+0.336 (K16=+0.480) [5.4s]
+Loading weights:   0%|          | 0/211 [00:00<?, ?it/s]Loading weights: 100%|██████████| 211/211 [00:00<00:00, 3492.29it/s]
+[transformers] `use_return_dict` is deprecated! Use `return_dict` instead!
+  [mert_95m        |   95M |  36864 MLP] All r=+0.734 (K64=+0.796, Peak1N=0.756) | CLEAN-ONLY Mem r=+0.282 (AUC 0.634, K16=+0.352, K64=+0.374, Peak1N=0.565) || Gold r=+0.223 (K16=+0.382) [7.6s]
+[transformers] A new version of the following files was downloaded from https://huggingface.co/m-a-p/MERT-v1-330M:
+- configuration_MERT.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+[transformers] A new version of the following files was downloaded from https://huggingface.co/m-a-p/MERT-v1-330M:
+- modeling_MERT.py
+. Make sure to double-check they do not contain any added malicious code. To avoid downloading new versions of the code file, you can pin a revision.
+Loading weights:   0%|          | 0/403 [00:00<?, ?it/s]Loading weights:  82%|████████▏ | 329/403 [00:00<00:00, 3285.57it/s]Loading weights: 100%|██████████| 403/403 [00:00<00:00, 3288.63it/s]
+  [mert_330m       |  330M |  98304 MLP] All r=+0.811 (K64=+0.799, Peak1N=0.794) | CLEAN-ONLY Mem r=+0.428 (AUC 0.723, K16=+0.426, K64=+0.418, Peak1N=0.607) || Gold r=+0.359 (K16=+0.322) [32.8s]
+
+--- Cross-Family Audio Plato's Key (Aligned ONLY on 118 unrated NHS field songs -> SongEval AI-Slop!) ---
+  mert_330m       -> hubert_large    | SongEval transfer r = +0.403 (+2.3s vs 50x WK mean +0.018)
+  hubert_large    -> mert_330m       | SongEval transfer r = +0.570 (+1.7s vs 50x WK mean +0.024)
+  mert_330m       -> hubert_xlarge   | SongEval transfer r = +0.528 (+2.4s vs 50x WK mean -0.013)
+  hubert_audioset -> mert_330m       | SongEval transfer r = +0.692 (+3.0s vs 50x WK mean -0.020)
+  mert_330m       -> naive_hubert    | SongEval transfer r = +0.544 (+2.1s vs 50x WK mean +0.017)
+
+--- M5B: Generative Next-Token Predictability Band (MusicGen-Small 300M vs Medium 1.5B) ---
+[transformers] Model config: pad_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 2048. This may result in unexpected behavior.
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 2047), got 2048. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/611 [00:00<?, ?it/s]Loading weights:  27%|██▋       | 162/611 [00:00<00:00, 1598.68it/s]Loading weights:  53%|█████▎    | 326/611 [00:00<00:00, 1620.83it/s]Loading weights:  82%|████████▏ | 500/611 [00:00<00:00, 1674.00it/s]Loading weights: 100%|██████████| 611/611 [00:00<00:00, 1647.68it/s]
+Loading weights:   0%|          | 0/611 [00:00<?, ?it/s]Loading weights:  29%|██▉       | 178/611 [00:00<00:00, 1774.02it/s]Loading weights:  58%|█████▊    | 356/611 [00:00<00:00, 1734.38it/s]Loading weights:  87%|████████▋ | 530/611 [00:00<00:00, 1641.84it/s]Loading weights: 100%|██████████| 611/611 [00:00<00:00, 1598.83it/s]
+  [musicgen_small_300m ] SongEval(-NLL vs Overall) r=+0.027 (AUC=0.513, Mem=+0.029) | Quad R2=0.043 vs Lin=0.007 (a2=-0.124) || Gold66: r(NLL,IDyOM_IC)=-0.124, r(-NLL,Like)=-0.402, Quad R2=0.109 vs Lin=0.101 (a2=-0.047) [28.2s]
+Loading weights:   0%|          | 0/996 [00:00<?, ?it/s]Loading weights:  15%|█▍        | 149/996 [00:00<00:00, 1475.64it/s]Loading weights:  32%|███▏      | 321/996 [00:00<00:00, 1615.75it/s]Loading weights:  49%|████▊     | 485/996 [00:00<00:00, 1582.82it/s]Loading weights:  65%|██████▍   | 645/996 [00:00<00:00, 1544.10it/s]Loading weights:  80%|████████  | 800/996 [00:00<00:00, 1361.32it/s]Loading weights: 100%|█████████▉| 994/996 [00:00<00:00, 1438.06it/s]Loading weights: 100%|██████████| 996/996 [00:00<00:00, 1465.24it/s]
+Loading weights:   0%|          | 0/996 [00:00<?, ?it/s]Loading weights:  21%|██▏       | 213/996 [00:00<00:00, 2107.75it/s]Loading weights:  43%|████▎     | 424/996 [00:00<00:00, 1020.32it/s]Loading weights:  56%|█████▌    | 555/996 [00:00<00:00, 679.24it/s] Loading weights:  65%|██████▍   | 645/996 [00:00<00:00, 593.70it/s]Loading weights:  72%|███████▏  | 717/996 [00:01<00:00, 539.45it/s]Loading weights:  78%|███████▊  | 778/996 [00:01<00:00, 550.27it/s]Loading weights:  84%|████████▍ | 839/996 [00:01<00:00, 509.89it/s]Loading weights:  90%|████████▉ | 893/996 [00:01<00:00, 489.26it/s]Loading weights:  99%|█████████▉| 991/996 [00:01<00:00, 595.38it/s]Loading weights: 100%|██████████| 996/996 [00:01<00:00, 617.22it/s]
+  [musicgen_medium_1.5b] SongEval(-NLL vs Overall) r=+0.053 (AUC=0.533, Mem=+0.055) | Quad R2=0.049 vs Lin=0.003 (a2=-0.140) || Gold66: r(NLL,IDyOM_IC)=-0.074, r(-NLL,Like)=-0.341, Quad R2=0.088 vs Lin=0.078 (a2=-0.049) [82.5s]
+
+Saved /home/lucent/instinct-map/experiments/results/music_melody_hash_and_slop_scale.json in 397.9s
