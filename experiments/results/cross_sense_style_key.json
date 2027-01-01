@@ -1,0 +1,54 @@
+{
+  "native_dinov2_optics_ref": {
+    "r": -0.029,
+    "auc": 0.472
+  },
+  "models": {
+    "mistral7b": {
+      "A_objects_only_80": {
+        "ava_r": 0.004,
+        "ava_top20_bot20_auc": 0.528,
+        "wk_r": -0.007,
+        "wk_z": 0.23,
+        "heldout_20obj_auc": 0.954
+      },
+      "B_optics_only_7": {
+        "ava_r": -0.116,
+        "ava_top20_bot20_auc": 0.417,
+        "wk_r": -0.019,
+        "wk_z": -1.62,
+        "heldout_20obj_auc": 0.525
+      },
+      "C_objects_plus_optics": {
+        "ava_r": 0.002,
+        "ava_top20_bot20_auc": 0.526,
+        "wk_r": -0.005,
+        "wk_z": 0.12,
+        "heldout_20obj_auc": 0.876
+      }
+    },
+    "qwen3_8b": {
+      "A_objects_only_80": {
+        "ava_r": -0.096,
+        "ava_top20_bot20_auc": 0.441,
+        "wk_r": -0.004,
+        "wk_z": -1.63,
+        "heldout_20obj_auc": 0.937
+      },
+      "B_optics_only_7": {
+        "ava_r": 0.017,
+        "ava_top20_bot20_auc": 0.498,
+        "wk_r": 0.035,
+        "wk_z": -0.26,
+        "heldout_20obj_auc": 0.502
+      },
+      "C_objects_plus_optics": {
+        "ava_r": -0.004,
+        "ava_top20_bot20_auc": 0.516,
+        "wk_r": -0.012,
+        "wk_z": 0.13,
+        "heldout_20obj_auc": 0.743
+      }
+    }
+  }
+}

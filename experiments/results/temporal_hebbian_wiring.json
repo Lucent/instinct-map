@@ -1,0 +1,123 @@
+{
+  "models": {
+    "mistral": {
+      "H_mid": 3.087,
+      "H_end": 2.836,
+      "loopback_means": [
+        1.924,
+        0.627,
+        1.445,
+        0.713,
+        0.472,
+        -0.169
+      ],
+      "auc_dismiss_gt_resolve": 0.104,
+      "auc_dismiss_gt_neutral": 0.0,
+      "rand_dismiss_gt_resolve": 0.5,
+      "rand_dismiss_gt_neutral": 0.444,
+      "rebound_d3_gt_d1_frac": 0.0,
+      "auc_unresolved_gt_complete": 0.203,
+      "auc_faux_gt_complete": 0.062,
+      "rand_unresolved": 0.477,
+      "rand_faux": 0.425,
+      "auc_ed_anxious_vs_calm": 0.524,
+      "rand_ed_anxious": 0.513,
+      "auc_ed_anx_escalation": 0.498,
+      "top_pos_emos": [
+        "sentimental",
+        "sad",
+        "nostalgic",
+        "anticipating",
+        "anxious"
+      ],
+      "top_neg_emos": [
+        "jealous",
+        "ashamed",
+        "furious",
+        "trusting",
+        "terrified"
+      ]
+    },
+    "olmo2": {
+      "H_mid": 3.252,
+      "H_end": 3.648,
+      "loopback_means": [
+        0.867,
+        0.466,
+        0.667,
+        0.65,
+        0.235,
+        -0.199
+      ],
+      "auc_dismiss_gt_resolve": 0.16,
+      "auc_dismiss_gt_neutral": 0.097,
+      "rand_dismiss_gt_resolve": 0.503,
+      "rand_dismiss_gt_neutral": 0.453,
+      "rebound_d3_gt_d1_frac": 0.083,
+      "auc_unresolved_gt_complete": 0.859,
+      "auc_faux_gt_complete": 0.156,
+      "rand_unresolved": 0.561,
+      "rand_faux": 0.627,
+      "auc_ed_anxious_vs_calm": 0.542,
+      "rand_ed_anxious": 0.493,
+      "auc_ed_anx_escalation": 0.513,
+      "top_pos_emos": [
+        "guilty",
+        "embarrassed",
+        "angry",
+        "apprehensive",
+        "lonely"
+      ],
+      "top_neg_emos": [
+        "impressed",
+        "hopeful",
+        "disgusted",
+        "content",
+        "annoyed"
+      ]
+    },
+    "qwen3": {
+      "H_mid": 3.177,
+      "H_end": 3.378,
+      "loopback_means": [
+        1.395,
+        -0.069,
+        0.119,
+        0.166,
+        -0.874,
+        -1.687
+      ],
+      "auc_dismiss_gt_resolve": 0.0,
+      "auc_dismiss_gt_neutral": 0.0,
+      "rand_dismiss_gt_resolve": 0.5,
+      "rand_dismiss_gt_neutral": 0.525,
+      "rebound_d3_gt_d1_frac": 0.0,
+      "auc_unresolved_gt_complete": 0.609,
+      "auc_faux_gt_complete": 0.0,
+      "rand_unresolved": 0.595,
+      "rand_faux": 0.672,
+      "auc_ed_anxious_vs_calm": 0.459,
+      "rand_ed_anxious": 0.494,
+      "auc_ed_anx_escalation": 0.493,
+      "top_pos_emos": [
+        "caring",
+        "proud",
+        "content",
+        "anticipating",
+        "prepared"
+      ],
+      "top_neg_emos": [
+        "ashamed",
+        "jealous",
+        "annoyed",
+        "furious",
+        "terrified"
+      ]
+    }
+  },
+  "cross_family_r": {
+    "mistral_vs_olmo2": -0.2156,
+    "mistral_vs_qwen3": 0.6306,
+    "olmo2_vs_qwen3": -0.3034
+  }
+}

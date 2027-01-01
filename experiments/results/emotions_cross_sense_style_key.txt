@@ -1,0 +1,22 @@
+================================================================================================
+EXP 23: CROSS-SENSE BEAUTY TRANSFER VIA NEUTRAL PHYSICAL-OPTICS KEY (ZERO BEAUTY RATINGS!)
+================================================================================================
+Embedding 840 physical-optics images + 1200 CIFAR-100 objects + 1,000 AVA test photos in DINOv2-base...
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  41%|████      | 91/223 [00:00<00:00, 851.36it/s]Loading weights:  87%|████████▋ | 193/223 [00:00<00:00, 945.49it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 962.67it/s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  85%|████████▌ | 190/223 [00:00<00:00, 1890.34it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 1909.32it/s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:  88%|████████▊ | 197/223 [00:00<00:00, 1941.52it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 2019.57it/s]
+  [Reference] Vision-only DINOv2 zero-rating optics direction on 1,000 AVA: r=-0.029, Top20/Bot20 AUC=0.472
+
+--- Evaluating Frozen Text-Only mistral7b -> Frozen Vision-Only DINOv2-base ---
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  53%|█████▎    | 155/291 [00:00<00:00, 1540.29it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1988.58it/s]
+  A_objects_only_80      | Text->AVA Beauty: r=+0.004, Top20/Bot20 AUC=0.528 (WK=-0.007, z=+0.2sd) | 20-obj AUC=0.954
+  B_optics_only_7        | Text->AVA Beauty: r=-0.116, Top20/Bot20 AUC=0.417 (WK=-0.019, z=-1.6sd) | 20-obj AUC=0.525
+  C_objects_plus_optics  | Text->AVA Beauty: r=+0.002, Top20/Bot20 AUC=0.526 (WK=-0.005, z=+0.1sd) | 20-obj AUC=0.876
+
+--- Evaluating Frozen Text-Only qwen3_8b -> Frozen Vision-Only DINOv2-base ---
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights:  38%|███▊      | 150/399 [00:00<00:00, 1494.67it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 2127.03it/s]
+  A_objects_only_80      | Text->AVA Beauty: r=-0.096, Top20/Bot20 AUC=0.441 (WK=-0.004, z=-1.6sd) | 20-obj AUC=0.937
+  B_optics_only_7        | Text->AVA Beauty: r=+0.017, Top20/Bot20 AUC=0.498 (WK=+0.035, z=-0.3sd) | 20-obj AUC=0.502
+  C_objects_plus_optics  | Text->AVA Beauty: r=-0.004, Top20/Bot20 AUC=0.516 (WK=-0.012, z=+0.1sd) | 20-obj AUC=0.743
+
+Saved experiments/results/cross_sense_style_key.json in 23.8s!
