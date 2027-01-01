@@ -1,0 +1,631 @@
+{
+  "dsp_baseline": {
+    "songeval_mem_resid_r": 0.199,
+    "musifeast_enj_resid_r": 0.001,
+    "per_feature": {
+      "tonal_clarity": {
+        "songeval_mem_resid_r": 0.153,
+        "musifeast_enj_resid_r": 0.108
+      },
+      "pitch_motion_sd": {
+        "songeval_mem_resid_r": 0.073,
+        "musifeast_enj_resid_r": -0.043
+      },
+      "hook_recur_2s": {
+        "songeval_mem_resid_r": -0.013,
+        "musifeast_enj_resid_r": -0.032
+      },
+      "hook_recur_4s": {
+        "songeval_mem_resid_r": 0.115,
+        "musifeast_enj_resid_r": -0.03
+      },
+      "beat_pulse": {
+        "songeval_mem_resid_r": -0.021,
+        "musifeast_enj_resid_r": 0.037
+      },
+      "onset_rate": {
+        "songeval_mem_resid_r": -0.047,
+        "musifeast_enj_resid_r": -0.068
+      },
+      "dynamic_arc": {
+        "songeval_mem_resid_r": 0.174,
+        "musifeast_enj_resid_r": 0.033
+      },
+      "spec_centroid": {
+        "songeval_mem_resid_r": -0.176,
+        "musifeast_enj_resid_r": -0.038
+      },
+      "spec_flux_sd": {
+        "songeval_mem_resid_r": 0.12,
+        "musifeast_enj_resid_r": 0.065
+      },
+      "vocal_band_ratio": {
+        "songeval_mem_resid_r": -0.097,
+        "musifeast_enj_resid_r": 0.137
+      }
+    }
+  },
+  "M6A_scale": {
+    "naive_hubert": {
+      "params_m": 0.0,
+      "clean_se_mem_r": 0.236,
+      "clean_se_hilo_auc": 0.599,
+      "clean_se_claresid_r": 0.145,
+      "clean_se_mlp": {
+        "peak_1n_r": 0.357,
+        "K16_r": 0.174,
+        "K64_r": 0.181
+      },
+      "clean_se_partial_above_10dsp": -0.052,
+      "mf356_enj_r": 0.241,
+      "mf356_famresid_r": 0.189,
+      "mf356_mlp": {
+        "peak_1n_r": 0.284,
+        "K16_r": 0.175,
+        "K64_r": 0.18
+      },
+      "mf356_partial_above_10dsp": 0.134
+    },
+    "hubert_base": {
+      "params_m": 95.0,
+      "clean_se_mem_r": 0.223,
+      "clean_se_hilo_auc": 0.627,
+      "clean_se_claresid_r": 0.205,
+      "clean_se_mlp": {
+        "peak_1n_r": 0.402,
+        "K16_r": 0.27,
+        "K64_r": 0.276
+      },
+      "clean_se_partial_above_10dsp": 0.062,
+      "mf356_enj_r": 0.247,
+      "mf356_famresid_r": 0.188,
+      "mf356_mlp": {
+        "peak_1n_r": 0.305,
+        "K16_r": 0.2,
+        "K64_r": 0.214
+      },
+      "mf356_partial_above_10dsp": 0.121
+    },
+    "hubert_large": {
+      "params_m": 316.0,
+      "clean_se_mem_r": 0.239,
+      "clean_se_hilo_auc": 0.653,
+      "clean_se_claresid_r": 0.234,
+      "clean_se_mlp": {
+        "peak_1n_r": 0.394,
+        "K16_r": 0.234,
+        "K64_r": 0.263
+      },
+      "clean_se_partial_above_10dsp": 0.12,
+      "mf356_enj_r": 0.225,
+      "mf356_famresid_r": 0.226,
+      "mf356_mlp": {
+        "peak_1n_r": 0.34,
+        "K16_r": 0.238,
+        "K64_r": 0.227
+      },
+      "mf356_partial_above_10dsp": 0.136
+    },
+    "hubert_xlarge": {
+      "params_m": 964.0,
+      "clean_se_mem_r": 0.245,
+      "clean_se_hilo_auc": 0.642,
+      "clean_se_claresid_r": 0.238,
+      "clean_se_mlp": {
+        "peak_1n_r": 0.419,
+        "K16_r": 0.285,
+        "K64_r": 0.276
+      },
+      "clean_se_partial_above_10dsp": 0.107,
+      "mf356_enj_r": 0.211,
+      "mf356_famresid_r": 0.2,
+      "mf356_mlp": {
+        "peak_1n_r": 0.323,
+        "K16_r": 0.186,
+        "K64_r": 0.199
+      },
+      "mf356_partial_above_10dsp": 0.128
+    },
+    "hubert_audioset": {
+      "params_m": 95.0,
+      "clean_se_mem_r": 0.315,
+      "clean_se_hilo_auc": 0.643,
+      "clean_se_claresid_r": 0.153,
+      "clean_se_mlp": {
+        "peak_1n_r": 0.397,
+        "K16_r": 0.24,
+        "K64_r": 0.233
+      },
+      "clean_se_partial_above_10dsp": 0.02,
+      "mf356_enj_r": 0.299,
+      "mf356_famresid_r": 0.304,
+      "mf356_mlp": {
+        "peak_1n_r": 0.362,
+        "K16_r": 0.321,
+        "K64_r": 0.338
+      },
+      "mf356_partial_above_10dsp": 0.254
+    },
+    "mert_95m": {
+      "params_m": 95.0,
+      "clean_se_mem_r": 0.112,
+      "clean_se_hilo_auc": 0.544,
+      "clean_se_claresid_r": -0.031,
+      "clean_se_mlp": {
+        "peak_1n_r": 0.412,
+        "K16_r": 0.269,
+        "K64_r": 0.29
+      },
+      "clean_se_partial_above_10dsp": -0.123,
+      "mf356_enj_r": 0.275,
+      "mf356_famresid_r": 0.153,
+      "mf356_mlp": {
+        "peak_1n_r": 0.344,
+        "K16_r": 0.26,
+        "K64_r": 0.312
+      },
+      "mf356_partial_above_10dsp": 0.075
+    },
+    "mert_330m": {
+      "params_m": 330.0,
+      "clean_se_mem_r": 0.298,
+      "clean_se_hilo_auc": 0.655,
+      "clean_se_claresid_r": 0.253,
+      "clean_se_mlp": {
+        "peak_1n_r": 0.42,
+        "K16_r": 0.305,
+        "K64_r": 0.335
+      },
+      "clean_se_partial_above_10dsp": 0.115,
+      "mf356_enj_r": 0.194,
+      "mf356_famresid_r": 0.169,
+      "mf356_mlp": {
+        "peak_1n_r": 0.388,
+        "K16_r": 0.384,
+        "K64_r": 0.4
+      },
+      "mf356_partial_above_10dsp": 0.132
+    }
+  },
+  "M6B_cross_corpus": {
+    "naive_hubert": {
+      "se_to_mf_resid_r": -0.036,
+      "se_to_mf_raw_r": -0.073,
+      "mf_to_se_resid_r": -0.106
+    },
+    "hubert_base": {
+      "se_to_mf_resid_r": 0.037,
+      "se_to_mf_raw_r": 0.016,
+      "mf_to_se_resid_r": 0.037
+    },
+    "hubert_large": {
+      "se_to_mf_resid_r": -0.012,
+      "se_to_mf_raw_r": -0.047,
+      "mf_to_se_resid_r": 0.023
+    },
+    "hubert_xlarge": {
+      "se_to_mf_resid_r": 0.038,
+      "se_to_mf_raw_r": 0.001,
+      "mf_to_se_resid_r": -0.044
+    },
+    "hubert_audioset": {
+      "se_to_mf_resid_r": 0.137,
+      "se_to_mf_raw_r": 0.076,
+      "mf_to_se_resid_r": 0.139
+    },
+    "mert_95m": {
+      "se_to_mf_resid_r": 0.028,
+      "se_to_mf_raw_r": -0.004,
+      "mf_to_se_resid_r": 0.01
+    },
+    "mert_330m": {
+      "se_to_mf_resid_r": -0.007,
+      "se_to_mf_raw_r": -0.048,
+      "mf_to_se_resid_r": 0.022
+    }
+  },
+  "M6B_platos_key_clean": {
+    "mert_330m->hubert_xlarge": {
+      "clean_se_r": 0.159,
+      "clean_se_z": 1.8,
+      "mf356_r": 0.14,
+      "mf356_z": 1.9
+    },
+    "hubert_xlarge->mert_330m": {
+      "clean_se_r": 0.173,
+      "clean_se_z": 1.4,
+      "mf356_r": 0.131,
+      "mf356_z": 1.5
+    },
+    "hubert_audioset->mert_330m": {
+      "clean_se_r": 0.267,
+      "clean_se_z": 1.8,
+      "mf356_r": 0.151,
+      "mf356_z": 1.9
+    },
+    "mert_330m->hubert_audioset": {
+      "clean_se_r": 0.243,
+      "clean_se_z": 1.9,
+      "mf356_r": 0.18,
+      "mf356_z": 2.1
+    },
+    "mert_330m->naive_hubert": {
+      "clean_se_r": 0.209,
+      "clean_se_z": 2.1,
+      "mf356_r": 0.196,
+      "mf356_z": 2.1
+    }
+  },
+  "M6C_neuron_anatomy": {
+    "hubert_xlarge": {
+      "k16_song_features_se": {
+        "tonal_clarity": 0.501,
+        "pitch_motion_sd": -0.193,
+        "hook_recur_2s": 0.198,
+        "hook_recur_4s": 0.108,
+        "beat_pulse": 0.004,
+        "onset_rate": -0.34,
+        "dynamic_arc": 0.596,
+        "spec_centroid": -0.548,
+        "spec_flux_sd": 0.398,
+        "vocal_band_ratio": -0.288
+      },
+      "k16_song_features_mf": {
+        "tonal_clarity": 0.275,
+        "pitch_motion_sd": -0.063,
+        "hook_recur_2s": -0.059,
+        "hook_recur_4s": -0.027,
+        "beat_pulse": 0.072,
+        "onset_rate": 0.043,
+        "dynamic_arc": 0.037,
+        "spec_centroid": -0.146,
+        "spec_flux_sd": 0.128,
+        "vocal_band_ratio": 0.347
+      },
+      "top5_neurons": [
+        {
+          "neuron": "L0:n3071",
+          "sign": "-",
+          "r_mem": 0.401,
+          "top_features": [
+            [
+              0.44,
+              "dynamic_arc"
+            ],
+            [
+              0.434,
+              "tonal_clarity"
+            ],
+            [
+              -0.412,
+              "spec_centroid"
+            ]
+          ]
+        },
+        {
+          "neuron": "L0:n506",
+          "sign": "-",
+          "r_mem": 0.401,
+          "top_features": [
+            [
+              -0.549,
+              "spec_centroid"
+            ],
+            [
+              0.471,
+              "dynamic_arc"
+            ],
+            [
+              0.468,
+              "tonal_clarity"
+            ]
+          ]
+        },
+        {
+          "neuron": "L7:n4026",
+          "sign": "-",
+          "r_mem": 0.391,
+          "top_features": [
+            [
+              0.512,
+              "dynamic_arc"
+            ],
+            [
+              0.46,
+              "tonal_clarity"
+            ],
+            [
+              -0.443,
+              "spec_centroid"
+            ]
+          ]
+        },
+        {
+          "neuron": "L1:n4457",
+          "sign": "-",
+          "r_mem": 0.386,
+          "top_features": [
+            [
+              -0.534,
+              "spec_centroid"
+            ],
+            [
+              0.469,
+              "tonal_clarity"
+            ],
+            [
+              0.464,
+              "dynamic_arc"
+            ]
+          ]
+        },
+        {
+          "neuron": "L6:n3017",
+          "sign": "-",
+          "r_mem": 0.381,
+          "top_features": [
+            [
+              0.611,
+              "dynamic_arc"
+            ],
+            [
+              -0.412,
+              "spec_centroid"
+            ],
+            [
+              0.342,
+              "tonal_clarity"
+            ]
+          ]
+        }
+      ]
+    },
+    "hubert_audioset": {
+      "k16_song_features_se": {
+        "tonal_clarity": 0.451,
+        "pitch_motion_sd": -0.185,
+        "hook_recur_2s": 0.19,
+        "hook_recur_4s": 0.121,
+        "beat_pulse": 0.085,
+        "onset_rate": -0.279,
+        "dynamic_arc": 0.525,
+        "spec_centroid": -0.483,
+        "spec_flux_sd": 0.408,
+        "vocal_band_ratio": -0.282
+      },
+      "k16_song_features_mf": {
+        "tonal_clarity": 0.156,
+        "pitch_motion_sd": -0.018,
+        "hook_recur_2s": -0.348,
+        "hook_recur_4s": -0.135,
+        "beat_pulse": -0.221,
+        "onset_rate": -0.154,
+        "dynamic_arc": -0.16,
+        "spec_centroid": -0.051,
+        "spec_flux_sd": -0.004,
+        "vocal_band_ratio": 0.269
+      },
+      "top5_neurons": [
+        {
+          "neuron": "L1:n992",
+          "sign": "+",
+          "r_mem": 0.377,
+          "top_features": [
+            [
+              0.539,
+              "spec_flux_sd"
+            ],
+            [
+              0.429,
+              "dynamic_arc"
+            ],
+            [
+              -0.28,
+              "spec_centroid"
+            ]
+          ]
+        },
+        {
+          "neuron": "L0:n238",
+          "sign": "-",
+          "r_mem": 0.368,
+          "top_features": [
+            [
+              0.417,
+              "tonal_clarity"
+            ],
+            [
+              -0.37,
+              "spec_centroid"
+            ],
+            [
+              0.334,
+              "dynamic_arc"
+            ]
+          ]
+        },
+        {
+          "neuron": "L7:n574",
+          "sign": "-",
+          "r_mem": 0.36,
+          "top_features": [
+            [
+              0.589,
+              "spec_flux_sd"
+            ],
+            [
+              0.565,
+              "dynamic_arc"
+            ],
+            [
+              -0.417,
+              "vocal_band_ratio"
+            ]
+          ]
+        },
+        {
+          "neuron": "L2:n285",
+          "sign": "+",
+          "r_mem": 0.358,
+          "top_features": [
+            [
+              0.669,
+              "tonal_clarity"
+            ],
+            [
+              -0.66,
+              "spec_centroid"
+            ],
+            [
+              -0.401,
+              "onset_rate"
+            ]
+          ]
+        },
+        {
+          "neuron": "L1:n2960",
+          "sign": "+",
+          "r_mem": 0.357,
+          "top_features": [
+            [
+              0.547,
+              "tonal_clarity"
+            ],
+            [
+              -0.519,
+              "spec_centroid"
+            ],
+            [
+              -0.457,
+              "onset_rate"
+            ]
+          ]
+        }
+      ]
+    },
+    "mert_330m": {
+      "k16_song_features_se": {
+        "tonal_clarity": 0.534,
+        "pitch_motion_sd": -0.207,
+        "hook_recur_2s": 0.209,
+        "hook_recur_4s": 0.125,
+        "beat_pulse": -0.035,
+        "onset_rate": -0.352,
+        "dynamic_arc": 0.496,
+        "spec_centroid": -0.557,
+        "spec_flux_sd": 0.307,
+        "vocal_band_ratio": -0.236
+      },
+      "k16_song_features_mf": {
+        "tonal_clarity": 0.281,
+        "pitch_motion_sd": 0.03,
+        "hook_recur_2s": -0.263,
+        "hook_recur_4s": -0.088,
+        "beat_pulse": -0.192,
+        "onset_rate": -0.159,
+        "dynamic_arc": 0.02,
+        "spec_centroid": -0.118,
+        "spec_flux_sd": -0.039,
+        "vocal_band_ratio": 0.305
+      },
+      "top5_neurons": [
+        {
+          "neuron": "L0:n3619",
+          "sign": "-",
+          "r_mem": 0.385,
+          "top_features": [
+            [
+              0.514,
+              "dynamic_arc"
+            ],
+            [
+              0.505,
+              "tonal_clarity"
+            ],
+            [
+              -0.447,
+              "spec_centroid"
+            ]
+          ]
+        },
+        {
+          "neuron": "L0:n2011",
+          "sign": "-",
+          "r_mem": 0.385,
+          "top_features": [
+            [
+              0.491,
+              "dynamic_arc"
+            ],
+            [
+              -0.296,
+              "onset_rate"
+            ],
+            [
+              -0.293,
+              "spec_centroid"
+            ]
+          ]
+        },
+        {
+          "neuron": "L0:n3622",
+          "sign": "-",
+          "r_mem": 0.382,
+          "top_features": [
+            [
+              -0.514,
+              "spec_centroid"
+            ],
+            [
+              0.441,
+              "tonal_clarity"
+            ],
+            [
+              -0.219,
+              "onset_rate"
+            ]
+          ]
+        },
+        {
+          "neuron": "L1:n81",
+          "sign": "-",
+          "r_mem": 0.378,
+          "top_features": [
+            [
+              -0.66,
+              "spec_centroid"
+            ],
+            [
+              0.585,
+              "tonal_clarity"
+            ],
+            [
+              0.467,
+              "dynamic_arc"
+            ]
+          ]
+        },
+        {
+          "neuron": "L1:n2598",
+          "sign": "-",
+          "r_mem": 0.377,
+          "top_features": [
+            [
+              0.516,
+              "tonal_clarity"
+            ],
+            [
+              -0.465,
+              "spec_centroid"
+            ],
+            [
+              -0.324,
+              "onset_rate"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "elapsed_s": 221.3
+}

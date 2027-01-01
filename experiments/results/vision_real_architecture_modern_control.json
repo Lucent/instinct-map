@@ -1,0 +1,384 @@
+{
+  "pure_counts": {
+    "colonial": 45,
+    "tudor": 45,
+    "victorian": 45,
+    "greek_revival": 45,
+    "modernist": 45,
+    "ranch": 37
+  },
+  "n_mcm_us_diverse": 11,
+  "mcm_us_diverse_titles": [
+    "A house in Chestnut Bend.jpg",
+    "Bulcolic Mc Mansions Leesburg (4949100182).jpg",
+    "Coxfront.jpg",
+    "Kenner26May2015 McMansion.jpg",
+    "Large Salinas house.jpg",
+    "Luxury Home USA.jpg",
+    "McMansion, Munster, Indiana.JPG",
+    "Mcmansion1.jpg",
+    "Mcmansion2.jpg",
+    "Mcmansion3.jpg",
+    "Million Dollar Home.jpg"
+  ],
+  "n_mcm_millennium": 28,
+  "models": {
+    "naive_vit": {
+      "params_m": 0.0,
+      "style_6_silhouette": -0.087,
+      "style_6_cv_acc": 0.187,
+      "us_div_on_6": {
+        "outlier_auc": 0.614,
+        "outlier_resid_auc": 0.556,
+        "outlier_d": 0.37,
+        "margin_pure_gt_q_auc": 0.444,
+        "nearest_style_dist": {
+          "0": 0.084,
+          "1": 0.097,
+          "2": 0.211,
+          "3": 0.373,
+          "4": 0.014,
+          "5": 0.222
+        },
+        "vs_modern_only_auc": 0.559,
+        "vs_modern_only_resid_auc": 0.502,
+        "vs_modern_only_d": 0.22
+      },
+      "us_mil_on_6": {
+        "outlier_auc": 0.459,
+        "outlier_resid_auc": 0.353,
+        "outlier_d": -0.222,
+        "margin_pure_gt_q_auc": 0.544,
+        "nearest_style_dist": {
+          "0": 0.074,
+          "1": 0.059,
+          "2": 0.201,
+          "3": 0.508,
+          "4": 0.029,
+          "5": 0.13
+        },
+        "vs_modern_only_auc": 0.39,
+        "vs_modern_only_resid_auc": 0.311,
+        "vs_modern_only_d": -0.42
+      },
+      "modernist_on_4historic_auc": 0.557,
+      "ranch_on_4historic_auc": 0.667,
+      "within_class_dispersion": {
+        "colonial": 0.4285,
+        "tudor": 0.4225,
+        "victorian": 0.4684,
+        "greek_revival": 0.415,
+        "modernist": 0.4521,
+        "ranch": 0.5003,
+        "mcm_us_diverse": 0.441,
+        "mcm_millennium": 0.2929
+      }
+    },
+    "dinov2_small": {
+      "params_m": 22.0,
+      "style_6_silhouette": 0.043,
+      "style_6_cv_acc": 0.729,
+      "us_div_on_6": {
+        "outlier_auc": 0.746,
+        "outlier_resid_auc": 0.71,
+        "outlier_d": 0.877,
+        "margin_pure_gt_q_auc": 0.809,
+        "nearest_style_dist": {
+          "0": 0.32,
+          "1": 0.114,
+          "2": 0.038,
+          "3": 0.046,
+          "4": 0.135,
+          "5": 0.346
+        },
+        "vs_modern_only_auc": 0.624,
+        "vs_modern_only_resid_auc": 0.591,
+        "vs_modern_only_d": 0.379
+      },
+      "us_mil_on_6": {
+        "outlier_auc": 0.428,
+        "outlier_resid_auc": 0.455,
+        "outlier_d": -0.383,
+        "margin_pure_gt_q_auc": 0.812,
+        "nearest_style_dist": {
+          "0": 0.413,
+          "1": 0.051,
+          "2": 0.337,
+          "3": 0.169,
+          "5": 0.03
+        },
+        "vs_modern_only_auc": 0.25,
+        "vs_modern_only_resid_auc": 0.31,
+        "vs_modern_only_d": -0.984
+      },
+      "modernist_on_4historic_auc": 0.952,
+      "ranch_on_4historic_auc": 0.873,
+      "within_class_dispersion": {
+        "colonial": 0.2396,
+        "tudor": 0.2594,
+        "victorian": 0.2142,
+        "greek_revival": 0.2358,
+        "modernist": 0.317,
+        "ranch": 0.2556,
+        "mcm_us_diverse": 0.26,
+        "mcm_millennium": 0.1354
+      }
+    },
+    "dinov2_base": {
+      "params_m": 86.0,
+      "style_6_silhouette": 0.053,
+      "style_6_cv_acc": 0.729,
+      "us_div_on_6": {
+        "outlier_auc": 0.697,
+        "outlier_resid_auc": 0.654,
+        "outlier_d": 0.593,
+        "margin_pure_gt_q_auc": 0.675,
+        "nearest_style_dist": {
+          "0": 0.105,
+          "1": 0.328,
+          "3": 0.068,
+          "4": 0.023,
+          "5": 0.475
+        },
+        "vs_modern_only_auc": 0.514,
+        "vs_modern_only_resid_auc": 0.51,
+        "vs_modern_only_d": -0.037
+      },
+      "us_mil_on_6": {
+        "outlier_auc": 0.495,
+        "outlier_resid_auc": 0.499,
+        "outlier_d": -0.18,
+        "margin_pure_gt_q_auc": 0.724,
+        "nearest_style_dist": {
+          "0": 0.395,
+          "1": 0.044,
+          "2": 0.14,
+          "3": 0.031,
+          "4": 0.0,
+          "5": 0.389
+        },
+        "vs_modern_only_auc": 0.29,
+        "vs_modern_only_resid_auc": 0.337,
+        "vs_modern_only_d": -0.895
+      },
+      "modernist_on_4historic_auc": 0.974,
+      "ranch_on_4historic_auc": 0.918,
+      "within_class_dispersion": {
+        "colonial": 0.2638,
+        "tudor": 0.2696,
+        "victorian": 0.238,
+        "greek_revival": 0.277,
+        "modernist": 0.3684,
+        "ranch": 0.3001,
+        "mcm_us_diverse": 0.2654,
+        "mcm_millennium": 0.1583
+      }
+    },
+    "dinov2_large": {
+      "params_m": 304.0,
+      "style_6_silhouette": 0.07,
+      "style_6_cv_acc": 0.767,
+      "us_div_on_6": {
+        "outlier_auc": 0.787,
+        "outlier_resid_auc": 0.74,
+        "outlier_d": 0.981,
+        "margin_pure_gt_q_auc": 0.711,
+        "nearest_style_dist": {
+          "0": 0.062,
+          "1": 0.572,
+          "3": 0.081,
+          "4": 0.032,
+          "5": 0.254
+        },
+        "vs_modern_only_auc": 0.605,
+        "vs_modern_only_resid_auc": 0.595,
+        "vs_modern_only_d": 0.238
+      },
+      "us_mil_on_6": {
+        "outlier_auc": 0.656,
+        "outlier_resid_auc": 0.612,
+        "outlier_d": 0.399,
+        "margin_pure_gt_q_auc": 0.721,
+        "nearest_style_dist": {
+          "0": 0.307,
+          "1": 0.199,
+          "2": 0.112,
+          "3": 0.028,
+          "4": 0.041,
+          "5": 0.312
+        },
+        "vs_modern_only_auc": 0.408,
+        "vs_modern_only_resid_auc": 0.399,
+        "vs_modern_only_d": -0.42
+      },
+      "modernist_on_4historic_auc": 0.98,
+      "ranch_on_4historic_auc": 0.953,
+      "within_class_dispersion": {
+        "colonial": 0.3072,
+        "tudor": 0.2782,
+        "victorian": 0.2406,
+        "greek_revival": 0.2918,
+        "modernist": 0.3687,
+        "ranch": 0.3273,
+        "mcm_us_diverse": 0.2612,
+        "mcm_millennium": 0.2183
+      }
+    },
+    "dinov2_giant": {
+      "params_m": 1100.0,
+      "style_6_silhouette": 0.072,
+      "style_6_cv_acc": 0.74,
+      "us_div_on_6": {
+        "outlier_auc": 0.775,
+        "outlier_resid_auc": 0.736,
+        "outlier_d": 0.919,
+        "margin_pure_gt_q_auc": 0.668,
+        "nearest_style_dist": {
+          "0": 0.122,
+          "1": 0.595,
+          "3": 0.084,
+          "4": 0.001,
+          "5": 0.198
+        },
+        "vs_modern_only_auc": 0.59,
+        "vs_modern_only_resid_auc": 0.603,
+        "vs_modern_only_d": 0.201
+      },
+      "us_mil_on_6": {
+        "outlier_auc": 0.645,
+        "outlier_resid_auc": 0.603,
+        "outlier_d": 0.319,
+        "margin_pure_gt_q_auc": 0.692,
+        "nearest_style_dist": {
+          "0": 0.356,
+          "1": 0.089,
+          "2": 0.101,
+          "3": 0.018,
+          "4": 0.009,
+          "5": 0.426
+        },
+        "vs_modern_only_auc": 0.379,
+        "vs_modern_only_resid_auc": 0.389,
+        "vs_modern_only_d": -0.472
+      },
+      "modernist_on_4historic_auc": 0.979,
+      "ranch_on_4historic_auc": 0.949,
+      "within_class_dispersion": {
+        "colonial": 0.2869,
+        "tudor": 0.2631,
+        "victorian": 0.2269,
+        "greek_revival": 0.2751,
+        "modernist": 0.3642,
+        "ranch": 0.3126,
+        "mcm_us_diverse": 0.2609,
+        "mcm_millennium": 0.1936
+      }
+    }
+  },
+  "giant_diag": {
+    "per_style": {
+      "colonial": {
+        "mean_dist": 0.1425,
+        "within_disp": 0.2869,
+        "us_div_vs_style_auc": 0.822,
+        "us_mil_vs_style_auc": 0.729
+      },
+      "tudor": {
+        "mean_dist": 0.1426,
+        "within_disp": 0.2631,
+        "us_div_vs_style_auc": 0.842,
+        "us_mil_vs_style_auc": 0.751
+      },
+      "victorian": {
+        "mean_dist": 0.1209,
+        "within_disp": 0.2269,
+        "us_div_vs_style_auc": 0.909,
+        "us_mil_vs_style_auc": 0.855
+      },
+      "greek_revival": {
+        "mean_dist": 0.145,
+        "within_disp": 0.2751,
+        "us_div_vs_style_auc": 0.855,
+        "us_mil_vs_style_auc": 0.715
+      },
+      "modernist": {
+        "mean_dist": 0.2043,
+        "within_disp": 0.3642,
+        "us_div_vs_style_auc": 0.507,
+        "us_mil_vs_style_auc": 0.256
+      },
+      "ranch": {
+        "mean_dist": 0.1741,
+        "within_disp": 0.3126,
+        "us_div_vs_style_auc": 0.676,
+        "us_mil_vs_style_auc": 0.518
+      }
+    },
+    "us_div_mean_dist": 0.2003,
+    "us_div_within_disp": 0.2609,
+    "us_mil_mean_dist": 0.1691,
+    "us_mil_within_disp": 0.1936,
+    "us_div_nearest_island": {
+      "colonial": 0.122,
+      "tudor": 0.595,
+      "greek_revival": 0.084,
+      "modernist": 0.001,
+      "ranch": 0.198
+    },
+    "us_mil_nearest_island": {
+      "colonial": 0.356,
+      "tudor": 0.089,
+      "victorian": 0.101,
+      "greek_revival": 0.018,
+      "modernist": 0.009,
+      "ranch": 0.426
+    },
+    "us_div_ranked": [
+      {
+        "title": "Coxfront.jpg",
+        "dist": 0.2505
+      },
+      {
+        "title": "Mcmansion2.jpg",
+        "dist": 0.2471
+      },
+      {
+        "title": "Mcmansion3.jpg",
+        "dist": 0.2327
+      },
+      {
+        "title": "Bulcolic Mc Mansions Leesburg (4949100182).jpg",
+        "dist": 0.224
+      },
+      {
+        "title": "Mcmansion1.jpg",
+        "dist": 0.2168
+      },
+      {
+        "title": "Million Dollar Home.jpg",
+        "dist": 0.2146
+      },
+      {
+        "title": "Large Salinas house.jpg",
+        "dist": 0.1995
+      },
+      {
+        "title": "A house in Chestnut Bend.jpg",
+        "dist": 0.1763
+      },
+      {
+        "title": "Luxury Home USA.jpg",
+        "dist": 0.1596
+      },
+      {
+        "title": "McMansion, Munster, Indiana.JPG",
+        "dist": 0.1557
+      },
+      {
+        "title": "Kenner26May2015 McMansion.jpg",
+        "dist": 0.1259
+      }
+    ]
+  },
+  "elapsed_s": 127.5
+}

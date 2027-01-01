@@ -1,0 +1,930 @@
+{
+  "n_total": 532,
+  "n_wm_pure": 262,
+  "n_re_pure": 102,
+  "pp_by_cls": {
+    "victorian": {
+      "n": 58,
+      "beautiful": 7.48,
+      "wealthy": 6.77,
+      "bw": 0.71,
+      "boring": 6.33,
+      "depressing": 3.08
+    },
+    "tudor": {
+      "n": 64,
+      "beautiful": 7.5,
+      "wealthy": 7.64,
+      "bw": -0.14,
+      "boring": 6.61,
+      "depressing": 2.88
+    },
+    "colonial": {
+      "n": 70,
+      "beautiful": 7.52,
+      "wealthy": 7.58,
+      "bw": -0.06,
+      "boring": 6.58,
+      "depressing": 2.9
+    },
+    "greek_revival": {
+      "n": 59,
+      "beautiful": 6.33,
+      "wealthy": 6.67,
+      "bw": -0.33,
+      "boring": 6.18,
+      "depressing": 3.18
+    },
+    "bluff": {
+      "n": 4,
+      "beautiful": 8.78,
+      "wealthy": 6.94,
+      "bw": 1.84,
+      "boring": 5.3,
+      "depressing": 2.9
+    },
+    "ranch": {
+      "n": 49,
+      "beautiful": 6.72,
+      "wealthy": 5.95,
+      "bw": 0.77,
+      "boring": 6.21,
+      "depressing": 4.27
+    },
+    "modernist": {
+      "n": 64,
+      "beautiful": 6.36,
+      "wealthy": 6.89,
+      "bw": -0.53,
+      "boring": 5.48,
+      "depressing": 4.49
+    },
+    "nashville": {
+      "n": 125,
+      "beautiful": 5.86,
+      "wealthy": 6.9,
+      "bw": -1.03,
+      "boring": 6.31,
+      "depressing": 4.17
+    },
+    "mcm_us": {
+      "n": 11,
+      "beautiful": 5.86,
+      "wealthy": 5.61,
+      "bw": 0.25,
+      "boring": 6.92,
+      "depressing": 3.76
+    },
+    "mcm_mil": {
+      "n": 28,
+      "beautiful": 6.2,
+      "wealthy": 3.7,
+      "bw": 2.5,
+      "boring": 8.13,
+      "depressing": 2.34
+    }
+  },
+  "models": {
+    "naive_vit": {
+      "label": "Untrained ViT",
+      "params_m": 0.0,
+      "family": "dinov2",
+      "sil6": -0.047,
+      "sil7": -0.048,
+      "sil_nash": -0.052,
+      "sil_src": 0.004,
+      "sil_src_raw": 0.077,
+      "pca_var_exp": 0.414,
+      "us_div_auc": 0.536,
+      "us_mil_auc": 0.549,
+      "nash_auc": 0.537,
+      "re_only_nash_auc": 0.456,
+      "re_only_nash_raw_auc": 0.481,
+      "wm_only_usdiv_auc": 0.622,
+      "wm_only_usmil_auc": 0.564,
+      "mean_dist_pure": 0.6166,
+      "mean_dist_us": 0.6286,
+      "mean_dist_mil": 0.6432,
+      "mean_dist_nash": 0.6419,
+      "pp_r_beau": 0.008,
+      "pp_r_beau_raw": -0.073,
+      "pp_r_beau_re": -0.002,
+      "pp_r_beau_wm": -0.074,
+      "pp_r_wlth": 0.063,
+      "pp_r_bw": -0.016,
+      "pp_r_dep": 0.094,
+      "featured": {
+        "849 Bluff Drive (Front)": {
+          "dist": 0.8917,
+          "pct": 94.0,
+          "nearest": "ranch",
+          "top_sim": 0.108,
+          "nn3": [
+            "nashville",
+            "ranch",
+            "ranch"
+          ]
+        },
+        "849 Bluff Drive (Front 3/4)": {
+          "dist": 1.0198,
+          "pct": 99.2,
+          "nearest": "victorian",
+          "top_sim": -0.02,
+          "nn3": [
+            "victorian",
+            "colonial",
+            "nashville"
+          ]
+        },
+        "849 Bluff Drive (Porch & Dormers)": {
+          "dist": 0.8335,
+          "pct": 87.2,
+          "nearest": "greek_revival",
+          "top_sim": 0.167,
+          "nn3": [
+            "ranch",
+            "greek_revival",
+            "modernist"
+          ]
+        },
+        "849 Bluff Drive (Rear Elevation)": {
+          "dist": 0.7905,
+          "pct": 80.8,
+          "nearest": "ranch",
+          "top_sim": 0.21,
+          "nn3": [
+            "nashville",
+            "tudor",
+            "victorian"
+          ]
+        },
+        "u-icSclpo1o": {
+          "title": "INSIDE A $7M Brentwood Tennessee Luxury Home",
+          "dist": 0.94,
+          "pct": 96.4,
+          "top2": [
+            [
+              "victorian",
+              0.06
+            ],
+            [
+              "tudor",
+              0.021
+            ]
+          ]
+        },
+        "A5JKp6xWAKk": {
+          "title": "TOUR A STUNNING $5M Brentwood TN Luxury Home",
+          "dist": 0.7636,
+          "pct": 77.1,
+          "top2": [
+            [
+              "modernist",
+              0.236
+            ],
+            [
+              "victorian",
+              0.063
+            ]
+          ]
+        },
+        "WY-0nBYjaKs": {
+          "title": "TOUR A $3.8M Brentwood Tennessee Luxury Modern Home",
+          "dist": 0.87,
+          "pct": 91.5,
+          "top2": [
+            [
+              "greek_revival",
+              0.13
+            ],
+            [
+              "victorian",
+              -0.097
+            ]
+          ]
+        }
+      }
+    },
+    "dinov2_small": {
+      "label": "DINOv2-Small",
+      "params_m": 22.0,
+      "family": "dinov2",
+      "sil6": 0.06,
+      "sil7": 0.026,
+      "sil_nash": -0.058,
+      "sil_src": 0.018,
+      "sil_src_raw": 0.09,
+      "pca_var_exp": 0.184,
+      "us_div_auc": 0.782,
+      "us_mil_auc": 0.787,
+      "nash_auc": 0.734,
+      "re_only_nash_auc": 0.797,
+      "re_only_nash_raw_auc": 0.501,
+      "wm_only_usdiv_auc": 0.754,
+      "wm_only_usmil_auc": 0.742,
+      "mean_dist_pure": 0.5848,
+      "mean_dist_us": 0.7421,
+      "mean_dist_mil": 0.7563,
+      "mean_dist_nash": 0.7137,
+      "pp_r_beau": -0.05,
+      "pp_r_beau_raw": -0.145,
+      "pp_r_beau_re": -0.019,
+      "pp_r_beau_wm": -0.046,
+      "pp_r_wlth": -0.081,
+      "pp_r_bw": 0.044,
+      "pp_r_dep": 0.049,
+      "featured": {
+        "849 Bluff Drive (Front)": {
+          "dist": 0.6388,
+          "pct": 51.1,
+          "nearest": "tudor",
+          "top_sim": 0.361,
+          "nn3": [
+            "tudor",
+            "nashville",
+            "nashville"
+          ]
+        },
+        "849 Bluff Drive (Front 3/4)": {
+          "dist": 0.6661,
+          "pct": 56.8,
+          "nearest": "tudor",
+          "top_sim": 0.334,
+          "nn3": [
+            "tudor",
+            "colonial",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Porch & Dormers)": {
+          "dist": 0.4948,
+          "pct": 24.8,
+          "nearest": "tudor",
+          "top_sim": 0.505,
+          "nn3": [
+            "tudor",
+            "tudor",
+            "nashville"
+          ]
+        },
+        "849 Bluff Drive (Rear Elevation)": {
+          "dist": 0.8184,
+          "pct": 86.7,
+          "nearest": "tudor",
+          "top_sim": 0.182,
+          "nn3": [
+            "colonial",
+            "nashville",
+            "nashville"
+          ]
+        },
+        "u-icSclpo1o": {
+          "title": "INSIDE A $7M Brentwood Tennessee Luxury Home",
+          "dist": 0.7681,
+          "pct": 77.6,
+          "top2": [
+            [
+              "tudor",
+              0.232
+            ],
+            [
+              "modernist",
+              0.065
+            ]
+          ]
+        },
+        "A5JKp6xWAKk": {
+          "title": "TOUR A STUNNING $5M Brentwood TN Luxury Home",
+          "dist": 0.9072,
+          "pct": 97.7,
+          "top2": [
+            [
+              "tudor",
+              0.093
+            ],
+            [
+              "modernist",
+              0.038
+            ]
+          ]
+        },
+        "WY-0nBYjaKs": {
+          "title": "TOUR A $3.8M Brentwood Tennessee Luxury Modern Home",
+          "dist": 0.6374,
+          "pct": 50.8,
+          "top2": [
+            [
+              "modernist",
+              0.363
+            ],
+            [
+              "ranch",
+              0.108
+            ]
+          ]
+        }
+      }
+    },
+    "dinov2_base": {
+      "label": "DINOv2-Base",
+      "params_m": 86.0,
+      "family": "dinov2",
+      "sil6": 0.064,
+      "sil7": 0.032,
+      "sil_nash": -0.04,
+      "sil_src": 0.023,
+      "sil_src_raw": 0.108,
+      "pca_var_exp": 0.19,
+      "us_div_auc": 0.741,
+      "us_mil_auc": 0.838,
+      "nash_auc": 0.756,
+      "re_only_nash_auc": 0.807,
+      "re_only_nash_raw_auc": 0.406,
+      "wm_only_usdiv_auc": 0.722,
+      "wm_only_usmil_auc": 0.806,
+      "mean_dist_pure": 0.5682,
+      "mean_dist_us": 0.6982,
+      "mean_dist_mil": 0.7857,
+      "mean_dist_nash": 0.7131,
+      "pp_r_beau": -0.124,
+      "pp_r_beau_raw": -0.214,
+      "pp_r_beau_re": -0.111,
+      "pp_r_beau_wm": -0.113,
+      "pp_r_wlth": -0.163,
+      "pp_r_bw": 0.049,
+      "pp_r_dep": 0.07,
+      "featured": {
+        "849 Bluff Drive (Front)": {
+          "dist": 0.6919,
+          "pct": 61.8,
+          "nearest": "tudor",
+          "top_sim": 0.308,
+          "nn3": [
+            "tudor",
+            "nashville",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Front 3/4)": {
+          "dist": 0.6498,
+          "pct": 55.1,
+          "nearest": "tudor",
+          "top_sim": 0.35,
+          "nn3": [
+            "tudor",
+            "tudor",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Porch & Dormers)": {
+          "dist": 0.5133,
+          "pct": 30.1,
+          "nearest": "tudor",
+          "top_sim": 0.487,
+          "nn3": [
+            "tudor",
+            "tudor",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Rear Elevation)": {
+          "dist": 0.8407,
+          "pct": 91.9,
+          "nearest": "colonial",
+          "top_sim": 0.159,
+          "nn3": [
+            "colonial",
+            "nashville",
+            "colonial"
+          ]
+        },
+        "u-icSclpo1o": {
+          "title": "INSIDE A $7M Brentwood Tennessee Luxury Home",
+          "dist": 0.904,
+          "pct": 97.0,
+          "top2": [
+            [
+              "tudor",
+              0.096
+            ],
+            [
+              "modernist",
+              0.02
+            ]
+          ]
+        },
+        "A5JKp6xWAKk": {
+          "title": "TOUR A STUNNING $5M Brentwood TN Luxury Home",
+          "dist": 0.8272,
+          "pct": 89.3,
+          "top2": [
+            [
+              "modernist",
+              0.173
+            ],
+            [
+              "tudor",
+              0.006
+            ]
+          ]
+        },
+        "WY-0nBYjaKs": {
+          "title": "TOUR A $3.8M Brentwood Tennessee Luxury Modern Home",
+          "dist": 0.5236,
+          "pct": 32.5,
+          "top2": [
+            [
+              "modernist",
+              0.476
+            ],
+            [
+              "ranch",
+              0.029
+            ]
+          ]
+        }
+      }
+    },
+    "dinov2_large": {
+      "label": "DINOv2-Large",
+      "params_m": 304.0,
+      "family": "dinov2",
+      "sil6": 0.073,
+      "sil7": 0.038,
+      "sil_nash": -0.036,
+      "sil_src": 0.022,
+      "sil_src_raw": 0.107,
+      "pca_var_exp": 0.196,
+      "us_div_auc": 0.778,
+      "us_mil_auc": 0.873,
+      "nash_auc": 0.745,
+      "re_only_nash_auc": 0.785,
+      "re_only_nash_raw_auc": 0.416,
+      "wm_only_usdiv_auc": 0.77,
+      "wm_only_usmil_auc": 0.86,
+      "mean_dist_pure": 0.5601,
+      "mean_dist_us": 0.7164,
+      "mean_dist_mil": 0.8044,
+      "mean_dist_nash": 0.6979,
+      "pp_r_beau": -0.134,
+      "pp_r_beau_raw": -0.22,
+      "pp_r_beau_re": -0.107,
+      "pp_r_beau_wm": -0.12,
+      "pp_r_wlth": -0.163,
+      "pp_r_bw": 0.041,
+      "pp_r_dep": 0.09,
+      "featured": {
+        "849 Bluff Drive (Front)": {
+          "dist": 0.681,
+          "pct": 63.2,
+          "nearest": "tudor",
+          "top_sim": 0.319,
+          "nn3": [
+            "tudor",
+            "tudor",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Front 3/4)": {
+          "dist": 0.6009,
+          "pct": 48.5,
+          "nearest": "tudor",
+          "top_sim": 0.399,
+          "nn3": [
+            "tudor",
+            "tudor",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Porch & Dormers)": {
+          "dist": 0.5075,
+          "pct": 28.6,
+          "nearest": "tudor",
+          "top_sim": 0.492,
+          "nn3": [
+            "tudor",
+            "tudor",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Rear Elevation)": {
+          "dist": 0.8243,
+          "pct": 89.8,
+          "nearest": "tudor",
+          "top_sim": 0.176,
+          "nn3": [
+            "colonial",
+            "nashville",
+            "victorian"
+          ]
+        },
+        "u-icSclpo1o": {
+          "title": "INSIDE A $7M Brentwood Tennessee Luxury Home",
+          "dist": 0.8332,
+          "pct": 91.2,
+          "top2": [
+            [
+              "tudor",
+              0.167
+            ],
+            [
+              "modernist",
+              0.122
+            ]
+          ]
+        },
+        "A5JKp6xWAKk": {
+          "title": "TOUR A STUNNING $5M Brentwood TN Luxury Home",
+          "dist": 0.8983,
+          "pct": 97.6,
+          "top2": [
+            [
+              "modernist",
+              0.102
+            ],
+            [
+              "tudor",
+              -0.043
+            ]
+          ]
+        },
+        "WY-0nBYjaKs": {
+          "title": "TOUR A $3.8M Brentwood Tennessee Luxury Modern Home",
+          "dist": 0.5039,
+          "pct": 27.4,
+          "top2": [
+            [
+              "modernist",
+              0.496
+            ],
+            [
+              "ranch",
+              0.118
+            ]
+          ]
+        }
+      }
+    },
+    "dinov2_giant": {
+      "label": "DINOv2-Giant",
+      "params_m": 1100.0,
+      "family": "dinov2",
+      "sil6": 0.074,
+      "sil7": 0.038,
+      "sil_nash": -0.048,
+      "sil_src": 0.024,
+      "sil_src_raw": 0.112,
+      "pca_var_exp": 0.226,
+      "us_div_auc": 0.782,
+      "us_mil_auc": 0.899,
+      "nash_auc": 0.78,
+      "re_only_nash_auc": 0.801,
+      "re_only_nash_raw_auc": 0.463,
+      "wm_only_usdiv_auc": 0.788,
+      "wm_only_usmil_auc": 0.89,
+      "mean_dist_pure": 0.5313,
+      "mean_dist_us": 0.6956,
+      "mean_dist_mil": 0.8096,
+      "mean_dist_nash": 0.6933,
+      "pp_r_beau": -0.151,
+      "pp_r_beau_raw": -0.221,
+      "pp_r_beau_re": -0.13,
+      "pp_r_beau_wm": -0.123,
+      "pp_r_wlth": -0.181,
+      "pp_r_bw": 0.04,
+      "pp_r_dep": 0.093,
+      "featured": {
+        "849 Bluff Drive (Front)": {
+          "dist": 0.6126,
+          "pct": 54.1,
+          "nearest": "tudor",
+          "top_sim": 0.387,
+          "nn3": [
+            "tudor",
+            "tudor",
+            "nashville"
+          ]
+        },
+        "849 Bluff Drive (Front 3/4)": {
+          "dist": 0.5622,
+          "pct": 47.2,
+          "nearest": "tudor",
+          "top_sim": 0.438,
+          "nn3": [
+            "tudor",
+            "tudor",
+            "nashville"
+          ]
+        },
+        "849 Bluff Drive (Porch & Dormers)": {
+          "dist": 0.4614,
+          "pct": 27.1,
+          "nearest": "tudor",
+          "top_sim": 0.539,
+          "nn3": [
+            "tudor",
+            "tudor",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Rear Elevation)": {
+          "dist": 0.8761,
+          "pct": 94.7,
+          "nearest": "tudor",
+          "top_sim": 0.124,
+          "nn3": [
+            "colonial",
+            "nashville",
+            "nashville"
+          ]
+        },
+        "u-icSclpo1o": {
+          "title": "INSIDE A $7M Brentwood Tennessee Luxury Home",
+          "dist": 0.8467,
+          "pct": 92.5,
+          "top2": [
+            [
+              "tudor",
+              0.153
+            ],
+            [
+              "modernist",
+              0.088
+            ]
+          ]
+        },
+        "A5JKp6xWAKk": {
+          "title": "TOUR A STUNNING $5M Brentwood TN Luxury Home",
+          "dist": 0.782,
+          "pct": 84.6,
+          "top2": [
+            [
+              "modernist",
+              0.218
+            ],
+            [
+              "greek_revival",
+              -0.069
+            ]
+          ]
+        },
+        "WY-0nBYjaKs": {
+          "title": "TOUR A $3.8M Brentwood Tennessee Luxury Modern Home",
+          "dist": 0.4273,
+          "pct": 20.1,
+          "top2": [
+            [
+              "modernist",
+              0.573
+            ],
+            [
+              "ranch",
+              0.151
+            ]
+          ]
+        }
+      }
+    },
+    "aimv2_3b": {
+      "label": "AIMv2-3B",
+      "params_m": 3000.0,
+      "family": "aimv2",
+      "sil6": 0.054,
+      "sil7": 0.062,
+      "sil_nash": 0.107,
+      "sil_src": 0.036,
+      "sil_src_raw": 0.167,
+      "pca_var_exp": 0.165,
+      "us_div_auc": 0.763,
+      "us_mil_auc": 0.982,
+      "nash_auc": 0.89,
+      "re_only_nash_auc": 0.941,
+      "re_only_nash_raw_auc": 0.748,
+      "wm_only_usdiv_auc": 0.759,
+      "wm_only_usmil_auc": 0.959,
+      "mean_dist_pure": 0.5989,
+      "mean_dist_us": 0.7433,
+      "mean_dist_mil": 0.9481,
+      "mean_dist_nash": 0.8571,
+      "pp_r_beau": -0.161,
+      "pp_r_beau_raw": -0.355,
+      "pp_r_beau_re": -0.263,
+      "pp_r_beau_wm": -0.061,
+      "pp_r_wlth": -0.148,
+      "pp_r_bw": 0.005,
+      "pp_r_dep": 0.089,
+      "featured": {
+        "849 Bluff Drive (Front)": {
+          "dist": 0.6833,
+          "pct": 52.6,
+          "nearest": "tudor",
+          "top_sim": 0.317,
+          "nn3": [
+            "colonial",
+            "tudor",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Front 3/4)": {
+          "dist": 0.661,
+          "pct": 48.1,
+          "nearest": "tudor",
+          "top_sim": 0.339,
+          "nn3": [
+            "colonial",
+            "tudor",
+            "colonial"
+          ]
+        },
+        "849 Bluff Drive (Porch & Dormers)": {
+          "dist": 0.5505,
+          "pct": 27.6,
+          "nearest": "tudor",
+          "top_sim": 0.45,
+          "nn3": [
+            "nashville",
+            "colonial",
+            "nashville"
+          ]
+        },
+        "849 Bluff Drive (Rear Elevation)": {
+          "dist": 0.7444,
+          "pct": 63.7,
+          "nearest": "tudor",
+          "top_sim": 0.256,
+          "nn3": [
+            "tudor",
+            "colonial",
+            "colonial"
+          ]
+        },
+        "u-icSclpo1o": {
+          "title": "INSIDE A $7M Brentwood Tennessee Luxury Home",
+          "dist": 0.9971,
+          "pct": 96.2,
+          "top2": [
+            [
+              "modernist",
+              0.003
+            ],
+            [
+              "tudor",
+              -0.008
+            ]
+          ]
+        },
+        "A5JKp6xWAKk": {
+          "title": "TOUR A STUNNING $5M Brentwood TN Luxury Home",
+          "dist": 0.9681,
+          "pct": 92.1,
+          "top2": [
+            [
+              "tudor",
+              0.032
+            ],
+            [
+              "colonial",
+              -0.079
+            ]
+          ]
+        },
+        "WY-0nBYjaKs": {
+          "title": "TOUR A $3.8M Brentwood Tennessee Luxury Modern Home",
+          "dist": 0.6992,
+          "pct": 56.4,
+          "top2": [
+            [
+              "modernist",
+              0.301
+            ],
+            [
+              "ranch",
+              0.116
+            ]
+          ]
+        }
+      }
+    },
+    "dinov3_7b": {
+      "label": "DINOv3-7B",
+      "params_m": 6700.0,
+      "family": "dinov3",
+      "sil6": 0.068,
+      "sil7": 0.07,
+      "sil_nash": 0.092,
+      "sil_src": 0.029,
+      "sil_src_raw": 0.135,
+      "pca_var_exp": 0.175,
+      "us_div_auc": 0.75,
+      "us_mil_auc": 0.948,
+      "nash_auc": 0.882,
+      "re_only_nash_auc": 0.925,
+      "re_only_nash_raw_auc": 0.686,
+      "wm_only_usdiv_auc": 0.741,
+      "wm_only_usmil_auc": 0.926,
+      "mean_dist_pure": 0.5787,
+      "mean_dist_us": 0.7155,
+      "mean_dist_mil": 0.8648,
+      "mean_dist_nash": 0.8188,
+      "pp_r_beau": -0.157,
+      "pp_r_beau_raw": -0.25,
+      "pp_r_beau_re": -0.204,
+      "pp_r_beau_wm": -0.082,
+      "pp_r_wlth": -0.188,
+      "pp_r_bw": 0.037,
+      "pp_r_dep": 0.126,
+      "featured": {
+        "849 Bluff Drive (Front)": {
+          "dist": 0.6182,
+          "pct": 42.9,
+          "nearest": "tudor",
+          "top_sim": 0.382,
+          "nn3": [
+            "tudor",
+            "tudor",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Front 3/4)": {
+          "dist": 0.7007,
+          "pct": 59.6,
+          "nearest": "tudor",
+          "top_sim": 0.299,
+          "nn3": [
+            "tudor",
+            "nashville",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Porch & Dormers)": {
+          "dist": 0.6328,
+          "pct": 45.5,
+          "nearest": "tudor",
+          "top_sim": 0.367,
+          "nn3": [
+            "nashville",
+            "tudor",
+            "tudor"
+          ]
+        },
+        "849 Bluff Drive (Rear Elevation)": {
+          "dist": 0.8436,
+          "pct": 82.1,
+          "nearest": "tudor",
+          "top_sim": 0.156,
+          "nn3": [
+            "nashville",
+            "tudor",
+            "nashville"
+          ]
+        },
+        "u-icSclpo1o": {
+          "title": "INSIDE A $7M Brentwood Tennessee Luxury Home",
+          "dist": 0.9411,
+          "pct": 94.7,
+          "top2": [
+            [
+              "modernist",
+              0.059
+            ],
+            [
+              "ranch",
+              0.028
+            ]
+          ]
+        },
+        "A5JKp6xWAKk": {
+          "title": "TOUR A STUNNING $5M Brentwood TN Luxury Home",
+          "dist": 0.8802,
+          "pct": 86.8,
+          "top2": [
+            [
+              "modernist",
+              0.12
+            ],
+            [
+              "ranch",
+              -0.037
+            ]
+          ]
+        },
+        "WY-0nBYjaKs": {
+          "title": "TOUR A $3.8M Brentwood Tennessee Luxury Modern Home",
+          "dist": 0.5889,
+          "pct": 38.9,
+          "top2": [
+            [
+              "modernist",
+              0.411
+            ],
+            [
+              "ranch",
+              0.199
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "elapsed_s": 105.9
+}

@@ -1,0 +1,244 @@
+{
+  "n_pure": 180,
+  "n_mcm_diverse": 15,
+  "n_mcm_millennium": 28,
+  "class_counts": {
+    "colonial": 45,
+    "tudor": 45,
+    "victorian": 45,
+    "greek_revival": 45,
+    "mcm_diverse": 15,
+    "mcm_millennium": 28
+  },
+  "distinct_creators": {
+    "mcm_diverse": 11,
+    "greek_revival": 36,
+    "mcm_millennium": 1,
+    "tudor": 34,
+    "victorian": 38,
+    "colonial": 38
+  },
+  "lowlevel_confound_div_auc": 0.889,
+  "models": {
+    "naive_vit": {
+      "params_m": 0.0,
+      "n_mlp_neurons": 9216,
+      "style_4_silhouette": -0.07,
+      "style_4_cv_acc": 0.233,
+      "mcm_diverse": {
+        "outlier_auc": 0.669,
+        "outlier_d": 0.561,
+        "outlier_resid_auc": 0.594,
+        "outlier_resid_d": 0.273,
+        "margin_pure_gt_mcm_auc": 0.55
+      },
+      "mcm_millennium": {
+        "outlier_auc": 0.493,
+        "outlier_d": -0.154,
+        "outlier_resid_auc": 0.374,
+        "outlier_resid_d": -0.467,
+        "margin_pure_gt_mcm_auc": 0.586
+      },
+      "ava_beauty_pure_gt_div_auc": 0.621,
+      "ava_beauty_pure_gt_div_resid_auc": 0.529,
+      "ava_beauty_pure_gt_mil_auc": 0.493,
+      "ava_k16_pure_gt_div_auc": 0.666,
+      "vis_coh_pure_gt_div_auc": 0.351,
+      "vis_coh_pure_gt_mil_auc": 0.582,
+      "grain_pure_gt_div_auc": 0.392
+    },
+    "dinov2_small": {
+      "params_m": 22.0,
+      "n_mlp_neurons": 4608,
+      "style_4_silhouette": 0.056,
+      "style_4_cv_acc": 0.739,
+      "mcm_diverse": {
+        "outlier_auc": 0.858,
+        "outlier_d": 1.54,
+        "outlier_resid_auc": 0.75,
+        "outlier_resid_d": 0.942,
+        "margin_pure_gt_mcm_auc": 0.755
+      },
+      "mcm_millennium": {
+        "outlier_auc": 0.504,
+        "outlier_d": -0.125,
+        "outlier_resid_auc": 0.502,
+        "outlier_resid_d": -0.093,
+        "margin_pure_gt_mcm_auc": 0.803
+      },
+      "ava_beauty_pure_gt_div_auc": 0.736,
+      "ava_beauty_pure_gt_div_resid_auc": 0.674,
+      "ava_beauty_pure_gt_mil_auc": 0.512,
+      "ava_k16_pure_gt_div_auc": 0.513,
+      "vis_coh_pure_gt_div_auc": 0.544,
+      "vis_coh_pure_gt_mil_auc": 0.248,
+      "grain_pure_gt_div_auc": 0.687
+    },
+    "dinov2_base": {
+      "params_m": 86.0,
+      "n_mlp_neurons": 9216,
+      "style_4_silhouette": 0.067,
+      "style_4_cv_acc": 0.733,
+      "mcm_diverse": {
+        "outlier_auc": 0.86,
+        "outlier_d": 1.462,
+        "outlier_resid_auc": 0.726,
+        "outlier_resid_d": 0.872,
+        "margin_pure_gt_mcm_auc": 0.557
+      },
+      "mcm_millennium": {
+        "outlier_auc": 0.615,
+        "outlier_d": 0.307,
+        "outlier_resid_auc": 0.561,
+        "outlier_resid_d": 0.134,
+        "margin_pure_gt_mcm_auc": 0.714
+      },
+      "ava_beauty_pure_gt_div_auc": 0.642,
+      "ava_beauty_pure_gt_div_resid_auc": 0.64,
+      "ava_beauty_pure_gt_mil_auc": 0.394,
+      "ava_k16_pure_gt_div_auc": 0.621,
+      "vis_coh_pure_gt_div_auc": 0.529,
+      "vis_coh_pure_gt_mil_auc": 0.603,
+      "grain_pure_gt_div_auc": 0.733
+    },
+    "dinov2_large": {
+      "params_m": 304.0,
+      "n_mlp_neurons": 12288,
+      "style_4_silhouette": 0.088,
+      "style_4_cv_acc": 0.767,
+      "mcm_diverse": {
+        "outlier_auc": 0.91,
+        "outlier_d": 1.688,
+        "outlier_resid_auc": 0.753,
+        "outlier_resid_d": 0.996,
+        "margin_pure_gt_mcm_auc": 0.514
+      },
+      "mcm_millennium": {
+        "outlier_auc": 0.785,
+        "outlier_d": 1.005,
+        "outlier_resid_auc": 0.67,
+        "outlier_resid_d": 0.599,
+        "margin_pure_gt_mcm_auc": 0.702
+      },
+      "ava_beauty_pure_gt_div_auc": 0.748,
+      "ava_beauty_pure_gt_div_resid_auc": 0.754,
+      "ava_beauty_pure_gt_mil_auc": 0.426,
+      "ava_k16_pure_gt_div_auc": 0.664,
+      "vis_coh_pure_gt_div_auc": 0.436,
+      "vis_coh_pure_gt_mil_auc": 0.709,
+      "grain_pure_gt_div_auc": 0.729
+    },
+    "dinov2_giant": {
+      "params_m": 1100.0,
+      "n_mlp_neurons": 12288,
+      "style_4_silhouette": 0.093,
+      "style_4_cv_acc": 0.728,
+      "mcm_diverse": {
+        "outlier_auc": 0.906,
+        "outlier_d": 1.679,
+        "outlier_resid_auc": 0.757,
+        "outlier_resid_d": 0.995,
+        "margin_pure_gt_mcm_auc": 0.508
+      },
+      "mcm_millennium": {
+        "outlier_auc": 0.791,
+        "outlier_d": 0.994,
+        "outlier_resid_auc": 0.674,
+        "outlier_resid_d": 0.582,
+        "margin_pure_gt_mcm_auc": 0.726
+      },
+      "ava_beauty_pure_gt_div_auc": 0.188,
+      "ava_beauty_pure_gt_div_resid_auc": 0.249,
+      "ava_beauty_pure_gt_mil_auc": 0.34,
+      "ava_k16_pure_gt_div_auc": 0.502,
+      "vis_coh_pure_gt_div_auc": 0.378,
+      "vis_coh_pure_gt_mil_auc": 0.696,
+      "grain_pure_gt_div_auc": 0.549
+    }
+  },
+  "giant_breakdown": {
+    "per_style": {
+      "colonial": {
+        "mean_dist": 0.144,
+        "div_mcm_vs_style_auc": 0.877,
+        "ava_beauty_vs_div_mcm_auc": 0.206
+      },
+      "tudor": {
+        "mean_dist": 0.1431,
+        "div_mcm_vs_style_auc": 0.895,
+        "ava_beauty_vs_div_mcm_auc": 0.296
+      },
+      "victorian": {
+        "mean_dist": 0.1212,
+        "div_mcm_vs_style_auc": 0.932,
+        "ava_beauty_vs_div_mcm_auc": 0.15
+      },
+      "greek_revival": {
+        "mean_dist": 0.1461,
+        "div_mcm_vs_style_auc": 0.902,
+        "ava_beauty_vs_div_mcm_auc": 0.101
+      }
+    },
+    "div_mcm_mean_dist": 0.2413,
+    "top5_outlier_div_mcms": [
+      {
+        "title": "Pavlovsky Posad Pervogo Maya 35 01.JPG",
+        "dist": 0.3956,
+        "url": "https://commons.wikimedia.org/wiki/File:Pavlovsky_Posad_Pervogo_Maya_35_01.JPG"
+      },
+      {
+        "title": "McMansion house on Buchanan Avenue, North Balwyn.jpg",
+        "dist": 0.3398,
+        "url": "https://commons.wikimedia.org/wiki/File:McMansion_house_on_Buchanan_Avenue,_North_Balwyn.jpg"
+      },
+      {
+        "title": "Modern McMansion, North Balwyn.jpg",
+        "dist": 0.3301,
+        "url": "https://commons.wikimedia.org/wiki/File:Modern_McMansion,_North_Balwyn.jpg"
+      },
+      {
+        "title": "Mansion near Druvciems - panoramio (1).jpg",
+        "dist": 0.3179,
+        "url": "https://commons.wikimedia.org/wiki/File:Mansion_near_Druvciems_-_panoramio_(1).jpg"
+      },
+      {
+        "title": "Coxfront.jpg",
+        "dist": 0.2492,
+        "url": "https://commons.wikimedia.org/wiki/File:Coxfront.jpg"
+      }
+    ],
+    "top5_coherent_pure": [
+      {
+        "cls": "victorian",
+        "title": "MillRaceVillage2NorthvilleMichigan.jpg",
+        "dist": 0.0571,
+        "url": "https://commons.wikimedia.org/wiki/File:MillRaceVillage2NorthvilleMichigan.jpg"
+      },
+      {
+        "cls": "victorian",
+        "title": "5327 Main Street.JPG",
+        "dist": 0.0573,
+        "url": "https://commons.wikimedia.org/wiki/File:5327_Main_Street.JPG"
+      },
+      {
+        "cls": "victorian",
+        "title": "312BellevueCapeG.jpg",
+        "dist": 0.0587,
+        "url": "https://commons.wikimedia.org/wiki/File:312BellevueCapeG.jpg"
+      },
+      {
+        "cls": "victorian",
+        "title": "1123 S Hull Street Montgomery July 2009.jpg",
+        "dist": 0.0595,
+        "url": "https://commons.wikimedia.org/wiki/File:1123_S_Hull_Street_Montgomery_July_2009.jpg"
+      },
+      {
+        "cls": "victorian",
+        "title": "803 Saint Lawrence St.JPG",
+        "dist": 0.0604,
+        "url": "https://commons.wikimedia.org/wiki/File:803_Saint_Lawrence_St.JPG"
+      }
+    ]
+  },
+  "elapsed_s": 233.3
+}

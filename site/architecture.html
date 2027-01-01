@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roofline Overfit: 532 Real US Houses Across 0M to 6.7B Vision Scale | Instincts Over One Map</title>
+  <meta name="description" content="Interactive companion to Roofline Overfit: 532 real US houses across 7 vision models (0M to 6.7B DINOv3), UMAP, t-SNE, Grammar Ring, PCA, and 2D Taste vs. Model Coherence plots.">
+  <script defer data-domain="instinct.lucent.tools" src="https://plausible.io/js/script.js"></script>
+  <style>
+:root {
+	color-scheme: light dark;
+	--body-bg: light-dark(rgb(243, 246, 248), rgb(0, 0, 0));
+	--blocks: light-dark(rgb(255, 255, 255), #191919);
+	--ink: light-dark(#000, #dedede);
+	--muted: light-dark(#59636e, #9aa4b0);
+	--darkshadow: light-dark(rgba(0, 0, 0, 0.24), rgba(255, 255, 255, 0.24));
+	--lightshadow: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
+	--bordercolor: light-dark(rgba(0, 0, 0, 0.12), rgba(222, 222, 222, 0.2));
+	--hovered: light-dark(#f5f8fa, #141d26);
+	--tab-active: light-dark(rgb(2, 118, 253), #588ffe);
+	--tab-hover: rgb(45, 190, 252);
+	--tab-inactive: light-dark(#666, #999);
+	--pos: light-dark(#0a7d70, #38cfbd);
+	--neg: light-dark(#c4143e, #ff4d73);
+	--margin: 0.33rem;
+	--2margin: calc(var(--margin) * 2);
+	--shift: 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* Mild-deutan high-delta-E categorical palette */
+	--c-victorian: light-dark(#1558a8, #5ea8ff);
+	--c-colonial: light-dark(#0a7d70, #38cfbd);
+	--c-tudor: light-dark(#6342b8, #ae91ff);
+	--c-greek_revival: light-dark(#1f7e9e, #5ec4e6);
+	--c-ranch: light-dark(#a67108, #e6b647);
+	--c-modernist: light-dark(#546270, #98a6b5);
+	--c-mcm_us: light-dark(#c4143e, #ff4d73);
+	--c-mcm_mil: light-dark(#d45512, #ff8b47);
+	--c-nashville: light-dark(#8f248e, #e37ce2);
+	--c-bluff: light-dark(#e6a100, #ffd13b);
+	--tile: 144px;
+	--tile-n: 144;
+}
+
+* { box-sizing: border-box; }
+html { touch-action: manipulation; }
+html, body {
+	margin: 0;
+	background-color: var(--body-bg);
+	color: var(--ink);
+	font-family: system-ui, sans-serif;
+	line-height: 1.45;
+}
+a { color: var(--tab-active); text-decoration: none; }
+a:hover { text-decoration: underline; }
+dd { margin: 0; }
+input[type="radio"], input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+header,
+.Raised + label,
+.RaisedBtn,
+.Panel {
+	background-color: var(--blocks);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow);
+}
+.Raised + label:hover,
+.Raised:focus-visible + label,
+.RaisedBtn:hover,
+.RaisedBtn:focus-visible {
+	box-shadow: 0 2px 4px var(--lightshadow), 0 2px 3px var(--darkshadow);
+	color: var(--tab-hover);
+}
+.Raised:checked + label,
+.RaisedBtn[aria-pressed="true"] {
+	background-color: var(--tab-active);
+	color: var(--blocks);
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.24), inset 0 1px 2px rgba(0, 0, 0, 0.48);
+}
+input:focus-visible + label {
+	outline: 2px solid var(--tab-hover);
+	outline-offset: 1px;
+}
+
+/* Flush Ptable top bar */
+header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 0 var(--2margin);
+	padding-inline: var(--2margin);
+	font-size: 0.94rem;
+	font-weight: 500;
+	letter-spacing: -0.015em;
+	position: sticky;
+	top: 0;
+	z-index: 20;
+}
+.Brand {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	padding-block: 0.45rem;
+	margin-inline-end: 0.35rem;
+	white-space: nowrap;
+}
+.Brand a {
+	color: var(--muted);
+	font-size: 0.84rem;
+	font-weight: 400;
+}
+.Brand strong a {
+	color: var(--ink);
+	font-size: 0.94rem;
+	font-weight: 600;
+}
+nav {
+	display: flex;
+	align-items: stretch;
+	margin-inline: auto;
+}
+nav label {
+	display: flex;
+	align-items: center;
+	padding: 0 0.68rem;
+	color: var(--tab-inactive);
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+}
+nav label:hover,
+nav input:focus-visible + label {
+	color: var(--tab-hover);
+	background-color: var(--body-bg);
+}
+nav input:checked + label {
+	color: var(--tab-active);
+	background-color: var(--body-bg);
+	box-shadow: inset 0 -0.22em currentColor;
+}
+
+.BarRight {
+	display: flex;
+	align-items: center;
+	padding-block: calc(1.1 * var(--margin));
+	gap: 0;
+}
+.BarLabel {
+	font-size: 0.72rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted);
+	margin-inline-end: var(--margin);
+}
+.Raised + label,
+.RaisedBtn {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.26rem 0.52rem;
+	font: inherit;
+	font-size: 0.8rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--tab-inactive);
+	background-color: var(--body-bg);
+	border: 0;
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+}
+.Start + label, .RaisedBtn.Start {
+	margin-inline-start: var(--margin);
+	border-start-start-radius: var(--margin);
+	border-end-start-radius: var(--margin);
+}
+.End + label, .RaisedBtn.End {
+	margin-inline-end: var(--margin);
+	border-start-end-radius: var(--margin);
+	border-end-end-radius: var(--margin);
+}
+.RaisedBtn.Start.End { margin-inline: var(--2margin) 0; }
+
+/* Main two-pane workspace */
+main {
+	display: grid;
+	grid-template-columns: 284px minmax(0, 1fr);
+	gap: var(--2margin);
+	padding: var(--2margin);
+	max-width: 1520px;
+	margin: 0 auto;
+	align-items: start;
+}
+
+/* Left CloseUp & Properties Aside */
+aside {
+	display: flex;
+	flex-direction: column;
+	gap: var(--2margin);
+	position: sticky;
+	top: 3.05rem;
+}
+figure.CloseUp {
+	margin: 0;
+	background-color: var(--blocks);
+	border: var(--margin) solid rgb(from var(--ink) r g b / 0.08);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow), inset 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.24);
+	padding: var(--2margin);
+}
+.CloseUpHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.4rem;
+	min-block-size: 1.4rem;
+	margin-bottom: var(--margin);
+	font-size: 0.76rem;
+}
+#insp-tag {
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+#pin-btn {
+	display: none;
+	border: 1px solid var(--tab-active);
+	background: var(--body-bg);
+	color: var(--tab-active);
+	font: inherit;
+	font-size: 0.72rem;
+	padding: 0.06rem 0.38rem;
+	border-radius: 2px;
+	cursor: pointer;
+}
+#pin-btn.Pinned { display: inline-block; }
+.PhotoWell {
+	width: 100%;
+	aspect-ratio: 1;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	margin-bottom: var(--2margin);
+}
+.SpriteBox {
+	width: var(--tile);
+	height: var(--tile);
+	flex: 0 0 auto;
+	background-repeat: no-repeat;
+	transform-origin: center center;
+}
+.PhotoWell .SpriteBox { transform: scale(calc(248 / var(--tile-n))); }
+
+/* Fixed line slots keep figure.CloseUp height 100% invariant so panels below never jump */
+figcaption {
+	font-size: 0.86rem;
+	font-weight: 600;
+	line-height: 1.25;
+	block-size: 2.5em;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	word-break: break-word;
+}
+#insp-meta {
+	margin-top: 0.2rem;
+	font-size: 0.75rem;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+.MetaLine {
+	line-height: 1.4;
+	block-size: 1.4em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.PropBlock {
+	padding: 0.45rem 0.62rem;
+}
+.PropBlock h2 {
+	margin: 0 0 0.35rem;
+	font-size: 0.7rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted);
+	display: flex;
+	justify-content: space-between;
+}
+.PPGrid {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 0.25rem;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+.PPCell {
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	padding: 0.2rem 0.1rem;
+}
+.PPCell span {
+	display: block;
+	font-size: 0.64rem;
+	color: var(--muted);
+	text-transform: uppercase;
+}
+.PPCell b {
+	font-size: 0.84rem;
+	font-weight: 700;
+}
+
+.PullRow {
+	display: grid;
+	grid-template-columns: 74px 1fr 36px;
+	align-items: center;
+	gap: 0.35rem;
+	font-size: 0.76rem;
+	padding: 0.12rem 0;
+	border-bottom: 1px solid var(--bordercolor);
+}
+.PullRow:last-child { border-bottom: 0; }
+.PullTrack { height: 6px; background: var(--body-bg); }
+.PullFill { height: 100%; transition: width 0.2s ease; }
+.PullVal {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	color: var(--muted);
+	font-size: 0.73rem;
+}
+
+/* 3 Nearest Neighbors visual photo strip */
+.NNStrip {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.32rem;
+}
+.NNCard {
+	border: 1px solid var(--bordercolor);
+	background: var(--body-bg);
+	padding: 0.18rem;
+	text-align: left;
+	font: inherit;
+	color: var(--ink);
+	cursor: pointer;
+}
+.NNCard:hover { border-color: var(--tab-active); background: var(--hovered); }
+.NNThumb {
+	width: 100%;
+	aspect-ratio: 1;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--blocks);
+	margin-bottom: 0.18rem;
+}
+.NNThumb .SpriteBox { transform: scale(calc(76 / var(--tile-n))); }
+.NNLbl {
+	font-size: 0.66rem;
+	font-weight: 600;
+	line-height: 1.15;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+#spark-svg { width: 100%; height: auto; display: block; }
+
+/* Right Stage Column */
+.StageCol {
+	display: flex;
+	flex-direction: column;
+	gap: var(--2margin);
+	min-width: 0;
+}
+
+/* Dense inline readout + overlay + preset bar (single invariant row so map never shifts vertically) */
+.ReadoutStrip {
+	display: flex;
+	align-items: center;
+	padding: 0.4rem 0.68rem;
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.ReadoutStats {
+	display: grid;
+	grid-template-columns: 11.4rem repeat(6, auto);
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.6rem;
+	width: 100%;
+	white-space: nowrap;
+}
+.ReadoutStats span { color: var(--muted); }
+.ReadoutStats b { color: var(--ink); font-weight: 600; }
+
+.ToolbarRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem 0.7rem;
+	padding: 0.36rem 0.68rem;
+	min-block-size: 2.35rem;
+}
+.ToolGroup {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 0;
+}
+#taste-controls { display: none; }
+body:has(#pr-taste:checked) #map-controls { display: none; }
+body:has(#pr-taste:checked) #taste-controls { display: flex; }
+.YToggle { margin-inline-start: 0.55rem; }
+.PresetBar { display: flex; align-items: center; flex-wrap: nowrap; }
+.PresetBar .RaisedBtn { font-size: 0.75rem; padding: 0.2rem 0.46rem; }
+
+/* Plot well */
+.PlotPanel { padding: var(--2margin); }
+svg#arch-svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	user-select: none;
+}
+
+.house-pt { cursor: pointer; opacity: 0.92; }
+#arch-svg.Ready .house-pt { transition: transform var(--shift), opacity 0.16s ease; }
+.island-hull { pointer-events: none; transition: opacity 0.2s ease; }
+.tether-line, .drift-trail { pointer-events: none; }
+.MapLbl {
+	paint-order: stroke;
+	stroke: var(--body-bg);
+	stroke-width: 4.5px;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+.LandmarkTag { cursor: pointer; }
+.LandmarkTag rect {
+	fill: var(--blocks);
+	fill-opacity: 0.92;
+	stroke-width: 1.1;
+}
+.LandmarkTag:hover rect { stroke-width: 2; }
+.LandmarkTag text {
+	font-size: 9.5px;
+	font-weight: 700;
+	pointer-events: none;
+}
+
+#arch-svg.FocusMcM .house-pt:not([data-mcm]) { opacity: 0.36; }
+#arch-svg.FocusMcM .island-hull { opacity: 0.65; }
+#arch-svg[data-spot] .house-pt { opacity: 0.16; }
+#arch-svg[data-spot] .island-hull { opacity: 0.22; }
+#arch-svg[data-spot="victorian"] :is(.house-pt, .island-hull)[data-cls="victorian"],
+#arch-svg[data-spot="colonial"] :is(.house-pt, .island-hull)[data-cls="colonial"],
+#arch-svg[data-spot="greek_revival"] :is(.house-pt, .island-hull)[data-cls="greek_revival"],
+#arch-svg[data-spot="tudor"] :is(.house-pt, .island-hull)[data-cls="tudor"],
+#arch-svg[data-spot="ranch"] :is(.house-pt, .island-hull)[data-cls="ranch"],
+#arch-svg[data-spot="modernist"] :is(.house-pt, .island-hull)[data-cls="modernist"],
+#arch-svg[data-spot="mcm_us"] .house-pt[data-cls="mcm_us"],
+#arch-svg[data-spot="mcm_mil"] .house-pt[data-cls="mcm_mil"],
+#arch-svg[data-spot="nashville"] .house-pt[data-cls="nashville"],
+#arch-svg[data-spot="bluff"] .house-pt[data-cls="bluff"] { opacity: 1; }
+#arch-svg:has(.house-pt.Active) .house-pt:not(.Active):not([data-hover]) { opacity: 0.32; }
+#arch-svg:has(.house-pt[data-hover]) .house-pt:not([data-hover]):not(.Active) { opacity: 0.38; }
+#arch-svg.FocusMcM:has(.house-pt[data-hover]) .house-pt:not([data-mcm]):not([data-hover]):not(.Active) { opacity: 0.2; }
+.house-pt[data-hover], .house-pt.Active { opacity: 1 !important; }
+.house-pt[data-hover] > :first-child, .house-pt.Active > :first-child {
+	stroke: var(--ink);
+	stroke-width: 2.3;
+}
+
+.StageCol:has(input[value="victorian"]:not(:checked)) :is(.house-pt, .island-hull)[data-cls="victorian"],
+.StageCol:has(input[value="colonial"]:not(:checked)) :is(.house-pt, .island-hull)[data-cls="colonial"],
+.StageCol:has(input[value="greek_revival"]:not(:checked)) :is(.house-pt, .island-hull)[data-cls="greek_revival"],
+.StageCol:has(input[value="tudor"]:not(:checked)) :is(.house-pt, .island-hull)[data-cls="tudor"],
+.StageCol:has(input[value="ranch"]:not(:checked)) :is(.house-pt, .island-hull)[data-cls="ranch"],
+.StageCol:has(input[value="modernist"]:not(:checked)) :is(.house-pt, .island-hull)[data-cls="modernist"],
+.StageCol:has(input[value="mcm_us"]:not(:checked)) .house-pt[data-cls="mcm_us"],
+.StageCol:has(input[value="mcm_mil"]:not(:checked)) .house-pt[data-cls="mcm_mil"],
+.StageCol:has(input[value="nashville"]:not(:checked)) .house-pt[data-cls="nashville"],
+.StageCol:has(input[value="bluff"]:not(:checked)) .house-pt[data-cls="bluff"] {
+	display: none;
+}
+
+.SeriesKey {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 0.24rem;
+	margin-top: var(--2margin);
+}
+.SeriesKey label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.34rem;
+	font-size: 0.74rem;
+	padding: 0.18rem 0.42rem;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	border-radius: 2px;
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.SeriesKey label .Cnt { margin-inline-start: auto; }
+.SeriesKey label:hover { background: var(--hovered); border-color: var(--tab-hover); }
+.SeriesKey input:not(:checked) + label { opacity: 0.35; text-decoration: line-through; }
+.SeriesKey .Cnt { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.7rem; }
+.Swatch { width: 10px; height: 10px; flex: 0 0 auto; }
+
+/* Interconnected Differentials Table (Words, Island Distance, Beauty vs Wealth) */
+.DiffPanel { padding: 0.6rem 0.75rem 0.7rem; }
+.SubBar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem;
+	padding-bottom: 0.45rem;
+	border-bottom: 1px solid var(--bordercolor);
+	margin-bottom: 0.5rem;
+}
+.SubBar h2 { margin: 0; font-size: 0.92rem; font-weight: 600; }
+.SubBar small { color: var(--muted); font-size: 0.76rem; }
+
+table.DiffTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.8rem;
+	font-variant-numeric: tabular-nums;
+}
+table.DiffTable th, table.DiffTable td {
+	padding: 0.28rem 0.42rem;
+	border-bottom: 1px solid var(--bordercolor);
+	text-align: right;
+	white-space: nowrap;
+}
+table.DiffTable th:first-child, table.DiffTable td:first-child { text-align: left; }
+table.DiffTable th {
+	font-size: 0.7rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--muted);
+	font-weight: 700;
+}
+table.DiffTable th button {
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-transform: inherit;
+	letter-spacing: inherit;
+	cursor: pointer;
+	padding: 0;
+}
+table.DiffTable th button:hover,
+table.DiffTable th button.ActiveCol { color: var(--tab-active); text-decoration: underline; }
+table.DiffTable tbody tr { cursor: pointer; }
+table.DiffTable tbody tr:hover { background: var(--hovered); }
+.DiffBarWrap {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	justify-content: flex-end;
+	min-width: 104px;
+}
+.DivTrack {
+	width: 58px;
+	height: 7px;
+	background: var(--body-bg);
+	position: relative;
+}
+.DivMid {
+	position: absolute;
+	left: 50%;
+	top: 0;
+	bottom: 0;
+	width: 1px;
+	background: var(--bordercolor);
+}
+.DivFill {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+}
+
+/* Biggest Movers */
+.MoversPanel { padding: 0.6rem 0.75rem 0.7rem; }
+.MoverCols {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.85rem;
+}
+.MoverCol h3 {
+	margin: 0 0 0.35rem;
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted);
+}
+.MoverList { border-top: 1px solid var(--bordercolor); }
+.MoverCard {
+	width: 100%;
+	display: grid;
+	grid-template-columns: 56px 1fr auto;
+	align-items: center;
+	gap: 0.55rem;
+	padding: 0.3rem 0.35rem;
+	border: 0;
+	border-bottom: 1px solid var(--bordercolor);
+	background: transparent;
+	color: var(--ink);
+	text-align: left;
+	font: inherit;
+	cursor: pointer;
+}
+.MoverCard:hover { background: var(--hovered); }
+.MoverThumb {
+	width: 56px;
+	height: 56px;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+}
+.MoverThumb .SpriteBox { transform: scale(calc(56 / var(--tile-n))); }
+.MoverTitle {
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1.22;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+.MoverSub { font-size: 0.72rem; color: var(--muted); margin-top: 0.1rem; }
+.MoverDelta {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	font-size: 0.78rem;
+	font-weight: 700;
+	white-space: nowrap;
+}
+.MoverDelta small { display: block; font-size: 0.68rem; font-weight: 400; color: var(--muted); }
+
+/* Interconnected Roofline Overfit Essay Prose */
+.Prose {
+	max-width: 74ch;
+	padding: 0.4rem 0.25rem 2.5rem;
+	font-size: 0.94rem;
+	line-height: 1.64;
+}
+.Prose h2 {
+	margin: 1.4rem 0 0.4rem;
+	padding-top: 0.85rem;
+	border-top: 1px solid var(--bordercolor);
+	font-size: 1.05rem;
+	font-weight: 600;
+}
+.Prose h2:first-child { margin-top: 0.35rem; }
+.Prose p { margin: 0 0 0.78rem; }
+.Prose blockquote {
+	margin: 0.6rem 0 0.85rem;
+	padding: 0.45rem 0.85rem;
+	border-left: 3px solid var(--tab-active);
+	background: var(--blocks);
+	font-size: 0.91rem;
+	color: color-mix(in srgb, var(--ink) 88%, var(--muted));
+}
+.Prose blockquote cite {
+	display: block;
+	margin-top: 0.3rem;
+	font-style: normal;
+	font-size: 0.76rem;
+	color: var(--muted);
+}
+
+/* Inline interactive map triggers inside prose */
+button.Cue {
+	display: inline;
+	border: 0;
+	border-bottom: 1px dashed var(--tab-active);
+	background: color-mix(in srgb, var(--tab-active) 8%, transparent);
+	color: var(--tab-active);
+	font: inherit;
+	font-weight: 500;
+	padding: 0 0.2rem;
+	cursor: pointer;
+}
+button.Cue:hover {
+	background: color-mix(in srgb, var(--tab-active) 18%, transparent);
+	border-bottom-style: solid;
+}
+
+@media (max-width: 1020px) {
+	main { grid-template-columns: 1fr; }
+	aside { position: static; order: 2; }
+	.StageCol { order: 1; }
+	.MoverCols { grid-template-columns: 1fr; }
+}
+  </style>
+ </head>
+ <body>
+<header>
+	<div class="Brand">
+		<a href="index.html" title="Back to Instincts Over One Map">&larr; Instincts</a>
+		<strong><a href="https://lucent.substack.com/p/roofline-overfit" target="_blank" rel="noopener">Roofline Overfit</a></strong>
+	</div>
+	<nav id="proj-seg">
+		<input type="radio" name="proj" id="pr-umap" value="umap" checked><label for="pr-umap" title="Procrustes-aligned Cosine UMAP (preserves both local islands and global inter-island geography)">UMAP</label>
+		<input type="radio" name="proj" id="pr-tsne" value="tsne"><label for="pr-tsne" title="Procrustes-aligned Cosine t-SNE across all 7 vision scales">t-SNE</label>
+		<input type="radio" name="proj" id="pr-grammar" value="grammar"><label for="pr-grammar" title="Grammar Ring: leave-one-out cosine pull toward the 6 coherent style centroids">Ring</label>
+		<input type="radio" name="proj" id="pr-pca" value="pca"><label for="pr-pca" title="2D Linear PCA fit on the 364 coherent US houses">PCA</label>
+		<input type="radio" name="proj" id="pr-taste" value="taste"><label for="pr-taste" title="2D Human Perception (X) vs. Vision Model Coherence or Beautiful (Y)">Taste</label>
+	</nav>
+	<div class="BarRight" id="scale-seg">
+		<input class="Raised Start" type="radio" name="scale" id="sc-0" value="0" checked><label for="sc-0" title="Untrained ViT (0M)">0M</label>
+		<input class="Raised" type="radio" name="scale" id="sc-1" value="1"><label for="sc-1" title="DINOv2-Small (22M, pure vision)">22M</label>
+		<input class="Raised" type="radio" name="scale" id="sc-2" value="2"><label for="sc-2" title="DINOv2-Base (86M, pure vision)">86M</label>
+		<input class="Raised" type="radio" name="scale" id="sc-3" value="3"><label for="sc-3" title="DINOv2-Large (304M, pure vision)">304M</label>
+		<input class="Raised" type="radio" name="scale" id="sc-4" value="4"><label for="sc-4" title="DINOv2-Giant (1.1B, pure vision)">1.1B</label>
+		<input class="Raised" type="radio" name="scale" id="sc-5" value="5"><label for="sc-5" title="Apple AIMv2-3B (3.0B)">3B</label>
+		<input class="Raised End" type="radio" name="scale" id="sc-6" value="6"><label for="sc-6" title="Meta DINOv3-7B (6.7B, pure self-supervised on 1.689B images)">6.7B</label>
+		<button class="RaisedBtn Start End" id="play-btn" type="button" aria-pressed="true" title="Loop across all 7 vision scales (stops on any click)">&#9724; Loop</button>
+	</div>
+</header>
+
+<main>
+	<aside>
+		<figure class="CloseUp">
+			<div class="CloseUpHead">
+				<span id="insp-tag"></span>
+				<button type="button" id="pin-btn">Pinned &times;</button>
+			</div>
+			<div class="PhotoWell"><div class="SpriteBox" id="insp-sprite"></div></div>
+			<figcaption id="insp-title"></figcaption>
+			<div id="insp-meta"><div class="MetaLine" id="insp-meta-1"></div><div class="MetaLine" id="insp-meta-2"></div></div>
+		</figure>
+
+		<section class="Panel PropBlock">
+			<h2>MIT Place Pulse 2.0 <span>0 to 10</span></h2>
+			<div class="PPGrid" id="insp-pp"></div>
+		</section>
+
+		<section class="Panel PropBlock">
+			<h2>6-Island Cosine Pull (LOO)</h2>
+			<div id="insp-pulls"></div>
+		</section>
+
+		<section class="Panel PropBlock">
+			<h2>3 Nearest Neighbors <span id="nn-scale-lbl"></span></h2>
+			<div class="NNStrip" id="insp-nn"></div>
+		</section>
+
+		<section class="Panel PropBlock">
+			<h2>Outlier Percentile (0M &rarr; 6.7B)</h2>
+			<svg id="spark-svg" viewBox="0 0 256 72"></svg>
+		</section>
+	</aside>
+
+	<div class="StageCol">
+		<div class="Panel ReadoutStrip">
+			<div class="ReadoutStats">
+				<span><b id="m-scale">Untrained ViT</b></span>
+				<span>6-Style Sil <b id="m-sil">--</b></span>
+				<span>US-Div McM <b id="m-usdiv">--</b></span>
+				<span>US-Mil McM <b id="m-usmil">--</b></span>
+				<span>Nashville <b id="m-nash">--</b></span>
+				<span>PP Beau r <b id="m-pp-b">--</b></span>
+				<span>Dep r <b id="m-pp-d">--</b></span>
+			</div>
+		</div>
+
+		<div class="Panel ToolbarRow">
+			<div class="ToolGroup" id="map-controls">
+				<span class="BarLabel">Show</span>
+				<input class="Raised Start" type="checkbox" id="opt-marks" checked><label for="opt-marks" title="Show clickable callout labels for key essay houses">Landmarks</label>
+				<input class="Raised End" type="checkbox" id="opt-trails"><label for="opt-trails" title="Show drift trails from 22M to the active vision scale">22M Trails</label>
+			</div>
+			<div class="ToolGroup" id="taste-controls">
+				<span class="BarLabel">X</span>
+				<input class="Raised Start" type="radio" name="tx" id="tx-wlth" value="wlth" checked><label for="tx-wlth">Wealthy</label>
+				<input class="Raised" type="radio" name="tx" id="tx-bw" value="bw"><label for="tx-bw">Beau &minus; Wlth</label>
+				<input class="Raised" type="radio" name="tx" id="tx-beau" value="beau"><label for="tx-beau">Beautiful</label>
+				<input class="Raised" type="radio" name="tx" id="tx-dep" value="dep"><label for="tx-dep">Depressing</label>
+				<input class="Raised End" type="radio" name="tx" id="tx-bor" value="bor"><label for="tx-bor">Boring</label>
+				<span class="BarLabel YToggle">Y</span>
+				<input class="Raised Start" type="radio" name="ty" id="ty-beau" value="beau" checked><label for="ty-beau" title="MIT Place Pulse 2.0 human Beautiful score (0 to 10) with 45-degree diagonal">Beautiful</label>
+				<input class="Raised End" type="radio" name="ty" id="ty-coh" value="coh"><label for="ty-coh" title="Vision model architectural coherence (animates across 0M to 6.7B)">Coherence</label>
+			</div>
+			<div class="PresetBar" id="presets">
+				<button type="button" class="RaisedBtn Start" data-preset="mcm_focus" aria-pressed="true">McMansions</button>
+				<button type="button" class="RaisedBtn" data-preset="all" aria-pressed="false" id="preset-all">All 532</button>
+				<button type="button" class="RaisedBtn" data-preset="nashville" aria-pressed="false">Nashville + McM</button>
+				<button type="button" class="RaisedBtn" data-preset="modern_vs_mcm" aria-pressed="false">Modern vs McM</button>
+				<button type="button" class="RaisedBtn End" data-preset="traditional" aria-pressed="false">Trad 4 + McM</button>
+			</div>
+		</div>
+
+		<section class="Panel PlotPanel">
+			<svg id="arch-svg" class="FocusMcM" viewBox="0 0 840 500">
+				<g id="g-bg"></g>
+				<g id="g-hulls"></g>
+				<g id="g-trails"></g>
+				<g id="g-tethers"></g>
+				<g id="g-pts"></g>
+				<g id="g-labels"></g>
+				<g id="g-marks"></g>
+			</svg>
+			<div class="SeriesKey" id="legend"></div>
+		</section>
+
+		<section class="Panel DiffPanel">
+			<div class="SubBar">
+				<h2>Group Differentials: Island Geometry vs. Human Perception Words</h2>
+				<small>Hover any row to spotlight that group on the map; click any perception column header to plot it on the X-axis in Taste view.</small>
+			</div>
+			<table class="DiffTable" id="diff-table">
+				<thead>
+					<tr>
+						<th>Architectural Group</th>
+						<th>N</th>
+						<th>Island Dist</th>
+						<th>&Delta; vs Trad 4</th>
+						<th><button type="button" data-col-ov="beau">Beautiful</button></th>
+						<th><button type="button" data-col-ov="wlth">Wealthy</button></th>
+						<th><button type="button" data-col-ov="bw">Beau &minus; Wlth</button></th>
+						<th><button type="button" data-col-ov="dep">Depressing</button></th>
+						<th><button type="button" data-col-ov="bor">Boring</button></th>
+					</tr>
+				</thead>
+				<tbody id="diff-body"></tbody>
+			</table>
+		</section>
+
+		<section class="Panel MoversPanel">
+			<div class="SubBar">
+				<h2>Biggest House Movements Across Vision Scale</h2>
+				<div id="movers-seg">
+					<input class="Raised Start" type="radio" name="movers" id="mv-22" value="1-4" checked><label for="mv-22">22M &rarr; 1.1B</label>
+					<input class="Raised" type="radio" name="movers" id="mv-6b" value="1-6"><label for="mv-6b">22M &rarr; 6.7B</label>
+					<input class="Raised End" type="radio" name="movers" id="mv-304" value="3-4"><label for="mv-304">304M &rarr; 1.1B</label>
+				</div>
+			</div>
+			<div class="MoverCols" id="movers-grid">
+				<div class="MoverCol">
+					<h3 id="movers-out-head">Pushed farthest outward</h3>
+					<div class="MoverList" id="movers-out"></div>
+				</div>
+				<div class="MoverCol">
+					<h3 id="movers-in-head">Pulled farthest inward</h3>
+					<div class="MoverList" id="movers-in"></div>
+				</div>
+			</div>
+		</section>
+
+		<section class="Prose" id="essay-prose">
+			<h2>Testing <a href="https://lucent.substack.com/p/roofline-overfit" target="_blank" rel="noopener">Roofline Overfit</a> directly on 532 real houses</h2>
+			<p>In <a href="https://lucent.substack.com/p/roofline-overfit" target="_blank" rel="noopener"><em>Roofline Overfit</em></a> (December 22, 2025), Lucent argued that architectural distaste for McMansions is not class snobbery or memorized vocabulary: it is a compression effect. When your visual training set is small, every house lands in one broad cluster; once your visual map sees enough distinct vernacular buildings, tight style islands harden and crossovers between them fall into an uncanny gap.</p>
+
+			<blockquote>
+				"Taste is a compression model. If you've only seen a few houses, most of them live in one big undifferentiated category called House... See enough buildings and that blob splits into islands. Once those clusters harden, sloppy crossovers between styles enter an uncanny valley."
+				<cite><a href="https://lucent.substack.com/p/roofline-overfit" target="_blank" rel="noopener">Roofline Overfit, lucent.substack.com (2025)</a></cite>
+			</blockquote>
+
+			<p>Each of the six coherent style islands combines historic US Wikimedia houses (262 across 45 states) with matched glossy US real-estate listing exteriors (102 across all six styles), so real-estate photography lives inside every coherent island rather than only in Nashville. To prevent camera gloss or lighting from dominating the geometry, each model's embeddings linearly residualize 12 purely post-crop photometric statistics (exposure, dynamic range, saturation, color cast, sharpness, and vignette; zero architectural labels). Scrub the scale bar from <button type="button" class="Cue" data-act="scale:0">0M (Untrained ViT)</button> and <button type="button" class="Cue" data-act="scale:1">22M (DINOv2-Small)</button> up to <button type="button" class="Cue" data-act="scale:4">1.1B (DINOv2-Giant)</button>, <button type="button" class="Cue" data-act="scale:5">3B (AIMv2)</button>, and <button type="button" class="Cue" data-act="scale:6">6.7B (DINOv3-7B)</button>: the six coherent styles harden into clean islands while <button type="button" class="Cue" data-act="spot:mcm_mil">US-Millennium McMansions</button> climb monotonically from chance at 0M (0.549) to 0.948 in DINOv3-7B and 0.982 in AIMv2-3B.</p>
+
+			<h2>The Nashville test: Georgian posture, Tudor mouth, Modernist cut</h2>
+			<blockquote>
+				"The new style that has an absolute chokehold on Nashville right now is a perfect example. It starts with Georgian posture, dead-centered entry, massing symmetry, then grafts on Tudor-revival gables, except doubled and mirrored... Wrap it all in smooth stucco and black trim, then blow a two-story glass wound through one of the gables. It's Georgian grammar spoken with a Tudor mouth, wearing a manor hat, with a modernist curtain-wall cut."
+				<cite><a href="https://lucent.substack.com/p/roofline-overfit" target="_blank" rel="noopener">Roofline Overfit, lucent.substack.com (2025)</a></cite>
+			</blockquote>
+
+			<p>We pulled 125 exterior thumbnails from Nashville tour channel <a href="https://www.youtube.com/@COLEMANJOHNS/videos" target="_blank" rel="noopener">@COLEMANJOHNS</a>, including the three exact houses highlighted alongside the essay: <button type="button" class="Cue" data-act="yt:A5JKp6xWAKk">$5M Brentwood Home</button>, <button type="button" class="Cue" data-act="yt:u-icSclpo1o">$7M Brentwood Home</button>, and <button type="button" class="Cue" data-act="yt:WY-0nBYjaKs">$3.8M Brentwood Modern</button>. Restricting strictly to the 100% real-estate-only subset (102 glossy coherent listings vs. 125 glossy Nashville new-builds, zero Wikimedia photos), outlier separation climbs from pure chance at 0M (0.456) to 0.801 in DINOv2-Giant, 0.925 in DINOv3-7B, and 0.941 in AIMv2-3B, with the <button type="button" class="Cue" data-act="yt:u-icSclpo1o">$7M Brentwood Home</button> (94.7th pct) and <button type="button" class="Cue" data-act="yt:A5JKp6xWAKk">$5M Brentwood Home</button> (86.8th pct) pushed far outside every coherent island.</p>
+
+			<p>Meanwhile, coherent glossy listings land straight inside their architectural families. On the exact same Nashville channel, historic <button type="button" class="Cue" data-act="title:Oldest Homes">Nashville's Ambrose House</button> sits inside Victorian and a symmetrical <button type="button" class="Cue" data-act="title:$4.25M Nashville Tennessee Luxury Estate">$4.25M Georgian Estate</button> sits inside Colonial. Likewise, <button type="button" class="Cue" data-act="bluff:0">849 Bluff Drive</button> in Knoxville, Tennessee (glossy 2018 MLS photography, coherent English Cottage / Tudor Revival grammar) drops straight into the <button type="button" class="Cue" data-act="spot:tudor">Tudor island</button> at the 42.9th percentile under <button type="button" class="Cue" data-act="scale:6">DINOv3-7B</button>, with all three of its closest non-self neighbors in Tudor.</p>
+
+			<h2>"Reads as expensive from the road": Beautiful vs. Wealthy</h2>
+			<blockquote>
+				"The house doesn't have to be coherent. It just has to read as expensive from the road and in a listing thumbnail... Style grammar isn't legible unless you've been trained on it. When you can't parse syntax, you evaluate nouns: square footage, ceiling height, stone, arched, custom."
+				<cite><a href="https://lucent.substack.com/p/roofline-overfit" target="_blank" rel="noopener">Roofline Overfit, lucent.substack.com (2025)</a></cite>
+			</blockquote>
+
+			<p>Scoring all 532 houses with independent ViT models trained on 1.17 million human pairwise judgments from <strong>MIT Place Pulse 2.0</strong> separates appearance of wealth from beauty cleanly. Switch to the <button type="button" class="Cue" data-act="taste:wlth:beau">Taste view (Wealthy &times; Beautiful diagonal)</button> or <button type="button" class="Cue" data-act="taste:bw:coh">Beau &minus; Wlth &times; Coherence</button>: label-free island distance correlates negatively with human <em>Beautiful</em> across the full set and strictly inside real-estate-only listings (<code>r = &minus;0.204</code> in DINOv3-7B, <code>&minus;0.263</code> in AIMv2-3B; <code>&minus;0.002</code> at 0M). Even alongside glossy real-estate Colonial (7.52), Tudor (7.50), and Victorian (7.48) estates, <button type="button" class="Cue" data-act="spot:nashville">Nashville New-Builds</button> tie <button type="button" class="Cue" data-act="spot:mcm_us">US-Diverse McMansions</button> for lowest <em>Beautiful</em> (5.86) yet score high on <em>Wealthy</em> (6.90), dropping well below the diagonal (<code>Beau &minus; Wlth = &minus;1.03</code>). By contrast, <button type="button" class="Cue" data-act="bluff:0">849 Bluff Drive</button> sits high above the diagonal at 8.78 on <em>Beautiful</em> (+1.84 above <em>Wealthy</em>).</p>
+
+			<h2>Honest surprises and why training objective matters at 6B+</h2>
+			<div id="movers-prose"></div>
+			<p>First, <button type="button" class="Cue" data-act="spot:modernist">Bespoke Modernist homes</button> still scatter wider than traditional vernacular styles (and score lower with MIT human raters at 6.36 vs. 7.48 to 7.52), and once 19 glossy Modernist estates are included, the <button type="button" class="Cue" data-act="yt:WY-0nBYjaKs">$3.8M Brentwood Modern</button> lands closer to Modernist (38.9th pct in DINOv3-7B) than the pitched-roof hybrids. Second, when Nashville New-Builds are given their own 7th centroid, those 125 white-stucco/black-trim facades form a tight local cluster of their own while cross-country US-Diverse and Millennium McMansions remain expelled outside all seven islands. Third, comparing 6B-class backbones shows that objective matters as much as size: pure self-supervised <button type="button" class="Cue" data-act="scale:6">DINOv3-7B</button> (6.7B, trained on 1.689B images with zero text) keeps sharp six-style islands (<code>Sil6 = +0.068</code>) and hits 0.925 on real-estate-only Nashville, whereas an OCR/VQA-tuned <code>InternViT-6B</code> tested in the same pipeline blurred historic house styles (<code>Sil6 = &minus;0.008</code>) and collapsed on US-Diverse McMansions once camera stats were removed (0.534).</p>
+		</section>
+	</div>
+</main>
+
+<script>
+const id = (s) => document.getElementById(s);
+const NS = "http://www.w3.org/2000/svg";
+const W = 840, H = 500, CX = 420, CY = 250, RING_R = 192;
+const PLOT = { x0: 66, x1: 806, y0: 36, y1: 446 };
+
+const CLS = {
+	victorian:     { label: "Victorian",          short: "Victorian", shape: "circle",   pure: true, trad: true },
+	tudor:         { label: "Tudor Revival",      short: "Tudor",     shape: "circle",   pure: true, trad: true },
+	colonial:      { label: "Colonial Revival",   short: "Colonial",  shape: "circle",   pure: true, trad: true },
+	greek_revival: { label: "Greek Revival",      short: "Greek Rev", shape: "circle",   pure: true, trad: true },
+	bluff:         { label: "849 Bluff Dr",       short: "849 Bluff", shape: "star",     pure: false, trad: false },
+	ranch:         { label: "Suburban Ranch",     short: "Ranch",     shape: "square",   pure: true, trad: false },
+	modernist:     { label: "Modernist",          short: "Modernist", shape: "square",   pure: true, trad: false },
+	nashville:     { label: "Nashville New-Build",short: "Nashville", shape: "invtri",   pure: false, trad: false },
+	mcm_us:        { label: "US-Diverse McM",     short: "US-Div McM",shape: "diamond",  pure: false, trad: false },
+	mcm_mil:       { label: "US-Millennium McM",  short: "US-Mil McM",shape: "triangle", pure: false, trad: false },
+};
+const CLS_ORDER = ["victorian", "tudor", "colonial", "greek_revival", "ranch", "modernist", "mcm_us", "mcm_mil", "nashville", "bluff"];
+const TABLE_ORDER = ["victorian", "tudor", "colonial", "greek_revival", "bluff", "ranch", "modernist", "nashville", "mcm_us", "mcm_mil"];
+const RING_ORDER = ["colonial", "greek_revival", "victorian", "tudor", "ranch", "modernist"];
+const API_ORDER = ["colonial", "tudor", "victorian", "greek_revival", "modernist", "ranch"];
+
+const ANCHORS = Object.fromEntries(RING_ORDER.map((cls, k) => {
+	const ang = -Math.PI / 2 + (k * 2 * Math.PI) / RING_ORDER.length;
+	return [cls, {
+		x: CX + Math.cos(ang) * RING_R,
+		y: CY + Math.sin(ang) * RING_R,
+		lx: CX + Math.cos(ang) * (RING_R + 36),
+		ly: CY + Math.sin(ang) * (RING_R + 30),
+	}];
+}));
+
+const svg = id("arch-svg");
+const gBg = id("g-bg");
+const gHulls = id("g-hulls");
+const gTrails = id("g-trails");
+const gTethers = id("g-tethers");
+const gPts = id("g-pts");
+const gLabels = id("g-labels");
+const gMarks = id("g-marks");
+
+let DATA, playTimer, pts2D = [], activeInspIdx = 0;
+let BOUNDS = {};
+let LANDMARKS = [];
+
+function el(tag, attrs, parent) {
+	const n = document.createElementNS(NS, tag);
+	Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+	parent.appendChild(n);
+	return n;
+}
+
+function readScale() { return Number(document.querySelector('input[name="scale"]:checked').value); }
+function readProj() { return document.querySelector('input[name="proj"]:checked').value; }
+function readTasteX() { return document.querySelector('input[name="tx"]:checked').value; }
+function readTasteY() { return document.querySelector('input[name="ty"]:checked').value; }
+function pinnedEl() { return gPts.querySelector(".house-pt.Active"); }
+function hoveredEl() { return gPts.querySelector(".house-pt[data-hover]"); }
+
+const TASTE_META = {
+	bw:   { label: "Beautiful \u2212 Wealthy", lo: -5.8, hi: 5.8, ticks: [-4, -2, 0, 2, 4], leftHint: "Reads expensive, rated ugly", rightHint: "Beautiful above price" },
+	beau: { label: "MIT Place Pulse Beautiful", lo: 0.6, hi: 10.0, ticks: [2, 4, 6, 8, 10], leftHint: "Lower human beauty", rightHint: "Higher human beauty" },
+	wlth: { label: "MIT Place Pulse Wealthy", lo: 0.6, hi: 10.0, ticks: [2, 4, 6, 8, 10], leftHint: "Reads modest", rightHint: "Reads expensive from the road" },
+	dep:  { label: "MIT Place Pulse Depressing", lo: 0.2, hi: 8.2, ticks: [1, 3, 5, 7], leftHint: "Less depressing", rightHint: "More depressing" },
+	bor:  { label: "MIT Place Pulse Boring", lo: 2.0, hi: 10.0, ticks: [2, 4, 6, 8, 10], leftHint: "More interesting", rightHint: "More boring" },
+};
+
+function tasteValue(item, key) {
+	const [b, w, bo, dep] = item.pp;
+	if (key === "beau") return b;
+	if (key === "wlth") return w;
+	if (key === "bw") return b - w;
+	if (key === "dep") return dep;
+	return bo;
+}
+
+function syncTableHighlight() {
+	const isTaste = readProj() === "taste";
+	const tx = readTasteX();
+	document.querySelectorAll("table.DiffTable th button").forEach((b) => {
+		b.classList.toggle("ActiveCol", isTaste && b.dataset.colOv === tx);
+	});
+}
+
+function computeProjBounds() {
+	// Fit robust 1st-99th percentile bounds on the Procrustes reference scale (DINOv3-7B) so 0M->6.7B fills canvas smoothly
+	const ref = DATA.scales[DATA.scales.length - 1];
+	["umap", "tsne", "pca"].forEach((mode) => {
+		const xs = ref[mode].map((p) => p[0]).sort((a, b) => a - b);
+		const ys = ref[mode].map((p) => p[1]).sort((a, b) => a - b);
+		const lo = Math.floor(xs.length * 0.01), hi = Math.floor(xs.length * 0.99);
+		const xMin = xs[lo], xMax = xs[hi], yMin = ys[lo], yMax = ys[hi];
+		BOUNDS[mode] = {
+			cx: (xMin + xMax) / 2,
+			cy: (yMin + yMax) / 2,
+			sx: (W - 116) / Math.max(0.2, xMax - xMin),
+			sy: (H - 84) / Math.max(0.2, yMax - yMin),
+		};
+	});
+}
+
+function computePositions(sIdx, mode) {
+	const sc = DATA.scales[sIdx];
+	if (mode === "umap" || mode === "tsne" || mode === "pca") {
+		const b = BOUNDS[mode];
+		return sc[mode].map(([x, y]) => [
+			Math.max(20, Math.min(W - 20, CX + (x - b.cx) * b.sx)),
+			Math.max(20, Math.min(H - 22, CY - (y - b.cy) * b.sy)),
+		]);
+	}
+
+	if (mode === "taste") {
+		const tx = readTasteX();
+		const ty = readTasteY();
+		const xm = TASTE_META[tx];
+		const dSorted = [...sc.dist].sort((a, b) => a - b);
+		const dLo = dSorted[Math.floor(dSorted.length * 0.02)];
+		const dHi = dSorted[Math.floor(dSorted.length * 0.98)];
+		const dSpan = Math.max(0.015, dHi - dLo);
+		return DATA.items.map((item, i) => {
+			const xv = tasteValue(item, tx);
+			const xn = Math.max(0, Math.min(1, (xv - xm.lo) / (xm.hi - xm.lo)));
+			const px = PLOT.x0 + xn * (PLOT.x1 - PLOT.x0);
+			let yn;
+			if (ty === "beau") {
+				yn = Math.max(0, Math.min(1, (item.pp[0] - 0.6) / (10.0 - 0.6)));
+			} else {
+				// Top = coherent inside a style island (low dist); Bottom = uncanny hybrid gap (high dist)
+				yn = Math.max(0, Math.min(1, 1.0 - (sc.dist[i] - dLo) / dSpan));
+			}
+			const py = PLOT.y1 - yn * (PLOT.y1 - PLOT.y0);
+			return [px, py];
+		});
+	}
+
+	// Grammar Ring: normalize distance & temperature to this model's cosine cone
+	const dSorted = [...sc.dist].sort((a, b) => a - b);
+	const dLo = dSorted[Math.floor(dSorted.length * 0.04)];
+	const dHi = dSorted[Math.floor(dSorted.length * 0.96)];
+	const dSpan = Math.max(0.015, dHi - dLo);
+	const rowSds = sc.sims.map((r) => {
+		const m = r.reduce((a, b) => a + b, 0) / 6;
+		return Math.sqrt(r.reduce((a, b) => a + (b - m) * (b - m), 0) / 6);
+	});
+	const medSd = rowSds.sort((a, b) => a - b)[Math.floor(rowSds.length / 2)];
+	const temp = Math.min(180, Math.max(18, 1.35 / Math.max(0.008, medSd)));
+	return sc.sims.map((row, i) => {
+		const maxS = Math.max(...row);
+		let wSum = 0, bx = 0, by = 0;
+		for (let j = 0; j < 6; j++) {
+			const cls = API_ORDER[j];
+			const w = Math.exp((row[j] - maxS) * temp);
+			wSum += w;
+			bx += w * (ANCHORS[cls].x - CX);
+			by += w * (ANCHORS[cls].y - CY);
+		}
+		const closeness = Math.max(0.15, Math.min(1.0, 1.0 - (sc.dist[i] - dLo) / (dSpan * 1.1)));
+		const pull = 0.25 + 0.88 * closeness;
+		const jAng = (i * 2.39996) % (Math.PI * 2);
+		const jRad = 2.0 + (i % 5) * 1.3;
+		return [CX + (bx / wSum) * pull + Math.cos(jAng) * jRad, CY + (by / wSum) * pull + Math.sin(jAng) * jRad];
+	});
+}
+
+function swatchSvg(cls) {
+	const m = CLS[cls];
+	const col = `var(--c-${cls})`;
+	if (m.shape === "circle") return `<svg class="Swatch" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="${col}"/></svg>`;
+	if (m.shape === "square") return `<svg class="Swatch" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="${col}"/></svg>`;
+	if (m.shape === "diamond") return `<svg class="Swatch" viewBox="0 0 12 12"><polygon points="6,0.5 11.5,6 6,11.5 0.5,6" fill="${col}"/></svg>`;
+	if (m.shape === "star") return `<svg class="Swatch" viewBox="0 0 12 12"><polygon points="6,0.5 7.6,4.1 11.5,4.5 8.5,7.1 9.4,11 6,8.9 2.6,11 3.5,7.1 0.5,4.5 4.4,4.1" fill="${col}" stroke="#111" stroke-width="0.9"/></svg>`;
+	if (m.shape === "invtri") return `<svg class="Swatch" viewBox="0 0 12 12"><polygon points="6,11 11.2,1.5 0.8,1.5" fill="${col}"/></svg>`;
+	return `<svg class="Swatch" viewBox="0 0 12 12"><polygon points="6,1 11.2,10.5 0.8,10.5" fill="${col}"/></svg>`;
+}
+
+function buildLegend() {
+	const counts = DATA.items.reduce((acc, it) => ((acc[it.cls] = (acc[it.cls] || 0) + 1), acc), {});
+	const leg = id("legend");
+	CLS_ORDER.filter((cls) => counts[cls]).forEach((cls) => {
+		const inp = document.createElement("input");
+		inp.type = "checkbox";
+		inp.id = `cls-${cls}`;
+		inp.value = cls;
+		inp.checked = true;
+		const lbl = document.createElement("label");
+		lbl.htmlFor = inp.id;
+		lbl.innerHTML = `${swatchSvg(cls)}<span>${CLS[cls].label}</span><span class="Cnt">${counts[cls]}</span>`;
+		leg.append(inp, lbl);
+	});
+}
+
+function buildPoints() {
+	DATA.items.forEach((item, idx) => {
+		const m = CLS[item.cls];
+		const col = `var(--c-${item.cls})`;
+		const attrs = { class: "house-pt", "data-id": idx, "data-cls": item.cls, tabindex: 0 };
+		if (item.cls === "mcm_us" || item.cls === "mcm_mil")
+			attrs["data-mcm"] = "";
+		const g = el("g", attrs, gPts);
+		if (m.shape === "circle")
+			el("circle", { r: 4.7, fill: col, stroke: "var(--blocks)", "stroke-width": 1.1 }, g);
+		else if (m.shape === "square")
+			el("rect", { x: -4.4, y: -4.4, width: 8.8, height: 8.8, fill: col, stroke: "var(--blocks)", "stroke-width": 1.1 }, g);
+		else if (m.shape === "diamond")
+			el("polygon", { points: "0,-7.8 7,0 0,7.8 -7,0", fill: col, stroke: "#ffffff", "stroke-width": 1.5 }, g);
+		else if (m.shape === "star")
+			el("polygon", { points: "0,-8.5 2.4,-2.8 8.5,-2.2 3.8,1.7 5.3,7.7 0,4.5 -5.3,7.7 -3.8,1.7 -8.5,-2.2 -2.4,-2.8", fill: col, stroke: "#111111", "stroke-width": 1.2 }, g);
+		else if (m.shape === "invtri")
+			el("polygon", { points: "0,5.8 5.5,-4.4 -5.5,-4.4", fill: col, stroke: "var(--blocks)", "stroke-width": 1.0 }, g);
+		else
+			el("polygon", { points: "0,-6.4 6.2,5.2 -6.2,5.2", fill: col, stroke: "#ffffff", "stroke-width": 1.3 }, g);
+	});
+}
+
+function drawGuides(sIdx, mode) {
+	gBg.innerHTML = "";
+	gLabels.innerHTML = "";
+	if (mode === "grammar") {
+		[64, 128, RING_R].forEach((r, k) => {
+			el("circle", { cx: CX, cy: CY, r, fill: "none", stroke: "var(--bordercolor)", "stroke-dasharray": k === 2 ? "none" : "4 5" }, gBg);
+		});
+		el("text", { x: CX, y: CY - 69, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10.5, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = "UNCANNY GAP";
+		RING_ORDER.forEach((cls) => {
+			const a = ANCHORS[cls];
+			const col = `var(--c-${cls})`;
+			el("line", { x1: CX, y1: CY, x2: a.x, y2: a.y, stroke: "var(--bordercolor)" }, gBg);
+			el("circle", { cx: a.x, cy: a.y, r: 9, fill: col, "fill-opacity": 0.16, stroke: col, "stroke-width": 1.6 }, gLabels);
+			const centerish = Math.abs(a.lx - CX) < 25;
+			const anchor = centerish ? "middle" : (a.lx > CX ? "start" : "end");
+			const tx = centerish ? a.lx : (a.lx > CX ? a.x + 15 : a.x - 15);
+			const ty = centerish ? (a.ly < CY ? a.y - 16 : a.y + 24) : a.y + 4;
+			el("text", { x: tx, y: ty, "text-anchor": anchor, fill: col, "font-size": 12, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = CLS[cls].label;
+		});
+		return;
+	}
+
+	if (mode === "taste") {
+		const tx = readTasteX();
+		const ty = readTasteY();
+		const xm = TASTE_META[tx];
+		const { x0, x1, y0, y1 } = PLOT;
+		el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+
+		// Vertical gridlines + X ticks
+		xm.ticks.forEach((v) => {
+			const px = x0 + ((v - xm.lo) / (xm.hi - xm.lo)) * (x1 - x0);
+			const isZero = v === 0;
+			el("line", {
+				x1: px, y1: y0, x2: px, y2: y1,
+				stroke: isZero ? "var(--muted)" : "var(--bordercolor)",
+				"stroke-dasharray": isZero ? "5 4" : "2 4",
+				"stroke-opacity": isZero ? 0.65 : 0.7,
+			}, gBg);
+			el("text", { x: px, y: y1 + 15, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, gBg).textContent = (tx === "bw" && v > 0 ? `+${v}` : String(v));
+		});
+
+		// X axis label + directional hints
+		el("text", { x: (x0 + x1) / 2, y: H - 10, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.5, "font-weight": 600 }, gBg).textContent = xm.label;
+		el("text", { x: x0 + 4, y: H - 10, "text-anchor": "start", fill: "var(--neg)", "font-size": 9.8, opacity: 0.9 }, gBg).textContent = `\u2190 ${xm.leftHint}`;
+		el("text", { x: x1 - 4, y: H - 10, "text-anchor": "end", fill: "var(--pos)", "font-size": 9.8, opacity: 0.9 }, gBg).textContent = `${xm.rightHint} \u2192`;
+
+		if (ty === "beau") {
+			[2, 4, 6, 8, 10].forEach((v) => {
+				const py = y1 - ((v - 0.6) / (10.0 - 0.6)) * (y1 - y0);
+				el("line", { x1: x0, y1: py, x2: x1, y2: py, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+				el("text", { x: x0 - 8, y: py + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 10 }, gBg).textContent = String(v);
+			});
+			el("text", { x: 18, y: (y0 + y1) / 2, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.5, "font-weight": 600, transform: `rotate(-90 18 ${(y0 + y1) / 2})` }, gBg).textContent = "MIT Place Pulse Beautiful";
+			if (tx === "wlth") {
+				// 45-degree Beautiful = Wealthy diagonal + +/-2 parallel reference bands + group centroid drop-lines!
+				const toXY = (wv, bv) => [
+					x0 + ((wv - 0.6) / (10.0 - 0.6)) * (x1 - x0),
+					y1 - ((bv - 0.6) / (10.0 - 0.6)) * (y1 - y0),
+				];
+				// Faint +/-2 offset diagonal bands
+				[-2, 2].forEach((off) => {
+					const [ax, ay] = toXY(Math.max(0.6, 0.6 - off), Math.max(0.6, 0.6 + off));
+					const [bx, by] = toXY(Math.min(10.0, 10.0 - off), Math.min(10.0, 10.0 + off));
+					el("line", { x1: ax, y1: ay, x2: bx, y2: by, stroke: off > 0 ? "var(--pos)" : "var(--neg)", "stroke-opacity": 0.24, "stroke-dasharray": "3 5" }, gBg);
+				});
+				el("line", { x1: x0, y1: y1, x2: x1, y2: y0, stroke: "var(--ink)", "stroke-width": 1.3, "stroke-dasharray": "6 4", "stroke-opacity": 0.55 }, gBg);
+				el("text", { x: x0 + 14, y: y0 + 18, fill: "var(--pos)", "font-size": 10.8, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = "Beautiful > Wealthy (+distance)";
+				el("text", { x: x1 - 14, y: y1 - 12, "text-anchor": "end", fill: "var(--neg)", "font-size": 10.8, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = "Reads expensive, rated ugly (\u2212distance)";
+
+				// Draw clean perpendicular drop-lines from key group centroids to the Beautiful = Wealthy diagonal
+				const showGrps = ["bluff", "victorian", "ranch", "colonial", "modernist", "nashville", "mcm_mil"];
+				showGrps.forEach((cls) => {
+					const pp = DATA.pp_by_cls[cls];
+					if (!pp) return;
+					const chk = id(`cls-${cls}`);
+					if (chk && !chk.checked) return;
+					const [cx, cy] = toXY(pp.wealthy, pp.beautiful);
+					const mid = (pp.wealthy + pp.beautiful) / 2;
+					const [dx, dy] = toXY(mid, mid);
+					const dCol = pp.bw >= 0 ? "var(--pos)" : "var(--neg)";
+					const cCol = `var(--c-${cls})`;
+					el("line", { x1: cx, y1: cy, x2: dx, y2: dy, stroke: dCol, "stroke-width": 2.0, "stroke-opacity": 0.85 }, gLabels);
+					el("circle", { cx: dx, cy: dy, r: 2.6, fill: dCol }, gLabels);
+					el("circle", { cx: cx, cy: cy, r: 5.5, fill: cCol, stroke: "var(--ink)", "stroke-width": 1.6 }, gLabels);
+					const offY = pp.bw >= 0 ? -10 : 15;
+					el("text", { x: cx, y: cy + offY, "text-anchor": "middle", fill: cCol, "font-size": 10, "font-weight": 700, class: "MapLbl" }, gLabels)
+						.textContent = `${CLS[cls].short} (${pp.bw >= 0 ? "+" : ""}${pp.bw.toFixed(1)})`;
+				});
+
+				// Live active-model vector: Top 20% Coherent centroid -> Top 20% Expelled Outlier centroid (moves across 0M->6.7B!)
+				const sc = DATA.scales[sIdx];
+				const dSorted = [...sc.dist].sort((a, b) => a - b);
+				const q20 = dSorted[Math.floor(dSorted.length * 0.2)];
+				const q80 = dSorted[Math.floor(dSorted.length * 0.8)];
+				let cw = 0, cb = 0, cn = 0, ow = 0, ob = 0, on = 0;
+				DATA.items.forEach((it, i) => {
+					if (sc.dist[i] <= q20) { cw += it.pp[1]; cb += it.pp[0]; cn++; }
+					if (sc.dist[i] >= q80) { ow += it.pp[1]; ob += it.pp[0]; on++; }
+				});
+				cw /= cn; cb /= cn; ow /= on; ob /= on;
+				const [cx0, cy0] = toXY(cw, cb);
+				const [ox0, oy0] = toXY(ow, ob);
+				const dB = ob - cb;
+				const vCol = dB < -0.25 ? "var(--neg)" : (dB > 0.15 ? "var(--muted)" : "var(--ink)");
+				el("line", { x1: cx0, y1: cy0, x2: ox0, y2: oy0, stroke: vCol, "stroke-width": 2.8, "stroke-dasharray": "4 3" }, gLabels);
+				el("circle", { cx: cx0, cy: cy0, r: 6.5, fill: "var(--pos)", stroke: "var(--blocks)", "stroke-width": 1.8 }, gLabels);
+				el("circle", { cx: ox0, cy: oy0, r: 6.5, fill: "var(--neg)", stroke: "var(--blocks)", "stroke-width": 1.8 }, gLabels);
+				el("text", { x: x0 + 14, y: y0 + 34, fill: vCol, "font-size": 10.2, "font-weight": 700, class: "MapLbl" }, gLabels)
+					.textContent = `${sc.label}: Coherent 20% \u2192 Expelled 20% (\u0394Beau ${dB >= 0 ? "+" : ""}${dB.toFixed(2)})`;
+				el("text", { x: x0 + 14, y: y0 + 49, fill: "var(--muted)", "font-size": 9.5, class: "MapLbl" }, gLabels)
+					.textContent = "Dot size = active model outlier distance";
+			}
+		} else {
+			// Model Coherence Y axis
+			const sc = DATA.scales[sIdx];
+			const dSorted = [...sc.dist].sort((a, b) => a - b);
+			const dLo = dSorted[Math.floor(dSorted.length * 0.02)];
+			const dHi = dSorted[Math.floor(dSorted.length * 0.98)];
+			const dMed = dSorted[Math.floor(dSorted.length * 0.5)];
+			const medY = y1 - Math.max(0, Math.min(1, 1.0 - (dMed - dLo) / Math.max(0.015, dHi - dLo))) * (y1 - y0);
+			[0.25, 0.5, 0.75].forEach((f) => {
+				const py = y1 - f * (y1 - y0);
+				el("line", { x1: x0, y1: py, x2: x1, y2: py, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+			});
+			el("line", { x1: x0, y1: medY, x2: x1, y2: medY, stroke: "var(--muted)", "stroke-dasharray": "5 4", "stroke-opacity": 0.65 }, gBg);
+			el("text", { x: x0 - 8, y: y0 + 10, "text-anchor": "end", fill: "var(--pos)", "font-size": 9.5, "font-weight": 600 }, gBg).textContent = "Coherent";
+			el("text", { x: x0 - 8, y: medY + 3, "text-anchor": "end", fill: "var(--muted)", "font-size": 9 }, gBg).textContent = "Med";
+			el("text", { x: x0 - 8, y: y1 - 3, "text-anchor": "end", fill: "var(--neg)", "font-size": 9.5, "font-weight": 600 }, gBg).textContent = "Hybrid";
+			el("text", { x: 18, y: (y0 + y1) / 2, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.5, "font-weight": 600, transform: `rotate(-90 18 ${(y0 + y1) / 2})` }, gBg).textContent = `${sc.label} Style Coherence`;
+
+			if (tx === "bw") {
+				el("text", { x: x1 - 12, y: y0 + 18, "text-anchor": "end", fill: "var(--pos)", "font-size": 10.2, "font-weight": 600, class: "MapLbl" }, gLabels).textContent = "Coherent + Beautiful > Price";
+				el("text", { x: x0 + 12, y: y1 - 10, "text-anchor": "start", fill: "var(--neg)", "font-size": 10.2, "font-weight": 600, class: "MapLbl" }, gLabels).textContent = "Uncanny Hybrid + Reads Expensive, Ugly";
+			}
+		}
+		return;
+	}
+
+	el("line", { x1: 20, y1: CY, x2: W - 20, y2: CY, stroke: "var(--bordercolor)", "stroke-dasharray": "4 5" }, gBg);
+	el("line", { x1: CX, y1: 16, x2: CX, y2: H - 16, stroke: "var(--bordercolor)", "stroke-dasharray": "4 5" }, gBg);
+	const note = mode === "umap"
+		? "Cosine UMAP (Procrustes-aligned across 0M to 6.7B)"
+		: mode === "pca"
+		? `2D Linear PCA fit on 364 coherent US houses (${(DATA.scales[sIdx].stats.pca_var_exp * 100).toFixed(1)}% variance)`
+		: "Cosine t-SNE (1\u03c3 ellipses mark the 6 coherent styles)";
+	el("text", { x: W - 14, y: H - 9, "text-anchor": "end", fill: "var(--muted)", "font-size": 10.2 }, gBg).textContent = note;
+}
+
+function drawHulls(mode) {
+	gHulls.innerHTML = "";
+	if (mode === "grammar" || mode === "taste")
+		return;
+	const lblNodes = [];
+	RING_ORDER.forEach((cls) => {
+		const sub = DATA.items.reduce((acc, it, i) => (it.cls === cls && acc.push(pts2D[i]), acc), []);
+		const mx = sub.reduce((s, p) => s + p[0], 0) / sub.length;
+		const my = sub.reduce((s, p) => s + p[1], 0) / sub.length;
+		let sxx = 0, syy = 0, sxy = 0;
+		sub.forEach(([x, y]) => {
+			const dx = x - mx, dy = y - my;
+			sxx += dx * dx; syy += dy * dy; sxy += dx * dy;
+		});
+		sxx /= sub.length; syy /= sub.length; sxy /= sub.length;
+		const tr = sxx + syy;
+		const disc = Math.sqrt(Math.max(0, tr * tr / 4 - Math.max(0, sxx * syy - sxy * sxy)));
+		const l1 = Math.max(22, tr / 2 + disc);
+		const l2 = Math.max(22, tr / 2 - disc);
+		const deg = (Math.atan2(l1 - sxx, sxy) * 180) / Math.PI;
+		const col = `var(--c-${cls})`;
+		const g = el("g", { class: "island-hull", "data-cls": cls }, gHulls);
+		el("ellipse", {
+			cx: mx, cy: my, rx: Math.sqrt(l1) * 1.15, ry: Math.sqrt(l2) * 1.15,
+			transform: `rotate(${deg.toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)})`,
+			fill: col, "fill-opacity": 0.11, stroke: col, "stroke-opacity": 0.56,
+			"stroke-width": 1.4, "stroke-dasharray": cls === "modernist" ? "5 4" : "none",
+		}, g);
+		lblNodes.push({ cls, x: mx, y: my, col });
+	});
+
+	// Iterative pairwise label repulsion so Greek Rev / Colonial and Ranch / Modernist never collide
+	for (let iter = 0; iter < 18; iter++) {
+		for (let i = 0; i < lblNodes.length; i++) {
+			for (let j = i + 1; j < lblNodes.length; j++) {
+				const a = lblNodes[i], b = lblNodes[j];
+				const dx = b.x - a.x, dy = b.y - a.y;
+				if (Math.abs(dx) < 76 && Math.abs(dy) < 22) {
+					const pushY = dy >= 0 ? 4.5 : -4.5;
+					const pushX = dx >= 0 ? 3.5 : -3.5;
+					a.y -= pushY; b.y += pushY;
+					a.x -= pushX; b.x += pushX;
+				}
+			}
+		}
+	}
+	lblNodes.forEach((n) => {
+		const lg = el("g", { class: "island-hull", "data-cls": n.cls }, gLabels);
+		el("text", {
+			x: Math.max(46, Math.min(W - 46, n.x)),
+			y: Math.max(20, Math.min(H - 22, n.y)),
+			"text-anchor": "middle", fill: n.col, "font-size": 12, "font-weight": 700, class: "MapLbl",
+		}, lg).textContent = CLS[n.cls].short;
+	});
+}
+
+function drawTrails(sIdx, mode) {
+	gTrails.innerHTML = "";
+	if (mode === "taste" || !id("opt-trails").checked || sIdx <= 1)
+		return;
+	const basePts = computePositions(1, mode);
+	const focusMcM = svg.classList.contains("FocusMcM");
+	DATA.items.forEach((item, i) => {
+		const chk = id(`cls-${item.cls}`);
+		if (chk && !chk.checked) return;
+		const isMcm = item.cls === "mcm_us" || item.cls === "mcm_mil";
+		if (focusMcM && !isMcm) return;
+		const [x0, y0] = basePts[i];
+		const [x1, y1] = pts2D[i];
+		const d = Math.hypot(x1 - x0, y1 - y0);
+		if (d < 8) return;
+		const col = `var(--c-${item.cls})`;
+		el("line", {
+			x1: x0.toFixed(1), y1: y0.toFixed(1), x2: x1.toFixed(1), y2: y1.toFixed(1),
+			stroke: col, "stroke-width": isMcm ? 1.5 : 1.0,
+			"stroke-opacity": isMcm ? 0.55 : 0.28, "stroke-dasharray": "3 2", class: "drift-trail",
+		}, gTrails);
+		el("circle", { cx: x0.toFixed(1), cy: y0.toFixed(1), r: 2.0, fill: col, "fill-opacity": 0.45, class: "drift-trail" }, gTrails);
+	});
+}
+
+function drawLandmarks(mode) {
+	gMarks.innerHTML = "";
+	if (!id("opt-marks").checked)
+		return;
+	const placed = [];
+	LANDMARKS.forEach((lm) => {
+		const item = DATA.items[lm.id];
+		const chk = id(`cls-${item.cls}`);
+		if (chk && !chk.checked) return;
+		const [px, py] = pts2D[lm.id];
+		let lx = px + lm.dx;
+		let ly = py + lm.dy;
+		if (lx + lm.w / 2 > W - 12) lx = px - Math.abs(lm.dx) - lm.w * 0.3;
+		if (lx - lm.w / 2 < 12) lx = px + Math.abs(lm.dx) + lm.w * 0.3;
+		if (ly < 20) ly = py + 22;
+		if (ly > H - 22) ly = py - 22;
+		for (const p of placed) {
+			if (Math.abs(lx - p.lx) < (lm.w + p.w) * 0.52 && Math.abs(ly - p.ly) < 20)
+				ly += (ly >= p.ly ? 21 : -21);
+		}
+		placed.push({ lx, ly, w: lm.w });
+		const col = `var(--c-${item.cls})`;
+		const g = el("g", { class: "LandmarkTag", "data-id": lm.id }, gMarks);
+		el("line", { x1: px.toFixed(1), y1: py.toFixed(1), x2: lx.toFixed(1), y2: ly.toFixed(1), stroke: col, "stroke-width": 1.1, "stroke-opacity": 0.85 }, g);
+		el("circle", { cx: px.toFixed(1), cy: py.toFixed(1), r: 7.5, fill: "none", stroke: col, "stroke-width": 1.4, "stroke-dasharray": "2 2" }, g);
+		el("rect", { x: (lx - lm.w / 2).toFixed(1), y: (ly - 8.5).toFixed(1), width: lm.w, height: 16, rx: 2, stroke: col }, g);
+		el("text", { x: lx.toFixed(1), y: (ly + 3).toFixed(1), "text-anchor": "middle", fill: col }, g).textContent = lm.label;
+	});
+}
+
+function drawTethers(idx) {
+	gTethers.innerHTML = "";
+	if (idx == undefined)
+		return;
+	const [px, py] = pts2D[idx];
+	const mode = readProj();
+	el("circle", { cx: px, cy: py, r: 12, fill: "none", stroke: "var(--ink)", "stroke-width": 1.8, "stroke-dasharray": "3 2", class: "tether-line" }, gTethers);
+	if (mode === "taste") {
+		const tx = readTasteX(), ty = readTasteY();
+		const item = DATA.items[idx];
+		const { x0, x1, y0, y1 } = PLOT;
+		if (tx === "wlth" && ty === "beau") {
+			// Perpendicular drop-line straight to the 45-degree Beautiful = Wealthy diagonal!
+			const [b, w] = item.pp;
+			const bw = b - w;
+			const mid = (w + b) / 2;
+			const dx = x0 + ((mid - 0.6) / (10.0 - 0.6)) * (x1 - x0);
+			const dy = y1 - ((mid - 0.6) / (10.0 - 0.6)) * (y1 - y0);
+			const col = bw >= 0 ? "var(--pos)" : "var(--neg)";
+			el("line", { x1: px, y1: py, x2: dx, y2: dy, stroke: col, "stroke-width": 2.4, class: "tether-line" }, gTethers);
+			el("circle", { cx: dx, cy: dy, r: 3.5, fill: col, class: "tether-line" }, gTethers);
+			const mx = (px + dx) / 2, my = (py + dy) / 2;
+			const txt = `B\u2212W ${bw >= 0 ? "+" : ""}${bw.toFixed(2)}`;
+			el("rect", { x: mx - 30, y: my - 9, width: 60, height: 16, rx: 2, fill: "var(--blocks)", stroke: col, "stroke-width": 1.1, class: "tether-line" }, gTethers);
+			el("text", { x: mx, y: my + 3, "text-anchor": "middle", fill: col, "font-size": 9.5, "font-weight": 700, class: "tether-line" }, gTethers).textContent = txt;
+		}
+		return;
+	}
+	const sims = DATA.scales[readScale()].sims[idx];
+
+	API_ORDER.map((cls, j) => ({ cls, sim: sims[j] }))
+		.sort((a, b) => b.sim - a.sim)
+		.slice(0, 3)
+		.forEach((rk, k) => {
+			let ax, ay;
+			if (mode === "grammar") {
+				ax = ANCHORS[rk.cls].x;
+				ay = ANCHORS[rk.cls].y;
+			} else {
+				const sub = DATA.items.reduce((acc, it, i) => (it.cls === rk.cls && acc.push(pts2D[i]), acc), []);
+				ax = sub.reduce((s, p) => s + p[0], 0) / sub.length;
+				ay = sub.reduce((s, p) => s + p[1], 0) / sub.length;
+			}
+			const col = `var(--c-${rk.cls})`;
+			el("line", {
+				x1: px, y1: py, x2: ax, y2: ay, stroke: col,
+				"stroke-width": k === 0 ? 2.4 : (k === 1 ? 1.5 : 1.0),
+				"stroke-opacity": k === 0 ? 0.85 : 0.48,
+				"stroke-dasharray": k === 0 ? "none" : "4 3",
+				class: "tether-line",
+			}, gTethers);
+			if (k < 2) {
+				const mx = px * 0.42 + ax * 0.58;
+				const my = py * 0.42 + ay * 0.58;
+				el("rect", { x: mx - 18, y: my - 8, width: 36, height: 15, rx: 2, fill: "var(--blocks)", stroke: col, "stroke-width": 1, "fill-opacity": 0.94, class: "tether-line" }, gTethers);
+				el("text", { x: mx, y: my + 3, "text-anchor": "middle", fill: col, "font-size": 9.5, "font-weight": 700, class: "tether-line" }, gTethers).textContent = rk.sim.toFixed(2);
+			}
+		});
+}
+
+function spriteStyle(item) {
+	const t = DATA.sprite.tile;
+	return `background-image:url(${DATA.sprite.path}?v=${DATA.items.length}d3);background-size:${DATA.sprite.width}px ${DATA.sprite.height}px;background-position:${-item.sx * t}px ${-item.sy * t}px`;
+}
+
+function setSprite(node, item) {
+	const t = DATA.sprite.tile;
+	node.style.backgroundImage = `url(${DATA.sprite.path}?v=${DATA.items.length}d3)`;
+	node.style.backgroundSize = `${DATA.sprite.width}px ${DATA.sprite.height}px`;
+	node.style.backgroundPosition = `${-item.sx * t}px ${-item.sy * t}px`;
+}
+
+function paintInspector(idx) {
+	activeInspIdx = idx;
+	const item = DATA.items[idx];
+	const m = CLS[item.cls];
+	const sIdx = readScale();
+	const sc = DATA.scales[sIdx];
+	const dist = sc.dist[idx];
+	const rank = sc.dist.filter((d) => d > dist).length + 1;
+	const pct = Math.round((1 - (rank - 1) / sc.dist.length) * 100);
+
+	id("insp-tag").textContent = m.label;
+	id("insp-tag").style.color = `var(--c-${item.cls})`;
+	setSprite(id("insp-sprite"), item);
+	id("insp-title").textContent = item.title;
+	id("insp-title").title = item.title;
+	id("insp-meta-1").innerHTML = `${sc.label}: dist <strong>${dist.toFixed(4)}</strong> (#${rank}/${sc.dist.length}, ${pct}th pct)`;
+	const srcLbl = item.url.includes("youtube.com") ? "YouTube" : "Wikimedia";
+	const link = item.url ? ` &middot; <a href="${item.url}" target="_blank" rel="noopener">${srcLbl} &nearr;</a>` : "";
+	const loc = item.state ? `${item.state} &middot; ` : "";
+	id("insp-meta-2").innerHTML = `${loc}${item.creator}${link}`;
+
+	// MIT Place Pulse 2.0 5-cell bar
+	const [b, w, bo, dep] = item.pp;
+	const bw = b - w;
+	const bwCol = bw >= 0 ? "var(--pos)" : "var(--neg)";
+	id("insp-pp").innerHTML = `
+		<div class="PPCell"><span>Beau</span><b>${b.toFixed(1)}</b></div>
+		<div class="PPCell"><span>Wlth</span><b>${w.toFixed(1)}</b></div>
+		<div class="PPCell"><span>B&minus;W</span><b style="color:${bwCol}">${bw >= 0 ? "+" : ""}${bw.toFixed(1)}</b></div>
+		<div class="PPCell"><span>Dep</span><b>${dep.toFixed(1)}</b></div>
+		<div class="PPCell"><span>Bor</span><b>${bo.toFixed(1)}</b></div>`;
+
+	// 6-island cosine pulls
+	const pulls = API_ORDER.map((cls, j) => ({ cls, sim: sc.sims[idx][j] })).sort((a, b) => b.sim - a.sim);
+	const lo = Math.min(0.4, ...pulls.map((p) => p.sim));
+	const hi = Math.max(0.95, ...pulls.map((p) => p.sim));
+	id("insp-pulls").innerHTML = pulls.map((p, k) => {
+		const pw = Math.max(4, Math.min(100, ((p.sim - lo) / (hi - lo + 1e-6)) * 100));
+		const col = `var(--c-${p.cls})`;
+		return `<div class="PullRow"><span style="font-weight:${k === 0 ? 700 : 400};color:${k === 0 ? col : "inherit"}">${CLS[p.cls].short}</span><div class="PullTrack"><div class="PullFill" style="width:${pw.toFixed(1)}%;background:${col}"></div></div><span class="PullVal">${p.sim.toFixed(3)}</span></div>`;
+	}).join("");
+
+	// 3 Nearest Neighbors in the active model's brain
+	id("nn-scale-lbl").textContent = sc.label;
+	id("insp-nn").innerHTML = sc.nn[idx].map((nIdx) => {
+		const ni = DATA.items[nIdx];
+		return `<button type="button" class="NNCard" data-id="${nIdx}" title="${ni.title}"><div class="NNThumb"><span class="SpriteBox" style="${spriteStyle(ni)}"></span></div><div class="NNLbl" style="color:var(--c-${ni.cls})">${CLS[ni.cls].short}</div></button>`;
+	}).join("");
+
+	// 7-scale outlier percentile sparkline
+	const sp = id("spark-svg");
+	sp.innerHTML = "";
+	const nSc = DATA.scales.length;
+	const xs = DATA.scales.map((_, k) => 22 + (k * 218) / (nSc - 1));
+	const lbls = DATA.scales.map((s) => s.params_m === 0 ? "0M" : (s.params_m >= 1000 ? `${(s.params_m / 1000).toFixed(s.params_m % 1000 ? 1 : 0)}B` : `${s.params_m}M`));
+	const pcts = DATA.scales.map((s) => (s.dist.filter((v) => v <= s.dist[idx]).length / s.dist.length) * 100);
+	el("line", { x1: 16, y1: 34, x2: 244, y2: 34, stroke: "var(--bordercolor)", "stroke-dasharray": "3 3" }, sp);
+	el("text", { x: 13, y: 37, "text-anchor": "end", fill: "var(--muted)", "font-size": 8 }, sp).textContent = "50";
+	el("text", { x: 13, y: 12, "text-anchor": "end", fill: "var(--muted)", "font-size": 8 }, sp).textContent = "99";
+	const col = `var(--c-${item.cls})`;
+	el("polyline", { points: pcts.map((p, k) => `${xs[k].toFixed(1)},${(56 - (p / 100) * 48).toFixed(1)}`).join(" "), fill: "none", stroke: col, "stroke-width": 2.0 }, sp);
+	pcts.forEach((p, k) => {
+		const y = 56 - (p / 100) * 48;
+		el("circle", { cx: xs[k], cy: y, r: k === sIdx ? 4.2 : 2.6, fill: k === sIdx ? col : "var(--blocks)", stroke: col, "stroke-width": 1.6 }, sp);
+		el("text", { x: xs[k], y: 69, "text-anchor": "middle", fill: k === sIdx ? "var(--ink)" : "var(--muted)", "font-size": 8.5, "font-weight": k === sIdx ? 700 : 400 }, sp).textContent = lbls[k];
+	});
+}
+
+function paintDiffTable() {
+	const sc = DATA.scales[readScale()];
+	// Baseline: mean nearest-island distance across the 4 traditional US vernacular styles
+	const tradDists = DATA.items.reduce((acc, it, i) => (CLS[it.cls].trad && acc.push(sc.dist[i]), acc), []);
+	const tradMean = tradDists.reduce((a, b) => a + b, 0) / tradDists.length;
+
+	id("diff-body").innerHTML = TABLE_ORDER.filter((cls) => DATA.pp_by_cls[cls]).map((cls) => {
+		const pp = DATA.pp_by_cls[cls];
+		const ds = DATA.items.reduce((acc, it, i) => (it.cls === cls && acc.push(sc.dist[i]), acc), []);
+		const md = ds.reduce((a, b) => a + b, 0) / ds.length;
+		const delta = md - tradMean;
+		const dCol = delta > 0.02 ? "var(--neg)" : (delta < -0.01 ? "var(--pos)" : "var(--muted)");
+		const bw = pp.bw;
+		const bwCol = bw >= 0 ? "var(--pos)" : "var(--neg)";
+		const bwPct = Math.min(50, (Math.abs(bw) / 2.6) * 50);
+		const bwLeft = bw >= 0 ? 50 : 50 - bwPct;
+		return `<tr data-cls="${cls}">
+			<td><span style="display:inline-flex;align-items:center;gap:0.4rem">${swatchSvg(cls)}<strong>${CLS[cls].label}</strong></span></td>
+			<td>${pp.n}</td>
+			<td>${md.toFixed(4)}</td>
+			<td style="color:${dCol};font-weight:600">${delta >= 0 ? "+" : ""}${delta.toFixed(4)}</td>
+			<td>${pp.beautiful.toFixed(2)}</td>
+			<td>${pp.wealthy.toFixed(2)}</td>
+			<td><span class="DiffBarWrap"><span class="DivTrack"><span class="DivMid"></span><span class="DivFill" style="left:${bwLeft.toFixed(1)}%;width:${bwPct.toFixed(1)}%;background:${bwCol}"></span></span><span style="color:${bwCol};font-weight:700">${bw >= 0 ? "+" : ""}${bw.toFixed(2)}</span></span></td>
+			<td>${pp.depressing.toFixed(2)}</td>
+			<td>${pp.boring.toFixed(2)}</td>
+		</tr>`;
+	}).join("");
+}
+
+function showHover(pt) {
+	const prev = hoveredEl();
+	if (prev === pt)
+		return;
+	if (prev)
+		delete prev.dataset.hover;
+	pt.dataset.hover = "";
+	gPts.appendChild(pt);
+	const idx = Number(pt.dataset.id);
+	drawTethers(idx);
+	if (!pinnedEl())
+		paintInspector(idx);
+}
+
+function clearHover() {
+	const prev = hoveredEl();
+	if (prev)
+		delete prev.dataset.hover;
+	const pin = pinnedEl();
+	drawTethers(pin ? Number(pin.dataset.id) : undefined);
+	if (pin)
+		paintInspector(Number(pin.dataset.id));
+}
+
+function syncPinButton() {
+	id("pin-btn").classList.toggle("Pinned", Boolean(pinnedEl()));
+}
+
+function togglePin(pt) {
+	const prev = pinnedEl();
+	if (prev)
+		prev.classList.remove("Active");
+	if (pt && pt !== prev) {
+		pt.classList.add("Active");
+		gPts.appendChild(pt);
+		const idx = Number(pt.dataset.id);
+		paintInspector(idx);
+		drawTethers(idx);
+	} else {
+		const hov = hoveredEl();
+		drawTethers(hov ? Number(hov.dataset.id) : undefined);
+	}
+	syncPinButton();
+}
+
+function render(instant) {
+	const sIdx = readScale();
+	const mode = readProj();
+	const sc = DATA.scales[sIdx];
+	const st = sc.stats;
+
+	const sizeStr = st.params_m === 0 ? "0M" : (st.params_m >= 1000 ? `${(st.params_m / 1000).toFixed(st.params_m % 1000 ? 1 : 0)}B` : `${st.params_m}M`);
+	id("m-scale").textContent = `${sc.label} (${sizeStr})`;
+	id("m-sil").textContent = (st.sil6 >= 0 ? "+" : "") + st.sil6.toFixed(3);
+	id("m-usdiv").textContent = st.us_div_auc.toFixed(3);
+	id("m-usmil").textContent = st.us_mil_auc.toFixed(3);
+	id("m-nash").textContent = st.nash_auc.toFixed(3);
+	id("m-pp-b").textContent = (st.pp_r_beau >= 0 ? "+" : "") + st.pp_r_beau.toFixed(3);
+	id("m-pp-d").textContent = (st.pp_r_dep >= 0 ? "+" : "") + st.pp_r_dep.toFixed(3);
+
+	pts2D = computePositions(sIdx, mode);
+	drawGuides(sIdx, mode);
+	drawHulls(mode);
+	drawTrails(sIdx, mode);
+	drawLandmarks(mode);
+	paintDiffTable();
+	syncTableHighlight();
+
+	const nodes = gPts.children;
+	const sizeByDist = (mode === "taste" && readTasteY() === "beau");
+	let dMin = 0, dSpan = 1;
+	if (sizeByDist) {
+		const ds = [...sc.dist].sort((a, b) => a - b);
+		dMin = ds[Math.floor(ds.length * 0.05)];
+		dSpan = Math.max(0.01, ds[Math.floor(ds.length * 0.95)] - dMin);
+	}
+	for (let i = 0; i < nodes.length; i++) {
+		const idx = Number(nodes[i].dataset.id);
+		if (sizeByDist) {
+			const u = Math.max(0, Math.min(1, (sc.dist[idx] - dMin) / dSpan));
+			const s = 0.62 + u * 0.92;
+			nodes[i].style.transform = `translate(${pts2D[idx][0].toFixed(1)}px, ${pts2D[idx][1].toFixed(1)}px) scale(${s.toFixed(2)})`;
+		} else {
+			nodes[i].style.transform = `translate(${pts2D[idx][0].toFixed(1)}px, ${pts2D[idx][1].toFixed(1)}px)`;
+		}
+	}
+	if (instant)
+		requestAnimationFrame(() => svg.classList.add("Ready"));
+
+	const focus = pinnedEl() || hoveredEl();
+	const inspIdx = focus ? Number(focus.dataset.id) : activeInspIdx;
+	if (inspIdx != undefined && DATA.items[inspIdx])
+		paintInspector(inspIdx);
+	if (focus)
+		drawTethers(Number(focus.dataset.id));
+}
+
+function stopPlay() {
+	clearTimeout(playTimer);
+	playTimer = undefined;
+	id("play-btn").setAttribute("aria-pressed", "false");
+	id("play-btn").innerHTML = "&#9654; Loop";
+}
+
+function scheduleNextStep() {
+	const sIdx = readScale();
+	const lastIdx = DATA.scales.length - 1;
+	const waitMs = sIdx === lastIdx ? 2200 : (sIdx === 0 ? 1600 : 1250);
+	playTimer = setTimeout(() => {
+		const next = (readScale() + 1) % DATA.scales.length;
+		id(`sc-${next}`).checked = true;
+		render(false);
+		scheduleNextStep();
+	}, waitMs);
+}
+
+function startPlay() {
+	stopPlay();
+	id("play-btn").setAttribute("aria-pressed", "true");
+	id("play-btn").innerHTML = "&#9724; Loop";
+	scheduleNextStep();
+}
+
+function applyPreset(name) {
+	svg.classList.toggle("FocusMcM", name === "mcm_focus");
+	delete svg.dataset.spot;
+	const keep = name === "modern_vs_mcm"
+		? new Set(["modernist", "ranch", "mcm_us", "mcm_mil"])
+		: name === "nashville"
+		? new Set(["nashville", "mcm_us", "mcm_mil", "tudor", "modernist", "ranch", "bluff"])
+		: name === "traditional"
+		? new Set(["victorian", "colonial", "greek_revival", "tudor", "mcm_us", "mcm_mil", "bluff"])
+		: new Set(CLS_ORDER);
+	document.querySelectorAll("#legend input").forEach((inp) => { inp.checked = keep.has(inp.value); });
+	document.querySelectorAll("#presets button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === name)));
+	if (pts2D.length) {
+		drawTrails(readScale(), readProj());
+		drawLandmarks(readProj());
+	}
+}
+
+function paintMovers() {
+	const [aIdx, bIdx] = document.querySelector('input[name="movers"]:checked').value.split("-").map(Number);
+	const sa = DATA.scales[aIdx], sb = DATA.scales[bIdx];
+	const pa = sa.dist.map((v) => (sa.dist.filter((d) => d <= v).length / sa.dist.length) * 100);
+	const pb = sb.dist.map((v) => (sb.dist.filter((d) => d <= v).length / sb.dist.length) * 100);
+	const na = sa.sims.map((r) => API_ORDER[r.indexOf(Math.max(...r))]);
+	const nb = sb.sims.map((r) => API_ORDER[r.indexOf(Math.max(...r))]);
+
+	const stA = sa.stats, stB = sb.stats;
+	id("movers-prose").innerHTML = `<p>From <strong>${sa.label}</strong> to <strong>${sb.label}</strong>, 6-style Silhouette shifts <strong>${stA.sil6 >= 0 ? "+" : ""}${stA.sil6.toFixed(3)} &rarr; ${stB.sil6 >= 0 ? "+" : ""}${stB.sil6.toFixed(3)}</strong>, US-Millennium McMansion outlier AUC moves <strong>${stA.us_mil_auc.toFixed(3)} &rarr; ${stB.us_mil_auc.toFixed(3)}</strong>, Nashville New-Build outlier AUC moves <strong>${stA.nash_auc.toFixed(3)} &rarr; ${stB.nash_auc.toFixed(3)}</strong>, and label-free island distance correlation with MIT Place Pulse human <em>Beautiful</em> moves <strong>${stA.pp_r_beau.toFixed(3)} &rarr; ${stB.pp_r_beau.toFixed(3)}</strong> (<em>Depressing</em> <strong>${stA.pp_r_dep >= 0 ? "+" : ""}${stA.pp_r_dep.toFixed(3)} &rarr; ${stB.pp_r_dep >= 0 ? "+" : ""}${stB.pp_r_dep.toFixed(3)}</strong>).</p>`;
+	id("movers-out-head").textContent = `Pushed farthest outward (${sa.label} \u2192 ${sb.label})`;
+	id("movers-in-head").textContent = `Pulled farthest inward (${sa.label} \u2192 ${sb.label})`;
+
+	const rows = DATA.items.map((item, i) => ({ i, item, dp: pb[i] - pa[i], pa: pa[i], pb: pb[i], na: na[i], nb: nb[i] }));
+	const topOut = [...rows].sort((x, y) => y.dp - x.dp).slice(0, 6);
+	const topIn = [...rows].sort((x, y) => x.dp - y.dp).slice(0, 6);
+
+	function cardHtml(r) {
+		const m = CLS[r.item.cls];
+		const col = `var(--c-${r.item.cls})`;
+		const flip = r.na !== r.nb ? ` &middot; ${CLS[r.na].short} &rarr; ${CLS[r.nb].short}` : ` &middot; near ${CLS[r.nb].short}`;
+		const sign = r.dp >= 0 ? "+" : "";
+		const dCol = r.dp >= 0 ? "var(--neg)" : "var(--pos)";
+		return `<button type="button" class="MoverCard" data-id="${r.i}"><span class="MoverThumb"><span class="SpriteBox" style="${spriteStyle(r.item)}"></span></span><span><span class="MoverTitle">${r.item.title}</span><span class="MoverSub" style="color:${col}">${m.label}${flip}</span></span><span class="MoverDelta" style="color:${dCol}">${sign}${r.dp.toFixed(0)} pct<small>${r.pa.toFixed(0)} &rarr; ${r.pb.toFixed(0)}</small></span></button>`;
+	}
+	id("movers-out").innerHTML = topOut.map(cardHtml).join("");
+	id("movers-in").innerHTML = topIn.map(cardHtml).join("");
+}
+
+function focusItem(idx, targetScale) {
+	stopPlay();
+	applyPreset("all");
+	if (targetScale != undefined) {
+		id(`sc-${targetScale}`).checked = true;
+		render(false);
+	}
+	const pt = gPts.querySelector(`.house-pt[data-id="${idx}"]`);
+	togglePin(pt);
+	svg.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function runEssayCue(act) {
+	const parts = act.split(":");
+	const kind = parts[0], val = parts[1], val2 = parts[2];
+	stopPlay();
+	if (kind === "scale") {
+		id(`sc-${val}`).checked = true;
+		render(false);
+		svg.scrollIntoView({ behavior: "smooth", block: "center" });
+	} else if (kind === "taste") {
+		id("pr-taste").checked = true;
+		if (val && id(`tx-${val}`)) id(`tx-${val}`).checked = true;
+		if (val2 && id(`ty-${val2}`)) id(`ty-${val2}`).checked = true;
+		applyPreset("all");
+		render(false);
+		svg.scrollIntoView({ behavior: "smooth", block: "center" });
+	} else if (kind === "spot") {
+		applyPreset("all");
+		svg.dataset.spot = val;
+		svg.scrollIntoView({ behavior: "smooth", block: "center" });
+	} else if (kind === "yt") {
+		const idx = DATA.items.findIndex((it) => it.yt === val);
+		if (idx >= 0) focusItem(idx, 6);
+	} else if (kind === "bluff") {
+		const bluffs = DATA.items.filter((it) => it.cls === "bluff");
+		const pick = bluffs[Number(val)];
+		if (pick) focusItem(pick.id, 6);
+	} else if (kind === "title") {
+		const idx = DATA.items.findIndex((it) => it.title.includes(val));
+		if (idx >= 0) focusItem(idx, 6);
+	}
+}
+
+function buildLandmarks() {
+	LANDMARKS = [];
+	const add = (idx, label, dx, dy, w) => { if (idx >= 0) LANDMARKS.push({ id: idx, label, dx, dy, w }); };
+	add(DATA.items.findIndex((it) => it.cls === "bluff"), "849 Bluff Dr", 52, -26, 74);
+	add(DATA.items.findIndex((it) => it.yt === "u-icSclpo1o"), "$7M Brentwood", 58, -24, 86);
+	add(DATA.items.findIndex((it) => it.yt === "A5JKp6xWAKk"), "$5M Brentwood", 58, 22, 86);
+	add(DATA.items.findIndex((it) => it.title.includes("Oldest Homes")), "Ambrose House", -58, -24, 84);
+}
+
+function init() {
+	document.addEventListener("click", (e) => {
+		if (playTimer && !e.target.closest("#play-btn"))
+			stopPlay();
+	}, true);
+
+	id("scale-seg").addEventListener("change", () => { stopPlay(); render(false); });
+	id("proj-seg").addEventListener("change", () => render(false));
+	id("taste-controls").addEventListener("change", () => render(false));
+	id("movers-seg").addEventListener("change", paintMovers);
+	id("opt-trails").addEventListener("change", () => drawTrails(readScale(), readProj()));
+	id("opt-marks").addEventListener("change", () => drawLandmarks(readProj()));
+
+	id("play-btn").addEventListener("click", () => {
+		if (playTimer) stopPlay();
+		else startPlay();
+	});
+
+	id("legend").addEventListener("change", () => {
+		svg.classList.remove("FocusMcM");
+		delete svg.dataset.spot;
+		document.querySelectorAll("#presets button").forEach((b) => b.setAttribute("aria-pressed", "false"));
+		drawTrails(readScale(), readProj());
+		drawLandmarks(readProj());
+	});
+
+	id("presets").addEventListener("click", (e) => {
+		const btn = e.target.closest("button");
+		if (btn) applyPreset(btn.dataset.preset);
+	});
+
+	id("pin-btn").addEventListener("click", () => {
+		if (pinnedEl()) togglePin(undefined);
+	});
+
+	// Interconnected Nearest-Neighbors sidebar cards
+	const nnBox = id("insp-nn");
+	nnBox.addEventListener("pointerover", (e) => {
+		if (e.pointerType === "touch") return;
+		const card = e.target.closest(".NNCard");
+		if (card) drawTethers(Number(card.dataset.id));
+	});
+	nnBox.addEventListener("pointerleave", () => {
+		const pin = pinnedEl();
+		drawTethers(pin ? Number(pin.dataset.id) : undefined);
+	});
+	nnBox.addEventListener("click", (e) => {
+		const card = e.target.closest(".NNCard");
+		if (card) togglePin(gPts.querySelector(`.house-pt[data-id="${card.dataset.id}"]`));
+	});
+
+	// Interconnected Differentials table (hover spotlights group; header clicks open Taste view on that X axis)
+	const diffTable = id("diff-table");
+	diffTable.addEventListener("pointerover", (e) => {
+		const tr = e.target.closest("tbody tr");
+		if (tr) svg.dataset.spot = tr.dataset.cls;
+	});
+	diffTable.addEventListener("pointerleave", () => { delete svg.dataset.spot; });
+	diffTable.addEventListener("click", (e) => {
+		const colBtn = e.target.closest("th button");
+		if (colBtn) {
+			stopPlay();
+			id("pr-taste").checked = true;
+			const c = colBtn.dataset.colOv;
+			if (c === "bw") {
+				id("tx-wlth").checked = true;
+				id("ty-beau").checked = true;
+			} else {
+				if (id(`tx-${c}`)) id(`tx-${c}`).checked = true;
+				id(c === "wlth" ? "ty-beau" : "ty-coh").checked = true;
+			}
+			applyPreset("all");
+			render(false);
+			svg.scrollIntoView({ behavior: "smooth", block: "center" });
+			return;
+		}
+		const tr = e.target.closest("tbody tr");
+		if (tr) {
+			applyPreset("all");
+			svg.dataset.spot = tr.dataset.cls;
+			svg.scrollIntoView({ behavior: "smooth", block: "center" });
+		}
+	});
+
+	// Movers grid
+	const moversGrid = id("movers-grid");
+	moversGrid.addEventListener("pointerover", (e) => {
+		if (e.pointerType === "touch") return;
+		const card = e.target.closest(".MoverCard");
+		if (card) showHover(gPts.querySelector(`.house-pt[data-id="${card.dataset.id}"]`));
+	});
+	moversGrid.addEventListener("pointerleave", clearHover);
+	moversGrid.addEventListener("click", (e) => {
+		const card = e.target.closest(".MoverCard");
+		if (card) focusItem(Number(card.dataset.id), readScale() === 0 ? 6 : undefined);
+	});
+
+	// Inline prose cues
+	id("essay-prose").addEventListener("click", (e) => {
+		const cue = e.target.closest("button.Cue");
+		if (cue) runEssayCue(cue.dataset.act);
+	});
+
+	// Map region delegation (dots + clickable landmark badges)
+	svg.addEventListener("pointerover", (e) => {
+		if (e.pointerType === "touch") return;
+		const pt = e.target.closest(".house-pt");
+		if (pt) showHover(pt);
+	});
+	svg.addEventListener("focusin", (e) => {
+		const pt = e.target.closest(".house-pt");
+		if (pt) showHover(pt);
+	});
+	svg.addEventListener("pointerleave", clearHover);
+	svg.addEventListener("click", (e) => {
+		delete svg.dataset.spot;
+		const mark = e.target.closest(".LandmarkTag");
+		if (mark) {
+			const pt = gPts.querySelector(`.house-pt[data-id="${mark.dataset.id}"]`);
+			if (pt) togglePin(pt);
+			return;
+		}
+		const pt = e.target.closest(".house-pt");
+		togglePin(pt || undefined);
+	});
+	document.addEventListener("keydown", (e) => {
+		if (e.key === "Escape") {
+			delete svg.dataset.spot;
+			if (pinnedEl()) togglePin(undefined);
+		} else if (e.key === "Enter" && document.activeElement.classList.contains("house-pt")) {
+			togglePin(document.activeElement);
+		}
+	});
+
+	fetch("arch_viz_data.json?v=532_d3")
+		.then((r) => r.json())
+		.then((data) => {
+			DATA = data;
+			document.documentElement.style.setProperty("--tile", `${DATA.sprite.tile}px`);
+			document.documentElement.style.setProperty("--tile-n", String(DATA.sprite.tile));
+			id("preset-all").textContent = `All ${DATA.items.length}`;
+			computeProjBounds();
+			buildLandmarks();
+			buildLegend();
+			buildPoints();
+			// Start inspector on a clear architectural McMansion facade (Luxury Home USA: Beau 4.8, Wlth 6.6, B-W -1.9)
+			const starter = DATA.items.findIndex((it) => it.title.includes("Luxury Home USA"));
+			activeInspIdx = starter >= 0 ? starter : DATA.items.findIndex((it) => it.cls === "mcm_us");
+			const q = new URLSearchParams(location.search);
+			if (q.has("s") && id(`sc-${q.get("s")}`)) id(`sc-${q.get("s")}`).checked = true;
+			if (q.has("p") && id(`pr-${q.get("p")}`)) id(`pr-${q.get("p")}`).checked = true;
+			if (q.has("tx") && id(`tx-${q.get("tx")}`)) id(`tx-${q.get("tx")}`).checked = true;
+			if (q.has("ty") && id(`ty-${q.get("ty")}`)) id(`ty-${q.get("ty")}`).checked = true;
+			if (q.get("trails") === "1") id("opt-trails").checked = true;
+			if (q.get("marks") === "0") id("opt-marks").checked = false;
+			if (q.has("preset")) applyPreset(q.get("preset"));
+			render(true);
+			paintMovers();
+			if (q.get("play") !== "0") startPlay();
+			else stopPlay();
+		});
+}
+
+init();
+</script>
+ </body>
+</html>
