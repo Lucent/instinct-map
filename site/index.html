@@ -204,8 +204,8 @@ input[type=range] { flex: 1; min-inline-size: 8rem; accent-color: var(--accent);
 .AtlasBar {
 	margin: 1.4rem 0 0;
 	display: grid;
-	grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
-	gap: 0.75rem;
+	grid-template-columns: repeat(auto-fit, minmax(min(13.5rem, 100%), 1fr));
+	gap: 0.7rem;
 }
 a.AtlasCard {
 	display: flex;
@@ -606,6 +606,12 @@ footer {
       <span class="ATitle">Emotion &amp; Atom Atlas</span>
       <p>59 emotions across 6 base model scales, live 1-D causal atom erasure, Ekman inversion, BitTorrent shared wires, and the Affective OS thermostat.</p>
       <span class="AGo">Open Emotion Atlas &rarr;</span>
+    </a>
+    <a class="AtlasCard" href="humor.html">
+      <span class="ATag">Humor &amp; Stories &middot; 0M &rarr; 32B</span>
+      <span class="ATitle">Humor &amp; Story Atlas</span>
+      <p>320 real jokes across 6 scales, 19,636-human Jester Hater Paradox, joke-free Two-Walls 3&times;3 steering, birth order, and 410M&rarr;32B Story Scale.</p>
+      <span class="AGo">Open Humor Atlas &rarr;</span>
     </a>
     <a class="AtlasCard" href="music.html">
       <span class="ATag">Hearing &middot; 1,007 Global Songs</span>
@@ -1350,7 +1356,7 @@ footer {
 </section>
 
 <footer>
-  <div>Michael Dayah · <a href="emotions.html">Emotion &amp; Atom Atlas (410M→24B)</a> · <a href="music.html">Global Sound Atlas (1,007 songs)</a> · <a href="architecture.html">Roofline Overfit Vision Atlas (532 houses)</a> · <a href="explainer.pdf">Technical draft PDF</a> · <a href="https://github.com/Lucent/instinct-map">Consolidated monorepo (code, scripts &amp; logs) on GitHub</a> · <a href="https://lucent.substack.com/">Essays on Substack</a></div>
+  <div>Michael Dayah · <a href="emotions.html">Emotion &amp; Atom Atlas (410M→24B)</a> · <a href="humor.html">Humor &amp; Story Atlas (320 jokes, 0M→32B)</a> · <a href="music.html">Global Sound Atlas (1,007 songs)</a> · <a href="architecture.html">Roofline Overfit Vision Atlas (532 houses)</a> · <a href="explainer.pdf">Technical draft PDF</a> · <a href="https://github.com/Lucent/instinct-map">Consolidated monorepo (code, scripts &amp; logs) on GitHub</a> · <a href="https://lucent.substack.com/">Essays on Substack</a></div>
   <div>All vector charts and interactive readouts load directly from <code>site_data.json</code> (generated via <code>scripts/build_site_data.py</code>).</div>
 </footer>
 

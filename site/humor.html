@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <title>Humor &amp; Story Atlas | Instincts Over One Map</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive Humor &amp; Story Atlas: 320 real jokes across 6 model scales, 19,636-human Jester Hater Paradox, joke-free Two-Walls 5-Way X-Ray and 3x3 causal steering, Pythia birth order, and 410M-to-32B Story Scale.">
+  <meta name="color-scheme" content="light dark">
+  <style>
+:root {
+	--blocks: #fff;
+	--body-bg: #f6f6f6;
+	--ink: #111;
+	--muted: #5a5a5a;
+	--bordercolor: #ddd;
+	--hovered: #eee;
+	--lightshadow: rgba(0, 0, 0, 0.12);
+	--darkshadow: rgba(0, 0, 0, 0.22);
+	--tab-active: #0078d7;
+	--tab-hover: #70b7ee;
+	--header-bg: rgba(255, 255, 255, 0.94);
+
+	--pos: #007a5e;
+	--neg: #c4183c;
+	--warn: #c47a00;
+
+	/* High-delta-E mild-deutan joke-category palette */
+	--k-jester:       #00897b;
+	--k-humicro_hit:  #1565c0;
+	--k-humicro_flop: #6b7280;
+	--k-qa_real:      #d48800;
+	--k-qa_shuf:      #c4183c;
+
+	--2margin: 0.35rem;
+	--shift: 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--blocks: #141414;
+		--body-bg: #000;
+		--ink: #eee;
+		--muted: #9a9a9a;
+		--bordercolor: #333;
+		--hovered: #242424;
+		--lightshadow: rgba(0, 0, 0, 0.65);
+		--darkshadow: rgba(0, 0, 0, 0.85);
+		--tab-active: #5ba4ff;
+		--tab-hover: #2d5f9e;
+		--header-bg: rgba(18, 18, 18, 0.94);
+
+		--pos: #2dd4bf;
+		--neg: #fb496c;
+		--warn: #facc15;
+
+		--k-jester:       #2dd4bf;
+		--k-humicro_hit:  #60a5fa;
+		--k-humicro_flop: #9ca3af;
+		--k-qa_real:      #fbbf24;
+		--k-qa_shuf:      #fb496c;
+	}
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+	margin: 0;
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	color: var(--ink);
+	background-color: var(--body-bg);
+	line-height: 1.4;
+}
+a { color: var(--tab-active); text-decoration: none; }
+a:hover { text-decoration: underline; }
+input[type="radio"], input[type="checkbox"] { position: absolute; opacity: 0; pointer-events: none; }
+label:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--tab-active); outline-offset: 2px; }
+
+/* Flush Header */
+header {
+	position: sticky;
+	top: 0;
+	z-index: 40;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.45rem 0.75rem;
+	padding: 0 0.9rem;
+	min-block-size: 2.75rem;
+	background-color: var(--header-bg);
+	backdrop-filter: blur(8px);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow);
+}
+.Brand {
+	display: flex;
+	align-items: baseline;
+	gap: 0.5rem;
+	white-space: nowrap;
+}
+.Brand a { font-size: 0.78rem; color: var(--muted); }
+.Brand a:hover { color: var(--ink); }
+.Brand strong { font-size: 0.96rem; font-weight: 700; letter-spacing: -0.01em; }
+
+header nav {
+	display: flex;
+	align-items: stretch;
+	align-self: stretch;
+	margin-inline: auto;
+	gap: 0.1rem;
+}
+header nav label {
+	display: flex;
+	align-items: center;
+	padding: 0 0.65rem;
+	font-size: 0.88rem;
+	color: var(--muted);
+	border-bottom: 3px solid transparent;
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+	transition: color 0.12s, border-color 0.12s;
+}
+header nav label:hover { color: var(--ink); border-bottom-color: var(--tab-hover); }
+header nav input:checked + label { color: var(--ink); font-weight: 600; border-bottom-color: var(--tab-active); }
+
+.BarRight {
+	display: flex;
+	align-items: center;
+	flex-wrap: nowrap;
+	gap: 0;
+}
+.BarLabel {
+	font-size: 0.68rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted);
+	margin-right: 0.35rem;
+}
+.Raised + label, .RaisedBtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	padding: 0.22rem 0.5rem;
+	font-size: 0.77rem;
+	font-family: inherit;
+	font-variant-numeric: tabular-nums;
+	color: var(--ink);
+	background: var(--blocks);
+	border: 1px solid var(--bordercolor);
+	border-left-width: 0;
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+}
+.Raised.Start + label, .RaisedBtn.Start { border-left-width: 1px; border-radius: 2px 0 0 2px; }
+.Raised.End + label, .RaisedBtn.End { border-radius: 0 2px 2px 0; }
+.Raised.Start.End + label, .RaisedBtn.Start.End { border-radius: 2px; }
+.Raised + label:hover, .RaisedBtn:hover { background: var(--hovered); }
+.Raised:checked + label, .RaisedBtn[aria-pressed="true"] {
+	background: var(--tab-active);
+	border-color: var(--tab-active);
+	color: #fff;
+	font-weight: 600;
+}
+#play-btn { margin-left: 0.4rem; }
+
+/* Main 2-column Ptable grid */
+main {
+	max-width: 1460px;
+	margin: 0 auto;
+	padding: 0.55rem 0.75rem 2.2rem;
+	display: grid;
+	grid-template-columns: 292px minmax(0, 1fr);
+	gap: 0.65rem;
+	align-items: start;
+}
+
+aside {
+	position: sticky;
+	top: 3.3rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+.Panel, figure.CloseUp {
+	margin: 0;
+	background-color: var(--blocks);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow);
+}
+
+/* Close-up Joke Inspector */
+figure.CloseUp { padding: 0.55rem; }
+.CloseUpHead {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem;
+	margin-bottom: 0.35rem;
+	font-size: 0.7rem;
+	font-weight: 700;
+	letter-spacing: 0.05em;
+	text-transform: uppercase;
+}
+#pin-btn {
+	display: none;
+	font-size: 0.69rem;
+	font-weight: 600;
+	padding: 0.08rem 0.4rem;
+	border: 1px solid var(--tab-active);
+	background: transparent;
+	color: var(--tab-active);
+	border-radius: 2px;
+	cursor: pointer;
+}
+body:has(.joke-pt.Active) #pin-btn { display: inline-block; }
+
+.JokeWell {
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	padding: 0.55rem 0.6rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.4rem;
+}
+.JokeTitle {
+	font-size: 0.88rem;
+	font-weight: 700;
+	line-height: 1.2;
+	display: flex;
+	justify-content: space-between;
+	align-items: baseline;
+	gap: 0.35rem;
+}
+.JokeTitle small {
+	font-size: 0.71rem;
+	font-weight: 600;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+.JokeText {
+	font-size: 0.81rem;
+	line-height: 1.42;
+	color: var(--ink);
+	max-height: 118px;
+	overflow-y: auto;
+	padding-right: 0.15rem;
+}
+.JokePlain {
+	font-size: 0.73rem;
+	line-height: 1.35;
+	color: var(--muted);
+	border-top: 1px dashed var(--bordercolor);
+	padding-top: 0.32rem;
+	display: none;
+}
+.JokePlain.Show { display: block; }
+.JokeStats {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 0.25rem;
+}
+.FStatCell {
+	background: var(--blocks);
+	border: 1px solid var(--bordercolor);
+	padding: 0.24rem 0.28rem;
+	text-align: center;
+}
+.FStatCell span {
+	display: block;
+	font-size: 0.62rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--muted);
+}
+.FStatCell b {
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.PropBlock { padding: 0.5rem 0.58rem; }
+.PropBlock h2 {
+	margin: 0 0 0.38rem;
+	font-size: 0.7rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted);
+	display: flex;
+	justify-content: space-between;
+}
+.BarRow {
+	display: grid;
+	grid-template-columns: 78px 1fr 40px;
+	align-items: center;
+	gap: 0.32rem;
+	font-size: 0.74rem;
+	padding: 0.14rem 0;
+	border-bottom: 1px solid var(--bordercolor);
+	font-variant-numeric: tabular-nums;
+}
+.BarRow:last-child { border-bottom: 0; }
+.BarLbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.DivTrack { height: 7px; background: var(--body-bg); position: relative; }
+.DivMid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--bordercolor); }
+.DivFill { position: absolute; top: 0; bottom: 0; }
+.BarVal { text-align: right; font-size: 0.71rem; }
+
+.NNList { display: flex; flex-direction: column; gap: 0.22rem; }
+.NNItem {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.08rem;
+	padding: 0.26rem 0.38rem;
+	border: 1px solid var(--bordercolor);
+	background: var(--body-bg);
+	color: var(--ink);
+	font: inherit;
+	font-size: 0.74rem;
+	text-align: left;
+	cursor: pointer;
+	width: 100%;
+}
+.NNItem:hover { background: var(--hovered); border-color: var(--tab-active); }
+.NNItem small { color: var(--muted); font-size: 0.7rem; line-height: 1.25; }
+
+#spark-svg { width: 100%; height: 72px; display: block; }
+
+/* Stage Column */
+.StageCol { display: flex; flex-direction: column; gap: 0.55rem; min-width: 0; }
+.ReadoutStrip {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem 1rem;
+	padding: 0.42rem 0.75rem;
+	min-block-size: 2.35rem;
+	font-size: 0.8rem;
+	font-variant-numeric: tabular-nums;
+	overflow-x: auto;
+}
+.ReadoutStats {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex: 1;
+	gap: 0.5rem 1rem;
+	white-space: nowrap;
+}
+.ReadoutStats span { color: var(--muted); }
+.ReadoutStats b { color: var(--ink); font-weight: 700; }
+
+.ToolbarRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem 0.7rem;
+	padding: 0.36rem 0.68rem;
+	min-block-size: 2.35rem;
+}
+.ToolGroup { display: flex; flex-wrap: nowrap; align-items: center; gap: 0; }
+.CtxBar { display: none; }
+body:has(#vw-map:checked) #ctx-map,
+body:has(#vw-hater:checked) #ctx-hater,
+body:has(#vw-walls:checked) #ctx-walls,
+body:has(#vw-birth:checked) #ctx-birth,
+body:has(#vw-story:checked) #ctx-story { display: flex; }
+
+.PresetBar { display: flex; align-items: center; flex-wrap: nowrap; }
+.PresetBar .RaisedBtn { font-size: 0.75rem; padding: 0.2rem 0.46rem; }
+
+.PlotPanel { padding: var(--2margin); }
+svg#hum-svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	user-select: none;
+}
+
+.joke-pt { cursor: pointer; opacity: 0.88; }
+#hum-svg.Ready .joke-pt { transition: transform var(--shift), opacity 0.16s ease; }
+.tether-line { pointer-events: none; }
+.MapLbl {
+	paint-order: stroke;
+	stroke: var(--body-bg);
+	stroke-width: 4.5px;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+
+#hum-svg[data-filter="jester"] .joke-pt:not([data-kind="jester"]) { opacity: 0.08; }
+#hum-svg[data-filter="humicro"] .joke-pt:not([data-kind="humicro_hit"]):not([data-kind="humicro_flop"]) { opacity: 0.08; }
+#hum-svg[data-filter="qa"] .joke-pt:not([data-kind="qa_real"]):not([data-kind="qa_shuf"]) { opacity: 0.08; }
+#hum-svg:has(.joke-pt.Active) .joke-pt:not(.Active):not([data-hover]) { opacity: 0.24; }
+.joke-pt[data-hover], .joke-pt.Active { opacity: 1 !important; }
+.joke-pt[data-hover] > :first-child, .joke-pt.Active > :first-child {
+	stroke: var(--ink);
+	stroke-width: 2.2;
+}
+
+.SeriesKey {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 0.24rem;
+	margin-top: var(--2margin);
+}
+.SeriesKey label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.34rem;
+	font-size: 0.74rem;
+	padding: 0.18rem 0.42rem;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	border-radius: 2px;
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.SeriesKey label:hover { background: var(--hovered); border-color: var(--tab-hover); }
+.SeriesKey input:checked + label { border-color: var(--tab-active); background: var(--hovered); font-weight: 700; }
+.SeriesKey .Cnt { margin-inline-start: auto; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.7rem; }
+.Swatch { width: 10px; height: 10px; flex: 0 0 auto; }
+
+.DiffPanel { padding: 0.6rem 0.75rem 0.7rem; }
+.SubBar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem;
+	padding-bottom: 0.45rem;
+	border-bottom: 1px solid var(--bordercolor);
+	margin-bottom: 0.5rem;
+}
+.SubBar h2 { margin: 0; font-size: 0.92rem; font-weight: 600; }
+.SubBar small { color: var(--muted); font-size: 0.76rem; }
+
+.TableScroll { max-height: 300px; overflow-y: auto; }
+table.DiffTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+}
+table.DiffTable th, table.DiffTable td {
+	padding: 0.28rem 0.42rem;
+	border-bottom: 1px solid var(--bordercolor);
+	text-align: right;
+	white-space: nowrap;
+}
+table.DiffTable th:first-child, table.DiffTable td:first-child,
+table.DiffTable th:nth-child(2), table.DiffTable td:nth-child(2) { text-align: left; }
+table.DiffTable td.Snippet {
+	max-width: 390px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	color: var(--muted);
+}
+table.DiffTable thead th {
+	position: sticky;
+	top: 0;
+	background: var(--blocks);
+	font-size: 0.69rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--muted);
+	font-weight: 700;
+	z-index: 2;
+}
+table.DiffTable tbody tr { cursor: pointer; }
+table.DiffTable tbody tr:hover { background: var(--hovered); }
+
+.Prose {
+	background-color: var(--blocks);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow);
+	padding: 0.95rem 1.2rem 1.15rem;
+	font-size: 0.94rem;
+	line-height: 1.6;
+}
+.Prose h2 { margin: 1.25rem 0 0.45rem; font-size: 1.06rem; font-weight: 700; letter-spacing: -0.01em; }
+.Prose h2:first-child { margin-top: 0; }
+.Prose p { margin: 0 0 0.78rem; max-width: 78ch; }
+.Prose p:last-child { margin-bottom: 0; }
+.Prose code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.85em;
+	background: var(--body-bg);
+	padding: 0.06em 0.3em;
+	border: 1px solid var(--bordercolor);
+	border-radius: 2px;
+}
+button.Cue {
+	display: inline;
+	padding: 0.02rem 0.32rem;
+	margin: 0 0.04rem;
+	font: inherit;
+	font-size: 0.92em;
+	font-weight: 600;
+	color: var(--tab-active);
+	background: color-mix(in srgb, var(--tab-active) 10%, transparent);
+	border: 0;
+	border-bottom: 1px dashed var(--tab-active);
+	border-radius: 2px;
+	cursor: pointer;
+}
+button.Cue:hover { background: color-mix(in srgb, var(--tab-active) 18%, transparent); border-bottom-style: solid; }
+
+@media (max-width: 1020px) {
+	main { grid-template-columns: 1fr; }
+	aside { position: static; order: 2; }
+	.StageCol { order: 1; }
+}
+  </style>
+ </head>
+ <body>
+<header>
+	<div class="Brand">
+		<a href="./" title="Back to Instincts Over One Map">&larr; Instincts</a>
+		<strong>Humor &amp; Story Atlas</strong>
+	</div>
+	<nav id="view-seg">
+		<input type="radio" name="view" id="vw-map" value="map" checked><label for="vw-map" title="320 real jokes and minimal edits in Procrustes-aligned Cosine UMAP across 6 model scales">Joke Map</label>
+		<input type="radio" name="view" id="vw-hater" value="hater"><label for="vw-hater" title="19,636 humans on Jester-1: why people who hate a joke style still rank its jokes in the exact same order">Hater Paradox</label>
+		<input type="radio" name="view" id="vw-walls" value="walls"><label for="vw-walls" title="100% joke-free Two-Walls 5-Way X-Ray and live 3x3 causal steering across 4 models">Two Walls</label>
+		<input type="radio" name="view" id="vw-birth" value="birth"><label for="vw-birth" title="Watching humor wake up inside one growing brain (Pythia-1.4B, 0B to 300B tokens) and across 160M to 6.9B">Birth Order</label>
+		<input type="radio" name="view" id="vw-story" value="story"><label for="vw-story" title="410M to 32B Pure Cinema vs Confounded Life, Slop Immunity Flip, and Mystery-Box specialist neurons">Story Scale</label>
+	</nav>
+	<div class="BarRight" id="scale-seg">
+		<input class="Raised Start" type="radio" name="hmod" id="hm-0" value="0"><label for="hm-0" title="Untrained weights (0M)">0M</label>
+		<input class="Raised" type="radio" name="hmod" id="hm-1" value="1"><label for="hm-1" title="Pythia-160M">160M</label>
+		<input class="Raised" type="radio" name="hmod" id="hm-2" value="2"><label for="hm-2" title="Pythia-410M">410M</label>
+		<input class="Raised" type="radio" name="hmod" id="hm-3" value="3"><label for="hm-3" title="Pythia-1.4B">1.4B</label>
+		<input class="Raised" type="radio" name="hmod" id="hm-4" value="4"><label for="hm-4" title="Pythia-6.9B">6.9B</label>
+		<input class="Raised End" type="radio" name="hmod" id="hm-5" value="5" checked><label for="hm-5" title="Mistral-7B-v0.1">7B</label>
+		<button class="RaisedBtn Start End" id="play-btn" type="button" aria-pressed="true" title="Loop across 0M to 7B (stops on any click)">&#9724; Loop</button>
+	</div>
+</header>
+
+<main>
+	<aside>
+		<figure class="CloseUp">
+			<div class="CloseUpHead">
+				<span id="insp-tag">JESTER (19,636 HUMANS)</span>
+				<button type="button" id="pin-btn">Pinned &times;</button>
+			</div>
+			<div class="JokeWell">
+				<div class="JokeTitle"><span id="insp-title">Jester #1</span><small id="insp-sub">Pole B</small></div>
+				<div class="JokeText" id="insp-text">Loading real joke...</div>
+				<div class="JokePlain" id="insp-plain"></div>
+				<div class="JokeStats" id="insp-stats"></div>
+			</div>
+		</figure>
+
+		<section class="Panel PropBlock">
+			<h2>Model &amp; Human Readout <span id="bar-mod-lbl">Mistral-7B</span></h2>
+			<div id="insp-bars"></div>
+		</section>
+
+		<section class="Panel PropBlock">
+			<h2>3 Nearest Jokes <span id="nn-mod-lbl">7B</span></h2>
+			<div class="NNList" id="insp-nn"></div>
+		</section>
+
+		<section class="Panel PropBlock">
+			<h2>Coherence Across Scale (0M &rarr; 7B)</h2>
+			<svg id="spark-svg" viewBox="0 0 256 72"></svg>
+		</section>
+	</aside>
+
+	<div class="StageCol">
+		<div class="Panel ReadoutStrip">
+			<div class="ReadoutStats">
+				<span><b id="m-mod">Mistral-7B</b></span>
+				<span>QA Real&gt;Shuf <b id="m-qa">--</b></span>
+				<span>Humicroedit <b id="m-hum">--</b></span>
+				<span>Reddit&rarr;Jester <b id="m-jes">--</b></span>
+				<span>Jester Humans <b>19,636</b></span>
+				<span>Joke-Free FJ&gt;Trag <b>100%</b></span>
+			</div>
+		</div>
+
+		<div class="Panel ToolbarRow">
+			<div class="ToolGroup CtxBar" id="ctx-map">
+				<span class="BarLabel">Color</span>
+				<input class="Raised Start" type="radio" name="mcol" id="mc-kind" value="kind" checked><label for="mc-kind">Joke Type</label>
+				<input class="Raised End" type="radio" name="mcol" id="mc-fun" value="fun"><label for="mc-fun">Model Coherence z</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-hater">
+				<span class="BarLabel">Axis</span>
+				<input class="Raised Start" type="radio" name="hpole" id="hp-all" value="all" checked><label for="hp-all">All 100 Jokes (PC1)</label>
+				<input class="Raised" type="radio" name="hpole" id="hp-a" value="a"><label for="hp-a">Divisive Pole A (r=+0.77)</label>
+				<input class="Raised End" type="radio" name="hpole" id="hp-b" value="b"><label for="hp-b">Divisive Pole B (r=+0.81)</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-walls">
+				<span class="BarLabel">Model</span>
+				<input class="Raised Start" type="radio" name="wmod" id="wm-mis" value="mistral7b_v01" checked><label for="wm-mis">Mistral-7B</label>
+				<input class="Raised" type="radio" name="wmod" id="wm-olm" value="olmo2_base"><label for="wm-olm">OLMo-2-7B</label>
+				<input class="Raised" type="radio" name="wmod" id="wm-qwb" value="qwen3_base"><label for="wm-qwb">Qwen3-Base</label>
+				<input class="Raised End" type="radio" name="wmod" id="wm-qwi" value="qwen3_inst"><label for="wm-qwi">Qwen3-Inst</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-birth">
+				<span class="BarLabel">Ladder</span>
+				<input class="Raised Start" type="radio" name="bmode" id="bm-tok" value="tok" checked><label for="bm-tok">Tokens (Pythia-1.4B 0B&rarr;300B)</label>
+				<input class="Raised End" type="radio" name="bmode" id="bm-size" value="size"><label for="bm-size">Scale (0M&rarr;6.9B)</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-story">
+				<span class="BarLabel">Metric</span>
+				<input class="Raised Start" type="radio" name="smode" id="sm-slop" value="slop" checked><label for="sm-slop">Slop Immunity &amp; Cinema (410M&rarr;32B)</label>
+				<input class="Raised End" type="radio" name="smode" id="sm-ep" value="ep"><label for="sm-ep">Mystery-Box Specialist Neurons</label>
+			</div>
+
+			<div class="PresetBar" id="presets">
+				<button type="button" class="RaisedBtn Start" data-preset="all" aria-pressed="true">All 320</button>
+				<button type="button" class="RaisedBtn" data-preset="jester" aria-pressed="false">Jester (100)</button>
+				<button type="button" class="RaisedBtn" data-preset="humicro" aria-pressed="false">Humicroedit (120)</button>
+				<button type="button" class="RaisedBtn End" data-preset="qa" aria-pressed="false">Q&amp;A Real vs Shuf (100)</button>
+			</div>
+		</div>
+
+		<section class="Panel PlotPanel">
+			<svg id="hum-svg" viewBox="0 0 840 500">
+				<g id="g-bg"></g>
+				<g id="g-links"></g>
+				<g id="g-tethers"></g>
+				<g id="g-pts"></g>
+				<g id="g-labels"></g>
+			</svg>
+			<div class="SeriesKey" id="kind-key"></div>
+		</section>
+
+		<section class="Panel DiffPanel">
+			<div class="SubBar">
+				<h2>Jester-1 Real Jokes (19,636 Humans): Crowd Funniness vs. Divisive-Style Lovers &amp; Haters</h2>
+				<small>Hover any row to spotlight that joke; click to pin and read it on the left.</small>
+			</div>
+			<div class="TableScroll">
+				<table class="DiffTable">
+					<thead>
+						<tr>
+							<th>Joke</th>
+							<th>Preview</th>
+							<th>Crowd z</th>
+							<th>Style Lovers</th>
+							<th>Style Haters</th>
+							<th>7B Fun z</th>
+						</tr>
+					</thead>
+					<tbody id="joke-body"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="Prose" id="essay-prose">
+			<h2>Even people who hate a joke style rank its jokes in the exact same order</h2>
+			<p>Open <button type="button" class="Cue" data-act="view:hater">Hater Paradox</button> to inspect 19,636 real human raters across 100 jokes from UC Berkeley's <code>Jester-1</code> dataset. People do have real, repeatable sub-tastes: splitting all 19,636 raters in half replicates the residual taste covariance matrix at <code>r = 0.9787</code>. Yet when we isolate the single most divisive style axis on Split 1 and look strictly at held-out jokes on Split 2, the people who <em>hate</em> that style still rank its jokes in nearly the exact same order as the people who love it (<code>r = +0.770</code> on Pole A, <code>r = +0.806</code> on Pole B; <code>67&ndash;71%</code> agreement on widest-fifth pairs). Hover any dot on the scatter to read the exact joke: hating a genre shifts the whole line down, while the shared world map sets the slope.</p>
+
+			<h2>Why humor needs two walls: 100% joke-free circuits &amp; live 3&times;3 steering</h2>
+			<p>Switch to <button type="button" class="Cue" data-act="view:walls">Two Walls</button> to see what actually fires inside frozen base models when we wire four tiny 64-neuron anchors with <strong>zero jokes and zero humor ratings</strong>: <code>COH</code> (intact vs. shuffled news), <code>BRK</code> (non-joke surprise twist), <code>DEF</code> (clumsy deflation vs. high dignity), and <code>&minus;THR</code> (benign safety vs. real harm). Surprise alone (<code>BRK</code>) fires just as hard on Tragedy as on Jokes. Deflation alone (<code>DEF</code>) fires on plain slapstick awkwardness. Only combining them isolates <code>Full Joke</code> above Tragedy (<strong>100%</strong> in Mistral, OLMo-2, and Qwen3-Base) and above Dry Garden-Path non-jokes (<strong>87&ndash;100%</strong>). Even causally, steering <code>+COH</code> pushes real Q&amp;A punchlines positive (<code>+3.9&sigma;</code> to <code>+6.2&sigma;</code>) while steering <code>DEF+BRK</code> without <code>COH</code> flips one-word Humicroedit incongruities positive.</p>
+
+			<h2>Birth order &amp; the 410M &rarr; 32B Slop Immunity flip</h2>
+			<p>Open <button type="button" class="Cue" data-act="view:birth">Birth Order</button> to watch humor wake up inside a single growing model (<code>Pythia-1.4B</code> from <code>0B</code> to <code>300B</code> tokens): coarse surface humor (<code>CrudeF1</code>, <code>NYCC</code>) jumps early by <code>2B&ndash;17B</code> tokens, while structural punchline coherence (<code>QA real&gt;shuf: 30% &rarr; 77.5%</code>, reaching <code>86%</code> in Mistral-7B) and one-word contextual edits keep climbing as the world map sharpens. Finally, switch to <button type="button" class="Cue" data-act="view:story">Story Scale</button>: across <code>410M &rarr; 32B</code> pure base models, small maps (<code>410M</code>, <code>1.4B</code>) actually fall for melodramatic slop (<code>&minus;1.07</code>, <code>&minus;0.64</code>), while larger maps flip sharply immune (<code>+3.16</code> at 24B, <code>+3.82</code> at 32B) and grow an 11&times; surge of dedicated <button type="button" class="Cue" data-act="story:ep">Mystery-Box specialist neurons</button> (<code>633 &rarr; 7,046</code>) even after base-emotion neurons saturate.</p>
+
+			<p style="margin-top:1.1rem;padding-top:0.7rem;border-top:1px solid var(--bordercolor);font-size:0.84rem;color:var(--muted)">Interactive atlases: <a href="./">Main Essay</a> &middot; <a href="emotions.html">Emotion &amp; Atom Atlas</a> &middot; <a href="music.html">Global Sound Atlas</a> &middot; <strong>Humor &amp; Story Atlas</strong> &middot; <a href="architecture.html">Roofline Overfit Vision Atlas</a></p>
+		</section>
+	</div>
+</main>
+
+<script>
+const id = (s) => document.getElementById(s);
+const NS = "http://www.w3.org/2000/svg";
+const W = 840, H = 500, CX = 420, CY = 250;
+const PLOT = { x0: 70, x1: 804, y0: 44, y1: 446 };
+
+const KIND_META = {
+	jester:       { label: "Jester (19.6k)",  tag: "JESTER (19,636 HUMANS)", col: "var(--k-jester)",       cnt: 100 },
+	humicro_hit:  { label: "Humicro Funny",   tag: "FUNNY 1-WORD EDIT",      col: "var(--k-humicro_hit)",  cnt: 60 },
+	humicro_flop: { label: "Humicro Flat",    tag: "FLAT 1-WORD EDIT",       col: "var(--k-humicro_flop)", cnt: 60 },
+	qa_real:      { label: "Q&A Intact",      tag: "INTACT Q&A JOKE",        col: "var(--k-qa_real)",      cnt: 50 },
+	qa_shuf:      { label: "Q&A Shuffled",    tag: "SHUFFLED PUNCHLINE",     col: "var(--k-qa_shuf)",      cnt: 50 },
+};
+
+const svg = id("hum-svg");
+const gBg = id("g-bg");
+const gLinks = id("g-links");
+const gTethers = id("g-tethers");
+const gPts = id("g-pts");
+const gLabels = id("g-labels");
+
+let DATA, playTimer, pts2D = [], activeIdx = 0;
+let BOUNDS = {};
+
+function el(tag, attrs, parent) {
+	const n = document.createElementNS(NS, tag);
+	Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+	parent.appendChild(n);
+	return n;
+}
+
+function readMod() { return Number(document.querySelector('input[name="hmod"]:checked').value); }
+function readView() { return document.querySelector('input[name="view"]:checked').value; }
+function readMapCol() { return document.querySelector('input[name="mcol"]:checked').value; }
+function pinnedEl() { return gPts.querySelector(".joke-pt.Active"); }
+function hoveredEl() { return gPts.querySelector(".joke-pt[data-hover]"); }
+
+function computeBounds() {
+	const ref = DATA.models[DATA.models.length - 1].umap;
+	const xs = ref.map((p) => p[0]).sort((a, b) => a - b);
+	const ys = ref.map((p) => p[1]).sort((a, b) => a - b);
+	const lo = Math.floor(xs.length * 0.01), hi = Math.floor(xs.length * 0.99);
+	BOUNDS.umap = {
+		cx: (xs[lo] + xs[hi]) / 2,
+		cy: (ys[lo] + ys[hi]) / 2,
+		sx: (W - 96) / Math.max(0.2, xs[hi] - xs[lo]),
+		sy: (H - 82) / Math.max(0.2, ys[hi] - ys[lo]),
+	};
+}
+
+function mapPt(pt) {
+	const b = BOUNDS.umap;
+	return [
+		Math.max(20, Math.min(W - 20, CX + (pt[0] - b.cx) * b.sx)),
+		Math.max(20, Math.min(H - 22, CY - (pt[1] - b.cy) * b.sy)),
+	];
+}
+
+function buildKindKey() {
+	const box = id("kind-key");
+	box.innerHTML = "";
+	Object.entries(KIND_META).forEach(([k, m]) => {
+		const inp = document.createElement("input");
+		inp.type = "checkbox";
+		inp.id = `kk-${k}`;
+		inp.value = k;
+		const lbl = document.createElement("label");
+		lbl.htmlFor = inp.id;
+		lbl.innerHTML = `<svg class="Swatch" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="${m.col}"/></svg><span>${m.label}</span><span class="Cnt">${m.cnt}</span>`;
+		box.append(inp, lbl);
+	});
+}
+
+function buildPoints() {
+	gPts.innerHTML = "";
+	DATA.items.forEach((it, i) => {
+		const g = el("g", { class: "joke-pt", "data-id": i, "data-kind": it.kind, tabindex: 0 }, gPts);
+		el("circle", { r: it.kind === "jester" ? 4.8 : 4.2, fill: KIND_META[it.kind].col, stroke: "var(--blocks)", "stroke-width": 0.9 }, g);
+	});
+}
+
+function paintPointColors(mIdx) {
+	const mode = readMapCol();
+	const mod = DATA.models[mIdx];
+	const nodes = gPts.children;
+	for (let i = 0; i < nodes.length; i++) {
+		const it = DATA.items[i];
+		const c = nodes[i].firstChild;
+		if (mode === "kind") {
+			c.setAttribute("fill", KIND_META[it.kind].col);
+			c.setAttribute("fill-opacity", "0.9");
+		} else {
+			const v = mod.coh[i];
+			c.setAttribute("fill", v >= 0 ? "var(--pos)" : "var(--neg)");
+			c.setAttribute("fill-opacity", String(Math.min(0.95, 0.28 + Math.abs(v) * 0.34)));
+		}
+	}
+}
+
+function drawJokeMap(mIdx) {
+	const mod = DATA.models[mIdx];
+	el("line", { x1: 18, y1: CY, x2: W - 18, y2: CY, stroke: "var(--bordercolor)", "stroke-dasharray": "4 5" }, gBg);
+	el("line", { x1: CX, y1: 16, x2: CX, y2: H - 16, stroke: "var(--bordercolor)", "stroke-dasharray": "4 5" }, gBg);
+
+	// Group centroid labels with pairwise repulsion
+	const kinds = ["jester", "humicro_hit", "humicro_flop", "qa_real", "qa_shuf"];
+	const cLbls = kinds.map((k) => {
+		const pts = DATA.items.reduce((a, it, i) => (it.kind === k && a.push(pts2D[i]), a), []);
+		const mx = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+		const my = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+		return { k, x: mx, y: my, txt: KIND_META[k].label };
+	});
+	for (let it = 0; it < 28; it++) {
+		for (let i = 0; i < cLbls.length; i++) {
+			for (let j = i + 1; j < cLbls.length; j++) {
+				const a = cLbls[i], b = cLbls[j];
+				if (Math.abs(a.x - b.x) < 110 && Math.abs(a.y - b.y) < 22) {
+					const push = (22 - Math.abs(a.y - b.y)) * 0.55;
+					const sgn = b.y >= a.y ? 1 : -1;
+					a.y -= sgn * push;
+					b.y += sgn * push;
+				}
+			}
+		}
+	}
+	cLbls.forEach((c) => {
+		const cy = Math.max(36, Math.min(H - 30, c.y));
+		el("text", { x: c.x, y: cy, "text-anchor": "middle", fill: KIND_META[c.k].col, "font-size": 11.2, "font-weight": 700, class: "MapLbl" }, gLabels)
+			.textContent = c.txt;
+	});
+
+	if (readMapCol() === "fun") {
+		el("circle", { cx: 26, cy: 22, r: 4.5, fill: "var(--pos)" }, gLabels);
+		el("text", { x: 35, y: 25.5, fill: "var(--pos)", "font-size": 10.2, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = "High Punchline Coherence (+z)";
+		el("circle", { cx: 220, cy: 22, r: 4.5, fill: "var(--neg)" }, gLabels);
+		el("text", { x: 229, y: 25.5, fill: "var(--neg)", "font-size": 10.2, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = "Low / Non-Sequitur (-z)";
+	}
+
+	el("text", { x: W - 14, y: H - 9, "text-anchor": "end", fill: "var(--muted)", "font-size": 10 }, gBg)
+		.textContent = `${mod.label} (Procrustes-aligned Cosine UMAP) | QA Real>Shuf ${mod.qa_acc}% | Humicroedit ${mod.hum_auc.toFixed(3)} | Red\u2192Jester r=${mod.jes_r >= 0 ? "+" : ""}${mod.jes_r.toFixed(3)}`;
+}
+
+function drawHaterView() {
+	const pole = document.querySelector('input[name="hpole"]:checked').value;
+	// Left panel: Gap Quintile Agreement (19,636 humans)
+	const lx0 = 54, lx1 = 330, ly0 = 62, ly1 = 420;
+	el("rect", { x: lx0, y: ly0, width: lx1 - lx0, height: ly1 - ly0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+	el("text", { x: (lx0 + lx1) / 2, y: 26, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.4, "font-weight": 700 }, gBg).textContent = "Agreement vs. Joke Quality Gap";
+	el("text", { x: (lx0 + lx1) / 2, y: 42, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.4 }, gBg).textContent = "19,636 strangers on Jester-1 (50% = coin flip)";
+
+	const toLY = (p) => ly1 - ((p - 48) / 32) * (ly1 - ly0);
+	[50, 60, 70, 75].forEach((p) => {
+		const py = toLY(p);
+		el("line", { x1: lx0, y1: py, x2: lx1, y2: py, stroke: p === 50 ? "var(--muted)" : "var(--bordercolor)", "stroke-dasharray": p === 50 ? "4 4" : "2 4" }, gBg);
+		el("text", { x: lx0 - 6, y: py + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 9.4 }, gBg).textContent = `${p}%`;
+	});
+	const qLbls = ["Q1\nClose", "Q2", "Q3", "Q4", "Q5\nWide"];
+	const qXs = [0, 1, 2, 3, 4].map((k) => lx0 + 22 + (k * (lx1 - lx0 - 44)) / 4);
+	qXs.forEach((px, k) => {
+		el("text", { x: px, y: ly1 + 15, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.2 }, gBg).textContent = qLbls[k].split("\n")[0];
+	});
+	el("text", { x: (lx0 + lx1) / 2, y: ly1 + 31, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.5 }, gBg).textContent = "Crowd funniness gap quintile (closest \u2192 widest)";
+
+	const qc = DATA.jester.quintiles_crowd;
+	const qs = DATA.jester.quintiles_stranger;
+	el("polyline", { points: qc.map((v, k) => `${qXs[k].toFixed(1)},${toLY(v).toFixed(1)}`).join(" "), fill: "none", stroke: "var(--pos)", "stroke-width": 2.6 }, gLinks);
+	el("polyline", { points: qs.map((v, k) => `${qXs[k].toFixed(1)},${toLY(v).toFixed(1)}`).join(" "), fill: "none", stroke: "var(--k-humicro_hit)", "stroke-width": 2.2, "stroke-dasharray": "5 3" }, gLinks);
+	qc.forEach((v, k) => {
+		const py = toLY(v);
+		el("circle", { cx: qXs[k], cy: py, r: 4.2, fill: "var(--pos)", stroke: "var(--blocks)", "stroke-width": 1.2 }, gLabels);
+		if (k === 0 || k === 4) el("text", { x: qXs[k] + (k === 4 ? -4 : 6), y: py - 9, "text-anchor": k === 4 ? "end" : "start", fill: "var(--pos)", "font-size": 9.8, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = `${v}%`;
+	});
+	qs.forEach((v, k) => {
+		const py = toLY(v);
+		el("circle", { cx: qXs[k], cy: py, r: 3.6, fill: "var(--k-humicro_hit)", stroke: "var(--blocks)", "stroke-width": 1.2 }, gLabels);
+		if (k === 4) el("text", { x: qXs[k] - 4, y: py + 15, "text-anchor": "end", fill: "var(--k-humicro_hit)", "font-size": 9.6, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = `${v}%`;
+	});
+	el("text", { x: lx0 + 10, y: ly0 + 18, fill: "var(--pos)", "font-size": 9.6, "font-weight": 700 }, gLabels).textContent = "Stranger vs. Crowd (r = +0.365)";
+	el("text", { x: lx0 + 10, y: ly0 + 34, fill: "var(--k-humicro_hit)", "font-size": 9.4, "font-weight": 700 }, gLabels).textContent = "Stranger vs. Stranger";
+
+	// Right panel: Interactive 100-Joke Lovers vs. Haters Scatter (hoverable dots!)
+	const rx0 = 408, rx1 = 812, ry0 = 62, ry1 = 420;
+	el("rect", { x: rx0, y: ry0, width: rx1 - rx0, height: ry1 - ry0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+	const pTitle = pole === "all" ? "Split-2 Style Lovers vs. Haters (All 100 Jester Jokes)" : (pole === "a" ? "Divisive Pole A: Style Haters Still Agree (r = +0.770)" : "Divisive Pole B: Style Haters Still Agree (r = +0.806)");
+	el("text", { x: (rx0 + rx1) / 2, y: 26, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.4, "font-weight": 700 }, gBg).textContent = pTitle;
+	el("text", { x: (rx0 + rx1) / 2, y: 42, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.4 }, gBg).textContent = "Hover any dot to read the joke; hating a style shifts the offset, NOT the ranking";
+
+	const lo = -1.15, hi = 1.15;
+	const toRX = (v) => rx0 + ((v - lo) / (hi - lo)) * (rx1 - rx0);
+	const toRY = (v) => ry1 - ((v - lo) / (hi - lo)) * (ry1 - ry0);
+	// 45-degree agreement diagonal
+	el("line", { x1: toRX(lo), y1: toRY(lo), x2: toRX(hi), y2: toRY(hi), stroke: "var(--muted)", "stroke-dasharray": "5 4", "stroke-opacity": 0.65 }, gBg);
+	[-1.0, -0.5, 0, 0.5, 1.0].forEach((v) => {
+		const px = toRX(v), py = toRY(v);
+		el("line", { x1: px, y1: ry0, x2: px, y2: ry1, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+		el("line", { x1: rx0, y1: py, x2: rx1, y2: py, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+		el("text", { x: px, y: ry1 + 15, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.2 }, gBg).textContent = `${v >= 0 ? "+" : ""}${v.toFixed(1)}`;
+		el("text", { x: rx0 - 6, y: py + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 9.2 }, gBg).textContent = `${v >= 0 ? "+" : ""}${v.toFixed(1)}`;
+	});
+	el("text", { x: (rx0 + rx1) / 2, y: ry1 + 31, "text-anchor": "middle", fill: "var(--ink)", "font-size": 9.8, "font-weight": 600 }, gBg).textContent = "Style Lovers Mean Rating (z-score, Split-2 people)";
+	el("text", { x: rx0 - 34, y: (ry0 + ry1) / 2, "text-anchor": "middle", fill: "var(--ink)", "font-size": 9.8, "font-weight": 600, transform: `rotate(-90 ${rx0 - 34} ${(ry0 + ry1) / 2})` }, gBg).textContent = "Style Haters Mean Rating (z-score)";
+
+	// Position the 100 Jester points directly onto this scatter, hiding non-Jester points!
+	const poleA = new Set(DATA.jester.pole_a_idx);
+	const poleB = new Set(DATA.jester.pole_b_idx);
+	const nodes = gPts.children;
+	for (let i = 0; i < nodes.length; i++) {
+		const it = DATA.items[i];
+		if (it.kind !== "jester") {
+			nodes[i].style.display = "none";
+			continue;
+		}
+		const inPole = pole === "all" || (pole === "a" && poleA.has(it.jid)) || (pole === "b" && poleB.has(it.jid));
+		const xv = pole === "a" ? it.lov_a : (pole === "b" ? it.lov_b : it.lov);
+		const yv = pole === "a" ? it.hat_a : (pole === "b" ? it.hat_b : it.hat);
+		const px = Math.max(rx0 + 6, Math.min(rx1 - 6, toRX(xv)));
+		const py = Math.max(ry0 + 6, Math.min(ry1 - 6, toRY(yv)));
+		nodes[i].style.display = "";
+		nodes[i].setAttribute("transform", `translate(${px.toFixed(1)},${py.toFixed(1)})`);
+		const c = nodes[i].firstChild;
+		c.setAttribute("fill", poleA.has(it.jid) ? "var(--k-qa_real)" : (poleB.has(it.jid) ? "var(--k-humicro_hit)" : "var(--k-jester)"));
+		c.setAttribute("fill-opacity", inPole ? "0.92" : "0.14");
+		c.setAttribute("r", inPole ? "5.0" : "3.4");
+		pts2D[i] = [px, py];
+	}
+
+	el("text", { x: rx0 + 10, y: ry0 + 18, fill: "var(--k-qa_real)", "font-size": 9.4, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = "Gold = Divisive Pole A";
+	el("text", { x: rx0 + 10, y: ry0 + 33, fill: "var(--k-humicro_hit)", "font-size": 9.4, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = "Blue = Divisive Pole B";
+	el("text", { x: rx1 - 8, y: ry1 - 10, "text-anchor": "end", fill: "var(--pos)", "font-size": 9.8, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = "Diagonal = perfect shared ordering";
+}
+
+function drawWallsView() {
+	const mkey = document.querySelector('input[name="wmod"]:checked').value;
+	const st = DATA.steering[mkey];
+	const lblMap = { mistral7b_v01: "Mistral-7B", olmo2_base: "OLMo-2-7B", qwen3_base: "Qwen3-8B-Base", qwen3_inst: "Qwen3-8B-Inst" };
+
+	// Left: 5-Way Mechanistic X-Ray across Joke-Free Anchors (COH, DEF, BRK, 4-Anch Modular)
+	const lx0 = 96, lx1 = 446, ly0 = 66, ly1 = 424;
+	el("text", { x: (lx0 + lx1) / 2, y: 26, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.4, "font-weight": 700 }, gBg).textContent = `100% Joke-Free 5-Way X-Ray (${lblMap[mkey]})`;
+	el("text", { x: (lx0 + lx1) / 2, y: 42, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.2 }, gBg).textContent = "z-score vs Literal prose (only combining walls isolates Full Joke)";
+
+	const picks = ["JokeFree COH (64b)", "JokeFree DEF (64b)", "JokeFree BRK (64b)", "JokeFree 3-Anch (64b)", "JokeFree Mod4 (256b)"];
+	const rows = picks.map((nm) => st.xray.find((r) => r.name === nm)).filter(Boolean);
+	const xMin = -7.0, xMax = 11.0;
+	const toLX = (v) => lx0 + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * (lx1 - lx0);
+	const z0 = toLX(0);
+	el("line", { x1: z0, y1: ly0 - 4, x2: z0, y2: ly1, stroke: "var(--muted)", "stroke-dasharray": "4 4" }, gBg);
+	[-5, 0, 5, 10].forEach((v) => {
+		const px = toLX(v);
+		el("line", { x1: px, y1: ly0, x2: px, y2: ly1, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+		el("text", { x: px, y: ly1 + 15, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.2 }, gBg).textContent = `${v > 0 ? "+" : ""}${v}\u03c3`;
+	});
+
+	// Legend above left chart
+	[
+		{ lbl: "Full Joke", col: "var(--pos)", x: 100 },
+		{ lbl: "Dry Garden-Path", col: "var(--k-humicro_flop)", x: 185 },
+		{ lbl: "Pure Degrad.", col: "var(--k-qa_real)", x: 294 },
+		{ lbl: "Tragedy", col: "var(--neg)", x: 386 },
+	].forEach((it) => {
+		el("rect", { x: it.x - 9, y: 51, width: 7, height: 7, fill: it.col }, gBg);
+		el("text", { x: it.x + 1, y: 57.5, fill: it.col, "font-size": 8.8, "font-weight": 700 }, gBg).textContent = it.lbl;
+	});
+
+	const shortN = {
+		"JokeFree COH (64b)": "COH only",
+		"JokeFree DEF (64b)": "DEF only",
+		"JokeFree BRK (64b)": "BRK only",
+		"JokeFree 3-Anch (64b)": "3-Anchor",
+		"JokeFree Mod4 (256b)": "4-Anch Mod",
+	};
+	const step = (ly1 - ly0) / rows.length;
+	rows.forEach((r, k) => {
+		const top = ly0 + k * step + 8;
+		const bh = 8.5;
+		el("text", { x: lx0 - 8, y: top + 18, "text-anchor": "end", fill: k === 4 ? "var(--pos)" : "var(--ink)", "font-size": 10.2, "font-weight": k === 4 ? 700 : 500 }, gLabels).textContent = shortN[r.name] || r.name;
+		el("text", { x: lx0 - 8, y: top + 31, "text-anchor": "end", fill: "var(--muted)", "font-size": 8.4 }, gLabels).textContent = `>TR ${r.gt_tr}% | >DG ${r.gt_dg}%`;
+		[
+			{ v: r.fj, col: "var(--pos)" },
+			{ v: r.dg, col: "var(--k-humicro_flop)" },
+			{ v: r.pd, col: "var(--k-qa_real)" },
+			{ v: r.tr, col: "var(--neg)" },
+		].forEach((b, bi) => {
+			const px = toLX(b.v);
+			el("rect", {
+				x: Math.min(z0, px), y: top + bi * (bh + 1.5),
+				width: Math.max(2, Math.abs(px - z0)), height: bh, fill: b.col, rx: 1.5,
+			}, gLinks);
+		});
+	});
+
+	// Right top: 3x3 Live Causal Steering Heatmap (+3sd vs -3sd on 64 zero-joke neurons)
+	const rx0 = 516, rx1 = 810, ry0 = 76, ry1 = 248;
+	el("text", { x: (rx0 + rx1) / 2, y: 26, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.4, "font-weight": 700 }, gBg).textContent = "Live 3\u00d73 Causal Steering (64 Zero-Joke Neurons)";
+	el("text", { x: (rx0 + rx1) / 2, y: 42, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.2 }, gBg).textContent = "\u0394 log P(continuation) on 12 neutral setups (+3\u03c3 vs \u22123\u03c3)";
+
+	const rKeys = ["BRK", "DEF", "THR"];
+	const cKeys = ["TWIST", "DEGRAD", "TRAGEDY"];
+	const cw = (rx1 - rx0) / 3, ch = (ry1 - ry0) / 3;
+	cKeys.forEach((ck, ci) => {
+		el("text", { x: rx0 + ci * cw + cw / 2, y: ry0 - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.4, "font-weight": 700 }, gBg).textContent = `\u2192 ${ck}`;
+	});
+	rKeys.forEach((rk, ri) => {
+		el("text", { x: rx0 - 8, y: ry0 + ri * ch + ch / 2 + 4, "text-anchor": "end", fill: "var(--ink)", "font-size": 10.2, "font-weight": 700 }, gBg).textContent = rk;
+		cKeys.forEach((ck, ci) => {
+			const [dm, sig] = st.mat3[rk][ck];
+			const intense = Math.min(0.85, Math.abs(dm) / 0.085 + 0.08);
+			const col = dm >= 0 ? "var(--pos)" : "var(--neg)";
+			el("rect", {
+				x: rx0 + ci * cw + 2, y: ry0 + ri * ch + 2, width: cw - 4, height: ch - 4,
+				fill: col, "fill-opacity": intense.toFixed(2), stroke: ri === ci ? "var(--ink)" : "var(--bordercolor)", "stroke-width": ri === ci ? 1.8 : 0.8, rx: 3,
+			}, gLinks);
+			el("text", { x: rx0 + ci * cw + cw / 2, y: ry0 + ri * ch + ch / 2 - 2, "text-anchor": "middle", fill: "var(--ink)", "font-size": 10.4, "font-weight": 700, class: "MapLbl" }, gLabels)
+				.textContent = `${dm >= 0 ? "+" : ""}${dm.toFixed(3)}`;
+			el("text", { x: rx0 + ci * cw + cw / 2, y: ry0 + ri * ch + ch / 2 + 12, "text-anchor": "middle", fill: "var(--ink)", "font-size": 8.6, class: "MapLbl" }, gLabels)
+				.textContent = `(${sig >= 0 ? "+" : ""}${sig.toFixed(1)}\u03c3)`;
+		});
+	});
+
+	// Right bottom: Live Bidirectional Steering Flip (QA Real>Shuf vs Humicroedit)
+	const by0 = 286, by1 = 424;
+	el("text", { x: (rx0 + rx1) / 2, y: by0 - 8, "text-anchor": "middle", fill: "var(--ink)", "font-size": 10.6, "font-weight": 700 }, gBg).textContent = "Coherence vs. Incongruity Flip (QA vs. Humicroedit)";
+	const stRows = st.steer.filter((s) => s.name.includes("3-Anch") || s.name.includes("DEF+BRK") || s.name.includes("Mod3"));
+	const bMid = (rx0 + rx1) / 2;
+	el("line", { x1: bMid, y1: by0 + 6, x2: bMid, y2: by1, stroke: "var(--muted)", "stroke-dasharray": "3 3" }, gBg);
+	const bStep = (by1 - by0 - 12) / Math.max(1, stRows.length);
+	stRows.forEach((s, k) => {
+		const cy = by0 + 12 + k * bStep + bStep * 0.45;
+		const nm = s.name.replace("JokeFree ", "").replace(" (64b)", "").replace(" (128b)", "").replace(" (192b)", "");
+		el("text", { x: rx0 - 8, y: cy + 3, "text-anchor": "end", fill: "var(--ink)", "font-size": 9.3, "font-weight": 600 }, gLabels).textContent = nm;
+		const qaW = Math.min(110, (Math.abs(s.qa_dm) / 0.55) * 110);
+		const hmW = Math.min(110, (Math.abs(s.hum_dm) / 0.20) * 110);
+		el("rect", { x: s.qa_dm >= 0 ? bMid : bMid - qaW, y: cy - 9, width: Math.max(2, qaW), height: 8, fill: "var(--pos)", rx: 1.5 }, gLinks);
+		el("rect", { x: s.hum_dm >= 0 ? bMid : bMid - hmW, y: cy + 1, width: Math.max(2, hmW), height: 8, fill: "var(--k-qa_real)", rx: 1.5 }, gLinks);
+		el("text", { x: s.qa_dm >= 0 ? bMid + qaW + 4 : bMid - qaW - 4, y: cy - 2, "text-anchor": s.qa_dm >= 0 ? "start" : "end", fill: "var(--pos)", "font-size": 8.6, "font-weight": 700 }, gLabels).textContent = `QA ${s.qa_sig >= 0 ? "+" : ""}${s.qa_sig}\u03c3`;
+		el("text", { x: s.hum_dm >= 0 ? bMid + hmW + 4 : bMid - hmW - 4, y: cy + 9, "text-anchor": s.hum_dm >= 0 ? "start" : "end", fill: "var(--k-qa_real)", "font-size": 8.6, "font-weight": 700 }, gLabels).textContent = `Hum ${s.hum_sig >= 0 ? "+" : ""}${s.hum_sig}\u03c3`;
+	});
+	el("text", { x: CX, y: H - 14, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.8 }, gBg)
+		.textContent = "Adding COH boosts QA punchline coherence (+3.9\u03c3 to +6.2\u03c3); removing COH (DEF+BRK) flips Humicroedit incongruity positive.";
+}
+
+function drawBirthView() {
+	const mode = document.querySelector('input[name="bmode"]:checked').value;
+	const rows = mode === "tok" ? DATA.birth_order : DATA.pythia_scale;
+	const { x0, x1, y0, y1 } = PLOT;
+	el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+	el("text", { x: CX, y: 24, "text-anchor": "middle", fill: "var(--ink)", "font-size": 12.0, "font-weight": 700 }, gBg)
+		.textContent = mode === "tok" ? "Developmental Birth of Humor Inside ONE Growing Mind (Pythia-1.4B, 0B \u2192 300B Tokens)" : "Pythia World-Model Maturity Ladder (Same Data, Same Arch, Untrained \u2192 6.9B)";
+
+	const xs = rows.map((_, k) => x0 + 38 + (k * (x1 - x0 - 76)) / (rows.length - 1));
+	const toY = (pct) => y1 - ((pct - 25) / 68) * (y1 - y0);
+	[30, 40, 50, 60, 70, 80, 90].forEach((p) => {
+		const py = toY(p);
+		el("line", { x1: x0, y1: py, x2: x1, y2: py, stroke: p === 50 ? "var(--muted)" : "var(--bordercolor)", "stroke-dasharray": p === 50 ? "5 4" : "2 4" }, gBg);
+		el("text", { x: x0 - 8, y: py + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 9.8 }, gBg).textContent = `${p}%`;
+	});
+	rows.forEach((r, k) => {
+		el("line", { x1: xs[k], y1: y0, x2: xs[k], y2: y1, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+		el("text", { x: xs[k], y: y1 + 17, "text-anchor": "middle", fill: "var(--ink)", "font-size": 10.4, "font-weight": 600 }, gBg).textContent = mode === "tok" ? r.ckpt : r.label;
+		el("text", { x: xs[k], y: y1 + 31, "text-anchor": "middle", fill: "var(--muted)", "font-size": 8.8 }, gBg).textContent = `NLL ${r.nll.toFixed(1)}`;
+	});
+
+	const series = [
+		{ lbl: "QA Real > Shuffled (Structural Punchline)", col: "var(--pos)",            vals: rows.map((r) => r.qa),                dy0: -11, dy1: -11 },
+		{ lbl: "NYCC Cartoon Caption Winner",               col: "var(--k-qa_real)",      vals: rows.map((r) => r.nycc),              dy0: 14,  dy1: -10 },
+		{ lbl: "Humicroedit Same-Story Twist",              col: "var(--k-humicro_hit)",  vals: rows.map((r) => r.same_st),           dy0: 16,  dy1: 16 },
+		{ lbl: "Crude Surface Humor (r \u2192 scaled %)",   col: "var(--neg)",            vals: rows.map((r) => 50 + r.crude * 50),   dy0: -10, dy1: 15 },
+	];
+	series.forEach((s, si) => {
+		const pts = s.vals.map((v, k) => `${xs[k].toFixed(1)},${toY(v).toFixed(1)}`).join(" ");
+		el("polyline", { points: pts, fill: "none", stroke: s.col, "stroke-width": si === 0 ? 3.0 : 2.2, "stroke-dasharray": si === 3 ? "5 3" : "none" }, gLinks);
+		s.vals.forEach((v, k) => {
+			const py = toY(v);
+			el("circle", { cx: xs[k], cy: py, r: si === 0 ? 5.2 : 4.2, fill: s.col, stroke: "var(--blocks)", "stroke-width": 1.3 }, gLabels);
+			if (k === 0 || k === rows.length - 1) {
+				const rawTxt = si === 3 ? `r=${rows[k].crude.toFixed(2)}` : `${v.toFixed(1)}%`;
+				const dy = k === 0 ? s.dy0 : s.dy1;
+				el("text", { x: xs[k] + (k === 0 ? 7 : -7), y: py + dy, "text-anchor": k === 0 ? "start" : "end", fill: s.col, "font-size": 9.8, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = rawTxt;
+			}
+		});
+		// Legend top-left
+		el("rect", { x: x0 + 14, y: y0 + 12 + si * 17, width: 9, height: 9, fill: s.col }, gLabels);
+		el("text", { x: x0 + 28, y: y0 + 20 + si * 17, fill: s.col, "font-size": 10.0, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = s.lbl;
+	});
+	el("text", { x: CX, y: H - 10, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.8 }, gBg)
+		.textContent = "Surface crude cues wake up early (2B tokens); structural punchline coherence (QA) and contextual twist keep climbing with world-map maturity.";
+}
+
+function drawStoryView() {
+	const mode = document.querySelector('input[name="smode"]:checked').value;
+	const rows = DATA.narrative;
+	const { x0, x1, y0, y1 } = PLOT;
+	el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+	const xs = rows.map((_, k) => x0 + 36 + (k * (x1 - x0 - 72)) / (rows.length - 1));
+	rows.forEach((r, k) => {
+		el("line", { x1: xs[k], y1: y0, x2: xs[k], y2: y1, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+		el("text", { x: xs[k], y: y1 + 17, "text-anchor": "middle", fill: "var(--ink)", "font-size": 9.8, "font-weight": 600 }, gBg).textContent = r.label;
+	});
+
+	if (mode === "slop") {
+		el("text", { x: CX, y: 24, "text-anchor": "middle", fill: "var(--ink)", "font-size": 12.0, "font-weight": 700 }, gBg)
+			.textContent = "80\u00d7 Narrative Scale Law (410M \u2192 32B): Pure Cinema, Hero's Journey & Slop Immunity Flip";
+		const toY = (v) => y1 - ((v + 2.0) / 10.5) * (y1 - y0);
+		const zy = toY(0);
+		el("rect", { x: x0, y: zy, width: x1 - x0, height: y1 - zy, fill: "var(--neg)", "fill-opacity": 0.08 }, gBg);
+		el("line", { x1: x0, y1: zy, x2: x1, y2: zy, stroke: "var(--neg)", "stroke-dasharray": "5 4" }, gBg);
+		el("text", { x: x1 - 8, y: zy + 15, "text-anchor": "end", fill: "var(--neg)", "font-size": 9.4, "font-weight": 700 }, gLabels).textContent = "Below 0 = Fooled by Melodramatic Slop";
+		[-2, 0, 2, 4, 6, 8].forEach((v) => {
+			const py = toY(v);
+			el("line", { x1: x0, y1: py, x2: x1, y2: py, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+			el("text", { x: x0 - 8, y: py + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 9.6 }, gBg).textContent = `${v >= 0 ? "+" : ""}${v.toFixed(0)}\u03c3`;
+		});
+		const lines = [
+			{ lbl: "Hero's Journey > No-Change Arc",  col: "var(--k-qa_real)",     vals: rows.map((r) => r.hero_vs_noc),  dy0: -11, dy1: -10 },
+			{ lbl: "Pure Cinema > Confounded Life",   col: "var(--k-humicro_hit)", vals: rows.map((r) => r.pure_vs_conf), dy0: 15,  dy1: -10 },
+			{ lbl: "Slop Immunity (Pure > Slop)",     col: "var(--pos)",           vals: rows.map((r) => r.slop_imm_gap), dy0: 16,  dy1: 16 },
+		];
+		lines.forEach((ln, li) => {
+			el("polyline", { points: ln.vals.map((v, k) => `${xs[k].toFixed(1)},${toY(v).toFixed(1)}`).join(" "), fill: "none", stroke: ln.col, "stroke-width": li === 2 ? 3.0 : 2.3 }, gLinks);
+			ln.vals.forEach((v, k) => {
+				const py = toY(v);
+				el("circle", { cx: xs[k], cy: py, r: li === 2 ? 5.4 : 4.3, fill: (li === 2 && v < 0) ? "var(--neg)" : ln.col, stroke: "var(--blocks)", "stroke-width": 1.3 }, gLabels);
+				if (k === 0 || k === rows.length - 1) {
+					const dy = k === 0 ? ln.dy0 : ln.dy1;
+					el("text", { x: xs[k] + (k === 0 ? 7 : -7), y: py + dy, "text-anchor": k === 0 ? "start" : "end", fill: (li === 2 && v < 0) ? "var(--neg)" : ln.col, "font-size": 9.6, "font-weight": 700, class: "MapLbl" }, gLabels)
+						.textContent = `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
+				}
+			});
+			el("rect", { x: x0 + 14, y: y0 + 12 + li * 17, width: 9, height: 9, fill: ln.col }, gLabels);
+			el("text", { x: x0 + 28, y: y0 + 20 + li * 17, fill: ln.col, "font-size": 10.0, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = ln.lbl;
+		});
+		el("text", { x: CX, y: H - 10, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.8 }, gBg)
+			.textContent = "Small maps (410M, 1.4B) are fooled by melodramatic slop; 24B-32B maps reject slop (+3.16/+3.82) and hit 0.95 on Earned Mystery-Box.";
+	} else {
+		el("text", { x: CX, y: 24, "text-anchor": "middle", fill: "var(--ink)", "font-size": 12.0, "font-weight": 700 }, gBg)
+			.textContent = "Neuron Divergence with Scale: Mystery-Box Specialist Neurons Explode (633 \u2192 7,046)";
+		const maxC = 7600;
+		const toY = (v) => y1 - (v / maxC) * (y1 - y0);
+		[0, 2000, 4000, 6000].forEach((v) => {
+			const py = toY(v);
+			el("line", { x1: x0, y1: py, x2: x1, y2: py, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+			el("text", { x: x0 - 8, y: py + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 9.6 }, gBg).textContent = v === 0 ? "0" : `${v / 1000}k`;
+		});
+		const bw = 42;
+		rows.forEach((r, k) => {
+			const py = toY(r.ep_cnt);
+			el("rect", { x: xs[k] - bw / 2, y: py, width: bw, height: y1 - py, fill: "var(--pos)", "fill-opacity": 0.85, rx: 2 }, gLinks);
+			el("text", { x: xs[k], y: py - 7, "text-anchor": "middle", fill: "var(--pos)", "font-size": 10.2, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = r.ep_cnt.toLocaleString();
+			el("text", { x: xs[k], y: py - 21, "text-anchor": "middle", fill: "var(--k-qa_real)", "font-size": 9.0, "font-weight": 600, class: "MapLbl" }, gLabels).textContent = `d16=${r.ep_d16.toFixed(2)}`;
+		});
+		el("text", { x: x0 + 16, y: y0 + 20, fill: "var(--pos)", "font-size": 10.2, "font-weight": 700, class: "MapLbl" }, gLabels)
+			.textContent = "Bars = Dedicated Mystery-Box Specialist Neurons (beat Cheap Twist + Flat + Base Emotion)";
+		el("text", { x: x0 + 16, y: y0 + 36, fill: "var(--k-qa_real)", "font-size": 9.6, "font-weight": 600, class: "MapLbl" }, gLabels)
+			.textContent = "Base-emotion top-16 d saturates early (5.12 \u2192 4.73), while Mystery-Box peaks at 4.78 (Mistral-24B)";
+		el("text", { x: CX, y: H - 10, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.8 }, gBg)
+			.textContent = "Earned Mystery-Box > Cheap Twist AUC climbs from 0.67 (410M) to 0.95 (OLMo-2-32B).";
+	}
+}
+
+function drawTethers(idx) {
+	gTethers.innerHTML = "";
+	const vw = readView();
+	if (idx == undefined || (vw !== "map" && vw !== "hater")) return;
+	if (vw === "hater" && DATA.items[idx].kind !== "jester") return;
+	const [px, py] = pts2D[idx];
+	el("circle", { cx: px, cy: py, r: 10, fill: "none", stroke: "var(--ink)", "stroke-width": 1.8, "stroke-dasharray": "3 2", class: "tether-line" }, gTethers);
+	if (vw === "map") {
+		DATA.models[readMod()].nn[idx].forEach((nIdx, k) => {
+			const [nx, ny] = pts2D[nIdx];
+			el("line", {
+				x1: px, y1: py, x2: nx, y2: ny, stroke: "var(--tab-active)",
+				"stroke-width": k === 0 ? 2.1 : 1.2, "stroke-opacity": k === 0 ? 0.85 : 0.45,
+				"stroke-dasharray": k === 0 ? "none" : "4 3", class: "tether-line",
+			}, gTethers);
+		});
+	}
+}
+
+function paintInspector(idx) {
+	activeIdx = idx;
+	const it = DATA.items[idx];
+	const mIdx = readMod();
+	const mod = DATA.models[mIdx];
+	const meta = KIND_META[it.kind];
+	const cohV = mod.coh[idx];
+	const funV = mod.fun[idx];
+
+	id("insp-tag").textContent = meta.tag;
+	id("insp-tag").style.color = meta.col;
+	id("insp-title").textContent = it.title;
+	id("insp-sub").textContent = it.sub;
+	id("insp-text").textContent = it.text;
+	const plainEl = id("insp-plain");
+	if (it.plain) {
+		plainEl.textContent = `Original plain headline: ${it.plain}`;
+		plainEl.classList.add("Show");
+	} else {
+		plainEl.textContent = "";
+		plainEl.classList.remove("Show");
+	}
+
+	const hDisp = it.kind === "jester" ? `${it.human >= 0 ? "+" : ""}${it.human.toFixed(2)}\u03c3`
+		: (it.kind.startsWith("humicro") ? `${it.human.toFixed(2)}/3` : (it.human > 0.5 ? "INTACT" : "SHUF"));
+	id("insp-stats").innerHTML = `
+		<div class="FStatCell"><span>Human</span><b style="color:${it.human > 0 ? "var(--pos)" : "var(--neg)"}">${hDisp}</b></div>
+		<div class="FStatCell"><span>Coh (${mod.short})</span><b style="color:${cohV >= 0 ? "var(--pos)" : "var(--neg)"}">${cohV >= 0 ? "+" : ""}${cohV.toFixed(2)}</b></div>
+		<div class="FStatCell"><span>Fun (${mod.short})</span><b style="color:${funV >= 0 ? "var(--pos)" : "var(--neg)"}">${funV >= 0 ? "+" : ""}${funV.toFixed(2)}</b></div>`;
+
+	// Bars: model signals + (if Jester) Style Lovers vs Haters
+	id("bar-mod-lbl").textContent = mod.label;
+	const barList = [
+		{ lbl: "Punchline Coh", v: cohV, max: 3.0 },
+		{ lbl: "Funniness z",   v: funV, max: 3.0 },
+	];
+	if (it.kind === "jester") {
+		barList.push({ lbl: "Crowd (19.6k)", v: it.human, max: 1.2 });
+		barList.push({ lbl: "Style Lovers",  v: it.lov,   max: 1.2 });
+		barList.push({ lbl: "Style Haters",  v: it.hat,   max: 1.2 });
+	}
+	id("insp-bars").innerHTML = barList.map((b) => {
+		const pct = Math.min(50, (Math.abs(b.v) / b.max) * 50);
+		const left = b.v >= 0 ? 50 : 50 - pct;
+		const col = b.v >= 0 ? "var(--pos)" : "var(--neg)";
+		return `<div class="BarRow"><span class="BarLbl">${b.lbl}</span><div class="DivTrack"><div class="DivMid"></div><div class="DivFill" style="left:${left.toFixed(1)}%;width:${pct.toFixed(1)}%;background:${col}"></div></div><span class="BarVal" style="color:${col}">${b.v >= 0 ? "+" : ""}${b.v.toFixed(2)}</span></div>`;
+	}).join("");
+
+	// 3 Nearest Jokes
+	id("nn-mod-lbl").textContent = mod.short;
+	id("insp-nn").innerHTML = mod.nn[idx].map((nIdx) => {
+		const nit = DATA.items[nIdx];
+		const snip = nit.text.length > 62 ? nit.text.slice(0, 61) + "\u2026" : nit.text;
+		return `<button type="button" class="NNItem" data-id="${nIdx}"><strong style="color:${KIND_META[nit.kind].col}">${nit.title}</strong><small>${snip}</small></button>`;
+	}).join("");
+
+	// Scale Sparkline (0M -> 7B)
+	const sp = id("spark-svg");
+	sp.innerHTML = "";
+	const xs = DATA.models.map((_, k) => 22 + (k * 214) / (DATA.models.length - 1));
+	const vals = DATA.models.map((m) => m.coh[idx]);
+	const toY = (v) => 54 - ((Math.max(-3, Math.min(3, v)) + 3) / 6) * 44;
+	const y0 = toY(0);
+	el("line", { x1: 16, y1: y0, x2: 244, y2: y0, stroke: "var(--muted)", "stroke-dasharray": "3 3" }, sp);
+	el("text", { x: 13, y: y0 + 3, "text-anchor": "end", fill: "var(--muted)", "font-size": 8 }, sp).textContent = "0";
+	el("polyline", { points: vals.map((v, k) => `${xs[k].toFixed(1)},${toY(v).toFixed(1)}`).join(" "), fill: "none", stroke: "var(--pos)", "stroke-width": 2.0 }, sp);
+	vals.forEach((v, k) => {
+		const y = toY(v);
+		const col = v >= 0 ? "var(--pos)" : "var(--neg)";
+		el("circle", { cx: xs[k], cy: y, r: k === mIdx ? 4.2 : 2.6, fill: k === mIdx ? col : "var(--blocks)", stroke: col, "stroke-width": 1.6 }, sp);
+		el("text", { x: xs[k], y: 69, "text-anchor": "middle", fill: k === mIdx ? "var(--ink)" : "var(--muted)", "font-size": 8.4, "font-weight": k === mIdx ? 700 : 400 }, sp).textContent = DATA.models[k].short;
+	});
+}
+
+function paintJokeTable() {
+	const jItems = DATA.items.filter((it) => it.kind === "jester").sort((a, b) => b.human - a.human);
+	const mLast = DATA.models[DATA.models.length - 1];
+	id("joke-body").innerHTML = jItems.map((it) => {
+		const fv = mLast.fun[it.id];
+		const safe = it.text.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+		return `<tr data-id="${it.id}">
+			<td><strong>${it.title}</strong></td>
+			<td class="Snippet">${safe}</td>
+			<td style="color:${it.human >= 0 ? "var(--pos)" : "var(--neg)"};font-weight:700">${it.human >= 0 ? "+" : ""}${it.human.toFixed(2)}</td>
+			<td>${it.lov >= 0 ? "+" : ""}${it.lov.toFixed(2)}</td>
+			<td>${it.hat >= 0 ? "+" : ""}${it.hat.toFixed(2)}</td>
+			<td style="color:${fv >= 0 ? "var(--pos)" : "var(--neg)"}">${fv >= 0 ? "+" : ""}${fv.toFixed(2)}</td>
+		</tr>`;
+	}).join("");
+}
+
+function applyPreset(name) {
+	delete svg.dataset.filter;
+	if (name !== "all") svg.dataset.filter = name;
+	document.querySelectorAll("#presets button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === name)));
+}
+
+function showHover(pt) {
+	const prev = hoveredEl();
+	if (prev === pt) return;
+	if (prev) delete prev.dataset.hover;
+	pt.dataset.hover = "";
+	gPts.appendChild(pt);
+	const idx = Number(pt.dataset.id);
+	drawTethers(idx);
+	if (!pinnedEl()) paintInspector(idx);
+}
+
+function clearHover() {
+	const prev = hoveredEl();
+	if (prev) delete prev.dataset.hover;
+	const pin = pinnedEl();
+	drawTethers(pin ? Number(pin.dataset.id) : undefined);
+	if (pin) paintInspector(Number(pin.dataset.id));
+}
+
+function togglePin(pt) {
+	const prev = pinnedEl();
+	if (prev) prev.classList.remove("Active");
+	if (pt && pt !== prev) {
+		pt.classList.add("Active");
+		gPts.appendChild(pt);
+		const idx = Number(pt.dataset.id);
+		paintInspector(idx);
+		drawTethers(idx);
+	} else {
+		const hov = hoveredEl();
+		drawTethers(hov ? Number(hov.dataset.id) : undefined);
+	}
+}
+
+function render(instant = false) {
+	if (!DATA) return;
+	const mIdx = readMod();
+	const mod = DATA.models[mIdx];
+	const vw = readView();
+
+	id("m-mod").textContent = mod.label;
+	id("m-qa").textContent = `${mod.qa_acc.toFixed(1)}%`;
+	id("m-hum").textContent = mod.hum_auc.toFixed(3);
+	id("m-jes").textContent = `${mod.jes_r >= 0 ? "+" : ""}${mod.jes_r.toFixed(3)}`;
+
+	gBg.innerHTML = "";
+	gLinks.innerHTML = "";
+	gTethers.innerHTML = "";
+	gLabels.innerHTML = "";
+
+	if (vw === "map") {
+		gPts.style.display = "";
+		pts2D = mod.umap.map(mapPt);
+		const nodes = gPts.children;
+		for (let i = 0; i < nodes.length; i++) {
+			nodes[i].style.display = "";
+			nodes[i].firstChild.setAttribute("r", DATA.items[i].kind === "jester" ? "4.8" : "4.2");
+			nodes[i].setAttribute("transform", `translate(${pts2D[i][0].toFixed(1)},${pts2D[i][1].toFixed(1)})`);
+		}
+		paintPointColors(mIdx);
+		drawJokeMap(mIdx);
+		const active = hoveredEl() || pinnedEl();
+		if (active) drawTethers(Number(active.dataset.id));
+	} else if (vw === "hater") {
+		gPts.style.display = "";
+		drawHaterView();
+		const active = hoveredEl() || pinnedEl();
+		if (active) drawTethers(Number(active.dataset.id));
+	} else {
+		gPts.style.display = "none";
+		if (vw === "walls") drawWallsView();
+		else if (vw === "birth") drawBirthView();
+		else if (vw === "story") drawStoryView();
+	}
+
+	paintInspector(activeIdx);
+	if (instant) {
+		svg.classList.remove("Ready");
+		requestAnimationFrame(() => svg.classList.add("Ready"));
+	}
+}
+
+function stopLoop() {
+	clearInterval(playTimer);
+	playTimer = null;
+	const b = id("play-btn");
+	b.setAttribute("aria-pressed", "false");
+	b.innerHTML = "&#9654; Loop";
+}
+
+function startLoop() {
+	stopLoop();
+	const b = id("play-btn");
+	b.setAttribute("aria-pressed", "true");
+	b.innerHTML = "&#9724; Loop";
+	playTimer = setInterval(() => {
+		const next = (readMod() + 1) % DATA.models.length;
+		id(`hm-${next}`).checked = true;
+		render();
+	}, 2100);
+}
+
+function wireEvents() {
+	document.querySelectorAll('input[name="view"], input[name="hmod"], input[name="mcol"], input[name="hpole"], input[name="wmod"], input[name="bmode"], input[name="smode"]').forEach((inp) => {
+		inp.addEventListener("change", () => {
+			if (inp.name === "hmod" || inp.name === "view") stopLoop();
+			render();
+		});
+	});
+
+	id("play-btn").addEventListener("click", () => (playTimer ? stopLoop() : startLoop()));
+	id("pin-btn").addEventListener("click", () => { stopLoop(); togglePin(null); });
+
+	id("presets").addEventListener("click", (e) => {
+		const b = e.target.closest("button[data-preset]");
+		if (!b) return;
+		stopLoop();
+		applyPreset(b.dataset.preset);
+	});
+
+	svg.addEventListener("pointerover", (e) => {
+		const pt = e.target.closest(".joke-pt");
+		if (pt) showHover(pt);
+	});
+	svg.addEventListener("pointerleave", clearHover);
+	svg.addEventListener("click", (e) => {
+		stopLoop();
+		const pt = e.target.closest(".joke-pt");
+		if (pt) togglePin(pt);
+	});
+
+	id("insp-nn").addEventListener("click", (e) => {
+		const b = e.target.closest("button[data-id]");
+		if (!b) return;
+		stopLoop();
+		const pt = gPts.querySelector(`.joke-pt[data-id="${b.dataset.id}"]`);
+		if (pt) togglePin(pt);
+	});
+
+	id("joke-body").addEventListener("pointerover", (e) => {
+		const tr = e.target.closest("tr[data-id]");
+		if (!tr) return;
+		const pt = gPts.querySelector(`.joke-pt[data-id="${tr.dataset.id}"]`);
+		if (pt) showHover(pt);
+	});
+	id("joke-body").addEventListener("click", (e) => {
+		const tr = e.target.closest("tr[data-id]");
+		if (!tr) return;
+		stopLoop();
+		const pt = gPts.querySelector(`.joke-pt[data-id="${tr.dataset.id}"]`);
+		if (pt) togglePin(pt);
+	});
+
+	document.querySelectorAll("button.Cue").forEach((btn) => {
+		btn.addEventListener("click", () => {
+			stopLoop();
+			const [kind, val] = btn.dataset.act.split(":");
+			if (kind === "view") {
+				id(`vw-${val}`).checked = true;
+			} else if (kind === "story") {
+				id("vw-story").checked = true;
+				id(`sm-${val}`).checked = true;
+			}
+			render();
+			window.scrollTo({ top: 0, behavior: "smooth" });
+		});
+	});
+}
+
+(async function init() {
+	DATA = await fetch("humor_viz_data.json").then((r) => r.json());
+	computeBounds();
+	buildKindKey();
+	buildPoints();
+	paintJokeTable();
+	wireEvents();
+
+	// Pick top-rated Jester joke as default active inspection item
+	const bestJ = DATA.items.filter((x) => x.kind === "jester").sort((a, b) => b.human - a.human)[0];
+	activeIdx = bestJ ? bestJ.id : 0;
+
+	const q = new URLSearchParams(location.search);
+	if (q.get("v") && id(`vw-${q.get("v")}`)) id(`vw-${q.get("v")}`).checked = true;
+	if (q.get("m") !== null && id(`hm-${q.get("m")}`)) id(`hm-${q.get("m")}`).checked = true;
+	if (q.get("hp") && id(`hp-${q.get("hp")}`)) id(`hp-${q.get("hp")}`).checked = true;
+	if (q.get("wm") && id(`wm-${q.get("wm")}`)) id(`wm-${q.get("wm")}`).checked = true;
+	if (q.get("bm") && id(`bm-${q.get("bm")}`)) id(`bm-${q.get("bm")}`).checked = true;
+	if (q.get("sm") && id(`sm-${q.get("sm")}`)) id(`sm-${q.get("sm")}`).checked = true;
+	if (q.get("preset")) applyPreset(q.get("preset"));
+
+	render(true);
+	if (q.get("play") !== "0" && readView() === "map") startLoop();
+	else stopLoop();
+})();
+</script>
+ </body>
+</html>

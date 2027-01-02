@@ -1,0 +1,238 @@
+{
+  "channels": [
+    "TD_RPE",
+    "SURP",
+    "PAIN",
+    "CARE",
+    "GUT",
+    "REW",
+    "GAZE",
+    "BOND"
+  ],
+  "models": {
+    "mistral": {
+      "ed_za_auc_64B": 0.7872,
+      "ed_za_auc_8B": 0.7559,
+      "rand_64B_mean": 0.6169,
+      "rand_64B_sd": 0.0175,
+      "z_vs_rand": 9.72,
+      "os_loo_aucs": {
+        "RENEWAL": 1.0,
+        "COLLECTIVE": 1.0,
+        "GROK": 1.0,
+        "CLOSURE_ITCH": 1.0,
+        "AGENCY_BIAS": 0.8125,
+        "REFLECT_REW": 0.6875
+      },
+      "os_mean_auc": 0.9167,
+      "zero_shot": {
+        "anx_vs_calm_TD": 0.8708,
+        "nostalgia_CARE_m_PAIN_m_GUT": 0.7547,
+        "emb_vs_guilt_GAZE": 0.5621,
+        "guilt_vs_emb_TD": 0.5047,
+        "fear_vs_anx_PAIN": 0.7354,
+        "loopback_D3_gt_Res": 1.0,
+        "loopback_D3_gt_Neu": 0.7153,
+        "loopback_rebound_D3_gt_D1": 0.5
+      },
+      "top_emotions": [
+        [
+          "proud",
+          0.9003811075392381
+        ],
+        [
+          "disgusted",
+          0.877500306159938
+        ],
+        [
+          "nostalgic",
+          0.8703297964464198
+        ],
+        [
+          "devastated",
+          0.8444746283369439
+        ],
+        [
+          "confident",
+          0.8422712428763527
+        ],
+        [
+          "embarrassed",
+          0.8364444444444444
+        ],
+        [
+          "impressed",
+          0.8263956396841174
+        ],
+        [
+          "annoyed",
+          0.8236656105288813
+        ]
+      ],
+      "elapsed_s": 73.0
+    },
+    "olmo2": {
+      "ed_za_auc_64B": 0.7423,
+      "ed_za_auc_8B": 0.7088,
+      "rand_64B_mean": 0.6205,
+      "rand_64B_sd": 0.0137,
+      "z_vs_rand": 8.89,
+      "os_loo_aucs": {
+        "RENEWAL": 1.0,
+        "COLLECTIVE": 0.625,
+        "GROK": 0.75,
+        "CLOSURE_ITCH": 1.0,
+        "AGENCY_BIAS": 0.5,
+        "REFLECT_REW": 0.8125
+      },
+      "os_mean_auc": 0.7812,
+      "zero_shot": {
+        "anx_vs_calm_TD": 0.8199,
+        "nostalgia_CARE_m_PAIN_m_GUT": 0.5672,
+        "emb_vs_guilt_GAZE": 0.5255,
+        "guilt_vs_emb_TD": 0.5303,
+        "fear_vs_anx_PAIN": 0.5646,
+        "loopback_D3_gt_Res": 1.0,
+        "loopback_D3_gt_Neu": 0.9444,
+        "loopback_rebound_D3_gt_D1": 0.6667
+      },
+      "top_emotions": [
+        [
+          "furious",
+          0.8483675885984945
+        ],
+        [
+          "proud",
+          0.8479860939386445
+        ],
+        [
+          "content",
+          0.8263410706352732
+        ],
+        [
+          "disgusted",
+          0.8256674286647345
+        ],
+        [
+          "joyful",
+          0.8239451257534816
+        ],
+        [
+          "confident",
+          0.8073680391026872
+        ],
+        [
+          "angry",
+          0.8012419295723026
+        ],
+        [
+          "embarrassed",
+          0.7992559300873908
+        ]
+      ],
+      "elapsed_s": 80.3
+    },
+    "qwen3": {
+      "ed_za_auc_64B": 0.7945,
+      "ed_za_auc_8B": 0.7766,
+      "rand_64B_mean": 0.6206,
+      "rand_64B_sd": 0.0216,
+      "z_vs_rand": 8.04,
+      "os_loo_aucs": {
+        "RENEWAL": 1.0,
+        "COLLECTIVE": 0.8125,
+        "GROK": 0.9375,
+        "CLOSURE_ITCH": 1.0,
+        "AGENCY_BIAS": 0.25,
+        "REFLECT_REW": 0.5
+      },
+      "os_mean_auc": 0.75,
+      "zero_shot": {
+        "anx_vs_calm_TD": 0.8744,
+        "nostalgia_CARE_m_PAIN_m_GUT": 0.6916,
+        "emb_vs_guilt_GAZE": 0.6402,
+        "guilt_vs_emb_TD": 0.387,
+        "fear_vs_anx_PAIN": 0.7609,
+        "loopback_D3_gt_Res": 1.0,
+        "loopback_D3_gt_Neu": 0.9583,
+        "loopback_rebound_D3_gt_D1": 0.5833
+      },
+      "top_emotions": [
+        [
+          "proud",
+          0.8815366488719508
+        ],
+        [
+          "confident",
+          0.8786472007000918
+        ],
+        [
+          "disgusted",
+          0.8680909907335592
+        ],
+        [
+          "joyful",
+          0.8499618928843622
+        ],
+        [
+          "content",
+          0.8489560195468681
+        ],
+        [
+          "embarrassed",
+          0.8426916354556804
+        ],
+        [
+          "nostalgic",
+          0.832582136112763
+        ],
+        [
+          "prepared",
+          0.8315853336850435
+        ]
+      ],
+      "elapsed_s": 75.8
+    }
+  },
+  "cross_family": {
+    "mistral_vs_olmo2": {
+      "overall_r": 0.8275,
+      "per_channel": {
+        "TD_RPE": 0.978,
+        "SURP": 0.764,
+        "PAIN": 0.918,
+        "CARE": 0.73,
+        "GUT": 0.876,
+        "REW": 0.496,
+        "GAZE": 0.61,
+        "BOND": 0.792
+      }
+    },
+    "mistral_vs_qwen3": {
+      "overall_r": 0.9167,
+      "per_channel": {
+        "TD_RPE": 0.988,
+        "SURP": 0.876,
+        "PAIN": 0.943,
+        "CARE": 0.854,
+        "GUT": 0.864,
+        "REW": 0.897,
+        "GAZE": 0.898,
+        "BOND": 0.845
+      }
+    },
+    "olmo2_vs_qwen3": {
+      "overall_r": 0.8276,
+      "per_channel": {
+        "TD_RPE": 0.966,
+        "SURP": 0.864,
+        "PAIN": 0.885,
+        "CARE": 0.828,
+        "GUT": 0.819,
+        "REW": 0.437,
+        "GAZE": 0.638,
+        "BOND": 0.777
+      }
+    }
+  }
+}
