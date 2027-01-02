@@ -579,8 +579,8 @@ button.Cue:hover { background: color-mix(in srgb, var(--tab-active) 18%, transpa
 			<div class="ReadoutStats">
 				<span><b id="m-mod">Mistral-7B</b></span>
 				<span>QA Real&gt;Shuf <b id="m-qa">--</b></span>
-				<span>Humicroedit <b id="m-hum">--</b></span>
-				<span>Reddit&rarr;Jester <b id="m-jes">--</b></span>
+				<span>NYCC Cartoon <b id="m-nycc">--</b></span>
+				<span>Red&rarr;Jes (Len-Ctrl) <b id="m-jes">--</b></span>
 				<span>Jester Humans <b>19,636</b></span>
 				<span>Joke-Free FJ&gt;Trag <b>100%</b></span>
 			</div>
@@ -815,7 +815,7 @@ function drawJokeMap(mIdx) {
 	}
 
 	el("text", { x: W - 14, y: H - 9, "text-anchor": "end", fill: "var(--muted)", "font-size": 10 }, gBg)
-		.textContent = `${mod.label} (Procrustes-aligned Cosine UMAP) | QA Real>Shuf ${mod.qa_acc}% | Humicroedit ${mod.hum_auc.toFixed(3)} | Red\u2192Jester r=${mod.jes_r >= 0 ? "+" : ""}${mod.jes_r.toFixed(3)}`;
+		.textContent = `${mod.label} (Procrustes UMAP) | QA Real>Shuf ${mod.qa_acc}% (BoW 50%) | NYCC ${mod.nycc_auc}% (BoW 18%) | Len-Ctrl Red\u2192Jes r=${mod.jes_r >= 0 ? "+" : ""}${mod.jes_r.toFixed(3)}`;
 }
 
 function drawHaterView() {
@@ -1293,7 +1293,7 @@ function render(instant = false) {
 
 	id("m-mod").textContent = mod.label;
 	id("m-qa").textContent = `${mod.qa_acc.toFixed(1)}%`;
-	id("m-hum").textContent = mod.hum_auc.toFixed(3);
+	id("m-nycc").textContent = `${mod.nycc_auc.toFixed(1)}%`;
 	id("m-jes").textContent = `${mod.jes_r >= 0 ? "+" : ""}${mod.jes_r.toFixed(3)}`;
 
 	gBg.innerHTML = "";

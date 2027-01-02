@@ -321,29 +321,40 @@ def main():
         qa_tr_s = [i for i, x in enumerate(qa) if x.get("is_real") == 0][50:650]
         w_coh = fit_pairs_ridge(feat(zq, qa_tr_r) - feat(zq, qa_tr_s), lam=5.0)
 
-        # 2. Cross-Corpus Funniness direction (fit strictly on Reddit2k log_score, ZERO Jester/Humicro leakage!)
+        # 2. Length-Controlled Cross-Corpus Funniness direction (fit strictly on Reddit2k, length-residualized!)
         red_y = np.array([float(x.get("log_score", 0.0)) for x in man_ex["reddit2k"]], dtype=np.float32)
-        w_red = fit_ridge_k(feat(zr), red_y, lam=10.0)
+        red_len = np.array([np.log1p(len((x.get("prefix", "") + " " + x.get("target", "")))) for x in man_ex["reddit2k"]], dtype=np.float32)
+        jes_len = np.array([np.log1p(len((x.get("prefix", "") + " " + x.get("target", "")))) for x in jester_items], dtype=np.float32)
 
-        # 3. Edit-Twist direction (disjoint Humicroedit funny > plain, ridge-fit)
-        used_h = set(h_pick)
-        h_tr = [i for i in range(len(h1)) if i not in used_h]
-        h_tr_y = h_scores[h_tr]
-        w_tw = fit_ridge_k(feat(zh, h_tr) - feat(zhp, h_tr), h_tr_y, lam=5.0)
+        def resid_1d(y, c):
+            X = np.column_stack([np.ones(len(y)), c])
+            return y - X @ np.linalg.lstsq(X, y, rcond=None)[0]
+
+        red_y_res = resid_1d(red_y, red_len)
+        jes_y_res = resid_1d(np.array(jester_stats["crowd_z"], dtype=np.float32), jes_len)
+        w_red = fit_ridge_k(feat(zr), red_y_res, lam=10.0)
+
+        # 3. NYCC Cartoon Caption Winner AUC (BoW gets 0.184; same cartoon context!)
+        ny = man["nycc"]
+        zny = np.load(os.path.join(root, "nycc.npz"))
+        ny_y = np.array([int(x["is_winner"]) for x in ny], dtype=np.float32)
+        ny_tr = np.arange(0, 1600)
+        ny_te = np.arange(1600, len(ny))
+        w_ny = fit_ridge_k(feat(zny, ny_tr), ny_y[ny_tr], lam=10.0)
+        ny_sc = feat(zny, ny_te) @ w_ny
+        ny_w, ny_l = ny_sc[ny_y[ny_te] == 1], ny_sc[ny_y[ny_te] == 0]
+        ny_auc = float(np.mean((ny_w[:, None] > ny_l[None, :]) + 0.5 * (ny_w[:, None] == ny_l[None, :])))
 
         sc_coh = F @ w_coh
         sc_coh = (sc_coh - sc_coh.mean()) / (sc_coh.std() + 1e-8)
         sc_fun = F @ w_red
         sc_fun = (sc_fun - sc_fun.mean()) / (sc_fun.std() + 1e-8)
 
-        # Exact held-out metrics on the plotted items (ZERO leakage!)
+        # Exact held-out BoW-immune metrics on the plotted items (ZERO leakage!)
         qa_r_sc = sc_coh[220:270]
         qa_s_sc = sc_coh[270:320]
         qa_acc = float(np.mean(qa_r_sc > qa_s_sc))
-        hm_hit_sc = (Fh[:60] - Fhp[:60]) @ w_tw
-        hm_flp_sc = (Fh[60:] - Fhp[60:]) @ w_tw
-        hm_auc = float(np.mean((hm_hit_sc[:, None] > hm_flp_sc[None, :]) + 0.5 * (hm_hit_sc[:, None] == hm_flp_sc[None, :])))
-        jes_r = rc(Fj @ w_red, jester_stats["crowd_z"])
+        jes_r_lenctrl = rc(resid_1d(Fj @ w_red, jes_len), jes_y_res)
 
         # Top-3 cosine nearest neighbors
         S = F @ F.T
@@ -357,13 +368,13 @@ def main():
         models_out.append({
             "key": key, "label": label, "short": short, "params_m": pm,
             "qa_acc": round(qa_acc * 100, 1),
-            "hum_auc": round(hm_auc, 3),
-            "jes_r": round(jes_r, 3),
+            "nycc_auc": round(ny_auc * 100, 1),
+            "jes_r": round(jes_r_lenctrl, 3),
             "coh": [round(float(v), 2) for v in sc_coh],
             "fun": [round(float(v), 2) for v in sc_fun],
             "nn": nn,
         })
-        print(f"   {label:12s} | QA r>s={qa_acc*100:4.1f}% | Humicro Hit>Flop={hm_auc:.3f} | Red->Jester r={jes_r:+.3f}")
+        print(f"   {label:12s} | QA r>s={qa_acc*100:4.1f}% | NYCC={ny_auc*100:4.1f}% | Red->Jes(len-ctrl) r={jes_r_lenctrl:+.3f}")
 
     ref_um = raw_maps["mistral7b_v01"]
     for m in models_out:
