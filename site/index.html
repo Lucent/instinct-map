@@ -200,6 +200,61 @@ input[type=range] { flex: 1; min-inline-size: 8rem; accent-color: var(--accent);
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
+/* Interactive Atlases launcher bar (top of page) */
+.AtlasBar {
+	margin: 1.4rem 0 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(17.5rem, 100%), 1fr));
+	gap: 0.75rem;
+}
+a.AtlasCard {
+	display: flex;
+	flex-direction: column;
+	gap: 0.3rem;
+	padding: 0.85rem 1rem;
+	background: var(--blocks);
+	border: 1px solid var(--line);
+	border-top: 3px solid var(--accent);
+	border-radius: 0.35rem;
+	box-shadow: var(--shadow-1);
+	text-decoration: none;
+	color: CanvasText;
+	transition: border-color var(--tap), transform var(--tap), box-shadow var(--tap);
+}
+a.AtlasCard:hover {
+	border-color: var(--accent);
+	transform: translateY(-1px);
+	box-shadow: 0 3px 10px light-dark(rgb(0 0 0 / 10%), rgb(0 0 0 / 45%));
+}
+a.AtlasCard .ATag {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.71rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+a.AtlasCard .ATitle {
+	font-size: 1rem;
+	font-weight: 700;
+	line-height: 1.25;
+	color: CanvasText;
+}
+a.AtlasCard p {
+	margin: 0;
+	font-size: 0.84rem;
+	line-height: 1.45;
+	color: var(--muted);
+	max-inline-size: none;
+}
+a.AtlasCard .AGo {
+	margin-block-start: auto;
+	padding-block-start: 0.25rem;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--accent);
+}
+
 /* Seven-puzzle signpost grid (uses full page width cleanly) */
 .QList {
 	list-style: none;
@@ -544,6 +599,27 @@ footer {
 
   <p><strong><a href="https://lucent.substack.com/p/instincts-over-map">Instincts Over One Map</a></strong> splits the problem into two simple jobs. First, ordinary experience builds one shared map of how the world works (Layer 0), so every brain puts an unpaid tax notice right next to an unclosed trap. Second, a tiny older layer watches that map instead of raw light or sound. When a few simple cues (<span class="Bin l1">Layer 1 pointers</span>) light up together through plain <span class="Bin pos">+</span> and <span class="Bin neg">−</span> rules, that instinct layer sends a <strong>one-way shove</strong> back into your mind. You never see which rule tripped. You only feel the shove (<span class="Bin l2">primary feelings</span> and <span class="Bin l3">social blends</span>) and guess backwards about why.</p>
   <p class="Meta">To test this with zero cultural conditioning, we looked inside frozen base language, audio, and vision models trained only to predict the next word, sound, or image patch. They received zero emotion labels, joke scores, music tags, or human feedback. Throughout this page, separation scores run from <code>0.50</code> (a coin flip) to <code>1.00</code> (perfect separation).</p>
+
+  <nav class="AtlasBar" aria-label="Interactive data atlases">
+    <a class="AtlasCard" href="emotions.html">
+      <span class="ATag">Text &middot; 410M &rarr; 24B</span>
+      <span class="ATitle">Emotion &amp; Atom Atlas</span>
+      <p>59 emotions across 6 base model scales, live 1-D causal atom erasure, Ekman inversion, BitTorrent shared wires, and the Affective OS thermostat.</p>
+      <span class="AGo">Open Emotion Atlas &rarr;</span>
+    </a>
+    <a class="AtlasCard" href="music.html">
+      <span class="ATag">Hearing &middot; 1,007 Global Songs</span>
+      <span class="ATitle">Global Sound Atlas</span>
+      <p>38 world regions in Procrustes-aligned UMAP, Baby+World vs. MusicGen Lullaby Gap, Clarity-matched Slop Scale, Speech-to-Song, and Inverted-U anatomy.</p>
+      <span class="AGo">Open Sound Atlas &rarr;</span>
+    </a>
+    <a class="AtlasCard" href="architecture.html">
+      <span class="ATag">Vision &middot; 0M &rarr; 6.7B DINOv3</span>
+      <span class="ATitle">Roofline Overfit Vision Atlas</span>
+      <p>532 photography-matched US houses, UMAP/t-SNE/Ring/PCA, Nashville new-builds vs. coherent islands, and MIT Place Pulse Wealthy &times; Beautiful diagonal.</p>
+      <span class="AGo">Open Vision Atlas &rarr;</span>
+    </a>
+  </nav>
 </header>
 
 <section id="questions">
@@ -637,7 +713,7 @@ footer {
   <h3>The same shared map shows up in hearing and vision</h3>
   <dl class="Spec">
     <dt>Hearing: a model trained only on baby speech hears global lullabies while a studio-music model goes deaf</dt>
-    <dd>Audio models align by the same neutral-sound rotation (<strong>92.2%</strong> transfer across three speech and audio families). Even stranger: <a href="https://arxiv.org/abs/2306.05284"><code>MusicGen-medium</code> (Copet et al., 2023)</a>, trained on 20,000 hours of Western studio instrumentals, recognizes <code>86.5%</code> of Western songs yet scores <strong>0% (0 of 131)</strong> on solo human lullabies and <code>13.2%</code> across 1,007 global field songs from <a href="https://doi.org/10.1126/science.aax0868"><em>The Natural History of Song</em> (Mehr et al., 2019)</a>. Meanwhile <a href="https://arxiv.org/abs/2106.07447"><code>BabyHuBERT</code></a> (trained only on infant speech) plus <code>Everyday HuBERT</code>, wired with zero music labels (<code>Belonging + Pulse + Movement</code>), recognizes <strong>68.5%</strong> across 38 world regions, beating our music-labeled detector (<code>46.3%</code>) by 22 points and untrained weights (<code>11.3%</code>). Scaling speech-only encoders climbs further across all 1,007 untouched field songs (<code>HuBERT-Base 0.762 → HuBERT-Large 0.845 → HuBERT-AudioSet 0.966</code>, hitting <code>83%</code> detection on solo lullabies and <code>92%</code> on mourning chants at 90% specificity). Looping the 14 spoken phrases of the <a href="https://doi.org/10.1093/cercor/bhs003">Speech-to-Song Illusion (Deutsch et al., 2011; Tierney et al., 2013)</a> also pushes trained hearing maps toward song (14 of 14 phrases rise in Everyday HuBERT, 13 of 14 in BabyHuBERT) while untrained maps drop.</dd>
+    <dd>Audio models align by the same neutral-sound rotation (<strong>92.2%</strong> transfer across three speech and audio families). Even stranger: <a href="https://arxiv.org/abs/2306.05284"><code>MusicGen-medium</code> (Copet et al., 2023)</a>, trained on 20,000 hours of Western studio instrumentals, recognizes <code>86.5%</code> of Western songs yet scores <strong>0% (0 of 131)</strong> on solo human lullabies and <code>13.2%</code> across 1,007 global field songs from <a href="https://doi.org/10.1126/science.aax0868"><em>The Natural History of Song</em> (Mehr et al., 2019)</a>. Meanwhile <a href="https://arxiv.org/abs/2106.07447"><code>BabyHuBERT</code></a> (trained only on infant speech) plus <code>Everyday HuBERT</code>, wired with zero music labels (<code>Belonging + Pulse + Movement</code>), recognizes <strong>68.5%</strong> across 38 world regions, beating our music-labeled detector (<code>46.3%</code>) by 22 points and untrained weights (<code>11.3%</code>). Scaling speech-only encoders climbs further across all 1,007 untouched field songs (<code>HuBERT-Base 0.762 → HuBERT-Large 0.845 → HuBERT-AudioSet 0.966</code>, hitting <code>83%</code> detection on solo lullabies and <code>92%</code> on mourning chants at 90% specificity). Looping the 14 spoken phrases of the <a href="https://doi.org/10.1093/cercor/bhs003">Speech-to-Song Illusion (Deutsch et al., 2011; Tierney et al., 2013)</a> also pushes trained hearing maps toward song (14 of 14 phrases rise in Everyday HuBERT, 13 of 14 in BabyHuBERT) while untrained maps drop. <a href="music.html"><strong>Explore all 1,007 global field songs, the Lullaby Gap, Slop Scale, and Speech-to-Song interactively →</strong></a></dd>
     <dt>Vision: 16 binary neurons (2 bytes) predict human photo beauty with zero text</dt>
     <dd>On the <a href="https://doi.org/10.1109/CVPR.2012.6247954"><strong>AVA</strong> dataset (Murray et al., 2012)</a> of 2,500 photographs rated by an average of 210 people each, <a href="https://arxiv.org/abs/2304.07193"><code>DINOv2-base</code> (Oquab et al., 2023)</a> saw zero text during training. Just <strong>16 binary neurons</strong> predict held-out human beauty at <code>r = +0.484</code> (<strong>0.851</strong> score, or 92% of the full 768-D model, vs. <code>+0.082</code> untrained). Individual neurons beat random rotations in all three vision families (matching Khosla et al., 2024). Aligning <code>DINOv2</code> and <code>CLIP</code> strictly on 500 unrated photos transfers <strong>89.4%</strong> of beauty prediction directly (<strong>99.5%</strong> via a bridge model), a zero-rating visual balance cue predicts human beauty at <code>r = +0.271</code> (<code>+5.3σ</code>), and scaling pure self-supervised vision (<code>0M → 1.1B DINOv2 → 6.7B DINOv3-7B</code>) across <strong>532 photography-matched real US house photographs</strong> reproduces the <a href="https://lucent.substack.com/p/roofline-overfit"><em>Roofline Overfit</em></a> blob-to-islands split (<code>US-Millennium</code> climbing <code>0.549 → 0.948</code>, strictly real-estate-only Nashville climbing <code>0.456 → 0.925</code> in <code>DINOv3-7B</code> and <code>0.941</code> in <code>AIMv2-3B</code>, and label-free island distance tracking MIT Place Pulse 2.0 human <em>Beautiful</em> even strictly within real-estate listings). <a href="architecture.html"><strong>Explore all 532 houses interactively (UMAP, t-SNE, 0M→6.7B DINOv3, and Place Pulse overlays) →</strong></a></dd>
     <dt>Cross-sense alignment: frozen text-only maps line up with vision-only and audio-only maps</dt>
@@ -1008,7 +1084,7 @@ footer {
   </div>
 
   <h3>Interactive explorer: how eight simple axes combine (and five drives nobody named)</h3>
-  <p>This layout <strong>turns <a href="https://doi.org/10.1080/02699939208411068">Paul Ekman’s (1992)</a> classic list upside down</strong>. Click any of the 32 emotions below to see how the eight two-sided axes (<code>A1–A8</code>) add up to build it, or click any axis tile to highlight both of its ends. Dashed pills mark Ekman’s textbook “basic” emotions. Notice how <em>angry</em> (<code>5.30</code> axes) and <em>joyful</em> (<code>5.62</code> axes) are wide mixtures while <em>nostalgic</em> (<code>1.39</code>) and <em>anxious</em> (<code>1.63</code>) sit almost entirely on one axis.</p>
+  <p>This layout <strong>turns <a href="https://doi.org/10.1080/02699939208411068">Paul Ekman’s (1992)</a> classic list upside down</strong>. Click any of the 32 emotions below to see how the eight two-sided axes (<code>A1–A8</code>) add up to build it, or click any axis tile to highlight both of its ends. Dashed pills mark Ekman’s textbook “basic” emotions. Notice how <em>angry</em> (<code>5.30</code> axes) and <em>joyful</em> (<code>5.62</code> axes) are wide mixtures while <em>nostalgic</em> (<code>1.39</code>) and <em>anxious</em> (<code>1.63</code>) sit almost entirely on one axis. <a href="emotions.html"><strong>Open the full Emotion &amp; Atom Atlas (59 emotions, 410M→24B map, live 1-D erasure, BitTorrent shared wires, and OS thermostat) →</strong></a></p>
 
   <div class="Plate" id="atom-mixer">
     <div class="Toolbar">
@@ -1274,7 +1350,7 @@ footer {
 </section>
 
 <footer>
-  <div>Michael Dayah · <a href="architecture.html">Roofline Overfit 532-house interactive explorer</a> · <a href="explainer.pdf">Technical draft PDF</a> · <a href="https://github.com/Lucent/instinct-map">Consolidated monorepo (code, scripts &amp; logs) on GitHub</a> · <a href="https://lucent.substack.com/">Essays on Substack</a></div>
+  <div>Michael Dayah · <a href="emotions.html">Emotion &amp; Atom Atlas (410M→24B)</a> · <a href="music.html">Global Sound Atlas (1,007 songs)</a> · <a href="architecture.html">Roofline Overfit Vision Atlas (532 houses)</a> · <a href="explainer.pdf">Technical draft PDF</a> · <a href="https://github.com/Lucent/instinct-map">Consolidated monorepo (code, scripts &amp; logs) on GitHub</a> · <a href="https://lucent.substack.com/">Essays on Substack</a></div>
   <div>All vector charts and interactive readouts load directly from <code>site_data.json</code> (generated via <code>scripts/build_site_data.py</code>).</div>
 </footer>
 

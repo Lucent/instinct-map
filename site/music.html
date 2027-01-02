@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Global Sound &amp; Slop Atlas: 1,007 World Field Songs Across 5 Hearing Maps | Instincts Over One Map</title>
+  <meta name="description" content="Interactive atlas of 1,007 global field songs across 38 world regions (NHS2), Clarity-matched SongEval and MUSIFEAST-17 audio scaling, Speech-to-Song illusion, and MusicGen predictability.">
+  <script defer data-domain="instinct.lucent.tools" src="https://plausible.io/js/script.js"></script>
+  <style>
+:root {
+	color-scheme: light dark;
+	--body-bg: light-dark(rgb(243, 246, 248), rgb(0, 0, 0));
+	--blocks: light-dark(rgb(255, 255, 255), #191919);
+	--ink: light-dark(#000, #dedede);
+	--muted: light-dark(#59636e, #9aa4b0);
+	--darkshadow: light-dark(rgba(0, 0, 0, 0.24), rgba(255, 255, 255, 0.24));
+	--lightshadow: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
+	--bordercolor: light-dark(rgba(0, 0, 0, 0.12), rgba(222, 222, 222, 0.2));
+	--hovered: light-dark(#f5f8fa, #141d26);
+	--tab-active: light-dark(rgb(2, 118, 253), #588ffe);
+	--tab-hover: rgb(45, 190, 252);
+	--tab-inactive: light-dark(#666, #999);
+	--pos: light-dark(#0a7d70, #38cfbd);
+	--neg: light-dark(#c4143e, #ff4d73);
+	--warn: light-dark(#b07d00, #ffd43b);
+	--margin: 0.33rem;
+	--2margin: calc(var(--margin) * 2);
+	--shift: 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* Mild-deutan high-delta-E song-function palette */
+	--t-Lullaby:    light-dark(#b07d00, #ffd43b);
+	--t-Dance:      light-dark(#c4143e, #ff5978);
+	--t-Love:       light-dark(#0a7d70, #2cd4bf);
+	--t-Mourning:   light-dark(#1558a8, #5ea8ff);
+	--t-Healing:    light-dark(#6a3fb5, #b48cff);
+	--t-Work:       light-dark(#d95f02, #ff8f3a);
+	--t-Praise:     light-dark(#0275a8, #4cc9ff);
+	--t-Story:      light-dark(#526375, #9fb0c2);
+	--t-Play:       light-dark(#a61e80, #f472c4);
+	--t-Procession: light-dark(#4d7c0f, #a3e635);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+	margin: 0;
+	padding: 0;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	background-color: var(--body-bg);
+	color: var(--ink);
+	line-height: 1.45;
+}
+a { color: var(--tab-active); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+input[type="radio"], input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+header,
+.Raised + label,
+.RaisedBtn,
+.Panel {
+	background-color: var(--blocks);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow);
+}
+.Raised + label:hover,
+.Raised:focus-visible + label,
+.RaisedBtn:hover,
+.RaisedBtn:focus-visible {
+	box-shadow: 0 2px 4px var(--lightshadow), 0 2px 3px var(--darkshadow);
+	color: var(--tab-hover);
+}
+.Raised:checked + label,
+.RaisedBtn[aria-pressed="true"] {
+	background-color: var(--tab-active);
+	color: var(--blocks);
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.24), inset 0 1px 2px rgba(0, 0, 0, 0.48);
+}
+input:focus-visible + label {
+	outline: 2px solid var(--tab-hover);
+	outline-offset: 1px;
+}
+
+/* Flush Ptable top bar */
+header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 0 var(--2margin);
+	padding-inline: var(--2margin);
+	font-size: 0.94rem;
+	font-weight: 500;
+	letter-spacing: -0.015em;
+	position: sticky;
+	top: 0;
+	z-index: 20;
+}
+.Brand {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	padding-block: 0.45rem;
+	white-space: nowrap;
+}
+.Brand a { color: var(--muted); font-size: 0.84rem; font-weight: 400; }
+.Brand strong { color: var(--ink); font-size: 0.94rem; font-weight: 600; }
+nav {
+	display: flex;
+	align-items: stretch;
+	margin-inline: auto;
+}
+nav label {
+	display: flex;
+	align-items: center;
+	padding: 0 0.66rem;
+	color: var(--tab-inactive);
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+}
+nav label:hover,
+nav input:focus-visible + label {
+	color: var(--tab-hover);
+	background-color: var(--body-bg);
+}
+nav input:checked + label {
+	color: var(--tab-active);
+	background-color: var(--body-bg);
+	box-shadow: inset 0 -0.22em currentColor;
+}
+
+.BarRight {
+	display: flex;
+	align-items: center;
+	padding-block: calc(1.1 * var(--margin));
+	gap: 0;
+}
+.BarLabel {
+	font-size: 0.72rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted);
+	margin-inline-end: var(--margin);
+}
+.Raised + label,
+.RaisedBtn {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.25rem 0.48rem;
+	font: inherit;
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--tab-inactive);
+	background-color: var(--body-bg);
+	border: 0;
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+}
+.Start + label, .RaisedBtn.Start {
+	margin-inline-start: var(--margin);
+	border-start-start-radius: var(--margin);
+	border-end-start-radius: var(--margin);
+}
+.End + label, .RaisedBtn.End {
+	margin-inline-end: var(--margin);
+	border-start-end-radius: var(--margin);
+	border-end-end-radius: var(--margin);
+}
+.RaisedBtn.Start.End { margin-inline: var(--2margin) 0; }
+
+/* Main two-pane workspace */
+main {
+	display: grid;
+	grid-template-columns: 288px minmax(0, 1fr);
+	gap: var(--2margin);
+	padding: var(--2margin);
+	max-width: 1520px;
+	margin: 0 auto;
+	align-items: start;
+}
+
+aside {
+	display: flex;
+	flex-direction: column;
+	gap: var(--2margin);
+	position: sticky;
+	top: 3.05rem;
+}
+figure.CloseUp {
+	margin: 0;
+	background-color: var(--blocks);
+	border: var(--margin) solid rgb(from var(--ink) r g b / 0.08);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow), inset 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.24);
+	padding: var(--2margin);
+}
+.CloseUpHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.4rem;
+	min-block-size: 1.4rem;
+	margin-bottom: var(--margin);
+	font-size: 0.74rem;
+}
+#insp-tag { font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+#pin-btn {
+	display: none;
+	border: 1px solid var(--tab-active);
+	background: var(--body-bg);
+	color: var(--tab-active);
+	font: inherit;
+	font-size: 0.72rem;
+	padding: 0.06rem 0.38rem;
+	border-radius: 2px;
+	cursor: pointer;
+}
+#pin-btn.Pinned { display: inline-block; }
+
+.SongWell {
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	padding: 0.65rem 0.72rem;
+	margin-bottom: 0.45rem;
+	min-block-size: 7.5rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+.SongTitle {
+	font-size: 1.18rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.2;
+	block-size: 2.4em;
+	overflow: hidden;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+}
+.SongCode {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.76rem;
+	color: var(--muted);
+	margin: 0.2rem 0 0.35rem;
+}
+.SongStats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.25rem;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+.FStatCell {
+	background: var(--blocks);
+	border: 1px solid var(--bordercolor);
+	padding: 0.16rem 0.1rem;
+}
+.FStatCell span { display: block; font-size: 0.6rem; color: var(--muted); text-transform: uppercase; }
+.FStatCell b { font-size: 0.78rem; font-weight: 700; }
+
+#insp-meta { font-size: 0.74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.MetaLine {
+	line-height: 1.42;
+	block-size: 1.42em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.PropBlock { padding: 0.44rem 0.62rem; }
+.PropBlock h2 {
+	margin: 0 0 0.34rem;
+	font-size: 0.69rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted);
+	display: flex;
+	justify-content: space-between;
+}
+
+.BarRow {
+	display: grid;
+	grid-template-columns: 78px 1fr 44px;
+	align-items: center;
+	gap: 0.32rem;
+	font-size: 0.74rem;
+	padding: 0.14rem 0;
+	border-bottom: 1px solid var(--bordercolor);
+}
+.BarRow:last-child { border-bottom: 0; }
+.BarLbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.DivTrack { position: relative; height: 7px; background: var(--body-bg); }
+.DivMid { position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: var(--bordercolor); }
+.DivFill { position: absolute; top: 0; bottom: 0; transition: left 0.2s ease, width 0.2s ease; }
+.BarVal { text-align: right; font-variant-numeric: tabular-nums; font-size: 0.71rem; }
+
+.NNList { display: flex; flex-direction: column; gap: 0.24rem; }
+.NNItem {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.35rem;
+	padding: 0.22rem 0.36rem;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	font: inherit;
+	font-size: 0.73rem;
+	color: var(--ink);
+	text-align: left;
+	cursor: pointer;
+}
+.NNItem:hover { border-color: var(--tab-active); background: var(--hovered); }
+.NNItem small { color: var(--muted); font-size: 0.68rem; white-space: nowrap; }
+
+#spark-svg { width: 100%; height: auto; display: block; }
+
+/* Right Stage Column */
+.StageCol {
+	display: flex;
+	flex-direction: column;
+	gap: var(--2margin);
+	min-width: 0;
+}
+
+.ReadoutStrip {
+	display: flex;
+	align-items: center;
+	padding: 0.4rem 0.68rem;
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.ReadoutStats {
+	display: grid;
+	grid-template-columns: 11.4rem repeat(5, auto);
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.6rem;
+	width: 100%;
+	white-space: nowrap;
+}
+.ReadoutStats span { color: var(--muted); }
+.ReadoutStats b { color: var(--ink); font-weight: 600; }
+
+.ToolbarRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem 0.7rem;
+	padding: 0.36rem 0.68rem;
+	min-block-size: 2.35rem;
+}
+.ToolGroup { display: flex; flex-wrap: nowrap; align-items: center; gap: 0; }
+.CtxBar { display: none; }
+body:has(#vw-map:checked) #ctx-map,
+body:has(#vw-gap:checked) #ctx-gap,
+body:has(#vw-slop:checked) #ctx-slop,
+body:has(#vw-s2s:checked) #ctx-s2s,
+body:has(#vw-anat:checked) #ctx-anat { display: flex; }
+
+.PresetBar { display: flex; align-items: center; flex-wrap: nowrap; }
+.PresetBar .RaisedBtn { font-size: 0.75rem; padding: 0.2rem 0.46rem; }
+
+.PlotPanel { padding: var(--2margin); }
+svg#mus-svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	user-select: none;
+}
+
+.song-pt { cursor: pointer; opacity: 0.86; }
+#mus-svg.Ready .song-pt { transition: transform var(--shift), opacity 0.16s ease; }
+.tether-line { pointer-events: none; }
+.MapLbl {
+	paint-order: stroke;
+	stroke: var(--body-bg);
+	stroke-width: 4.5px;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+
+#mus-svg[data-type] .song-pt { opacity: 0.1; }
+#mus-svg[data-type="Lullaby"] .song-pt[data-type="Lullaby"],
+#mus-svg[data-type="Dance"] .song-pt[data-type="Dance"],
+#mus-svg[data-type="Love"] .song-pt[data-type="Love"],
+#mus-svg[data-type="Mourning"] .song-pt[data-type="Mourning"],
+#mus-svg[data-type="Healing"] .song-pt[data-type="Healing"],
+#mus-svg[data-type="Work"] .song-pt[data-type="Work"],
+#mus-svg[data-type="Praise"] .song-pt[data-type="Praise"],
+#mus-svg[data-type="Story"] .song-pt[data-type="Story"],
+#mus-svg[data-type="Play"] .song-pt[data-type="Play"],
+#mus-svg[data-type="Procession"] .song-pt[data-type="Procession"] { opacity: 1; }
+#mus-svg[data-blind="1"] .song-pt:not([data-blind="1"]) { opacity: 0.12; }
+#mus-svg:has(.song-pt.Active) .song-pt:not(.Active):not([data-hover]) { opacity: 0.25; }
+.song-pt[data-hover], .song-pt.Active { opacity: 1 !important; }
+.song-pt[data-hover] > :first-child, .song-pt.Active > :first-child {
+	stroke: var(--ink);
+	stroke-width: 2.2;
+}
+
+.SeriesKey {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 0.24rem;
+	margin-top: var(--2margin);
+}
+.SeriesKey label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.34rem;
+	font-size: 0.74rem;
+	padding: 0.18rem 0.42rem;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	border-radius: 2px;
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.SeriesKey label:hover { background: var(--hovered); border-color: var(--tab-hover); }
+.SeriesKey input:checked + label { border-color: var(--tab-active); background: var(--hovered); font-weight: 700; }
+.SeriesKey .Cnt { margin-inline-start: auto; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.7rem; }
+.Swatch { width: 10px; height: 10px; flex: 0 0 auto; }
+
+.DiffPanel { padding: 0.6rem 0.75rem 0.7rem; }
+.SubBar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem;
+	padding-bottom: 0.45rem;
+	border-bottom: 1px solid var(--bordercolor);
+	margin-bottom: 0.5rem;
+}
+.SubBar h2 { margin: 0; font-size: 0.92rem; font-weight: 600; }
+.SubBar small { color: var(--muted); font-size: 0.76rem; }
+
+table.DiffTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.79rem;
+	font-variant-numeric: tabular-nums;
+}
+table.DiffTable th, table.DiffTable td {
+	padding: 0.26rem 0.42rem;
+	border-bottom: 1px solid var(--bordercolor);
+	text-align: right;
+	white-space: nowrap;
+}
+table.DiffTable th:first-child, table.DiffTable td:first-child { text-align: left; }
+table.DiffTable th {
+	font-size: 0.69rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--muted);
+	font-weight: 700;
+}
+table.DiffTable tbody tr { cursor: pointer; }
+table.DiffTable tbody tr:hover { background: var(--hovered); }
+
+.Prose {
+	background-color: var(--blocks);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow);
+	padding: 0.95rem 1.2rem 1.15rem;
+	font-size: 0.94rem;
+	line-height: 1.6;
+}
+.Prose h2 { margin: 1.25rem 0 0.45rem; font-size: 1.06rem; font-weight: 700; letter-spacing: -0.01em; }
+.Prose h2:first-child { margin-top: 0; }
+.Prose p { margin: 0 0 0.78rem; max-width: 78ch; }
+.Prose p:last-child { margin-bottom: 0; }
+.Prose code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.85em;
+	background: var(--body-bg);
+	padding: 0.06em 0.3em;
+	border: 1px solid var(--bordercolor);
+	border-radius: 2px;
+}
+button.Cue {
+	display: inline;
+	padding: 0.02rem 0.32rem;
+	margin: 0 0.04rem;
+	font: inherit;
+	font-size: 0.92em;
+	font-weight: 600;
+	color: var(--tab-active);
+	background: color-mix(in srgb, var(--tab-active) 10%, transparent);
+	border: 0;
+	border-bottom: 1px dashed var(--tab-active);
+	border-radius: 2px;
+	cursor: pointer;
+}
+button.Cue:hover { background: color-mix(in srgb, var(--tab-active) 18%, transparent); border-bottom-style: solid; }
+
+@media (max-width: 1020px) {
+	main { grid-template-columns: 1fr; }
+	aside { position: static; order: 2; }
+	.StageCol { order: 1; }
+}
+  </style>
+ </head>
+ <body>
+<header>
+	<div class="Brand">
+		<a href="index.html" title="Back to Instincts Over One Map">&larr; Instincts</a>
+		<strong>Global Sound Atlas</strong>
+	</div>
+	<nav id="view-seg">
+		<input type="radio" name="view" id="vw-map" value="map" checked><label for="vw-map" title="1,007 untouched NHS2 global field songs in Procrustes-aligned Cosine UMAP">World Map</label>
+		<input type="radio" name="view" id="vw-gap" value="gap"><label for="vw-gap" title="Baby+Everyday (0 music labels) vs MusicGen (20,000h Western studio) across 10 song types and 38 regions">Lullaby Gap</label>
+		<input type="radio" name="view" id="vw-slop" value="slop"><label for="vw-slop" title="Clarity-matched SongEval and 17-genre MUSIFEAST-17 scale curves controlling for 10 DSP features">Slop Scale</label>
+		<input type="radio" name="view" id="vw-s2s" value="s2s"><label for="vw-s2s" title="Deutsch/Tierney Speech-to-Song Illusion across 14 looped spoken phrases">Speech&rarr;Song</label>
+		<input type="radio" name="view" id="vw-anat" value="anat"><label for="vw-anat" title="MusicGen Predictability Inverted-U and Early-Layer Neuron Anatomy">Anatomy</label>
+	</nav>
+	<div class="BarRight" id="mod-seg">
+		<input class="Raised Start" type="radio" name="hmod" id="hm-0" value="0"><label for="hm-0" title="Untrained HuBERT (0h)">Untrained</label>
+		<input class="Raised" type="radio" name="hmod" id="hm-1" value="1"><label for="hm-1" title="MusicGen-Medium (20,000h Western studio instrumentals)">MusicGen</label>
+		<input class="Raised" type="radio" name="hmod" id="hm-2" value="2"><label for="hm-2" title="BabyHuBERT (infant speech only, zero music labels)">Baby</label>
+		<input class="Raised" type="radio" name="hmod" id="hm-3" value="3"><label for="hm-3" title="Everyday HuBERT (speech &amp; environment, zero music labels)">Everyday</label>
+		<input class="Raised End" type="radio" name="hmod" id="hm-4" value="4" checked><label for="hm-4" title="Baby + Everyday zero-music-label Belonging + Pulse + Movement">Baby+World</label>
+		<button class="RaisedBtn Start End" id="play-btn" type="button" aria-pressed="true" title="Loop across all 5 hearing models (stops on any click)">&#9724; Loop</button>
+	</div>
+</header>
+
+<main>
+	<aside>
+		<figure class="CloseUp">
+			<div class="CloseUpHead">
+				<span id="insp-tag">LULLABY</span>
+				<button type="button" id="pin-btn">Pinned &times;</button>
+			</div>
+			<div class="SongWell">
+				<div class="SongTitle" id="insp-region">Polynesia</div>
+				<div class="SongCode" id="insp-code">NHS2-0000 &middot; glottocode</div>
+				<div class="SongStats" id="insp-stats"></div>
+			</div>
+			<div id="insp-meta">
+				<div class="MetaLine" id="insp-meta-1"></div>
+				<div class="MetaLine" id="insp-meta-2"></div>
+			</div>
+		</figure>
+
+		<section class="Panel PropBlock">
+			<h2>Frozen Line L Margin <span>&gt;0 = Song</span></h2>
+			<div id="insp-bars"></div>
+		</section>
+
+		<section class="Panel PropBlock">
+			<h2>3 Nearest Field Songs <span id="nn-mod-lbl">Everyday</span></h2>
+			<div class="NNList" id="insp-nn"></div>
+		</section>
+
+		<section class="Panel PropBlock">
+			<h2>Detection Across 5 Maps</h2>
+			<svg id="spark-svg" viewBox="0 0 256 72"></svg>
+		</section>
+	</aside>
+
+	<div class="StageCol">
+		<div class="Panel ReadoutStrip">
+			<div class="ReadoutStats">
+				<span><b id="m-mod">Baby + Everyday</b></span>
+				<span>NHS2 (1,007) <b id="m-nhs">--</b></span>
+				<span>Lullabies <b id="m-lul">--</b></span>
+				<span>Western Studio <b id="m-west">--</b></span>
+				<span>Regions <b id="m-reg">38</b></span>
+				<span>Music Labels <b>0</b></span>
+			</div>
+		</div>
+
+		<div class="Panel ToolbarRow">
+			<div class="ToolGroup CtxBar" id="ctx-map">
+				<span class="BarLabel">Color</span>
+				<input class="Raised Start" type="radio" name="mcol" id="mc-det" value="det" checked><label for="mc-det" title="Teal = detected as song above frozen sealed6 line L; Crimson = missed/deaf">Heard vs Missed</label>
+				<input class="Raised End" type="radio" name="mcol" id="mc-type" value="type"><label for="mc-type" title="Color by the 10 universal song functions">Song Function</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-gap">
+				<span class="BarLabel">Breakdown</span>
+				<input class="Raised Start" type="radio" name="gmode" id="gm-type" value="type" checked><label for="gm-type">10 Song Functions</label>
+				<input class="Raised End" type="radio" name="gmode" id="gm-reg" value="reg"><label for="gm-reg">Top 18 World Regions</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-slop">
+				<span class="BarLabel">Control</span>
+				<input class="Raised Start" type="radio" name="smode" id="sm-resid" value="resid" checked><label for="sm-resid">Clarity / Fam Residualized</label>
+				<input class="Raised End" type="radio" name="smode" id="sm-dsp" value="dsp"><label for="sm-dsp">Strictly Above 10 DSP</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-s2s">
+				<span class="BarLabel">Experiment</span>
+				<span style="font-size:0.78rem;color:var(--muted)">14 Tierney Spoken Phrases: Single vs. Looped 8.5s (447-Human Illusion)</span>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-anat">
+				<span class="BarLabel">Experiment</span>
+				<span style="font-size:0.78rem;color:var(--muted)">MusicGen Predictability Band (Inverted-U) &amp; MERT-330M K=16 Neuron Features</span>
+			</div>
+
+			<div class="PresetBar" id="presets">
+				<button type="button" class="RaisedBtn Start" data-preset="all" aria-pressed="true">All 1,007</button>
+				<button type="button" class="RaisedBtn" data-preset="Lullaby" aria-pressed="false">Lullabies (131)</button>
+				<button type="button" class="RaisedBtn" data-preset="Mourning" aria-pressed="false">Mourning (78)</button>
+				<button type="button" class="RaisedBtn" data-preset="Dance" aria-pressed="false">Dance (149)</button>
+				<button type="button" class="RaisedBtn End" data-preset="blind" aria-pressed="false">MusicGen Blindspots</button>
+			</div>
+		</div>
+
+		<section class="Panel PlotPanel">
+			<svg id="mus-svg" viewBox="0 0 840 500">
+				<g id="g-bg"></g>
+				<g id="g-links"></g>
+				<g id="g-tethers"></g>
+				<g id="g-pts"></g>
+				<g id="g-labels"></g>
+			</svg>
+			<div class="SeriesKey" id="type-key"></div>
+		</section>
+
+		<section class="Panel DiffPanel">
+			<div class="SubBar">
+				<h2>10 Universal Human Song Functions: Zero-Label Hearing Maps vs. Studio-Trained MusicGen</h2>
+				<small>Hover any row to spotlight those field songs on the World Map; click to filter.</small>
+			</div>
+			<table class="DiffTable" id="type-table">
+				<thead>
+					<tr>
+						<th>Song Function</th>
+						<th>Songs</th>
+						<th>Untrained</th>
+						<th>MusicGen (20k h studio)</th>
+						<th>BabyHuBERT (speech)</th>
+						<th>Everyday HuBERT</th>
+						<th>Baby + World (0 labels)</th>
+						<th>Advantage vs MusicGen</th>
+					</tr>
+				</thead>
+				<tbody id="type-body"></tbody>
+			</table>
+		</section>
+
+		<section class="Prose" id="essay-prose">
+			<h2>A baby-speech model hears global lullabies while a 20,000-hour music model goes deaf</h2>
+			<p>If music were learned from culture alone, a model trained on 20,000 hours of Western studio music should crush a model trained only on infant speech. On 1,007 untouched global field recordings from <em>The Natural History of Song</em> (<code>NHS2</code>, 38 world regions, 10 universal song functions), the exact opposite happens. Click <button type="button" class="Cue" data-act="mod:1">MusicGen-Medium</button> on the World Map: it recognizes 86.5% of Western studio songs yet goes stone deaf on solo human <button type="button" class="Cue" data-act="type:Lullaby">Lullabies (0.0% of 131)</button> and <button type="button" class="Cue" data-act="type:Mourning">Mourning chants (3.8%)</button>, passing only 13.2% overall. Now click <button type="button" class="Cue" data-act="mod:4">Baby + World</button>: wired strictly from zero-music-label <code>Belonging + Pulse + Movement</code> on infant speech and everyday audio, it lights up <strong>64.8%</strong> across all 38 world regions (and up to 92% on mourning / 83% on lullabies as speech-only encoders scale up to <code>HuBERT-AudioSet</code>).</p>
+
+			<h2>Clean audio scale law and honest neuron anatomy</h2>
+			<p>Open <button type="button" class="Cue" data-act="view:slop">Slop Scale</button> to compare seven audio encoders from 0M to 964M on strictly Clarity-matched <code>SongEval</code> (n=200, Clarity 4.09 vs. 4.10) and 17-genre <code>MUSIFEAST-17</code> (356 songs, familiarity-residualized). Controlling for 10 acoustic DSP features collapses <code>Untrained</code> to <code>&minus;0.052</code> on clean SongEval, while speech-only <code>HuBERT</code> climbs monotonically (<code>+0.145 &rarr; +0.205 &rarr; +0.234 &rarr; +0.238</code>) and <code>MERT-330M</code> reaches <code>+0.253</code> (<code>K=16</code> 2-byte binary circuit <code>+0.305</code> on SongEval and <code>+0.384</code> on MUSIFEAST-17). Inspecting <button type="button" class="Cue" data-act="view:anat">Anatomy</button> keeps the claim honest: the loudest single neurons in <code>SongEval</code> sit in early layers (<code>L0&ndash;L1</code>) tracking dynamic arc (<code>+0.50</code>), tonal clarity (<code>+0.53</code>), and anti-tinny warmth (<code>&minus;0.56</code>) rather than literal 4-bar hooks, while generative <code>MusicGen</code> surprisal shows near-zero linear fit (<code>R&sup2; = 0.003</code>) yet a clean Inverted-U predictability band (<code>a2 = &minus;0.140</code>, 16&times; linear).</p>
+
+			<h2>The Speech-to-Song Illusion: repetition alone flips trained maps toward song</h2>
+			<p>Switch to <button type="button" class="Cue" data-act="view:s2s">Speech&rarr;Song</button> to see the Deutsch / Tierney illusion across 14 normal spoken phrases. Nothing in the acoustic waveform changes except repeating the exact same phrase over 8.5 seconds: <code>Everyday HuBERT</code> shifts upward toward song on <strong>14 of 14 phrases (+1.67&sigma;)</strong> and <code>BabyHuBERT</code> shifts upward on <strong>13 of 14 (+0.35&sigma;)</strong>, while untrained weights collapse sharply downward (<code>&minus;2.41&sigma;</code>, 2 of 14).</p>
+
+			<p style="margin-top:1.1rem;padding-top:0.7rem;border-top:1px solid var(--bordercolor);font-size:0.84rem;color:var(--muted)">Interactive atlases: <a href="index.html">Main Essay</a> &middot; <a href="emotions.html">Emotion &amp; Atom Atlas</a> &middot; <strong>Global Sound Atlas</strong> &middot; <a href="architecture.html">Roofline Overfit Vision Atlas</a></p>
+		</section>
+	</div>
+</main>
+
+<script>
+const id = (s) => document.getElementById(s);
+const NS = "http://www.w3.org/2000/svg";
+const W = 840, H = 500, CX = 420, CY = 250;
+const PLOT = { x0: 74, x1: 804, y0: 42, y1: 444 };
+
+const svg = id("mus-svg");
+const gBg = id("g-bg");
+const gLinks = id("g-links");
+const gTethers = id("g-tethers");
+const gPts = id("g-pts");
+const gLabels = id("g-labels");
+
+let DATA, playTimer, pts2D = [], activeIdx = 0;
+let BOUNDS = {};
+
+function el(tag, attrs, parent) {
+	const n = document.createElementNS(NS, tag);
+	Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+	parent.appendChild(n);
+	return n;
+}
+
+function readMod() { return Number(document.querySelector('input[name="hmod"]:checked').value); }
+function readView() { return document.querySelector('input[name="view"]:checked').value; }
+function readMapCol() { return document.querySelector('input[name="mcol"]:checked').value; }
+function pinnedEl() { return gPts.querySelector(".song-pt.Active"); }
+function hoveredEl() { return gPts.querySelector(".song-pt[data-hover]"); }
+
+function computeBounds() {
+	const ref = DATA.models[4].umap;
+	const xs = ref.map((p) => p[0]).sort((a, b) => a - b);
+	const ys = ref.map((p) => p[1]).sort((a, b) => a - b);
+	const lo = Math.floor(xs.length * 0.01), hi = Math.floor(xs.length * 0.99);
+	BOUNDS.umap = {
+		cx: (xs[lo] + xs[hi]) / 2,
+		cy: (ys[lo] + ys[hi]) / 2,
+		sx: (W - 92) / Math.max(0.2, xs[hi] - xs[lo]),
+		sy: (H - 76) / Math.max(0.2, ys[hi] - ys[lo]),
+	};
+}
+
+function mapPt(pt) {
+	const b = BOUNDS.umap;
+	return [
+		Math.max(18, Math.min(W - 18, CX + (pt[0] - b.cx) * b.sx)),
+		Math.max(18, Math.min(H - 22, CY - (pt[1] - b.cy) * b.sy)),
+	];
+}
+
+function buildTypeKey() {
+	const box = id("type-key");
+	box.innerHTML = "";
+	DATA.by_type.forEach((r) => {
+		const inp = document.createElement("input");
+		inp.type = "checkbox";
+		inp.id = `tp-${r.type}`;
+		inp.value = r.type;
+		const lbl = document.createElement("label");
+		lbl.htmlFor = inp.id;
+		lbl.innerHTML = `<svg class="Swatch" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="var(--t-${r.type})"/></svg><span>${r.type}</span><span class="Cnt">${r.n}</span>`;
+		box.append(inp, lbl);
+	});
+}
+
+function buildPoints() {
+	gPts.innerHTML = "";
+	DATA.songs.forEach((s, i) => {
+		const g = el("g", {
+			class: "song-pt", "data-id": i, "data-type": s.type,
+			"data-blind": (s.scores[1] <= 0 && s.scores[4] > 0) ? "1" : "0",
+			tabindex: 0,
+		}, gPts);
+		el("circle", { r: s.type === "Lullaby" ? 4.4 : 3.5, fill: "var(--pos)", stroke: "var(--blocks)", "stroke-width": 0.7 }, g);
+	});
+}
+
+function paintPointColors(mIdx) {
+	const mode = readMapCol();
+	const sIdx = DATA.models[mIdx].score_idx;
+	const nodes = gPts.children;
+	for (let i = 0; i < nodes.length; i++) {
+		const song = DATA.songs[i];
+		const circ = nodes[i].firstChild;
+		if (mode === "type") {
+			circ.setAttribute("fill", `var(--t-${song.type})`);
+			circ.setAttribute("fill-opacity", "0.88");
+		} else {
+			const pass = song.scores[sIdx] > 0;
+			circ.setAttribute("fill", pass ? "var(--pos)" : "var(--neg)");
+			circ.setAttribute("fill-opacity", pass ? "0.92" : "0.42");
+		}
+	}
+}
+
+function drawWorldMap(mIdx) {
+	const mod = DATA.models[mIdx];
+	el("line", { x1: 18, y1: CY, x2: W - 18, y2: CY, stroke: "var(--bordercolor)", "stroke-dasharray": "4 5" }, gBg);
+	el("line", { x1: CX, y1: 16, x2: CX, y2: H - 16, stroke: "var(--bordercolor)", "stroke-dasharray": "4 5" }, gBg);
+
+	// Legend badge in top-left for Heard vs Missed mode
+	if (readMapCol() === "det") {
+		el("circle", { cx: 26, cy: 22, r: 4.5, fill: "var(--pos)" }, gLabels);
+		el("text", { x: 35, y: 25.5, fill: "var(--pos)", "font-size": 10.5, "font-weight": 700, class: "MapLbl" }, gLabels)
+			.textContent = `Heard as Song (${mod.nhs2_pass.toFixed(1)}%)`;
+		el("circle", { cx: 188, cy: 22, r: 4.5, fill: "var(--neg)", "fill-opacity": 0.55 }, gLabels);
+		el("text", { x: 197, y: 25.5, fill: "var(--neg)", "font-size": 10.5, "font-weight": 700, class: "MapLbl" }, gLabels)
+			.textContent = `Missed / Deaf (${(100 - mod.nhs2_pass).toFixed(1)}%)`;
+	}
+
+	// Highlight key song-type centroids with pairwise label repulsion so none collide
+	const showTypes = ["Lullaby", "Dance", "Mourning", "Love", "Work"];
+	const cLbls = showTypes.map((tp) => {
+		const ix = DATA.songs.reduce((a, s, i) => (s.type === tp && a.push(pts2D[i]), a), []);
+		const mx = ix.reduce((s, p) => s + p[0], 0) / ix.length;
+		const my = ix.reduce((s, p) => s + p[1], 0) / ix.length;
+		const r = DATA.by_type.find((x) => x.type === tp);
+		const pct = mIdx === 0 ? r.untrained : (mIdx === 1 ? r.musicgen : (mIdx === 2 ? r.baby : (mIdx === 3 ? r.everyday : r.combined)));
+		return { tp, x: mx, y: my, txt: `${tp} (${pct.toFixed(0)}%)` };
+	});
+	for (let it = 0; it < 28; it++) {
+		for (let i = 0; i < cLbls.length; i++) {
+			for (let j = i + 1; j < cLbls.length; j++) {
+				const a = cLbls[i], b = cLbls[j];
+				const dx = b.x - a.x, dy = b.y - a.y;
+				if (Math.abs(dx) < 92 && Math.abs(dy) < 20) {
+					const push = (20 - Math.abs(dy)) * 0.55;
+					const sgn = dy >= 0 ? 1 : -1;
+					a.y -= sgn * push;
+					b.y += sgn * push;
+				}
+			}
+		}
+	}
+	cLbls.forEach((c) => {
+		const cy = Math.max(40, Math.min(H - 30, c.y));
+		el("text", { x: c.x, y: cy, "text-anchor": "middle", fill: `var(--t-${c.tp})`, "font-size": 11.2, "font-weight": 700, class: "MapLbl" }, gLabels)
+			.textContent = c.txt;
+	});
+
+	el("text", { x: W - 14, y: H - 9, "text-anchor": "end", fill: "var(--muted)", "font-size": 10 }, gBg)
+		.textContent = `${mod.label}: ${mod.desc} | 1,007 untouched NHS2 songs across 38 world regions`;
+}
+
+function drawGapView() {
+	const mode = document.querySelector('input[name="gmode"]:checked').value;
+	const rows = mode === "type" ? DATA.by_type : DATA.by_region.slice(0, 18);
+	const x0 = 186, x1 = 790, y0 = 44, y1 = 468;
+	const step = (y1 - y0) / rows.length;
+
+	el("text", { x: 18, y: 24, fill: "var(--ink)", "font-size": 11.4, "font-weight": 700 }, gBg)
+		.textContent = mode === "type" ? "Detection Rate by Song Function (> Line L)" : "Detection Rate: Top 18 World Regions (n \u2265 18)";
+	[0, 25, 50, 75, 100].forEach((p) => {
+		const px = x0 + (p / 100) * (x1 - x0);
+		el("line", { x1: px, y1: y0 - 4, x2: px, y2: y1, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+		el("text", { x: px, y: y1 + 15, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.8 }, gBg).textContent = `${p}%`;
+	});
+
+	// Legend top right
+	[
+		{ lbl: "Baby+World (0 labels)", col: "var(--pos)", x: 472 },
+		{ lbl: "MusicGen (20k h)", col: "var(--neg)", x: 626 },
+		{ lbl: "Untrained", col: "var(--muted)", x: 744 },
+	].forEach((it) => {
+		el("rect", { x: it.x - 10, y: 15, width: 8, height: 8, fill: it.col }, gBg);
+		el("text", { x: it.x + 2, y: 22.5, fill: it.col, "font-size": 9.6, "font-weight": 700 }, gBg).textContent = it.lbl;
+	});
+
+	rows.forEach((r, k) => {
+		const cy = y0 + k * step + step * 0.5;
+		const bh = Math.max(4, step * 0.24);
+		const name = mode === "type" ? `${r.type} (${r.n})` : `${r.region} (${r.n})`;
+		el("text", { x: x0 - 10, y: cy + 3.5, "text-anchor": "end", fill: r.type === "Lullaby" ? "var(--warn)" : "var(--ink)", "font-size": mode === "type" ? 11 : 9.6, "font-weight": r.type === "Lullaby" ? 700 : 500 }, gLabels).textContent = name;
+
+		const wComb = (r.combined / 100) * (x1 - x0);
+		const wMg = (r.musicgen / 100) * (x1 - x0);
+		const wUnt = (r.untrained / 100) * (x1 - x0);
+
+		el("rect", { x: x0, y: cy - bh * 1.15, width: Math.max(2, wComb), height: bh, fill: "var(--pos)", rx: 1.5 }, gLinks);
+		el("rect", { x: x0, y: cy + 0.5, width: Math.max(2, wMg), height: bh, fill: "var(--neg)", rx: 1.5 }, gLinks);
+		el("circle", { cx: x0 + wUnt, cy: cy + bh * 0.5, r: 2.5, fill: "var(--muted)" }, gLabels);
+
+		el("text", { x: x0 + wComb + 5, y: cy - bh * 0.25, fill: "var(--pos)", "font-size": 9.5, "font-weight": 700 }, gLabels).textContent = `${r.combined.toFixed(0)}%`;
+		el("text", { x: x0 + wMg + 5, y: cy + bh + 1, fill: "var(--neg)", "font-size": 9.0, "font-weight": 600 }, gLabels).textContent = `${r.musicgen.toFixed(1)}%`;
+	});
+}
+
+function drawSlopView() {
+	const mode = document.querySelector('input[name="smode"]:checked').value;
+	const m6a = DATA.m6.M6A_scale;
+	const { x0, x1, y0, y1 } = PLOT;
+	const xMin = mode === "dsp" ? -0.16 : -0.08, xMax = mode === "dsp" ? 0.16 : 0.30;
+	const yMin = 0.0, yMax = mode === "dsp" ? 0.30 : 0.36;
+	const toX = (v) => x0 + ((v - xMin) / (xMax - xMin)) * (x1 - x0);
+	const toY = (v) => y1 - ((v - yMin) / (yMax - yMin)) * (y1 - y0);
+
+	el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+	const x0p = toX(0);
+	el("line", { x1: x0p, y1: y0, x2: x0p, y2: y1, stroke: "var(--muted)", "stroke-dasharray": "5 4", "stroke-opacity": 0.7 }, gBg);
+	const ticksX = mode === "dsp" ? [-0.15, -0.10, -0.05, 0, 0.05, 0.10, 0.15] : [-0.05, 0, 0.05, 0.10, 0.15, 0.20, 0.25];
+	ticksX.forEach((v) => {
+		const px = toX(v);
+		el("line", { x1: px, y1: y0, x2: px, y2: y1, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+		el("text", { x: px, y: y1 + 15, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.8 }, gBg).textContent = v >= 0 ? `+${v.toFixed(2)}` : v.toFixed(2);
+	});
+	[0.05, 0.10, 0.15, 0.20, 0.25, 0.30].filter((v) => v <= yMax).forEach((v) => {
+		const py = toY(v);
+		el("line", { x1: x0, y1: py, x2: x1, y2: py, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+		el("text", { x: x0 - 8, y: py + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 9.8 }, gBg).textContent = `+${v.toFixed(2)}`;
+	});
+
+	const models = [
+		{ k: "naive_hubert",    lbl: "Untrained (0M)",       col: "var(--neg)",  fam: "speech" },
+		{ k: "hubert_base",     lbl: "HuBERT-Base (95M)",    col: "var(--t-Praise)", fam: "speech" },
+		{ k: "hubert_large",    lbl: "HuBERT-Large (316M)",  col: "var(--t-Mourning)", fam: "speech" },
+		{ k: "hubert_xlarge",   lbl: "HuBERT-XLarge (964M)", col: "var(--pos)",  fam: "speech" },
+		{ k: "hubert_audioset", lbl: "HuBERT-AudioSet (95M)",col: "var(--warn)", fam: "audio" },
+		{ k: "mert_95m",        lbl: "MERT-95M",             col: "var(--t-Work)", fam: "music" },
+		{ k: "mert_330m",       lbl: "MERT-330M",            col: "var(--t-Healing)", fam: "music" },
+	];
+
+	// Connect pure speech-only HuBERT trajectory (0M -> 95M -> 316M -> 964M) and MERT (95M -> 330M)
+	const ptsByK = {};
+	models.forEach((m) => {
+		const r = m6a[m.k];
+		const xv = mode === "dsp" ? r.clean_se_partial_above_10dsp : r.clean_se_claresid_r;
+		const yv = mode === "dsp" ? r.mf356_partial_above_10dsp : r.mf356_famresid_r;
+		ptsByK[m.k] = [toX(xv), toY(yv), xv, yv];
+	});
+	const spChain = ["naive_hubert", "hubert_base", "hubert_large", "hubert_xlarge"].map((k) => ptsByK[k]);
+	el("polyline", { points: spChain.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "), fill: "none", stroke: "var(--pos)", "stroke-width": 2.2, "stroke-dasharray": "5 3" }, gLinks);
+	const mChain = ["mert_95m", "mert_330m"].map((k) => ptsByK[k]);
+	el("polyline", { points: mChain.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "), fill: "none", stroke: "var(--t-Healing)", "stroke-width": 2.2, "stroke-dasharray": "5 3" }, gLinks);
+
+	const slopLbls = models.map((m) => {
+		const [px, py, xv, yv] = ptsByK[m.k];
+		el("circle", { cx: px, cy: py, r: 7.5, fill: m.col, stroke: "var(--ink)", "stroke-width": 1.6 }, gLabels);
+		let dx = 0, dy = -13, anchor = "middle";
+		if (m.k === "hubert_large") { dy = -18; anchor = "end"; dx = 18; }
+		else if (m.k === "mert_330m") { dy = 21; anchor = "end"; dx = 22; }
+		else if (m.k === "hubert_xlarge") { dy = 36; anchor = "end"; dx = 16; }
+		else if (m.k === "hubert_base") { dy = -14; anchor = "end"; dx = -6; }
+		return {
+			x: Math.max(x0 + 68, Math.min(x1 - 12, px + dx)),
+			y: py + dy, anchor, col: m.col, px, py,
+			txt: `${m.lbl} (${xv >= 0 ? "+" : ""}${xv.toFixed(2)}, ${yv >= 0 ? "+" : ""}${yv.toFixed(2)})`,
+		};
+	});
+	for (let it = 0; it < 20; it++) {
+		for (let i = 0; i < slopLbls.length; i++) {
+			for (let j = i + 1; j < slopLbls.length; j++) {
+				const a = slopLbls[i], b = slopLbls[j];
+				if (Math.abs(a.x - b.x) < 135 && Math.abs(a.y - b.y) < 16) {
+					const sgn = b.y >= a.y ? 1 : -1;
+					const push = (16 - Math.abs(a.y - b.y)) * 0.55;
+					a.y -= sgn * push;
+					b.y += sgn * push;
+				}
+			}
+		}
+	}
+	slopLbls.forEach((l) => {
+		const ly = Math.max(y0 + 30, Math.min(y1 - 8, l.y));
+		if (Math.abs(ly - l.py) > 22) {
+			el("line", { x1: l.px, y1: l.py + (ly > l.py ? 8 : -8), x2: l.px, y2: ly + (ly > l.py ? -10 : 4), stroke: l.col, "stroke-width": 0.9, "stroke-opacity": 0.55 }, gLinks);
+		}
+		el("text", { x: l.x, y: ly, "text-anchor": l.anchor, fill: l.col, "font-size": 10.0, "font-weight": 700, class: "MapLbl" }, gLabels)
+			.textContent = l.txt;
+	});
+
+	el("text", { x: (x0 + x1) / 2, y: H - 10, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.2, "font-weight": 600 }, gBg)
+		.textContent = mode === "dsp" ? "Clean SongEval Partial r (strictly above 10 DSP features, n=200)" : "Clean SongEval Clarity-Residualized r (n=200, Clarity 4.09 vs 4.10)";
+	el("text", { x: 20, y: (y0 + y1) / 2, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.2, "font-weight": 600, transform: `rotate(-90 20 ${(y0 + y1) / 2})` }, gBg)
+		.textContent = mode === "dsp" ? "MUSIFEAST-17 Partial r (above 10 DSP, n=356)" : "MUSIFEAST-17 Familiarity-Resid r (17 genres, n=356)";
+	el("text", { x: x1 - 12, y: y0 + 18, "text-anchor": "end", fill: "var(--pos)", "font-size": 10.2, "font-weight": 700, class: "MapLbl" }, gLabels)
+		.textContent = "10-DSP baseline: +0.001 on MUSIFEAST-17 | MERT-330M K=16 binary: +0.384";
+}
+
+function drawS2SView() {
+	const rows = DATA.s2s;
+	const x0 = 186, x1 = 780, y0 = 64, y1 = 432;
+	const zMin = -5.0, zMax = 1.2;
+	const toX = (v) => x0 + ((v - zMin) / (zMax - zMin)) * (x1 - x0);
+	const step = (y1 - y0) / rows.length;
+
+	el("text", { x: CX, y: 26, "text-anchor": "middle", fill: "var(--ink)", "font-size": 12.2, "font-weight": 700 }, gBg)
+		.textContent = "Speech-to-Song Illusion (14 Tierney Spoken Phrases: Single \u2192 Looped 8.5s)";
+	el("text", { x: CX, y: 42, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, gBg)
+		.textContent = "Identical speech repeated in a loop shifts trained hearing maps toward song (14/14 Everyday, 13/14 BabyHuBERT) while untrained weights drop";
+
+	[-4, -3, -2, -1, 0, 1].forEach((v) => {
+		const px = toX(v);
+		el("line", { x1: px, y1: y0 - 8, x2: px, y2: y1, stroke: v === 0 ? "var(--muted)" : "var(--bordercolor)", "stroke-dasharray": v === 0 ? "5 4" : "2 4" }, gBg);
+		el("text", { x: px, y: y1 + 16, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, gBg).textContent = `${v >= 0 ? "+" : ""}${v}\u03c3`;
+	});
+
+	rows.forEach((r, k) => {
+		const cy = y0 + k * step + step * 0.5;
+		const sx = toX(r.single), lx = toX(r.looped);
+		const col = r.shift >= 0 ? "var(--pos)" : "var(--neg)";
+		el("text", { x: x0 - 10, y: cy + 3.5, "text-anchor": "end", fill: r.kind === "trained" ? "var(--ink)" : "var(--muted)", "font-size": 10.6, "font-weight": r.kind === "trained" ? 600 : 400 }, gLabels)
+			.textContent = `${r.model} (${r.metric})`;
+		el("line", { x1: sx, y1: cy, x2: lx, y2: cy, stroke: col, "stroke-width": 3.0 }, gLinks);
+		el("circle", { cx: sx, cy, r: 5, fill: "var(--blocks)", stroke: col, "stroke-width": 2 }, gLabels);
+		el("circle", { cx: lx, cy, r: 6.2, fill: col, stroke: "var(--blocks)", "stroke-width": 1.4 }, gLabels);
+		const tx = Math.max(sx, lx) + 10;
+		el("text", { x: tx, y: cy + 3.5, fill: col, "font-size": 10.2, "font-weight": 700, class: "MapLbl" }, gLabels)
+			.textContent = `${r.shift >= 0 ? "+" : ""}${r.shift.toFixed(2)}\u03c3 (${r.up}/${r.n} UP)`;
+	});
+	el("text", { x: (x0 + x1) / 2, y: H - 14, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, gBg)
+		.textContent = "Hollow dot = single spoken phrase | Solid dot = looped 8.5s phrase (zero acoustic change other than repetition)";
+}
+
+function drawAnatView() {
+	// Left: MusicGen Surprisal Inverted-U (linear R2=0.003 vs quadratic a2=-0.140, 16x linear)
+	const lx0 = 60, lx1 = 415, ly0 = 62, ly1 = 420;
+	el("rect", { x: lx0, y: ly0, width: lx1 - lx0, height: ly1 - ly0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+	el("text", { x: (lx0 + lx1) / 2, y: 26, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.8, "font-weight": 700 }, gBg).textContent = "MusicGen Predictability Band (Inverted-U)";
+	el("text", { x: (lx0 + lx1) / 2, y: 42, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.5 }, gBg).textContent = "Linear R\u00b2 = 0.003 vs Quadratic a\u2082 = \u22120.140 (16\u00d7 linear fit)";
+
+	const m5b = DATA.m5.M5B_musicgen_predictability;
+	const a2_s = m5b.musicgen_small_300m.songeval_quad_a2;
+	const a2_m = m5b.musicgen_medium_1_5b ? m5b.musicgen_medium_1_5b.songeval_quad_a2 : m5b["musicgen_medium_1.5b"].songeval_quad_a2;
+	const curvePts = (a2) => {
+		const pts = [];
+		for (let k = 0; k <= 40; k++) {
+			const z = -2.2 + (k / 40) * 4.4;
+			const y = 0.45 + a2 * z * z;
+			const px = lx0 + ((z + 2.2) / 4.4) * (lx1 - lx0);
+			const py = ly1 - ((y + 0.35) / 1.0) * (ly1 - ly0);
+			pts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+		}
+		return pts.join(" ");
+	};
+	const midX = (lx0 + lx1) / 2;
+	el("rect", { x: midX - 48, y: ly0, width: 96, height: ly1 - ly0, fill: "var(--pos)", "fill-opacity": 0.08 }, gBg);
+	el("line", { x1: midX, y1: ly0, x2: midX, y2: ly1, stroke: "var(--pos)", "stroke-dasharray": "4 4", "stroke-opacity": 0.6 }, gBg);
+	el("polyline", { points: curvePts(a2_s), fill: "none", stroke: "var(--t-Praise)", "stroke-width": 2.2, "stroke-dasharray": "5 3" }, gLinks);
+	el("polyline", { points: curvePts(a2_m), fill: "none", stroke: "var(--pos)", "stroke-width": 2.8 }, gLinks);
+
+	el("text", { x: lx0 + 12, y: ly0 + 20, fill: "var(--pos)", "font-size": 10, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = `MusicGen-1.5B (a\u2082 = ${a2_m.toFixed(3)})`;
+	el("text", { x: lx0 + 12, y: ly0 + 36, fill: "var(--t-Praise)", "font-size": 10, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = `MusicGen-300M (a\u2082 = ${a2_s.toFixed(3)})`;
+	el("text", { x: midX, y: ly0 + 56, "text-anchor": "middle", fill: "var(--pos)", "font-size": 9.8, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = "Sweet-Spot Band";
+	el("text", { x: lx0 + 8, y: ly1 + 16, fill: "var(--muted)", "font-size": 9.5 }, gBg).textContent = "\u2190 Boring / Predictable";
+	el("text", { x: lx1 - 8, y: ly1 + 16, "text-anchor": "end", fill: "var(--muted)", "font-size": 9.5 }, gBg).textContent = "Random Chaos \u2192";
+
+	// Right: Honest Early-Layer Neuron Anatomy (MERT-330M K=16 acoustic feature correlations)
+	const rx0 = 594, rx1 = 816, ry0 = 62, ry1 = 420;
+	el("text", { x: (rx0 + rx1) / 2 - 46, y: 26, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.8, "font-weight": 700 }, gBg).textContent = "Honest Anatomy: What K=16 Neurons Track";
+	el("text", { x: (rx0 + rx1) / 2 - 46, y: 42, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.5 }, gBg).textContent = "MERT-330M K=16 (SongEval) correlations with acoustic DSP";
+
+	const feats = Object.entries(DATA.m6.M6C_neuron_anatomy.mert_330m.k16_song_features_se)
+		.sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]));
+	const rMid = (rx0 + rx1) / 2;
+	el("line", { x1: rMid, y1: ry0, x2: rMid, y2: ry1, stroke: "var(--muted)", "stroke-dasharray": "4 4" }, gBg);
+	const step = (ry1 - ry0) / feats.length;
+	const pretty = {
+		spec_centroid: "Warmth (Anti-Tinny)", tonal_clarity: "Tonal Clarity", dynamic_arc: "Dynamic Arc",
+		onset_rate: "Onset Rate", spec_flux_sd: "Spectral Flux SD", vocal_band_ratio: "Vocal Band",
+		hook_recur_2s: "2s Recurrence", pitch_motion_sd: "Pitch Motion SD", hook_recur_4s: "4s Hook Recur.", beat_pulse: "Beat Pulse",
+	};
+	feats.forEach(([k, v], i) => {
+		const cy = ry0 + i * step + step * 0.5;
+		const bw = (Math.abs(v) / 0.65) * ((rx1 - rx0) / 2 - 34);
+		const col = v >= 0 ? "var(--pos)" : "var(--neg)";
+		el("text", { x: rx0 - 12, y: cy + 3.5, "text-anchor": "end", fill: "var(--ink)", "font-size": 9.8 }, gLabels).textContent = pretty[k] || k;
+		el("rect", { x: v >= 0 ? rMid : rMid - bw, y: cy - 6, width: Math.max(2, bw), height: 12, fill: col, rx: 1.5 }, gLinks);
+		el("text", { x: v >= 0 ? rMid + bw + 5 : rMid - bw - 5, y: cy + 3.5, "text-anchor": v >= 0 ? "start" : "end", fill: col, "font-size": 9.3, "font-weight": 700 }, gLabels)
+			.textContent = `${v >= 0 ? "+" : ""}${v.toFixed(2)}`;
+	});
+	el("text", { x: CX, y: H - 14, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, gBg)
+		.textContent = "Honest catch: loudest single SongEval neurons sit in L0-L1 tracking dynamic arc, tonal clarity & anti-tinny warmth rather than literal 4-bar hooks.";
+}
+
+function drawTethers(idx) {
+	gTethers.innerHTML = "";
+	if (idx == undefined || readView() !== "map") return;
+	const [px, py] = pts2D[idx];
+	el("circle", { cx: px, cy: py, r: 10, fill: "none", stroke: "var(--ink)", "stroke-width": 1.8, "stroke-dasharray": "3 2", class: "tether-line" }, gTethers);
+	const nn = DATA.models[readMod()].nn[idx];
+	nn.forEach((nIdx, k) => {
+		const [nx, ny] = pts2D[nIdx];
+		el("line", {
+			x1: px, y1: py, x2: nx, y2: ny, stroke: "var(--tab-active)",
+			"stroke-width": k === 0 ? 2.1 : 1.2, "stroke-opacity": k === 0 ? 0.85 : 0.45,
+			"stroke-dasharray": k === 0 ? "none" : "4 3", class: "tether-line",
+		}, gTethers);
+	});
+}
+
+function paintInspector(idx) {
+	activeIdx = idx;
+	const song = DATA.songs[idx];
+	const mIdx = readMod();
+	const mod = DATA.models[mIdx];
+	const sc = song.scores[mod.score_idx];
+	const heard = sc > 0;
+
+	id("insp-tag").textContent = song.type;
+	id("insp-tag").style.color = `var(--t-${song.type})`;
+	id("insp-region").textContent = song.region;
+	id("insp-code").textContent = `${song.code} \u00b7 ${song.glot || "field recording"}`;
+	const cmpIdx = mIdx === 1 ? 4 : 1;
+	const cmpLbl = mIdx === 1 ? "Baby+World" : "MusicGen";
+	const cmpHeard = song.scores[cmpIdx] > 0;
+	id("insp-stats").innerHTML = `
+		<div class="FStatCell"><span>${mod.short}</span><b style="color:${heard ? "var(--pos)" : "var(--neg)"}">${heard ? "HEARD" : "DEAF"}</b></div>
+		<div class="FStatCell"><span>Margin L</span><b>${sc >= 0 ? "+" : ""}${sc.toFixed(2)}</b></div>
+		<div class="FStatCell"><span>${cmpLbl}</span><b style="color:${cmpHeard ? "var(--pos)" : "var(--neg)"}">${cmpHeard ? "HEARD" : "DEAF"}</b></div>`;
+	id("insp-meta-1").innerHTML = `Margin <strong>${sc >= 0 ? "+" : ""}${sc.toFixed(2)}</strong> vs Line L (10% cutoff)`;
+	id("insp-meta-2").innerHTML = `Region: ${song.region} &middot; Function: ${song.type}`;
+
+	// 5-Model Frozen Line L Margin Bars
+	id("insp-bars").innerHTML = DATA.models.map((m, k) => {
+		const v = song.scores[m.score_idx];
+		const pct = Math.min(50, (Math.abs(v) / 3.5) * 50);
+		const left = v >= 0 ? 50 : 50 - pct;
+		const col = v >= 0 ? "var(--pos)" : "var(--neg)";
+		return `<div class="BarRow"><span class="BarLbl" style="font-weight:${k === mIdx ? 700 : 400}">${m.short}</span><div class="DivTrack"><div class="DivMid"></div><div class="DivFill" style="left:${left.toFixed(1)}%;width:${pct.toFixed(1)}%;background:${col}"></div></div><span class="BarVal" style="color:${col};font-weight:${k === mIdx ? 700 : 400}">${v >= 0 ? "+" : ""}${v.toFixed(2)}</span></div>`;
+	}).join("");
+
+	// 3 Nearest Field Songs
+	id("nn-mod-lbl").textContent = mod.short;
+	id("insp-nn").innerHTML = mod.nn[idx].map((nIdx) => {
+		const ns = DATA.songs[nIdx];
+		return `<button type="button" class="NNItem" data-id="${nIdx}"><span style="color:var(--t-${ns.type});font-weight:700">${ns.type}</span><small>${ns.region}</small></button>`;
+	}).join("");
+
+	// 5-Model Margin Sparkline
+	const sp = id("spark-svg");
+	sp.innerHTML = "";
+	const xs = DATA.models.map((_, k) => 24 + (k * 214) / (DATA.models.length - 1));
+	const lbls = ["Unt", "MG", "Baby", "Evry", "B+W"];
+	const vals = DATA.models.map((m) => song.scores[m.score_idx]);
+	const toY = (v) => 54 - ((Math.max(-4, Math.min(3, v)) + 4) / 7) * 44;
+	const y0 = toY(0);
+	el("line", { x1: 18, y1: y0, x2: 244, y2: y0, stroke: "var(--muted)", "stroke-dasharray": "3 3" }, sp);
+	el("text", { x: 14, y: y0 + 3, "text-anchor": "end", fill: "var(--muted)", "font-size": 8 }, sp).textContent = "L";
+	el("polyline", { points: vals.map((v, k) => `${xs[k].toFixed(1)},${toY(v).toFixed(1)}`).join(" "), fill: "none", stroke: "var(--pos)", "stroke-width": 2.0 }, sp);
+	vals.forEach((v, k) => {
+		const y = toY(v);
+		const col = v >= 0 ? "var(--pos)" : "var(--neg)";
+		el("circle", { cx: xs[k], cy: y, r: k === mIdx ? 4.2 : 2.6, fill: k === mIdx ? col : "var(--blocks)", stroke: col, "stroke-width": 1.6 }, sp);
+		el("text", { x: xs[k], y: 69, "text-anchor": "middle", fill: k === mIdx ? "var(--ink)" : "var(--muted)", "font-size": 8.5, "font-weight": k === mIdx ? 700 : 400 }, sp).textContent = lbls[k];
+	});
+}
+
+function paintTypeTable() {
+	id("type-body").innerHTML = DATA.by_type.map((r) => {
+		const adv = r.combined - r.musicgen;
+		return `<tr data-type="${r.type}">
+			<td><span style="display:inline-flex;align-items:center;gap:0.4rem"><svg class="Swatch" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="var(--t-${r.type})"/></svg><strong>${r.type}</strong></span></td>
+			<td>${r.n}</td>
+			<td style="color:var(--muted)">${r.untrained.toFixed(1)}%</td>
+			<td style="color:var(--neg);font-weight:600">${r.musicgen.toFixed(1)}%</td>
+			<td>${r.baby.toFixed(1)}%</td>
+			<td>${r.everyday.toFixed(1)}%</td>
+			<td style="color:var(--pos);font-weight:700">${r.combined.toFixed(1)}%</td>
+			<td style="color:var(--pos);font-weight:700">+${adv.toFixed(1)} pts</td>
+		</tr>`;
+	}).join("");
+}
+
+function applyPreset(name) {
+	delete svg.dataset.type;
+	delete svg.dataset.blind;
+	document.querySelectorAll("#type-key input").forEach((inp) => { inp.checked = (inp.value === name); });
+	if (name === "blind") svg.dataset.blind = "1";
+	else if (name !== "all") svg.dataset.type = name;
+	document.querySelectorAll("#presets button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === name)));
+}
+
+function showHover(pt) {
+	const prev = hoveredEl();
+	if (prev === pt) return;
+	if (prev) delete prev.dataset.hover;
+	pt.dataset.hover = "";
+	gPts.appendChild(pt);
+	const idx = Number(pt.dataset.id);
+	drawTethers(idx);
+	if (!pinnedEl()) paintInspector(idx);
+}
+
+function clearHover() {
+	const prev = hoveredEl();
+	if (prev) delete prev.dataset.hover;
+	const pin = pinnedEl();
+	drawTethers(pin ? Number(pin.dataset.id) : undefined);
+	if (pin) paintInspector(Number(pin.dataset.id));
+}
+
+function togglePin(pt) {
+	const prev = pinnedEl();
+	if (prev) prev.classList.remove("Active");
+	if (pt && pt !== prev) {
+		pt.classList.add("Active");
+		gPts.appendChild(pt);
+		const idx = Number(pt.dataset.id);
+		paintInspector(idx);
+		drawTethers(idx);
+	} else {
+		const hov = hoveredEl();
+		drawTethers(hov ? Number(hov.dataset.id) : undefined);
+	}
+	id("pin-btn").classList.toggle("Pinned", Boolean(pinnedEl()));
+}
+
+function render(instant) {
+	const mIdx = readMod();
+	const view = readView();
+	const mod = DATA.models[mIdx];
+
+	id("m-mod").textContent = mod.label;
+	id("m-nhs").textContent = `${mod.nhs2_pass.toFixed(1)}%`;
+	id("m-lul").textContent = `${mod.lullaby_pass.toFixed(1)}%`;
+	id("m-west").textContent = `${mod.western_pass.toFixed(1)}%`;
+
+	gBg.innerHTML = "";
+	gLinks.innerHTML = "";
+	gTethers.innerHTML = "";
+	gLabels.innerHTML = "";
+
+	const isMap = (view === "map");
+	gPts.style.display = isMap ? "" : "none";
+
+	if (isMap) {
+		pts2D = mod.umap.map(mapPt);
+		drawWorldMap(mIdx);
+		paintPointColors(mIdx);
+		const nodes = gPts.children;
+		for (let i = 0; i < nodes.length; i++) {
+			const idx = Number(nodes[i].dataset.id);
+			nodes[i].style.transform = `translate(${pts2D[idx][0].toFixed(1)}px, ${pts2D[idx][1].toFixed(1)}px)`;
+		}
+	} else if (view === "gap") drawGapView();
+	else if (view === "slop") drawSlopView();
+	else if (view === "s2s") drawS2SView();
+	else drawAnatView();
+
+	if (instant) requestAnimationFrame(() => svg.classList.add("Ready"));
+	const focus = pinnedEl() || hoveredEl();
+	paintInspector(focus ? Number(focus.dataset.id) : activeIdx);
+	if (focus && isMap) drawTethers(Number(focus.dataset.id));
+}
+
+function stopPlay() {
+	clearTimeout(playTimer);
+	playTimer = undefined;
+	id("play-btn").setAttribute("aria-pressed", "false");
+	id("play-btn").innerHTML = "&#9654; Loop";
+}
+
+function scheduleNext() {
+	const mIdx = readMod();
+	const wait = mIdx === 4 ? 2200 : (mIdx === 1 ? 1800 : 1400);
+	playTimer = setTimeout(() => {
+		const next = (readMod() + 1) % DATA.models.length;
+		id(`hm-${next}`).checked = true;
+		render(false);
+		scheduleNext();
+	}, wait);
+}
+
+function startPlay() {
+	stopPlay();
+	id("play-btn").setAttribute("aria-pressed", "true");
+	id("play-btn").innerHTML = "&#9724; Loop";
+	scheduleNext();
+}
+
+function init() {
+	document.addEventListener("click", (e) => {
+		if (playTimer && !e.target.closest("#play-btn")) stopPlay();
+	}, true);
+
+	id("mod-seg").addEventListener("change", () => { stopPlay(); render(false); });
+	id("view-seg").addEventListener("change", () => render(false));
+	id("ctx-map").addEventListener("change", () => render(false));
+	id("ctx-gap").addEventListener("change", () => render(false));
+	id("ctx-slop").addEventListener("change", () => render(false));
+	id("play-btn").addEventListener("click", () => { if (playTimer) stopPlay(); else startPlay(); });
+	id("pin-btn").addEventListener("click", () => { if (pinnedEl()) togglePin(undefined); });
+
+	id("presets").addEventListener("click", (e) => {
+		const btn = e.target.closest("button");
+		if (!btn) return;
+		if (readView() !== "map") { id("vw-map").checked = true; render(false); }
+		applyPreset(btn.dataset.preset);
+	});
+
+	id("type-key").addEventListener("change", (e) => {
+		const inp = e.target;
+		if (inp.checked) applyPreset(inp.value);
+		else applyPreset("all");
+	});
+
+	id("insp-nn").addEventListener("click", (e) => {
+		const btn = e.target.closest(".NNItem");
+		if (!btn) return;
+		if (readView() !== "map") { id("vw-map").checked = true; render(false); }
+		const pt = gPts.querySelector(`.song-pt[data-id="${btn.dataset.id}"]`);
+		if (pt) togglePin(pt);
+	});
+
+	const tbl = id("type-table");
+	tbl.addEventListener("pointerover", (e) => {
+		const tr = e.target.closest("tbody tr");
+		if (tr && readView() === "map") svg.dataset.type = tr.dataset.type;
+	});
+	tbl.addEventListener("pointerleave", () => {
+		const activePre = document.querySelector('#presets button[aria-pressed="true"]');
+		if (activePre && activePre.dataset.preset !== "all" && activePre.dataset.preset !== "blind") svg.dataset.type = activePre.dataset.preset;
+		else delete svg.dataset.type;
+	});
+	tbl.addEventListener("click", (e) => {
+		const tr = e.target.closest("tbody tr");
+		if (!tr) return;
+		stopPlay();
+		id("vw-map").checked = true;
+		render(false);
+		applyPreset(tr.dataset.type);
+		svg.scrollIntoView({ behavior: "smooth", block: "center" });
+	});
+
+	id("essay-prose").addEventListener("click", (e) => {
+		const cue = e.target.closest("button.Cue");
+		if (!cue) return;
+		stopPlay();
+		const [kind, val] = cue.dataset.act.split(":");
+		if (kind === "view") { id(`vw-${val}`).checked = true; render(false); }
+		else if (kind === "mod") { id("vw-map").checked = true; id(`hm-${val}`).checked = true; render(false); }
+		else if (kind === "type") { id("vw-map").checked = true; render(false); applyPreset(val); }
+		svg.scrollIntoView({ behavior: "smooth", block: "center" });
+	});
+
+	svg.addEventListener("pointerover", (e) => {
+		if (e.pointerType === "touch") return;
+		const pt = e.target.closest(".song-pt");
+		if (pt) showHover(pt);
+	});
+	svg.addEventListener("pointerleave", clearHover);
+	svg.addEventListener("click", (e) => {
+		const pt = e.target.closest(".song-pt");
+		togglePin(pt || undefined);
+	});
+	document.addEventListener("keydown", (e) => {
+		if (e.key === "Escape" && pinnedEl()) togglePin(undefined);
+	});
+
+	fetch("music_viz_data.json?v=1")
+		.then((r) => r.json())
+		.then((data) => {
+			DATA = data;
+			computeBounds();
+			buildTypeKey();
+			buildPoints();
+			paintTypeTable();
+			// Start inspector on a classic MusicGen-deaf Lullaby heard clearly by Baby+World!
+			const lul = DATA.songs.findIndex((s) => s.type === "Lullaby" && s.scores[1] < -1.5 && s.scores[4] > 0.8);
+			activeIdx = lul >= 0 ? lul : 0;
+
+			const q = new URLSearchParams(location.search);
+			if (q.has("m") && id(`hm-${q.get("m")}`)) id(`hm-${q.get("m")}`).checked = true;
+			if (q.has("v") && id(`vw-${q.get("v")}`)) id(`vw-${q.get("v")}`).checked = true;
+			if (q.has("c") && id(`mc-${q.get("c")}`)) id(`mc-${q.get("c")}`).checked = true;
+			if (q.has("g") && id(`gm-${q.get("g")}`)) id(`gm-${q.get("g")}`).checked = true;
+			if (q.has("sm") && id(`sm-${q.get("sm")}`)) id(`sm-${q.get("sm")}`).checked = true;
+			if (q.has("preset")) applyPreset(q.get("preset"));
+
+			render(true);
+			if (q.get("play") !== "0") startPlay();
+			else stopPlay();
+		});
+}
+
+init();
+</script>
+ </body>
+</html>

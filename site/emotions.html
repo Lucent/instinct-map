@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emotion &amp; Atom Atlas: 59 Emotions Across 410M to 24B Base Models | Instincts Over One Map</title>
+  <meta name="description" content="Interactive atlas of 59 real human emotions inside frozen pure base models (410M to 24B): 8 data-discovered atoms, live 1-D causal erasure, Ekman inversion, BitTorrent shared wires, and the Affective OS thermostat.">
+  <script defer data-domain="instinct.lucent.tools" src="https://plausible.io/js/script.js"></script>
+  <style>
+:root {
+	color-scheme: light dark;
+	--body-bg: light-dark(rgb(243, 246, 248), rgb(0, 0, 0));
+	--blocks: light-dark(rgb(255, 255, 255), #191919);
+	--ink: light-dark(#000, #dedede);
+	--muted: light-dark(#59636e, #9aa4b0);
+	--darkshadow: light-dark(rgba(0, 0, 0, 0.24), rgba(255, 255, 255, 0.24));
+	--lightshadow: light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12));
+	--bordercolor: light-dark(rgba(0, 0, 0, 0.12), rgba(222, 222, 222, 0.2));
+	--hovered: light-dark(#f5f8fa, #141d26);
+	--tab-active: light-dark(rgb(2, 118, 253), #588ffe);
+	--tab-hover: rgb(45, 190, 252);
+	--tab-inactive: light-dark(#666, #999);
+	--pos: light-dark(#0a7d70, #38cfbd);
+	--neg: light-dark(#c4143e, #ff4d73);
+	--margin: 0.33rem;
+	--2margin: calc(var(--margin) * 2);
+	--shift: 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+
+	/* Mild-deutan high-delta-E categorical palette */
+	--c-base:  light-dark(#b07d00, #ffd43b);
+	--c-ekman: light-dark(#c4143e, #ff5978);
+	--c-pos:   light-dark(#0a7d70, #2cd4bf);
+	--c-neg:   light-dark(#1558a8, #5ea8ff);
+	--c-ge:    light-dark(#6a3fb5, #b48cff);
+	--c-wire:  light-dark(#d95f02, #ff8f3a);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+	margin: 0;
+	padding: 0;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	background-color: var(--body-bg);
+	color: var(--ink);
+	line-height: 1.45;
+}
+a { color: var(--tab-active); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+input[type="radio"], input[type="checkbox"] {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+header,
+.Raised + label,
+.RaisedBtn,
+.Panel {
+	background-color: var(--blocks);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow);
+}
+.Raised + label:hover,
+.Raised:focus-visible + label,
+.RaisedBtn:hover,
+.RaisedBtn:focus-visible {
+	box-shadow: 0 2px 4px var(--lightshadow), 0 2px 3px var(--darkshadow);
+	color: var(--tab-hover);
+}
+.Raised:checked + label,
+.RaisedBtn[aria-pressed="true"] {
+	background-color: var(--tab-active);
+	color: var(--blocks);
+	box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.24), inset 0 1px 2px rgba(0, 0, 0, 0.48);
+}
+input:focus-visible + label {
+	outline: 2px solid var(--tab-hover);
+	outline-offset: 1px;
+}
+
+/* Flush Ptable top bar */
+header {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 0 var(--2margin);
+	padding-inline: var(--2margin);
+	font-size: 0.94rem;
+	font-weight: 500;
+	letter-spacing: -0.015em;
+	position: sticky;
+	top: 0;
+	z-index: 20;
+}
+.Brand {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	padding-block: 0.45rem;
+	white-space: nowrap;
+}
+.Brand a { color: var(--muted); font-size: 0.84rem; font-weight: 400; }
+.Brand strong { color: var(--ink); font-size: 0.94rem; font-weight: 600; }
+nav {
+	display: flex;
+	align-items: stretch;
+	margin-inline: auto;
+}
+nav label {
+	display: flex;
+	align-items: center;
+	padding: 0 0.66rem;
+	color: var(--tab-inactive);
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+}
+nav label:hover,
+nav input:focus-visible + label {
+	color: var(--tab-hover);
+	background-color: var(--body-bg);
+}
+nav input:checked + label {
+	color: var(--tab-active);
+	background-color: var(--body-bg);
+	box-shadow: inset 0 -0.22em currentColor;
+}
+
+.BarRight {
+	display: flex;
+	align-items: center;
+	padding-block: calc(1.1 * var(--margin));
+	gap: 0;
+}
+.BarLabel {
+	font-size: 0.72rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted);
+	margin-inline-end: var(--margin);
+}
+.Raised + label,
+.RaisedBtn {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.25rem 0.5rem;
+	font: inherit;
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+	color: var(--tab-inactive);
+	background-color: var(--body-bg);
+	border: 0;
+	cursor: pointer;
+	user-select: none;
+	white-space: nowrap;
+}
+.Start + label, .RaisedBtn.Start {
+	margin-inline-start: var(--margin);
+	border-start-start-radius: var(--margin);
+	border-end-start-radius: var(--margin);
+}
+.End + label, .RaisedBtn.End {
+	margin-inline-end: var(--margin);
+	border-start-end-radius: var(--margin);
+	border-end-end-radius: var(--margin);
+}
+.RaisedBtn.Start.End { margin-inline: var(--2margin) 0; }
+
+/* Main two-pane workspace */
+main {
+	display: grid;
+	grid-template-columns: 288px minmax(0, 1fr);
+	gap: var(--2margin);
+	padding: var(--2margin);
+	max-width: 1520px;
+	margin: 0 auto;
+	align-items: start;
+}
+
+/* Left Invariant CloseUp & Properties Aside */
+aside {
+	display: flex;
+	flex-direction: column;
+	gap: var(--2margin);
+	position: sticky;
+	top: 3.05rem;
+}
+figure.CloseUp {
+	margin: 0;
+	background-color: var(--blocks);
+	border: var(--margin) solid rgb(from var(--ink) r g b / 0.08);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow), inset 0 1px 3px rgba(0, 0, 0, 0.12), inset 0 1px 2px rgba(0, 0, 0, 0.24);
+	padding: var(--2margin);
+}
+.CloseUpHead {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 0.4rem;
+	min-block-size: 1.4rem;
+	margin-bottom: var(--margin);
+	font-size: 0.74rem;
+}
+#insp-tag {
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+#pin-btn {
+	display: none;
+	border: 1px solid var(--tab-active);
+	background: var(--body-bg);
+	color: var(--tab-active);
+	font: inherit;
+	font-size: 0.72rem;
+	padding: 0.06rem 0.38rem;
+	border-radius: 2px;
+	cursor: pointer;
+}
+#pin-btn.Pinned { display: inline-block; }
+
+.FormulaWell {
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	padding: 0.65rem 0.72rem;
+	margin-bottom: 0.45rem;
+	min-block-size: 7.4rem;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+.FormulaName {
+	font-size: 1.42rem;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 0.4rem;
+}
+.FormulaPR {
+	font-size: 0.78rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	color: var(--muted);
+}
+.FormulaExpr {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.84rem;
+	font-weight: 600;
+	color: var(--ink);
+	margin: 0.35rem 0;
+	min-block-size: 1.3em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.FormulaStats {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.25rem;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+}
+.FStatCell {
+	background: var(--blocks);
+	border: 1px solid var(--bordercolor);
+	padding: 0.16rem 0.1rem;
+}
+.FStatCell span { display: block; font-size: 0.6rem; color: var(--muted); text-transform: uppercase; }
+.FStatCell b { font-size: 0.78rem; font-weight: 700; }
+
+#insp-meta {
+	font-size: 0.74rem;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+.MetaLine {
+	line-height: 1.42;
+	block-size: 1.42em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.PropBlock { padding: 0.44rem 0.62rem; }
+.PropBlock h2 {
+	margin: 0 0 0.34rem;
+	font-size: 0.69rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted);
+	display: flex;
+	justify-content: space-between;
+}
+
+/* Diverging signed bars for 8 Atoms and Top Concrete Pointers */
+.BarRow {
+	display: grid;
+	grid-template-columns: 78px 1fr 38px;
+	align-items: center;
+	gap: 0.32rem;
+	font-size: 0.74rem;
+	padding: 0.12rem 0;
+	border-bottom: 1px solid var(--bordercolor);
+	cursor: pointer;
+}
+.BarRow:last-child { border-bottom: 0; }
+.BarRow:hover { background: var(--hovered); }
+.BarLbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.DivTrack {
+	position: relative;
+	height: 7px;
+	background: var(--body-bg);
+}
+.DivMid {
+	position: absolute;
+	left: 50%;
+	top: 0;
+	bottom: 0;
+	width: 1px;
+	background: var(--bordercolor);
+}
+.DivFill { position: absolute; top: 0; bottom: 0; transition: left 0.2s ease, width 0.2s ease; }
+.BarVal {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	font-size: 0.71rem;
+	color: var(--muted);
+}
+
+#spark-svg { width: 100%; height: auto; display: block; }
+
+/* Right Stage Column */
+.StageCol {
+	display: flex;
+	flex-direction: column;
+	gap: var(--2margin);
+	min-width: 0;
+}
+
+/* Single-row invariant readout strip */
+.ReadoutStrip {
+	display: flex;
+	align-items: center;
+	padding: 0.4rem 0.68rem;
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.ReadoutStats {
+	display: grid;
+	grid-template-columns: 11.4rem repeat(5, auto);
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.6rem;
+	width: 100%;
+	white-space: nowrap;
+}
+.ReadoutStats span { color: var(--muted); }
+.ReadoutStats b { color: var(--ink); font-weight: 600; }
+
+/* Contextual Toolbar (pure CSS state driven by top nav radio!) */
+.ToolbarRow {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem 0.7rem;
+	padding: 0.36rem 0.68rem;
+	min-block-size: 2.35rem;
+}
+.ToolGroup {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	gap: 0;
+}
+.CtxBar { display: none; }
+body:has(#vw-map:checked) #ctx-map,
+body:has(#vw-atoms:checked) #ctx-atoms,
+body:has(#vw-ekman:checked) #ctx-ekman,
+body:has(#vw-wires:checked) #ctx-wires,
+body:has(#vw-os:checked) #ctx-os { display: flex; }
+
+.SelPick {
+	background: var(--body-bg);
+	color: var(--ink);
+	border: 1px solid var(--bordercolor);
+	font: inherit;
+	font-size: 0.76rem;
+	padding: 0.18rem 0.35rem;
+	border-radius: 2px;
+	margin-inline-end: 0.45rem;
+}
+
+.PresetBar { display: flex; align-items: center; flex-wrap: nowrap; }
+.PresetBar .RaisedBtn { font-size: 0.75rem; padding: 0.2rem 0.46rem; }
+
+/* Plot well */
+.PlotPanel { padding: var(--2margin); }
+svg#emo-svg {
+	width: 100%;
+	height: auto;
+	display: block;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	user-select: none;
+}
+
+.emo-pt { cursor: pointer; opacity: 0.94; }
+#emo-svg.Ready .emo-pt { transition: transform var(--shift), opacity 0.16s ease; }
+.tether-line, .sib-link { pointer-events: none; }
+.MapLbl {
+	paint-order: stroke;
+	stroke: var(--body-bg);
+	stroke-width: 4.5px;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+.WireNode { cursor: pointer; }
+.WireNode:hover text { fill: var(--tab-hover); font-weight: 700; }
+.WireLine { transition: stroke-opacity 0.15s ease, stroke-width 0.15s ease; }
+
+#emo-svg[data-filter="ekman"] .emo-pt:not([data-ekman]) { opacity: 0.22; }
+#emo-svg[data-filter="bases"] .emo-pt:not([data-kind="base"]) { opacity: 0.22; }
+#emo-svg:has(.emo-pt.Active) .emo-pt:not(.Active):not([data-hover]) { opacity: 0.34; }
+#emo-svg:has(.emo-pt[data-hover]) .emo-pt:not([data-hover]):not(.Active) { opacity: 0.42; }
+.emo-pt[data-hover], .emo-pt.Active { opacity: 1 !important; }
+.emo-pt[data-hover] > :first-child, .emo-pt.Active > :first-child {
+	stroke: var(--ink);
+	stroke-width: 2.4;
+}
+
+.SeriesKey {
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
+	gap: 0.24rem;
+	margin-top: var(--2margin);
+}
+.KeyItem {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	font-size: 0.74rem;
+	padding: 0.18rem 0.42rem;
+	background: var(--body-bg);
+	border: 1px solid var(--bordercolor);
+	border-radius: 2px;
+	white-space: nowrap;
+	overflow: hidden;
+}
+.KeyItem .Cnt { margin-inline-start: auto; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.7rem; }
+.Swatch { width: 11px; height: 11px; flex: 0 0 auto; }
+
+/* Interconnected Decomposition Table */
+.DiffPanel { padding: 0.6rem 0.75rem 0.7rem; }
+.SubBar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.4rem;
+	padding-bottom: 0.45rem;
+	border-bottom: 1px solid var(--bordercolor);
+	margin-bottom: 0.5rem;
+}
+.SubBar h2 { margin: 0; font-size: 0.92rem; font-weight: 600; }
+.SubBar small { color: var(--muted); font-size: 0.76rem; }
+
+.TableScroll { max-height: 360px; overflow-y: auto; }
+table.DiffTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+}
+table.DiffTable th, table.DiffTable td {
+	padding: 0.26rem 0.42rem;
+	border-bottom: 1px solid var(--bordercolor);
+	text-align: right;
+	white-space: nowrap;
+}
+table.DiffTable th:first-child, table.DiffTable td:first-child,
+table.DiffTable th:nth-child(2), table.DiffTable td:nth-child(2),
+table.DiffTable th:nth-child(5), table.DiffTable td:nth-child(5) { text-align: left; }
+table.DiffTable thead th {
+	position: sticky;
+	top: 0;
+	background: var(--blocks);
+	font-size: 0.69rem;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+	color: var(--muted);
+	font-weight: 700;
+	z-index: 2;
+}
+table.DiffTable th button {
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-transform: inherit;
+	letter-spacing: inherit;
+	cursor: pointer;
+	padding: 0;
+}
+table.DiffTable th button:hover,
+table.DiffTable th button.ActiveCol { color: var(--tab-active); text-decoration: underline; }
+table.DiffTable tbody tr { cursor: pointer; }
+table.DiffTable tbody tr:hover { background: var(--hovered); }
+.Mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.74rem; }
+
+/* Prose & Cues */
+.Prose {
+	background-color: var(--blocks);
+	box-shadow: 0 1px 3px var(--lightshadow), 0 1px 2px var(--darkshadow);
+	padding: 0.95rem 1.2rem 1.15rem;
+	font-size: 0.94rem;
+	line-height: 1.6;
+}
+.Prose h2 {
+	margin: 1.25rem 0 0.45rem;
+	font-size: 1.06rem;
+	font-weight: 700;
+	letter-spacing: -0.01em;
+}
+.Prose h2:first-child { margin-top: 0; }
+.Prose p { margin: 0 0 0.78rem; max-width: 78ch; }
+.Prose p:last-child { margin-bottom: 0; }
+.Prose code {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.85em;
+	background: var(--body-bg);
+	padding: 0.06em 0.3em;
+	border: 1px solid var(--bordercolor);
+	border-radius: 2px;
+}
+button.Cue {
+	display: inline;
+	padding: 0.02rem 0.32rem;
+	margin: 0 0.04rem;
+	font: inherit;
+	font-size: 0.92em;
+	font-weight: 600;
+	color: var(--tab-active);
+	background: color-mix(in srgb, var(--tab-active) 10%, transparent);
+	border: 0;
+	border-bottom: 1px dashed var(--tab-active);
+	border-radius: 2px;
+	cursor: pointer;
+}
+button.Cue:hover {
+	background: color-mix(in srgb, var(--tab-active) 18%, transparent);
+	border-bottom-style: solid;
+}
+
+@media (max-width: 1020px) {
+	main { grid-template-columns: 1fr; }
+	aside { position: static; order: 2; }
+	.StageCol { order: 1; }
+}
+  </style>
+ </head>
+ <body>
+<header>
+	<div class="Brand">
+		<a href="index.html" title="Back to Instincts Over One Map">&larr; Instincts</a>
+		<strong>Emotion &amp; Atom Atlas</strong>
+	</div>
+	<nav id="view-seg">
+		<input type="radio" name="view" id="vw-map" value="map" checked><label for="vw-map" title="2D Procrustes-aligned Emotion Map across 410M to 24B base models">Map</label>
+		<input type="radio" name="view" id="vw-atoms" value="atoms"><label for="vw-atoms" title="2D Bipolar Atom Space (A1 to A8) with live 1-D causal erasure">Atoms</label>
+		<input type="radio" name="view" id="vw-ekman" value="ekman"><label for="vw-ekman" title="Ekman Inversion: Effective # of Atoms (X) vs. Dedicated Single-Neuron Sharpness (Y)">Ekman</label>
+		<input type="radio" name="view" id="vw-wires" value="wires"><label for="vw-wires" title="BitTorrent Law: 18 Painful Shadows wired to 18 Virtues across 3 base models">Shared Wires</label>
+		<input type="radio" name="view" id="vw-os" value="os"><label for="vw-os" title="Affective OS Control System: Ego-Despondence Inverted-U and 6-Month Thermostat">OS Control</label>
+	</nav>
+	<div class="BarRight" id="scale-seg">
+		<input class="Raised Start" type="radio" name="scale" id="sc-0" value="0"><label for="sc-0" title="Pythia-410M (98K MLP neurons)">410M</label>
+		<input class="Raised" type="radio" name="scale" id="sc-1" value="1"><label for="sc-1" title="Pythia-1.4B (197K MLP neurons)">1.4B</label>
+		<input class="Raised" type="radio" name="scale" id="sc-2" value="2"><label for="sc-2" title="Mistral-7B-v0.1 (459K MLP neurons)">7B</label>
+		<input class="Raised" type="radio" name="scale" id="sc-3" value="3"><label for="sc-3" title="Pythia-12B pre-2023 Pile (737K MLP neurons)">12B</label>
+		<input class="Raised" type="radio" name="scale" id="sc-4" value="4"><label for="sc-4" title="Qwen3-14B-Base (696K MLP neurons)">14B</label>
+		<input class="Raised End" type="radio" name="scale" id="sc-5" value="5" checked><label for="sc-5" title="Mistral-Small-24B-Base (1.31M MLP neurons)">24B</label>
+		<button class="RaisedBtn Start End" id="play-btn" type="button" aria-pressed="true" title="Loop across 410M to 24B (stops on any click)">&#9724; Loop</button>
+	</div>
+</header>
+
+<main>
+	<aside>
+		<figure class="CloseUp">
+			<div class="CloseUpHead">
+				<span id="insp-tag">1-ATOM BASE</span>
+				<button type="button" id="pin-btn">Pinned &times;</button>
+			</div>
+			<div class="FormulaWell">
+				<div class="FormulaName"><span id="insp-name">Nostalgic</span><span class="FormulaPR" id="insp-pr">1.39 atoms</span></div>
+				<div class="FormulaExpr" id="insp-formula">+A4(3.2) +A7(1.3)</div>
+				<div class="FormulaStats" id="insp-stats"></div>
+			</div>
+			<div id="insp-meta">
+				<div class="MetaLine" id="insp-meta-1"></div>
+				<div class="MetaLine" id="insp-meta-2"></div>
+			</div>
+		</figure>
+
+		<section class="Panel PropBlock">
+			<h2>8 Discovered Atoms <span>click to plot</span></h2>
+			<div id="insp-atoms"></div>
+		</section>
+
+		<section class="Panel PropBlock">
+			<h2>Top Concrete Pointers <span id="ptr-scale-lbl">24B</span></h2>
+			<div id="insp-ptrs"></div>
+		</section>
+
+		<section class="Panel PropBlock">
+			<h2>Single-Neuron Sharpness (410M &rarr; 24B)</h2>
+			<svg id="spark-svg" viewBox="0 0 256 72"></svg>
+		</section>
+	</aside>
+
+	<div class="StageCol">
+		<div class="Panel ReadoutStrip">
+			<div class="ReadoutStats">
+				<span><b id="m-scale">Mistral-24B (24B)</b></span>
+				<span>MLP <b id="m-mlp">1.31M</b></span>
+				<span>Sharpness <b id="m-mono">1.98</b></span>
+				<span>Sharp ED <b id="m-sharp">24/32</b></span>
+				<span>Twin Split <b id="m-sib">2.54</b></span>
+				<span>8-Atom AUC <b id="m-auc">0.883</b></span>
+			</div>
+		</div>
+
+		<div class="Panel ToolbarRow">
+			<div class="ToolGroup CtxBar" id="ctx-map">
+				<span class="BarLabel">Overlay</span>
+				<input class="Raised Start" type="checkbox" id="opt-sibs" checked><label for="opt-sibs" title="Show single-neuron splitters between sibling emotions">Twin Splitters</label>
+				<input class="Raised End" type="checkbox" id="opt-ge"><label for="opt-ge" title="Show 27 additional GoEmotions in 8-atom space">+27 GoEmotions</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-atoms">
+				<span class="BarLabel">X</span>
+				<select class="SelPick" id="sel-ax"></select>
+				<span class="BarLabel">Y</span>
+				<select class="SelPick" id="sel-ay"></select>
+				<span class="BarLabel">Causal 1-D Erasure</span>
+				<input class="Raised Start" type="radio" name="erase" id="er-none" value="none" checked><label for="er-none">Off</label>
+				<input class="Raised" type="radio" name="erase" id="er-x" value="x"><label for="er-x">Erase X</label>
+				<input class="Raised End" type="radio" name="erase" id="er-y" value="y"><label for="er-y">Erase Y</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-ekman">
+				<span class="BarLabel">Focus</span>
+				<input class="Raised Start" type="radio" name="ekf" id="ekf-all" value="all" checked><label for="ekf-all">All 32</label>
+				<input class="Raised" type="radio" name="ekf" id="ekf-ekman" value="ekman"><label for="ekf-ekman">Ekman 6 "Basics"</label>
+				<input class="Raised End" type="radio" name="ekf" id="ekf-bases" value="bases"><label for="ekf-bases">True 1-Atom Bases</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-wires">
+				<span class="BarLabel">Bipartite</span>
+				<input class="Raised Start" type="radio" name="wset" id="ws-sv" value="sv" checked><label for="ws-sv">18 Shadows &harr; 18 Virtues</label>
+				<input class="Raised End" type="radio" name="wset" id="ws-ed" value="ed"><label for="ws-ed">16 Neg &harr; 16 Pos Emotions</label>
+			</div>
+
+			<div class="ToolGroup CtxBar" id="ctx-os">
+				<span class="BarLabel">Model</span>
+				<input class="Raised Start" type="radio" name="osmod" id="osm-all" value="all" checked><label for="osm-all">All 3 Families</label>
+				<input class="Raised" type="radio" name="osmod" id="osm-mistral" value="mistral"><label for="osm-mistral">Mistral-7B</label>
+				<input class="Raised" type="radio" name="osmod" id="osm-olmo2" value="olmo2"><label for="osm-olmo2">OLMo-2-7B</label>
+				<input class="Raised End" type="radio" name="osmod" id="osm-qwen3" value="qwen3"><label for="osm-qwen3">Qwen3-8B</label>
+			</div>
+
+			<div class="PresetBar" id="presets">
+				<button type="button" class="RaisedBtn Start" data-quick="ekman">Ekman Inversion</button>
+				<button type="button" class="RaisedBtn" data-quick="erase_a4">Erase A4 Coin</button>
+				<button type="button" class="RaisedBtn" data-quick="wires">BitTorrent Wires</button>
+				<button type="button" class="RaisedBtn End" data-quick="os">Ego Thermostat</button>
+			</div>
+		</div>
+
+		<section class="Panel PlotPanel">
+			<svg id="emo-svg" viewBox="0 0 840 500">
+				<g id="g-bg"></g>
+				<g id="g-links"></g>
+				<g id="g-tethers"></g>
+				<g id="g-pts"></g>
+				<g id="g-labels"></g>
+			</svg>
+			<div class="SeriesKey">
+				<div class="KeyItem"><svg class="Swatch" viewBox="0 0 12 12"><polygon points="6,0.5 11.5,6 6,11.5 0.5,6" fill="var(--c-base)"/></svg><span>1-Atom Base (PR &lt; 2.1)</span><span class="Cnt" id="cnt-base">5</span></div>
+				<div class="KeyItem"><svg class="Swatch" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="var(--c-ekman)" stroke="#fff" stroke-width="1.3" stroke-dasharray="2 1.5"/></svg><span>Ekman "Basic" (6)</span><span class="Cnt">6</span></div>
+				<div class="KeyItem"><svg class="Swatch" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="var(--c-pos)"/></svg><span>Positive Blend</span><span class="Cnt" id="cnt-pos">12</span></div>
+				<div class="KeyItem"><svg class="Swatch" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.5" fill="var(--c-neg)"/></svg><span>Negative Blend</span><span class="Cnt" id="cnt-neg">9</span></div>
+				<div class="KeyItem"><svg class="Swatch" viewBox="0 0 12 12"><rect x="2" y="2" width="8" height="8" fill="var(--c-ge)"/></svg><span>GoEmotions (+27)</span><span class="Cnt">27</span></div>
+			</div>
+		</section>
+
+		<section class="Panel DiffPanel">
+			<div class="SubBar">
+				<h2>All 32 Real Emotions: Atom Decomposition, Single-Neuron Sharpness &amp; Causal Collapse</h2>
+				<small>Hover any row to spotlight on the map; click column headers to sort.</small>
+			</div>
+			<div class="TableScroll">
+				<table class="DiffTable" id="emo-table">
+					<thead>
+						<tr>
+							<th><button type="button" data-sort="name">Emotion</button></th>
+							<th>Role</th>
+							<th><button type="button" data-sort="pr" class="ActiveCol">Eff. Atoms (PR)</button></th>
+							<th><button type="button" data-sort="top1">Top-1 %</button></th>
+							<th>Minimal Formula (A1..A8)</th>
+							<th><button type="button" data-sort="margin">Margin</button></th>
+							<th>Top Neuron</th>
+							<th><button type="button" data-sort="causal">Worst 1-D Collapse</button></th>
+						</tr>
+					</thead>
+					<tbody id="emo-body"></tbody>
+				</table>
+			</div>
+		</section>
+
+		<section class="Prose" id="essay-prose">
+			<h2>Discarding folk psychology: what the map actually builds on its own</h2>
+			<p>Every emotion in this atlas comes from frozen zero-RLHF base models trained only to predict the next token, tested on real human stories (<code>EmpatheticDialogues</code> and <code>GoEmotions</code>). When we discard folk-psychology wheels and factor the models' own representations into eight orthogonal axes (<code>A1</code> through <code>A8</code>), <button type="button" class="Cue" data-act="view:ekman">Ekman's classic list flips upside down</button>. Just eight data-discovered axes recover 88.3% of full 4,096-D accuracy (beating 25 hand-picked anchors), yet <button type="button" class="Cue" data-act="emo:nostalgic">Nostalgic</button> (1.39 effective atoms, 84% on <code>A4</code>) and <button type="button" class="Cue" data-act="emo:anxious">Anxious</button> (1.63 atoms, 77% on <code>A6</code>) sit almost purely on single axes while textbook "basic" <button type="button" class="Cue" data-act="emo:angry">Angry</button> (5.30 atoms) and <button type="button" class="Cue" data-act="emo:joyful">Joyful</button> (5.62 atoms) are wide multi-atom sums.</p>
+
+			<h2>Bipolar coins and live 1-D causal erasure</h2>
+			<p>Each atom is a real two-sided causal wire, not a static cluster label. Open the <button type="button" class="Cue" data-act="erase:3:x">Atoms view with Erase A4 active</button>: surgically zeroing that single direction collapses both <button type="button" class="Cue" data-act="emo:nostalgic">Nostalgic</button> (&minus;20.7&sigma;) on its positive pole and <button type="button" class="Cue" data-act="emo:angry">Angry</button> (&minus;12.2&sigma;) on its negative pole in lockstep (<code>r = +0.822</code>), while leaving orthogonal emotions untouched. Likewise, <button type="button" class="Cue" data-act="erase:5:y">erasing A6</button> knocks out <em>Open Tension</em> opposite <em>Earned Pride</em> (<button type="button" class="Cue" data-act="emo:proud">Proud</button> &minus;32.5&sigma;, <button type="button" class="Cue" data-act="emo:grateful">Grateful</button> &minus;18.7&sigma;).</p>
+
+			<h2>The BitTorrent law: why you cannot delete pain without breaking agency</h2>
+			<p>Switch to <button type="button" class="Cue" data-act="view:wires">Shared Wires</button> to inspect the full 18 &times; 18 ablation matrix across <code>Mistral-7B</code>, <code>OLMo-2-7B</code>, and <code>Qwen3-8B</code>. Just like BitTorrent cannot disable leeching without choking seeding, erasing <code>Restlessness</code> collapses <code>Initiative</code> (&minus;21.1&sigma; mean across all three models), erasing <code>Guilt</code> collapses <code>Accountability</code> (&minus;19.0&sigma;), and erasing <code>Stubbornness</code> collapses <code>Grit</code>. Crucially, the test also separates false folk pairs: <code>Snobbery</code> and <code>Good Taste</code> sit on distinct wires, so you can erase snobbery without harming taste.</p>
+
+			<h2>Scale sharpening (410M &rarr; 24B) and the hidden Affective OS</h2>
+			<p>Scrub the top scale bar from <button type="button" class="Cue" data-act="scale:0">Pythia-410M</button> up to <button type="button" class="Cue" data-act="scale:5">Mistral-24B</button>: dedicated single neurons with crisp margins jump from 2/32 emotions at 410M to 24/32 at 24B, splitting near-twins like <em>embarrassed vs. ashamed</em> (<code>L36#22151</code>, sep 3.63) and <em>anxious vs. afraid</em> (<code>L5#16347</code>, sep 2.86). Finally, open <button type="button" class="Cue" data-act="view:os">OS Control</button> to see the hidden homeostatic thermostat running underneath: agency peaks strictly in the middle (<em>Bounded Agency</em> beats both <em>Despondence</em> and <em>Certain Greatness</em> in all three model families), while six months of sustained surplus drops euphoria 8/8 times and triggers a restlessness rebound.</p>
+
+			<p style="margin-top:1.1rem;padding-top:0.7rem;border-top:1px solid var(--bordercolor);font-size:0.84rem;color:var(--muted)">Interactive atlases: <a href="index.html">Main Essay</a> &middot; <strong>Emotion &amp; Atom Atlas</strong> &middot; <a href="music.html">Global Sound Atlas</a> &middot; <a href="architecture.html">Roofline Overfit Vision Atlas</a></p>
+		</section>
+	</div>
+</main>
+
+<script>
+const id = (s) => document.getElementById(s);
+const NS = "http://www.w3.org/2000/svg";
+const W = 840, H = 500, CX = 420, CY = 250;
+const PLOT = { x0: 66, x1: 804, y0: 36, y1: 446 };
+
+const svg = id("emo-svg");
+const gBg = id("g-bg");
+const gLinks = id("g-links");
+const gTethers = id("g-tethers");
+const gPts = id("g-pts");
+const gLabels = id("g-labels");
+
+let DATA, playTimer, pts2D = [], activeIdx = 22; // start on 'nostalgic'
+let sortCol = "pr", sortAsc = true;
+let activeWireSide = null, activeWireIdx = null;
+let BOUNDS = {};
+
+function el(tag, attrs, parent) {
+	const n = document.createElementNS(NS, tag);
+	Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+	parent.appendChild(n);
+	return n;
+}
+
+function readScale() { return Number(document.querySelector('input[name="scale"]:checked').value); }
+function readView() { return document.querySelector('input[name="view"]:checked').value; }
+function readErase() { return document.querySelector('input[name="erase"]:checked').value; }
+function readWireSet() { return document.querySelector('input[name="wset"]:checked').value; }
+function readOsMod() { return document.querySelector('input[name="osmod"]:checked').value; }
+function pinnedEl() { return gPts.querySelector(".emo-pt.Active"); }
+function hoveredEl() { return gPts.querySelector(".emo-pt[data-hover]"); }
+
+function kindColor(kind) {
+	return `var(--c-${kind})`;
+}
+
+function kindLabel(e) {
+	if (e.kind === "base") return "1-ATOM BASE";
+	if (e.ekman) return 'EKMAN "BASIC" (SUM)';
+	return e.valence === "pos" ? "POSITIVE BLEND" : "NEGATIVE BLEND";
+}
+
+function computeMapBounds() {
+	const ref = DATA.scales[DATA.scales.length - 1].mds;
+	const xs = ref.map((p) => p[0]);
+	const ys = ref.map((p) => p[1]);
+	const xMin = Math.min(...xs), xMax = Math.max(...xs);
+	const yMin = Math.min(...ys), yMax = Math.max(...ys);
+	BOUNDS.mds = {
+		cx: (xMin + xMax) / 2,
+		cy: (yMin + yMax) / 2,
+		sx: (W - 150) / Math.max(0.2, xMax - xMin),
+		sy: (H - 108) / Math.max(0.2, yMax - yMin),
+	};
+}
+
+function mapCoord(pt) {
+	const b = BOUNDS.mds;
+	return [
+		Math.max(48, Math.min(W - 48, CX + (pt[0] - b.cx) * b.sx)),
+		Math.max(32, Math.min(H - 32, CY - (pt[1] - b.cy) * b.sy)),
+	];
+}
+
+function computePositions(sIdx, view) {
+	const sc = DATA.scales[sIdx];
+	if (view === "map") {
+		return sc.mds.map(mapCoord);
+	}
+	if (view === "atoms") {
+		const ax = Number(id("sel-ax").value);
+		const ay = Number(id("sel-ay").value);
+		const { x0, x1, y0, y1 } = PLOT;
+		const lim = 3.5;
+		return DATA.emotions.map((e) => {
+			const xn = Math.max(0, Math.min(1, (e.atoms[ax] + lim) / (2 * lim)));
+			const yn = Math.max(0, Math.min(1, (e.atoms[ay] + lim) / (2 * lim)));
+			return [x0 + xn * (x1 - x0), y1 - yn * (y1 - y0)];
+		});
+	}
+	if (view === "ekman") {
+		const { x0, x1, y0, y1 } = PLOT;
+		const prMin = 1.0, prMax = 6.5;
+		const mMin = 0.5, mMax = 4.0;
+		return DATA.emotions.map((e, i) => {
+			const xn = Math.max(0, Math.min(1, (e.pr - prMin) / (prMax - prMin)));
+			const yn = Math.max(0, Math.min(1, (sc.margins[i] - mMin) / (mMax - mMin)));
+			return [x0 + xn * (x1 - x0), y1 - yn * (y1 - y0)];
+		});
+	}
+	return DATA.emotions.map(() => [CX, CY]);
+}
+
+function buildPoints() {
+	gPts.innerHTML = "";
+	DATA.emotions.forEach((e, idx) => {
+		const col = kindColor(e.kind);
+		const attrs = { class: "emo-pt", "data-id": idx, "data-kind": e.kind, tabindex: 0 };
+		if (e.ekman) attrs["data-ekman"] = "";
+		const g = el("g", attrs, gPts);
+		if (e.kind === "base") {
+			el("polygon", { points: "0,-8 7.4,0 0,8 -7.4,0", fill: col, stroke: "#ffffff", "stroke-width": 1.4 }, g);
+		} else if (e.ekman) {
+			el("circle", { r: 6.6, fill: col, stroke: "#ffffff", "stroke-width": 1.6, "stroke-dasharray": "3 2" }, g);
+		} else {
+			el("circle", { r: 5.5, fill: col, stroke: "var(--blocks)", "stroke-width": 1.1 }, g);
+		}
+		el("circle", { class: "erase-ring", r: 10, fill: "none", stroke: "var(--neg)", "stroke-width": 2.2, opacity: 0 }, g);
+	});
+}
+
+function drawScatterLabels(pts, sIdx, view) {
+	// Repulsion-nudged crisp haloed labels for all 32 emotions so zero text collides!
+	const nodes = DATA.emotions.map((e, i) => ({
+		id: i, e,
+		x: pts[i][0],
+		y: pts[i][1] - 11,
+		w: e.label.length * 6.0 + 10,
+	}));
+	for (let it = 0; it < 20; it++) {
+		for (let i = 0; i < nodes.length; i++) {
+			for (let j = i + 1; j < nodes.length; j++) {
+				const a = nodes[i], b = nodes[j];
+				const dx = b.x - a.x, dy = b.y - a.y;
+				const minX = (a.w + b.w) * 0.48;
+				if (Math.abs(dx) < minX && Math.abs(dy) < 14) {
+					const py = dy >= 0 ? 3.2 : -3.2;
+					const px = dx >= 0 ? 2.2 : -2.2;
+					a.y -= py; b.y += py;
+					a.x -= px; b.x += px;
+				}
+			}
+		}
+	}
+	const eraseMode = view === "atoms" ? readErase() : "none";
+	const ax = Number(id("sel-ax").value), ay = Number(id("sel-ay").value);
+	const erIdx = eraseMode === "x" ? ax : (eraseMode === "y" ? ay : -1);
+
+	nodes.forEach((n) => {
+		const col = kindColor(n.e.kind);
+		const lx = Math.max(36, Math.min(W - 36, n.x));
+		const ly = Math.max(18, Math.min(H - 18, n.y));
+		let txt = n.e.label;
+		if (erIdx >= 0) {
+			const cz = n.e.causal_z[erIdx];
+			if (cz <= -8) txt = `${n.e.label} (${cz.toFixed(0)}\u03c3)`;
+		} else if (view === "ekman" && (n.e.kind === "base" || n.e.ekman)) {
+			txt = `${n.e.label} (${n.e.pr.toFixed(1)})`;
+		}
+		el("text", {
+			x: lx.toFixed(1), y: ly.toFixed(1), "text-anchor": "middle",
+			fill: col, "font-size": (n.e.kind === "base" || n.e.ekman) ? 10.6 : 9.4,
+			"font-weight": (n.e.kind === "base" || n.e.ekman) ? 700 : 500,
+			class: "MapLbl",
+		}, gLabels).textContent = txt;
+	});
+}
+
+function drawMapView(sIdx) {
+	const sc = DATA.scales[sIdx];
+	el("line", { x1: 20, y1: CY, x2: W - 20, y2: CY, stroke: "var(--bordercolor)", "stroke-dasharray": "4 5" }, gBg);
+	el("line", { x1: CX, y1: 16, x2: CX, y2: H - 16, stroke: "var(--bordercolor)", "stroke-dasharray": "4 5" }, gBg);
+
+	if (id("opt-ge").checked) {
+		DATA.ge_emotions.forEach((ge) => {
+			const [gx, gy] = mapCoord(ge.map59);
+			el("rect", { x: gx - 3.2, y: gy - 3.2, width: 6.4, height: 6.4, fill: "var(--c-ge)", opacity: 0.52 }, gBg);
+			el("text", { x: gx, y: gy - 6, "text-anchor": "middle", fill: "var(--c-ge)", "font-size": 8.0, opacity: 0.65, class: "MapLbl" }, gBg).textContent = ge.label;
+		});
+	}
+
+	if (id("opt-sibs").checked && sc.siblings) {
+		sc.siblings.slice(0, 8).forEach((s) => {
+			const [x1, y1] = pts2D[s.a];
+			const [x2, y2] = pts2D[s.b];
+			el("line", { x1, y1, x2, y2, stroke: "var(--c-wire)", "stroke-width": 1.3, "stroke-opacity": 0.6, "stroke-dasharray": "3 3", class: "sib-link" }, gLinks);
+		});
+	}
+
+	const note = sc.has_grid
+		? `${sc.label} 25-pointer Cosine MDS (Procrustes-aligned to 24B) | Dot size = dedicated single-neuron sharpness`
+		: `${sc.label} sharpness preview (only ${sc.stats.n_sharp_ed}/32 sharp neurons; full 25-pointer grid starts at 7B)`;
+	el("text", { x: W - 14, y: H - 9, "text-anchor": "end", fill: "var(--muted)", "font-size": 10 }, gBg).textContent = note;
+	drawScatterLabels(pts2D, sIdx, "map");
+}
+
+function drawAtomsView(sIdx) {
+	const ax = Number(id("sel-ax").value), ay = Number(id("sel-ay").value);
+	const amX = DATA.atoms[ax], amY = DATA.atoms[ay];
+	const { x0, x1, y0, y1 } = PLOT;
+	const mx = (x0 + x1) / 2, my = (y0 + y1) / 2;
+
+	el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+	[-3, -2, -1, 0, 1, 2, 3].forEach((v) => {
+		const px = x0 + ((v + 3.5) / 7) * (x1 - x0);
+		const py = y1 - ((v + 3.5) / 7) * (y1 - y0);
+		el("line", { x1: px, y1: y0, x2: px, y2: y1, stroke: v === 0 ? "var(--muted)" : "var(--bordercolor)", "stroke-dasharray": v === 0 ? "5 4" : "2 4", "stroke-opacity": v === 0 ? 0.7 : 0.6 }, gBg);
+		el("line", { x1: x0, y1: py, x2: x1, y2: py, stroke: v === 0 ? "var(--muted)" : "var(--bordercolor)", "stroke-dasharray": v === 0 ? "5 4" : "2 4", "stroke-opacity": v === 0 ? 0.7 : 0.6 }, gBg);
+		if (v % 2 === 0 || v === 0) {
+			el("text", { x: px, y: y1 + 15, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, gBg).textContent = v > 0 ? `+${v}` : String(v);
+			el("text", { x: x0 - 8, y: py + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 10 }, gBg).textContent = v > 0 ? `+${v}` : String(v);
+		}
+	});
+
+	el("text", { x: mx, y: H - 10, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.2, "font-weight": 600 }, gBg).textContent = `${amX.id} Loading (z)`;
+	el("text", { x: x0 + 4, y: H - 10, "text-anchor": "start", fill: "var(--neg)", "font-size": 10, "font-weight": 600 }, gBg).textContent = `\u2190 ${amX.neg}`;
+	el("text", { x: x1 - 4, y: H - 10, "text-anchor": "end", fill: "var(--pos)", "font-size": 10, "font-weight": 600 }, gBg).textContent = `${amX.pos} \u2192`;
+
+	el("text", { x: 18, y: my, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.2, "font-weight": 600, transform: `rotate(-90 18 ${my})` }, gBg).textContent = `${amY.id} Loading (z)`;
+	el("text", { x: x0 + 10, y: y0 + 16, fill: "var(--pos)", "font-size": 10.2, "font-weight": 700, class: "MapLbl" }, gBg).textContent = `\u2191 +${amY.id}: ${amY.pos}`;
+	el("text", { x: x0 + 10, y: y1 - 8, fill: "var(--neg)", "font-size": 10.2, "font-weight": 700, class: "MapLbl" }, gBg).textContent = `\u2193 \u2212${amY.id}: ${amY.neg}`;
+
+	const eraseMode = readErase();
+	if (eraseMode !== "none") {
+		const ei = eraseMode === "x" ? ax : ay;
+		const am = DATA.atoms[ei];
+		el("text", { x: x1 - 10, y: y0 + 16, "text-anchor": "end", fill: "var(--neg)", "font-size": 10.5, "font-weight": 700, class: "MapLbl" }, gLabels)
+			.textContent = `1-D Causal Erasure of ${am.id}: crimson rings = 3-model collapse z-score`;
+		el("text", { x: x1 - 10, y: y0 + 31, "text-anchor": "end", fill: "var(--muted)", "font-size": 9.4, class: "MapLbl" }, gLabels)
+			.textContent = am.causal;
+	}
+	drawScatterLabels(pts2D, sIdx, "atoms");
+}
+
+function drawEkmanView(sIdx) {
+	const sc = DATA.scales[sIdx];
+	const { x0, x1, y0, y1 } = PLOT;
+	el("rect", { x: x0, y: y0, width: x1 - x0, height: y1 - y0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+
+	// Vertical split at PR = 2.5 (1-atom bases on left vs composite sums on right)
+	const splitX = x0 + ((2.5 - 1.0) / 5.5) * (x1 - x0);
+	el("rect", { x: x0, y: y0, width: splitX - x0, height: y1 - y0, fill: "var(--c-base)", "fill-opacity": 0.05 }, gBg);
+	el("line", { x1: splitX, y1: y0, x2: splitX, y2: y1, stroke: "var(--c-base)", "stroke-dasharray": "5 4", "stroke-opacity": 0.6 }, gBg);
+
+	[1.5, 2.5, 3.5, 4.5, 5.5].forEach((v) => {
+		const px = x0 + ((v - 1.0) / 5.5) * (x1 - x0);
+		el("line", { x1: px, y1: y0, x2: px, y2: y1, stroke: "var(--bordercolor)", "stroke-dasharray": "2 4" }, gBg);
+		el("text", { x: px, y: y1 + 15, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, gBg).textContent = v.toFixed(1);
+	});
+	[1.0, 1.5, 2.0, 2.5, 3.0, 3.5].forEach((v) => {
+		const py = y1 - ((v - 0.5) / 3.5) * (y1 - y0);
+		const isThresh = v === 1.5;
+		el("line", { x1: x0, y1: py, x2: x1, y2: py, stroke: isThresh ? "var(--pos)" : "var(--bordercolor)", "stroke-dasharray": isThresh ? "5 4" : "2 4", "stroke-opacity": isThresh ? 0.65 : 0.7 }, gBg);
+		el("text", { x: x0 - 8, y: py + 3.5, "text-anchor": "end", fill: isThresh ? "var(--pos)" : "var(--muted)", "font-size": 10 }, gBg).textContent = v.toFixed(1);
+	});
+
+	el("text", { x: (x0 + splitX) / 2, y: y0 + 18, "text-anchor": "middle", fill: "var(--c-base)", "font-size": 10.6, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = "True 1-Atom Bases";
+	el("text", { x: x1 - 12, y: y0 + 18, "text-anchor": "end", fill: "var(--c-ekman)", "font-size": 10.6, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = 'Composite Sums (incl. Ekman "Basics")';
+	el("text", { x: x0 + 10, y: y1 - 8, "text-anchor": "start", fill: "var(--pos)", "font-size": 9.5, class: "MapLbl" }, gLabels).textContent = `Dedicated-neuron threshold (1.5): ${sc.stats.n_sharp_ed}/32 sharp in ${sc.label}`;
+
+	el("text", { x: (x0 + x1) / 2, y: H - 10, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.2, "font-weight": 600 }, gBg).textContent = "Effective # of Atoms (Participation Ratio)";
+	el("text", { x: 18, y: (y0 + y1) / 2, "text-anchor": "middle", fill: "var(--ink)", "font-size": 11.2, "font-weight": 600, transform: `rotate(-90 18 ${(y0 + y1) / 2})` }, gBg).textContent = `${sc.label} Single-Neuron Sharpness (Margin)`;
+
+	drawScatterLabels(pts2D, sIdx, "ekman");
+}
+
+function drawWiresView() {
+	const ws = readWireSet() === "sv" ? DATA.wires_sv : DATA.wires_ed;
+	const n = ws.left.length;
+	const lx = 188, rx = 652;
+	const yTop = 44, yBot = 468;
+	const step = (yBot - yTop) / (n - 1);
+
+	el("text", { x: lx, y: 24, "text-anchor": "end", fill: "var(--neg)", "font-size": 11.5, "font-weight": 700 }, gBg)
+		.textContent = readWireSet() === "sv" ? "PAINFUL SHADOWS (ERASED)" : "NEGATIVE EMOTIONS (ERASED)";
+	el("text", { x: rx, y: 24, "text-anchor": "start", fill: "var(--pos)", "font-size": 11.5, "font-weight": 700 }, gBg)
+		.textContent = readWireSet() === "sv" ? "USEFUL VIRTUES (COLLATERAL)" : "POSITIVE EMOTIONS (COLLATERAL)";
+	el("text", { x: CX, y: 24, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, gBg)
+		.textContent = "Hover any node to isolate its exact 3-model ablation wires (thicker = stronger shared wire)";
+
+	// Collect all strong wires (z <= -6.0) plus diagonal paired candidates
+	const wires = [];
+	for (let i = 0; i < n; i++) {
+		for (let j = 0; j < n; j++) {
+			const z = ws.z_mean[i][j];
+			if (z <= -6.0 || (readWireSet() === "sv" && i === j)) {
+				wires.push({ i, j, z, diag: readWireSet() === "sv" && i === j });
+			}
+		}
+	}
+
+	wires.forEach((w) => {
+		const y1 = yTop + w.i * step;
+		const y2 = yTop + w.j * step;
+		const strong = Math.min(1, Math.max(0, (-w.z - 4) / 18));
+		const active = (activeWireSide === "L" && activeWireIdx === w.i) || (activeWireSide === "R" && activeWireIdx === w.j);
+		const dimmed = activeWireSide != null && !active;
+		const isFalseCoin = w.diag && w.z > -4.0;
+		const col = isFalseCoin ? "var(--muted)" : (w.z <= -12 ? "var(--neg)" : "var(--c-wire)");
+		const d = `M ${lx + 8} ${y1.toFixed(1)} C ${CX - 50} ${y1.toFixed(1)}, ${CX + 50} ${y2.toFixed(1)}, ${rx - 8} ${y2.toFixed(1)}`;
+		el("path", {
+			d, fill: "none", stroke: col,
+			"stroke-width": active ? (1.8 + strong * 3.8) : (isFalseCoin ? 1.1 : (0.7 + strong * 2.6)),
+			"stroke-opacity": dimmed ? 0.06 : (active ? 0.95 : (isFalseCoin ? 0.45 : (0.14 + strong * 0.58))),
+			"stroke-dasharray": isFalseCoin ? "3 4" : "none",
+			class: "WireLine",
+		}, gLinks);
+		if (active && Math.abs(w.z) >= 2.0) {
+			const mx = (lx + rx) / 2;
+			const my = (y1 + y2) / 2;
+			el("rect", { x: mx - 24, y: my - 8, width: 48, height: 15, rx: 2, fill: "var(--blocks)", stroke: col, "stroke-width": 1 }, gLabels);
+			el("text", { x: mx, y: my + 3, "text-anchor": "middle", fill: col, "font-size": 9.2, "font-weight": 700 }, gLabels).textContent = `${w.z.toFixed(1)}\u03c3`;
+		}
+	});
+
+	for (let i = 0; i < n; i++) {
+		const y = yTop + i * step;
+		const gl = el("g", { class: "WireNode", "data-wside": "L", "data-widx": i }, gLabels);
+		el("circle", { cx: lx + 4, cy: y, r: (activeWireSide === "L" && activeWireIdx === i) ? 5.2 : 3.6, fill: "var(--neg)" }, gl);
+		el("text", { x: lx - 6, y: y + 3.5, "text-anchor": "end", fill: (activeWireSide === "L" && activeWireIdx === i) ? "var(--ink)" : "var(--muted)", "font-size": 10.6, "font-weight": (activeWireSide === "L" && activeWireIdx === i) ? 700 : 500 }, gl).textContent = ws.left[i];
+
+		const gr = el("g", { class: "WireNode", "data-wside": "R", "data-widx": i }, gLabels);
+		el("circle", { cx: rx - 4, cy: y, r: (activeWireSide === "R" && activeWireIdx === i) ? 5.2 : 3.6, fill: "var(--pos)" }, gr);
+		el("text", { x: rx + 6, y: y + 3.5, "text-anchor": "start", fill: (activeWireSide === "R" && activeWireIdx === i) ? "var(--ink)" : "var(--muted)", "font-size": 10.6, "font-weight": (activeWireSide === "R" && activeWireIdx === i) ? 700 : 500 }, gr).textContent = ws.right[i];
+	}
+
+	// Highlight key takeaway footer
+	const note = readWireSet() === "sv"
+		? "Solid wires = true shared coins (Restlessness \u2194 Initiative -21.1\u03c3, Guilt \u2194 Accountability -19.0\u03c3). Dashed = separable false coins (Snobbery \u2194 Good Taste)."
+		: "Cross-valence real emotion pairs sharing one wire (Guilty \u2194 Proud -13.8\u03c3 across 3 frozen base families).";
+	el("text", { x: CX, y: H - 9, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, gBg).textContent = note;
+}
+
+function drawOsView() {
+	const os = DATA.os_ctrl;
+	const pick = readOsMod();
+	const mods = pick === "all" ? ["mistral", "olmo2", "qwen3"] : [pick];
+	const mCols = { mistral: "var(--c-pos)", olmo2: "var(--c-neg)", qwen3: "var(--c-base)" };
+	const mLbls = { mistral: "Mistral-7B", olmo2: "OLMo-2-7B", qwen3: "Qwen3-8B" };
+
+	// Left Panel: 5-Rung Bounded-Agency Inverted-U
+	const lx0 = 62, lx1 = 448, ly0 = 56, ly1 = 415;
+	el("rect", { x: lx0, y: ly0, width: lx1 - lx0, height: ly1 - ly0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+	el("text", { x: (lx0 + lx1) / 2, y: 26, "text-anchor": "middle", fill: "var(--ink)", "font-size": 12, "font-weight": 700 }, gBg).textContent = "Bounded-Agency Inverted-U (Ego \u2194 Despondence)";
+	el("text", { x: (lx0 + lx1) / 2, y: 42, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.8 }, gBg).textContent = "Action drive peaks strictly at Rung 3: neither a nobody nor already certain of greatness";
+
+	const yMin = -1.5, yMax = 3.9;
+	[-1, 0, 1, 2, 3].forEach((v) => {
+		const py = ly1 - ((v - yMin) / (yMax - yMin)) * (ly1 - ly0);
+		el("line", { x1: lx0, y1: py, x2: lx1, y2: py, stroke: v === 0 ? "var(--muted)" : "var(--bordercolor)", "stroke-dasharray": v === 0 ? "5 4" : "2 4" }, gBg);
+		el("text", { x: lx0 - 8, y: py + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 9.8 }, gBg).textContent = v > 0 ? `+${v}` : String(v);
+	});
+	os.rungs.forEach((lbl, k) => {
+		const px = lx0 + 26 + (k * (lx1 - lx0 - 52)) / 4;
+		if (k === 2) el("rect", { x: px - 28, y: ly0, width: 56, height: ly1 - ly0, fill: "var(--pos)", "fill-opacity": 0.08 }, gBg);
+		el("text", { x: px, y: ly1 + 16, "text-anchor": "middle", fill: k === 2 ? "var(--pos)" : "var(--muted)", "font-size": 9.2, "font-weight": k === 2 ? 700 : 400 }, gBg).textContent = lbl.split(" ")[0];
+		el("text", { x: px, y: ly1 + 28, "text-anchor": "middle", fill: k === 2 ? "var(--pos)" : "var(--muted)", "font-size": 8.6 }, gBg).textContent = lbl.split(" ")[1] || "";
+	});
+	mods.forEach((mk, mi) => {
+		const vals = os.models[mk].u_rungs;
+		const pts = vals.map((v, k) => [
+			lx0 + 26 + (k * (lx1 - lx0 - 52)) / 4,
+			ly1 - ((v - yMin) / (yMax - yMin)) * (ly1 - ly0),
+		]);
+		el("polyline", { points: pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "), fill: "none", stroke: mCols[mk], "stroke-width": 2.4 }, gLinks);
+		pts.forEach(([px, py]) => el("circle", { cx: px, cy: py, r: 4.5, fill: mCols[mk], stroke: "var(--blocks)", "stroke-width": 1.3 }, gLabels));
+		el("text", { x: lx0 + 14, y: ly0 + 18 + mi * 16, fill: mCols[mk], "font-size": 10, "font-weight": 700, class: "MapLbl" }, gLabels)
+			.textContent = `${mLbls[mk]}: ${os.models[mk].u_both}/10 Inverted-U`;
+	});
+
+	// Right Panel: 6-Month Surplus Thermostat (Euphoria Drops vs Restlessness Rebounds)
+	const rx0 = 510, rx1 = 810, ry0 = 56, ry1 = 415;
+	el("rect", { x: rx0, y: ry0, width: rx1 - rx0, height: ry1 - ry0, fill: "none", stroke: "var(--bordercolor)" }, gBg);
+	el("text", { x: (rx0 + rx1) / 2, y: 26, "text-anchor": "middle", fill: "var(--ink)", "font-size": 12, "font-weight": 700 }, gBg).textContent = "6-Month Surplus Thermostat";
+	el("text", { x: (rx0 + rx1) / 2, y: 42, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.8 }, gBg).textContent = "Contentment adapts down; Restlessness rebounds";
+
+	const tMin = -5.5, tMax = 6.0;
+	[-4, -2, 0, 2, 4].forEach((v) => {
+		const py = ry1 - ((v - tMin) / (tMax - tMin)) * (ry1 - ry0);
+		el("line", { x1: rx0, y1: py, x2: rx1, y2: py, stroke: v === 0 ? "var(--muted)" : "var(--bordercolor)", "stroke-dasharray": v === 0 ? "5 4" : "2 4" }, gBg);
+		el("text", { x: rx0 - 8, y: py + 3.5, "text-anchor": "end", fill: "var(--muted)", "font-size": 9.8 }, gBg).textContent = v > 0 ? `+${v}` : String(v);
+	});
+	["Day 1", "Month 1", "Month 6"].forEach((lbl, k) => {
+		const px = rx0 + 34 + (k * (rx1 - rx0 - 68)) / 2;
+		el("text", { x: px, y: ry1 + 16, "text-anchor": "middle", fill: "var(--muted)", "font-size": 9.8 }, gBg).textContent = lbl;
+	});
+
+	// Average across selected models for crisp Restlessness vs Contentment trajectories
+	const avgArr = (field) => [0, 1, 2].map((k) => mods.reduce((s, mk) => s + os.models[mk][field][k], 0) / mods.length);
+	const restAvg = avgArr("rest");
+	const contAvg = avgArr("cont");
+	[
+		{ vals: restAvg, col: "var(--neg)", lbl: "Restlessness (rebounds up)" },
+		{ vals: contAvg, col: "var(--pos)", lbl: "Contentment (adapts down)" },
+	].forEach((s, si) => {
+		const pts = s.vals.map((v, k) => [
+			rx0 + 34 + (k * (rx1 - rx0 - 68)) / 2,
+			ry1 - ((v - tMin) / (tMax - tMin)) * (ry1 - ry0),
+		]);
+		el("polyline", { points: pts.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "), fill: "none", stroke: s.col, "stroke-width": 2.8 }, gLinks);
+		pts.forEach(([px, py], k) => {
+			el("circle", { cx: px, cy: py, r: 5, fill: s.col, stroke: "var(--blocks)", "stroke-width": 1.5 }, gLabels);
+			el("text", { x: px, y: py + (si === 0 ? -10 : 16), "text-anchor": "middle", fill: s.col, "font-size": 9.5, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = `${s.vals[k] >= 0 ? "+" : ""}${s.vals[k].toFixed(1)}`;
+		});
+		el("text", { x: rx0 + 12, y: ry0 + 18 + si * 16, fill: s.col, "font-size": 10, "font-weight": 700, class: "MapLbl" }, gLabels).textContent = s.lbl;
+	});
+
+	el("text", { x: CX, y: H - 14, "text-anchor": "middle", fill: "var(--muted)", "font-size": 10 }, gBg)
+		.textContent = `6 Invisible OS Drives (${os.drives.join(", ")}) causally separate at diag -23.0\u03c3 to -28.8\u03c3 while 84-95% orthogonal to folk emotions.`;
+}
+
+function drawTethers(idx) {
+	gTethers.innerHTML = "";
+	const view = readView();
+	if (idx == undefined || view === "wires" || view === "os") return;
+	const [px, py] = pts2D[idx];
+	el("circle", { cx: px, cy: py, r: 12, fill: "none", stroke: "var(--ink)", "stroke-width": 1.8, "stroke-dasharray": "3 2", class: "tether-line" }, gTethers);
+
+	// Connect to top 3 closest emotions in 24B concrete-pointer space
+	const e = DATA.emotions[idx];
+	e.nn3.forEach((nIdx, k) => {
+		const [nx, ny] = pts2D[nIdx];
+		el("line", {
+			x1: px, y1: py, x2: nx, y2: ny,
+			stroke: "var(--tab-active)",
+			"stroke-width": k === 0 ? 2.2 : 1.3,
+			"stroke-opacity": k === 0 ? 0.85 : 0.48,
+			"stroke-dasharray": k === 0 ? "none" : "4 3",
+			class: "tether-line",
+		}, gTethers);
+	});
+}
+
+function paintInspector(idx) {
+	activeIdx = idx;
+	const e = DATA.emotions[idx];
+	const sIdx = readScale();
+	const sc = DATA.scales[sIdx];
+	const margin = sc.margins[idx];
+	const neur = sc.neurons[idx];
+	const minZ = Math.min(...e.causal_z);
+	const minA = e.causal_z.indexOf(minZ);
+
+	id("insp-tag").textContent = kindLabel(e);
+	id("insp-tag").style.color = kindColor(e.kind);
+	id("insp-name").textContent = e.label;
+	id("insp-pr").textContent = `${e.pr.toFixed(2)} eff. atoms`;
+	id("insp-formula").textContent = e.formula || "distributed sum";
+	id("insp-stats").innerHTML = `
+		<div class="FStatCell"><span>Top-1 Atom</span><b>${e.top1_pct.toFixed(0)}%</b></div>
+		<div class="FStatCell"><span>${sc.label.split("-")[1] || sc.label} Margin</span><b>${margin.toFixed(2)}</b></div>
+		<div class="FStatCell"><span>Worst Erase</span><b style="color:var(--neg)">${DATA.atoms[minA].id} ${minZ.toFixed(0)}&sigma;</b></div>`;
+	id("insp-meta-1").innerHTML = `Top neuron (${sc.label}): <strong>L${neur.L}#${neur.n} (${neur.sign})</strong> at ${neur.depth}% depth`;
+	id("insp-meta-2").innerHTML = `Nearest neighbors: ${e.nn3.map((j) => DATA.emotions[j].label).join(", ")}`;
+
+	// 8 Discovered Atoms diverging bars
+	id("insp-atoms").innerHTML = DATA.atoms.map((am, j) => {
+		const v = e.atoms[j];
+		const pct = Math.min(50, (Math.abs(v) / 3.4) * 50);
+		const left = v >= 0 ? 50 : 50 - pct;
+		const col = v >= 0 ? "var(--pos)" : "var(--neg)";
+		const pole = v >= 0 ? am.pos : am.neg;
+		return `<div class="BarRow" data-atom="${j}" title="${am.id}: +${am.pos} vs -${am.neg} (click to plot on X)"><span class="BarLbl" style="font-weight:${j === e.top_atom ? 700 : 400};color:${j === e.top_atom ? col : "inherit"}">${am.id} ${pole.split(" ")[0]}</span><div class="DivTrack"><div class="DivMid"></div><div class="DivFill" style="left:${left.toFixed(1)}%;width:${pct.toFixed(1)}%;background:${col}"></div></div><span class="BarVal" style="color:${Math.abs(v) >= 1.2 ? col : "var(--muted)"}">${v >= 0 ? "+" : ""}${v.toFixed(2)}</span></div>`;
+	}).join("");
+
+	// Top 6 concrete zero-emotion pointers (from active grid scale, or 24B fallback for 410M/1.4B)
+	const ptrSc = sc.top_ptrs ? sc : DATA.scales[DATA.scales.length - 1];
+	id("ptr-scale-lbl").textContent = ptrSc.label;
+	const ptrs = ptrSc.top_ptrs[idx];
+	const maxP = Math.max(1.5, ...ptrs.map((p) => Math.abs(p[1])));
+	id("insp-ptrs").innerHTML = ptrs.map(([nm, v]) => {
+		const pct = Math.min(50, (Math.abs(v) / maxP) * 50);
+		const left = v >= 0 ? 50 : 50 - pct;
+		const col = v >= 0 ? "var(--pos)" : "var(--neg)";
+		return `<div class="BarRow"><span class="BarLbl Mono">${nm}</span><div class="DivTrack"><div class="DivMid"></div><div class="DivFill" style="left:${left.toFixed(1)}%;width:${pct.toFixed(1)}%;background:${col}"></div></div><span class="BarVal" style="color:${col}">${v >= 0 ? "+" : ""}${v.toFixed(2)}</span></div>`;
+	}).join("");
+
+	// 6-scale Single-Neuron Sharpness Sparkline (410M -> 24B)
+	const sp = id("spark-svg");
+	sp.innerHTML = "";
+	const nSc = DATA.scales.length;
+	const xs = DATA.scales.map((_, k) => 22 + (k * 218) / (nSc - 1));
+	const lbls = ["410M", "1.4B", "7B", "12B", "14B", "24B"];
+	const vals = DATA.scales.map((s) => s.margins[idx]);
+	const yMax = Math.max(3.6, ...vals);
+	const toY = (v) => 56 - ((v - 0.4) / (yMax - 0.4)) * 46;
+	const y15 = toY(1.5);
+	el("line", { x1: 16, y1: y15, x2: 244, y2: y15, stroke: "var(--bordercolor)", "stroke-dasharray": "3 3" }, sp);
+	el("text", { x: 13, y: y15 + 3, "text-anchor": "end", fill: "var(--muted)", "font-size": 8 }, sp).textContent = "1.5";
+	el("text", { x: 13, y: 12, "text-anchor": "end", fill: "var(--muted)", "font-size": 8 }, sp).textContent = yMax.toFixed(1);
+	const col = kindColor(e.kind);
+	el("polyline", { points: vals.map((v, k) => `${xs[k].toFixed(1)},${toY(v).toFixed(1)}`).join(" "), fill: "none", stroke: col, "stroke-width": 2.0 }, sp);
+	vals.forEach((v, k) => {
+		const y = toY(v);
+		el("circle", { cx: xs[k], cy: y, r: k === sIdx ? 4.2 : 2.6, fill: k === sIdx ? col : "var(--blocks)", stroke: col, "stroke-width": 1.6 }, sp);
+		el("text", { x: xs[k], y: 69, "text-anchor": "middle", fill: k === sIdx ? "var(--ink)" : "var(--muted)", "font-size": 8.5, "font-weight": k === sIdx ? 700 : 400 }, sp).textContent = lbls[k];
+	});
+}
+
+function paintTable() {
+	const sc = DATA.scales[readScale()];
+	const rows = DATA.emotions.map((e, i) => {
+		const minZ = Math.min(...e.causal_z);
+		const minA = e.causal_z.indexOf(minZ);
+		return { i, e, margin: sc.margins[i], neur: sc.neurons[i], minZ, minA };
+	});
+	rows.sort((a, b) => {
+		let d = 0;
+		if (sortCol === "name") d = a.e.name.localeCompare(b.e.name);
+		else if (sortCol === "pr") d = a.e.pr - b.e.pr;
+		else if (sortCol === "top1") d = a.e.top1_pct - b.e.top1_pct;
+		else if (sortCol === "margin") d = a.margin - b.margin;
+		else if (sortCol === "causal") d = a.minZ - b.minZ;
+		return sortAsc ? d : -d;
+	});
+	id("emo-body").innerHTML = rows.map((r) => {
+		const col = kindColor(r.e.kind);
+		return `<tr data-id="${r.i}">
+			<td><strong style="color:${col}">${r.e.label}</strong></td>
+			<td style="color:var(--muted)">${r.e.kind === "base" ? "1-Atom Base" : (r.e.ekman ? 'Ekman "Basic"' : (r.e.valence === "pos" ? "Pos Blend" : "Neg Blend"))}</td>
+			<td style="font-weight:700">${r.e.pr.toFixed(2)}</td>
+			<td>${r.e.top1_pct.toFixed(0)}%</td>
+			<td class="Mono">${r.e.formula}</td>
+			<td style="font-weight:600;color:${r.margin >= 1.5 ? "var(--pos)" : "var(--muted)"}">${r.margin.toFixed(2)}</td>
+			<td class="Mono">L${r.neur.L}#${r.neur.n} (${r.neur.sign})</td>
+			<td style="color:var(--neg);font-weight:600">${DATA.atoms[r.minA].id} ${r.minZ.toFixed(1)}&sigma;</td>
+		</tr>`;
+	}).join("");
+	document.querySelectorAll("#emo-table th button").forEach((b) => b.classList.toggle("ActiveCol", b.dataset.sort === sortCol));
+}
+
+function showHover(pt) {
+	const prev = hoveredEl();
+	if (prev === pt) return;
+	if (prev) delete prev.dataset.hover;
+	pt.dataset.hover = "";
+	gPts.appendChild(pt);
+	const idx = Number(pt.dataset.id);
+	drawTethers(idx);
+	if (!pinnedEl()) paintInspector(idx);
+}
+
+function clearHover() {
+	const prev = hoveredEl();
+	if (prev) delete prev.dataset.hover;
+	const pin = pinnedEl();
+	drawTethers(pin ? Number(pin.dataset.id) : undefined);
+	if (pin) paintInspector(Number(pin.dataset.id));
+}
+
+function syncPinButton() {
+	id("pin-btn").classList.toggle("Pinned", Boolean(pinnedEl()));
+}
+
+function togglePin(pt) {
+	const prev = pinnedEl();
+	if (prev) prev.classList.remove("Active");
+	if (pt && pt !== prev) {
+		pt.classList.add("Active");
+		gPts.appendChild(pt);
+		const idx = Number(pt.dataset.id);
+		paintInspector(idx);
+		drawTethers(idx);
+	} else {
+		const hov = hoveredEl();
+		drawTethers(hov ? Number(hov.dataset.id) : undefined);
+	}
+	syncPinButton();
+}
+
+function render(instant) {
+	const sIdx = readScale();
+	const view = readView();
+	const sc = DATA.scales[sIdx];
+	const st = sc.stats;
+
+	const sizeStr = sc.params_b < 1 ? `${Math.round(sc.params_b * 1000)}M` : `${sc.params_b}B`;
+	id("m-scale").textContent = `${sc.label} (${sizeStr})`;
+	id("m-mlp").textContent = st.total_mlp >= 1e6 ? `${(st.total_mlp / 1e6).toFixed(2)}M` : `${Math.round(st.total_mlp / 1e3)}K`;
+	id("m-mono").textContent = st.mean_mono_ed.toFixed(2);
+	id("m-sharp").textContent = `${st.n_sharp_ed}/32`;
+	id("m-sib").textContent = st.mean_sib.toFixed(2);
+
+	gBg.innerHTML = "";
+	gLinks.innerHTML = "";
+	gTethers.innerHTML = "";
+	gLabels.innerHTML = "";
+
+	const isScatter = (view === "map" || view === "atoms" || view === "ekman");
+	gPts.style.display = isScatter ? "" : "none";
+
+	if (isScatter) {
+		pts2D = computePositions(sIdx, view);
+		if (view === "map") drawMapView(sIdx);
+		else if (view === "atoms") drawAtomsView(sIdx);
+		else drawEkmanView(sIdx);
+
+		const eraseMode = view === "atoms" ? readErase() : "none";
+		const erIdx = eraseMode === "x" ? Number(id("sel-ax").value) : (eraseMode === "y" ? Number(id("sel-ay").value) : -1);
+
+		const nodes = gPts.children;
+		for (let i = 0; i < nodes.length; i++) {
+			const idx = Number(nodes[i].dataset.id);
+			const m = sc.margins[idx];
+			const scale = view === "map" ? (0.68 + Math.min(1.0, Math.max(0, (m - 0.7) / 2.6)) * 0.86) : 1.0;
+			nodes[i].style.transform = `translate(${pts2D[idx][0].toFixed(1)}px, ${pts2D[idx][1].toFixed(1)}px) scale(${scale.toFixed(2)})`;
+			const ring = nodes[i].querySelector(".erase-ring");
+			if (erIdx >= 0) {
+				const cz = DATA.emotions[idx].causal_z[erIdx];
+				const hit = Math.max(0, -cz);
+				ring.setAttribute("r", (7 + Math.min(18, hit * 0.48)).toFixed(1));
+				ring.setAttribute("opacity", hit >= 6 ? Math.min(0.95, 0.25 + hit / 28).toFixed(2) : "0");
+			} else {
+				ring.setAttribute("opacity", "0");
+			}
+		}
+		const ekf = view === "ekman" ? document.querySelector('input[name="ekf"]:checked').value : "all";
+		if (ekf === "all") delete svg.dataset.filter;
+		else svg.dataset.filter = ekf;
+	} else {
+		delete svg.dataset.filter;
+		if (view === "wires") drawWiresView();
+		else drawOsView();
+	}
+
+	if (instant) requestAnimationFrame(() => svg.classList.add("Ready"));
+	paintTable();
+	const focus = pinnedEl() || hoveredEl();
+	paintInspector(focus ? Number(focus.dataset.id) : activeIdx);
+	if (focus && isScatter) drawTethers(Number(focus.dataset.id));
+}
+
+function stopPlay() {
+	clearTimeout(playTimer);
+	playTimer = undefined;
+	id("play-btn").setAttribute("aria-pressed", "false");
+	id("play-btn").innerHTML = "&#9654; Loop";
+}
+
+function scheduleNextStep() {
+	const sIdx = readScale();
+	const lastIdx = DATA.scales.length - 1;
+	const waitMs = sIdx === lastIdx ? 2200 : (sIdx === 0 ? 1500 : 1200);
+	playTimer = setTimeout(() => {
+		const next = (readScale() + 1) % DATA.scales.length;
+		id(`sc-${next}`).checked = true;
+		render(false);
+		scheduleNextStep();
+	}, waitMs);
+}
+
+function startPlay() {
+	stopPlay();
+	id("play-btn").setAttribute("aria-pressed", "true");
+	id("play-btn").innerHTML = "&#9724; Loop";
+	scheduleNextStep();
+}
+
+function init() {
+	document.addEventListener("click", (e) => {
+		if (playTimer && !e.target.closest("#play-btn")) stopPlay();
+	}, true);
+
+	id("scale-seg").addEventListener("change", () => { stopPlay(); render(false); });
+	id("view-seg").addEventListener("change", () => render(false));
+	id("ctx-map").addEventListener("change", () => render(false));
+	id("ctx-atoms").addEventListener("change", () => render(false));
+	id("ctx-ekman").addEventListener("change", () => render(false));
+	id("ctx-wires").addEventListener("change", () => { activeWireSide = null; render(false); });
+	id("ctx-os").addEventListener("change", () => render(false));
+
+	id("play-btn").addEventListener("click", () => {
+		if (playTimer) stopPlay();
+		else startPlay();
+	});
+
+	id("pin-btn").addEventListener("click", () => {
+		if (pinnedEl()) togglePin(undefined);
+	});
+
+	// Click atom bar in sidebar -> jump straight to Atoms view with that atom on X
+	id("insp-atoms").addEventListener("click", (e) => {
+		const row = e.target.closest(".BarRow[data-atom]");
+		if (!row) return;
+		stopPlay();
+		id("vw-atoms").checked = true;
+		id("sel-ax").value = row.dataset.atom;
+		render(false);
+	});
+
+	// Quick preset bar
+	id("presets").addEventListener("click", (e) => {
+		const btn = e.target.closest("button");
+		if (!btn) return;
+		stopPlay();
+		const q = btn.dataset.quick;
+		if (q === "ekman") { id("vw-ekman").checked = true; id("ekf-all").checked = true; }
+		else if (q === "erase_a4") { id("vw-atoms").checked = true; id("sel-ax").value = "3"; id("sel-ay").value = "5"; id("er-x").checked = true; }
+		else if (q === "wires") { id("vw-wires").checked = true; id("ws-sv").checked = true; }
+		else if (q === "os") { id("vw-os").checked = true; }
+		render(false);
+	});
+
+	// Table sort & hover/click spotlight
+	const tbl = id("emo-table");
+	tbl.addEventListener("click", (e) => {
+		const thBtn = e.target.closest("th button");
+		if (thBtn) {
+			const c = thBtn.dataset.sort;
+			if (sortCol === c) sortAsc = !sortAsc;
+			else { sortCol = c; sortAsc = (c === "pr" || c === "name" || c === "causal"); }
+			paintTable();
+			return;
+		}
+		const tr = e.target.closest("tbody tr");
+		if (tr) {
+			stopPlay();
+			const pt = gPts.querySelector(`.emo-pt[data-id="${tr.dataset.id}"]`);
+			if (readView() === "wires" || readView() === "os") {
+				id("vw-map").checked = true;
+				render(false);
+			}
+			if (pt) togglePin(pt);
+			svg.scrollIntoView({ behavior: "smooth", block: "center" });
+		}
+	});
+	tbl.addEventListener("pointerover", (e) => {
+		const tr = e.target.closest("tbody tr");
+		if (tr && (readView() === "map" || readView() === "atoms" || readView() === "ekman")) {
+			const pt = gPts.querySelector(`.emo-pt[data-id="${tr.dataset.id}"]`);
+			if (pt) showHover(pt);
+		}
+	});
+	tbl.addEventListener("pointerleave", clearHover);
+
+	// Inline prose cues
+	id("essay-prose").addEventListener("click", (e) => {
+		const cue = e.target.closest("button.Cue");
+		if (!cue) return;
+		stopPlay();
+		const [kind, v1, v2] = cue.dataset.act.split(":");
+		if (kind === "view") {
+			id(`vw-${v1}`).checked = true;
+			render(false);
+		} else if (kind === "scale") {
+			id(`sc-${v1}`).checked = true;
+			render(false);
+		} else if (kind === "erase") {
+			id("vw-atoms").checked = true;
+			if (v2 === "x") { id("sel-ax").value = v1; id("er-x").checked = true; }
+			else { id("sel-ay").value = v1; id("er-y").checked = true; }
+			render(false);
+		} else if (kind === "emo") {
+			const idx = DATA.emotions.findIndex((x) => x.name === v1);
+			if (idx >= 0) {
+				if (readView() === "wires" || readView() === "os") { id("vw-map").checked = true; render(false); }
+				const pt = gPts.querySelector(`.emo-pt[data-id="${idx}"]`);
+				if (pt) togglePin(pt);
+			}
+		}
+		svg.scrollIntoView({ behavior: "smooth", block: "center" });
+	});
+
+	// SVG pointer delegation (scatter dots + wire nodes)
+	svg.addEventListener("pointerover", (e) => {
+		if (e.pointerType === "touch") return;
+		const wn = e.target.closest(".WireNode");
+		if (wn) {
+			activeWireSide = wn.dataset.wside;
+			activeWireIdx = Number(wn.dataset.widx);
+			render(false);
+			return;
+		}
+		const pt = e.target.closest(".emo-pt");
+		if (pt) showHover(pt);
+	});
+	svg.addEventListener("pointerleave", () => {
+		if (activeWireSide != null) { activeWireSide = null; activeWireIdx = null; render(false); }
+		clearHover();
+	});
+	svg.addEventListener("click", (e) => {
+		const pt = e.target.closest(".emo-pt");
+		if (pt) togglePin(pt);
+		else if (pinnedEl()) togglePin(undefined);
+	});
+	document.addEventListener("keydown", (e) => {
+		if (e.key === "Escape" && pinnedEl()) togglePin(undefined);
+	});
+
+	fetch("emotions_viz_data.json?v=1")
+		.then((r) => r.json())
+		.then((data) => {
+			DATA = data;
+			computeMapBounds();
+			buildPoints();
+
+			// Populate A1..A8 axis pickers (default A4 Safe Nostalgia vs A6 Open Tension)
+			const opts = DATA.atoms.map((a, i) => `<option value="${i}">${a.id}: ${a.pos}</option>`).join("");
+			id("sel-ax").innerHTML = opts;
+			id("sel-ay").innerHTML = opts;
+			id("sel-ax").value = "3"; // A4
+			id("sel-ay").value = "5"; // A6
+
+			id("cnt-base").textContent = DATA.emotions.filter((e) => e.kind === "base").length;
+			id("cnt-pos").textContent = DATA.emotions.filter((e) => e.kind === "pos").length;
+			id("cnt-neg").textContent = DATA.emotions.filter((e) => e.kind === "neg").length;
+
+			activeIdx = DATA.emotions.findIndex((e) => e.name === "nostalgic");
+			const q = new URLSearchParams(location.search);
+			if (q.has("s") && id(`sc-${q.get("s")}`)) id(`sc-${q.get("s")}`).checked = true;
+			if (q.has("v") && id(`vw-${q.get("v")}`)) id(`vw-${q.get("v")}`).checked = true;
+			if (q.has("ax")) id("sel-ax").value = q.get("ax");
+			if (q.has("ay")) id("sel-ay").value = q.get("ay");
+			if (q.has("er") && id(`er-${q.get("er")}`)) id(`er-${q.get("er")}`).checked = true;
+			if (q.has("ws") && id(`ws-${q.get("ws")}`)) id(`ws-${q.get("ws")}`).checked = true;
+
+			render(true);
+			if (q.get("play") !== "0") startPlay();
+			else stopPlay();
+		});
+}
+
+init();
+</script>
+ </body>
+</html>
